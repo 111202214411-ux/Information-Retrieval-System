@@ -1,0 +1,455 @@
+"""SearchService: membungkus ir.py dan indeks penulis.
+
+Indeks dibangun sekali saat server menyala (dan dibangun ulang setelah data
+berubah). Kalau ir.py diganti dengan milik proyek STKI, cukup sesuaikan
+pemanggilan di `_build` dan `search`.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from threading import Lock
+
+from sqlmodel import Session, select
+
+from ..config import DATA_DIR, COVER_DIR, GENRE_NAMES, TIM_BOOKSHELF
+from ..ir.ir import IRIndex
+from ..models import Author, Book, BookAuthor, BookGenre
+from ..ir.cerita import StoryIndex, load_synonyms
+from ..ir.isi import IsiIndex
+from ..ir.multibahasa import IndeksBahasa, baca_terjemahan, kamus_ui
+from ..ir.semantik import SemanticIndex, load_encoder, rrf
+from .author_index import AuthorIndex, slugify
+from .ebook_service import EBOOK_DIR
+
+SORTS = {"relevan", "judul", "tahun", "baru"}
+
+
+def _sort(rows: list[dict], urut: str) -> list[dict]:
+    if urut == "judul":
+        return sorted(rows, key=lambda b: b["judul"].lower())
+    if urut == "tahun":
+        return sorted(rows, key=lambda b: (b["tahun"] is None, -(b["tahun"] or 0), b["judul"].lower()))
+    if urut == "baru":
+        return sorted(rows, key=lambda b: -b["id"])
+    return rows  # relevan: urutan asli
+
+
+_ISI_CACHE: dict = {}
+
+
+def _isi_index(sumber: dict, kamus: set[str], sinonim: list[list[str]]) -> IsiIndex:
+    """Indeks isi hanya dibangun ulang kalau berkas, kamus, atau sinonimnya berubah
+    (rebuild() dipanggil tiap kali admin mengubah buku, padahal isi buku domain publik jarang berubah)."""
+    kunci = (tuple(sorted((d, str(p), p.stat().st_mtime) for d, p in sumber.items())),
+             len(kamus), hash(frozenset(kamus)), json.dumps(sinonim, sort_keys=True))
+    if kunci not in _ISI_CACHE:
+        _ISI_CACHE.clear()
+        _ISI_CACHE[kunci] = IsiIndex(sumber, kamus=kamus, synonyms=sinonim)
+    return _ISI_CACHE[kunci]
+
+
+
+# hasil cari dari cerita di bawah 50% skor hasil teratas tidak ditampilkan
+RASIO_GABUNG = 0.5
+
+class SearchService:
+    def __init__(self, engine):
+        self.engine = engine
+        self._lock = Lock()
+        self.rebuild()
+
+    # ---------- pembangunan indeks ----------
+    def rebuild(self) -> None:
+        with self._lock, Session(self.engine) as s:
+            books = s.exec(select(Book).order_by(Book.id)).all()
+            authors = s.exec(select(Author).order_by(Author.nama)).all()
+            links = s.exec(select(BookAuthor)).all()
+            extra = s.exec(select(BookGenre)).all()
+
+        genres_of: dict[int, list[str]] = defaultdict(list)
+        for g in extra:
+            genres_of[g.book_id].append(g.genre)
+        author_by_id = {a.id: a for a in authors}
+        authors_of: dict[int, list[Author]] = defaultdict(list)
+        books_of: dict[int, list[int]] = defaultdict(list)
+        for link in links:
+            authors_of[link.book_id].append(author_by_id[link.author_id])
+            books_of[link.author_id].append(link.book_id)
+
+        self.books = [self._to_dict(b, genres_of[b.id], authors_of[b.id]) for b in books]
+        # path berkas disimpan terpisah supaya tidak ikut terkirim ke klien
+        self.files = {b.id: EBOOK_DIR / b.file_path for b in books if b.file_path}
+        self.series_of: dict[str, list[dict]] = defaultdict(list)
+        for b in self.books:
+            if b["seri_slug"]:
+                self.series_of[b["seri_slug"]].append(b)
+        for rows in self.series_of.values():
+            rows.sort(key=lambda b: (b["nomor_seri"] or 0, b["judul"].lower()))
+        self.by_id = {b["id"]: b for b in self.books}
+        self.by_slug = {b["slug"]: b for b in self.books}
+        self.title_index = IRIndex([b["judul"] for b in self.books])
+        self.authors = [
+            {"id": a.id, "nama": a.nama, "slug": a.slug, "jumlah_buku": len(books_of[a.id]),
+             "buku": books_of[a.id]}
+            for a in authors
+        ]
+        self.author_index = AuthorIndex([a["nama"] for a in self.authors])
+        # cari dari cerita: sinopsis + kata kunci (+ embedding bila diaktifkan)
+        sinonim = load_synonyms(DATA_DIR / "sinonim.json")
+        # subgenre ikut jadi kata kunci cerita ("cerita silat", "kisah cinta tragis", "sastra klasik")
+        self.story_index = StoryIndex([{**b, "kata_kunci": b["kata_kunci"] + b["subgenre"]} for b in self.books], sinonim)
+        # ... ditambah isi lengkap buku domain publik (EPUB), supaya adegan/tokoh/tempat yang tidak
+        # disebut di sinopsis tetap bisa ditemukan. Buku berhak cipta tidak pernah diindeks isinya.
+        # Hanya buku berbahasa Indonesia: indeks ini memakai stemmer & sinonim bahasa Indonesia.
+        sumber = {i: self.files[b["id"]] for i, b in enumerate(self.books)
+                  if b["hak_akses"] == "domain_publik" and b["format"] == "epub" and b["bahasa"] == "id"
+                  and self.files.get(b["id"]) and self.files[b["id"]].is_file()}
+        self.isi = _isi_index(sumber, self.story_index.dictionary, sinonim)
+        self.pos = {b["id"]: i for i, b in enumerate(self.books)}
+        self._story_sim: dict[int, dict[int, tuple[float, list[str]]]] = {}
+        self._bahasa: dict[str, tuple] = {}          # kode -> (terjemahan, indeks), dibangun saat dipakai
+        encoder = self.encoder if self.encoder is not None else load_encoder()
+        self.semantic = SemanticIndex([self._story_text(b) for b in self.books], encoder) if encoder else None
+
+    encoder = None  # bisa diisi encoder buatan sendiri (dipakai di tes)
+
+    @staticmethod
+    def _story_text(b: dict) -> str:
+        return f"{b['sinopsis'] or ''} {', '.join(b['kata_kunci'])}".strip()
+
+    @staticmethod
+    def _to_dict(b: Book, extra_genres: list[str], authors: list[Author]) -> dict:
+        cover = COVER_DIR / b.cover_path if b.cover_path else None
+        has_cover = bool(cover) and cover.exists()
+        return {
+            "id": b.id, "slug": b.slug, "judul": b.judul, "pengarang": b.pengarang,
+            "penulis": [{"nama": a.nama, "slug": a.slug} for a in authors],
+            "jenis": b.jenis, "genre": b.genre, "genre_tambahan": extra_genres,
+            "subgenre": [x.strip() for x in (b.subgenre or "").split(",") if x.strip()],
+            "tahun": b.tahun, "penerbit": b.penerbit, "sinopsis": b.sinopsis,
+            "kata_kunci": [k.strip() for k in (b.kata_kunci or "").split(",") if k.strip()],
+            "seri": b.seri, "nomor_seri": b.nomor_seri, "arah_baca": b.arah_baca,
+            "bahasa": b.bahasa or "id",
+            "seri_slug": slugify(b.seri) if b.seri else None,
+            "tim_bookshelf": any(a.nama == TIM_BOOKSHELF for a in authors),
+            "suasana": [x.strip() for x in (b.suasana or "").split(",") if x.strip()],
+            "peringatan": [x.strip() for x in (b.peringatan or "").split(",") if x.strip()],
+            "sumber": b.sumber or "json",
+            "hak_akses": b.hak_akses, "format": b.format if b.file_path else None,
+            "bisa_dibaca": b.hak_akses in ("domain_publik", "izin") and bool(b.file_path),
+            # ?v= berubah setiap sampul diganti, jadi cache browser tidak menampilkan sampul lama
+            "sampul": f"/api/books/{b.id}/cover?v={int(cover.stat().st_mtime)}" if has_cover else None,
+            "keterangan_sampul": b.keterangan_sampul if has_cover else None,
+            "keterangan_isi": b.keterangan_isi, "tidak_lengkap": bool(b.tidak_lengkap),
+            "warna": (b.id or 0) % 8,
+        }
+
+    # ---------- daftar & filter ----------
+    def list_books(self, genre: str | None = None, jenis: str | None = None,
+                   penulis: str | None = None, urut: str = "judul", suasana: str | None = None,
+                   subgenre: str | None = None) -> list[dict]:
+        rows = self.books
+        if subgenre:
+            rows = [b for b in rows if subgenre in b["subgenre"]]
+        if suasana:
+            rows = [b for b in rows if suasana in b["suasana"]]
+        if genre:
+            rows = [b for b in rows if b["genre"] == genre or genre in b["genre_tambahan"]]
+        if jenis:
+            rows = [b for b in rows if b["jenis"] == jenis]
+        if penulis:
+            rows = [b for b in rows if any(p["slug"] == penulis for p in b["penulis"])]
+            if urut == "judul":
+                urut = "tahun_lama"
+        if urut == "tahun_lama":
+            return sorted(rows, key=lambda b: (b["tahun"] or 9999, b["judul"].lower()))
+        rows = _sort(list(rows), urut if urut in SORTS else "judul")
+        # buku Tim Bookshelf di depan (urutan di dalam kelompoknya tetap mengikuti pilihan urut)
+        return sorted(rows, key=lambda b: not b["tim_bookshelf"])
+
+    def moods(self) -> list[dict]:
+        from ..config import SUASANA
+        return [{"nama": m, "jumlah": len(self.list_books(suasana=m))} for m in SUASANA]
+
+    def genres(self) -> list[dict]:
+        from ..config import GENRE_TREE
+        out = []
+        for name, desc, subs in GENRE_TREE:
+            rows = self.list_books(genre=name)
+            out.append({"nama": name, "deskripsi": desc, "jumlah": len(rows),
+                        "novel": sum(b["jenis"] == "novel" for b in rows),
+                        "komik": sum(b["jenis"] == "komik" for b in rows),
+                        "subgenre": [{"nama": sg, "jumlah": sum(sg in b["subgenre"] for b in rows)} for sg in subs]})
+        return out
+
+    # ---------- pencarian ----------
+    def search_authors(self, q: str, limit: int = 3) -> list[dict]:
+        out = []
+        for h in self.author_index.search(q)[:limit]:
+            a = self.authors[h.key]
+            out.append({"nama": a["nama"], "slug": a["slug"], "jumlah_buku": a["jumlah_buku"]})
+        return out
+
+    def search(self, q: str, jenis: str | None = None, urut: str = "relevan", limit: int = 50) -> dict:
+        q = (q or "").strip()
+        hits = self.title_index.search(q) if q else []
+        results = []
+        for h in hits:
+            b = self.books[h.doc]
+            if jenis and b["jenis"] != jenis:
+                continue
+            results.append({**b, "skor": round(h.score, 4), "cocok": h.matched, "jenis_cocok": h.kind})
+        results = _sort(results, urut if urut in SORTS else "relevan")[:limit]
+        penulis = self.search_authors(q) if q else []
+        dari_penulis = False
+        if not results and penulis:
+            # tidak ada judul yang cocok tapi ada penulis: tampilkan buku penulis teratas
+            dari_penulis = True
+            results = [{**b, "skor": 0.0, "cocok": [], "jenis_cocok": "penulis"}
+                       for b in self.list_books(jenis=jenis, penulis=penulis[0]["slug"])][:limit]
+            results = _sort(results, urut) if urut in SORTS - {"relevan"} else results
+        return {"query": q, "total": len(results), "penulis": penulis,
+                "dari_penulis": dari_penulis, "results": results}
+
+    # ---------- bahasa lain ----------
+    def bahasa(self, kode: str):
+        """(terjemahan, indeks) untuk bahasa `kode`, atau None bila belum ada terjemahan cerita."""
+        if not kode or kode == "id":
+            return None
+        if kode not in self._bahasa:
+            terj = baca_terjemahan(kode)
+            self._bahasa[kode] = (terj, IndeksBahasa(kode, self.books, terj, kamus_ui(kode))) if terj.buku else None
+        return self._bahasa[kode]
+
+    def terjemahan(self, kode: str) -> dict:
+        """Sinopsis & keterangan buku dalam bahasa `kode` (per id buku) dan contoh kueri cari dari cerita."""
+        x = self.bahasa(kode)
+        if not x:
+            return {"bahasa": kode, "buku": {}, "contoh": []}
+        terj = x[0]
+        buku = {}
+        for b in self.books:
+            t = terj.buku.get(b["judul"])
+            if t:
+                buku[b["id"]] = {k: t[k] for k in ("sinopsis", "keterangan_isi", "keterangan_sampul") if t.get(k)}
+        return {"bahasa": kode, "buku": buku, "contoh": terj.contoh}
+
+    def story_search(self, q: str, jenis: str | None = None, limit: int = 10, bahasa: str | None = None) -> dict:
+        """Cari buku dari gambaran ceritanya ("tentara yang melawan para raksasa").
+
+        `bahasa` = bahasa kueri (kode tampilan). Selain bahasa Indonesia, kueri juga dicocokkan ke indeks
+        terjemahan bahasa itu (app/ir/multibahasa.py); skor akhir = skor tertinggi dari kedua indeks."""
+        q = (q or "").strip()[:300]
+        if not q:
+            return {"query": q, "metode": "leksikal", "total": 0, "results": [], "tak_cocok": []}
+        hits = self.story_index.search(q, top_k=30)
+        by_doc = {h.doc: h for h in hits}
+        lain = self.bahasa(bahasa) if bahasa else None
+        hits_lain, tak_lain = lain[1].search(q) if lain else ([], [])
+        by_lain = {h.doc: h for h in hits_lain}
+        # gabungkan dengan pencarian di isi buku domain publik:
+        # - buku yang sudah cocok dari sinopsis mendapat tambahan 0,2 × cakupan;
+        # - buku yang hanya cocok dari isinya ditaruh di bawah hasil sinopsis yang kuat
+        #   (skor 0,4 × cakupan, cakupan minimal 0,8, dan harus >= separuh skor teratas), supaya kata umum di teks
+        #   yang panjang tidak menggeser buku yang sinopsisnya memang menggambarkan kueri.
+        isi_hits = self.isi.search(q)
+        skor = {h.doc: h.score for h in hits}
+        for d, ih in isi_hits.items():
+            skor[d] = skor[d] + 0.2 * ih.score if d in skor else 0.4 * ih.score
+        puncak = max(skor.values(), default=0.0)
+        # buku yang hanya cocok dari isinya perlu cakupan >= 0,8 (hampir semua kata kueri ada di satu penggalan)
+        isi_hits = {d: ih for d, ih in isi_hits.items()
+                    if d in by_doc or (ih.score >= 0.8 and skor[d] >= 0.5 * puncak)}
+        if lain:
+            # bobot tiap indeks = bagian kata kueri yang dikenalnya, supaya kata asing yang kebetulan sama
+            # ("man" dalam "man jadda wajada") tidak mengalahkan kueri yang jelas berbahasa lain
+            kata = re.findall(r"\w+", q)
+            w_id = 1 - len(self.story_index.unmatched(q, hits)) / len(kata) if kata else 1.0
+            w_lain = lain[1].dikenal(q)
+            if w_lain > w_id:
+                skor = {d: s * max(w_id, 0.0) for d, s in skor.items()}
+            for d, h in by_lain.items():
+                skor[d] = max(skor.get(d, 0.0), h.score * (w_lain if w_id > w_lain else 1.0))
+        order = sorted((d for d in skor if d in by_doc or d in isi_hits or d in by_lain), key=lambda d: -skor[d])
+        if order:
+            # Aturan yang sama dengan indeks bahasa Indonesia, kini untuk hasil gabungan semua indeks:
+            # buang hasil yang jauh lebih lemah dari hasil teratas, dan hasil yang hanya cocok satu kata
+            # padahal hasil teratas cocok beberapa kata. Contoh: "humanity fighting giants" -> Attack on Titan
+            # saja, tanpa buku yang kebetulan memuat "humanity" atau "fighting".
+            def cakupan(d: int) -> int:
+                h, hl = by_doc.get(d), by_lain.get(d)
+                return max(h.cakupan if h else 0, len(hl.cocok) if hl else 0)
+            puncak, top_cak = skor[order[0]], cakupan(order[0])
+            order = [d for d in order if d == order[0] or (
+                skor[d] >= RASIO_GABUNG * puncak and (d in isi_hits or not (top_cak >= 2 and cakupan(d) <= 1)))]
+        metode = "leksikal"
+        if self.semantic:
+            # model e5 memberi cosine tinggi untuk hampir semua teks, jadi hanya yang sangat mirip ikut dihitung
+            sem = [d for d, s in self.semantic.search(q, top_k=10) if s >= 0.8]
+            order = [d for d, _ in rrf([order, sem])]
+            metode = "hibrida"
+        results = []
+        for d in order:
+            b = self.books[d]
+            if jenis and b["jenis"] != jenis:
+                continue
+            h, ih, hl = by_doc.get(d), isi_hits.get(d), by_lain.get(d)
+            if hl and (not h or hl.score >= h.score):
+                cocok, frasa = hl.cocok, []          # kata yang cocok ditunjukkan dalam bahasa kueri
+            else:
+                cocok, frasa = (h.cocok, h.frasa) if h else ([], [])
+            row = {**b, "skor": round(skor.get(d, 0.0), 4), "cocok": cocok, "frasa": frasa}
+            if ih:
+                row["isi"] = {"bab": ih.bab, "kutipan": ih.kutipan, "cocok": ih.cocok}
+            results.append(row)
+            if len(results) >= limit:
+                break
+        tertutup = {t for ih in isi_hits.values() for t in ih.kata}
+        tak_cocok = [w for w in self.story_index.unmatched(q, hits) if self.isi.stem(w) not in tertutup]
+        if lain:
+            # kata yang tidak dikenal di indeks bahasa kueri maupun indeks bahasa Indonesia
+            tak = {w.lower() for w in tak_cocok}
+            tak_cocok = [w for w in tak_lain if w.lower() in tak]
+        return {"query": q, "metode": metode, "total": len(results), "results": results,
+                "tak_cocok": tak_cocok, "isi_diindeks": len(self.isi.buku)}
+
+    # ---------- rekomendasi ----------
+    def _sim_story(self, book_id: int) -> dict[int, tuple[float, list[str]]]:
+        if book_id not in self._story_sim:
+            d = self.pos[book_id]
+            self._story_sim[book_id] = {self.books[e]["id"]: (cos, words)
+                                        for e, cos, words in self.story_index.similar(d)}
+        return self._story_sim[book_id]
+
+    def pair_score(self, a: dict, b: dict) -> tuple[float, str]:
+        """Seberapa cocok buku b untuk pembaca yang menyukai buku a, beserta alasan utamanya."""
+        return self._pair(a, b)[:2]
+
+    def _pair(self, a: dict, b: dict) -> tuple[float, str, dict | None]:
+        """Skor, alasan (bahasa Indonesia), dan alasan sebagai templat {k, v} untuk diterjemahkan di browser.
+        Nilai v yang berupa nama genre/suasana ikut diterjemahkan; judul seri dan nama penulis tidak."""
+        parts: list[tuple[float, str, dict | None]] = []
+        if a["seri_slug"] and a["seri_slug"] == b["seri_slug"]:
+            nxt = (a["nomor_seri"] or 0) + 1 == (b["nomor_seri"] or 0)
+            parts.append((2.0 if nxt else 1.5, f"Jilid {b['nomor_seri']} dari seri {b['seri']}" if b["nomor_seri"]
+                          else f"Seri yang sama: {b['seri']}",
+                          {"k": "Jilid {n} dari seri {seri}", "v": {"n": b["nomor_seri"], "seri": [b["seri"]]}}
+                          if b["nomor_seri"] else {"k": "Seri yang sama: {seri}", "v": {"seri": [b["seri"]]}}))
+        same_authors = [p["nama"] for p in b["penulis"] if p["slug"] in {x["slug"] for x in a["penulis"]}]
+        if same_authors and same_authors[0] == TIM_BOOKSHELF:
+            # "Tim Bookshelf" adalah label buku contoh, bukan gaya satu penulis: bobotnya kecil
+            parts.append((0.08, "Sama-sama karya Tim Bookshelf", {"k": "Sama-sama karya Tim Bookshelf", "v": {}}))
+        elif same_authors:
+            parts.append((0.35, f"Penulis yang sama: {same_authors[0]}",
+                          {"k": "Penulis yang sama: {nama}", "v": {"nama": [same_authors[0]]}}))
+        ga = {a["genre"], *a["genre_tambahan"]}
+        if a["genre"] == b["genre"]:
+            parts.append((0.25, f"Sama-sama {b['genre'].lower()}", {"k": "Genre yang sama: {genre}", "v": {"genre": b["genre"]}}))
+        elif ga & {b["genre"], *b["genre_tambahan"]}:
+            g = sorted(ga & {b["genre"], *b["genre_tambahan"]})[0]
+            parts.append((0.12, f"Ada unsur {g.lower()}", {"k": "Ada unsur {genre}", "v": {"genre": g}}))
+        mood = [m for m in b["suasana"] if m in a["suasana"]]
+        if mood:
+            parts.append((min(0.16, 0.08 * len(mood)), f"Suasananya juga {mood[0].lower()}",
+                          {"k": "Suasananya juga {suasana}", "v": {"suasana": mood[0]}}))
+        cos, words = self._sim_story(a["id"]).get(b["id"], (0.0, []))
+        if cos > 0.02:
+            # kemiripan kecil tetap menambah skor, tapi baru dijadikan alasan bila cukup kuat
+            label = "Ceritanya mirip" + (f": {', '.join(words[:2])}" if words else "") if cos >= 0.1 else ""
+            rt = ({"k": "Ceritanya mirip: {kata}", "v": {"kata": [", ".join(words[:2])]}} if words
+                  else {"k": "Ceritanya mirip", "v": {}})
+            parts.append((1.5 * cos, label, rt if label else None))
+        if a["jenis"] == b["jenis"]:
+            parts.append((0.03, "", None))
+        score = sum(p[0] for p in parts)
+        best = max((p for p in parts if p[1]), default=(0, "", None), key=lambda x: x[0])
+        return score, best[1], best[2]
+
+    def similar_books(self, book_id: int, limit: int = 6) -> list[dict]:
+        a = self.by_id.get(book_id)
+        if not a:
+            return []
+        rows = []
+        for b in self.books:
+            if b["id"] == book_id:
+                continue
+            score, reason, rt = self._pair(a, b)
+            if score >= 0.15 and reason:
+                rows.append((score, b, reason, rt))
+        rows.sort(key=lambda x: (-x[0], x[1]["judul"]))
+        return [{**b, "skor": round(s, 3), "alasan": r, "alasan_t": rt} for s, b, r, rt in rows[:limit]]
+
+    def recommend(self, suka: dict[int, float], kecuali: set[int] = frozenset(), jenis: str | None = None,
+                  suasana: str | None = None, limit: int = 12) -> list[dict]:
+        """Rekomendasi dari buku yang disukai (id -> bobot). Buku di `kecuali` tidak ikut disarankan."""
+        liked = [(self.by_id[i], w) for i, w in suka.items() if i in self.by_id]
+        if not liked:
+            return []
+        skip = set(kecuali) | set(suka)
+        scored = []
+        for b in self.books:
+            if b["id"] in skip or (jenis and b["jenis"] != jenis) or (suasana and suasana not in b["suasana"]):
+                continue
+            total, best = 0.0, (0.0, None, "", None)
+            for a, w in liked:
+                s, reason, rt = self._pair(a, b)
+                total += w * s
+                if w * s > best[0] and reason:
+                    best = (w * s, a, reason, rt)
+            if total >= 0.2 and best[1]:
+                scored.append((total, b, best[1], best[2], best[3]))
+        scored.sort(key=lambda x: (-x[0], x[1]["judul"]))
+        return [{**b, "skor": round(s, 3), "karena": {"id": a["id"], "judul": a["judul"]}, "alasan": r, "alasan_t": rt}
+                for s, b, a, r, rt in scored[:limit]]
+
+    def suggest(self, q: str) -> dict:
+        q = (q or "").strip()
+        if not q:
+            return {"query": q, "judul": [], "penulis": []}
+        judul = []
+        for h in self.title_index.search(q, top_k=5):
+            b = self.books[h.doc]
+            judul.append({"id": b["id"], "judul": b["judul"], "pengarang": b["pengarang"],
+                          "jenis": b["jenis"], "warna": b["warna"], "sampul": b["sampul"]})
+        return {"query": q, "judul": judul, "penulis": self.search_authors(q, limit=2)}
+
+    def author(self, slug: str) -> dict | None:
+        a = next((a for a in self.authors if a["slug"] == slug), None)
+        if not a:
+            return None
+        return {"nama": a["nama"], "slug": a["slug"], "jumlah_buku": a["jumlah_buku"],
+                "buku": self.list_books(penulis=slug)}
+
+    # ---------- seri & pembaca ----------
+    def series(self, slug: str) -> dict | None:
+        rows = self.series_of.get(slug)
+        if not rows:
+            return None
+        first = rows[0]
+        return {"nama": first["seri"], "slug": slug, "jenis": first["jenis"],
+                "penulis": first["penulis"], "genre": first["genre"],
+                "jumlah": len(rows), "bisa_dibaca": sum(b["bisa_dibaca"] for b in rows), "buku": rows}
+
+    def file_path(self, book_id: int):
+        """Path berkas kalau buku boleh dibaca; None kalau tidak."""
+        b = self.by_id.get(book_id)
+        path = self.files.get(book_id)
+        if not b or not b["bisa_dibaca"] or not path:
+            return None
+        path = path.resolve()
+        if EBOOK_DIR.resolve() not in path.parents or not path.is_file():
+            return None
+        return path
+
+    def neighbours_in_series(self, book_id: int) -> tuple[dict | None, dict | None]:
+        b = self.by_id.get(book_id)
+        if not b or not b["seri_slug"]:
+            return None, None
+        rows = self.series_of[b["seri_slug"]]
+        i = next(i for i, r in enumerate(rows) if r["id"] == book_id)
+        return (rows[i - 1] if i > 0 else None), (rows[i + 1] if i + 1 < len(rows) else None)
+
+
+GENRE_SET = set(GENRE_NAMES)

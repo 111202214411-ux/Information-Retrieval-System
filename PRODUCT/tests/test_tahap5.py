@@ -1,0 +1,226 @@
+"""Tahap lanjutan: lupa kata sandi, lokasi halaman bersama, pencarian cerita (pintu ajaib)."""
+import json
+import uuid
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+@pytest.fixture(autouse=True)
+def bersihkan_pembatas():
+    from app.routers import akun
+    akun._GAGAL.clear()
+    yield
+    akun._GAGAL.clear()
+
+
+def akun_baru(c, sandi="rahasia12345"):
+    u = "uji_" + uuid.uuid4().hex[:8]
+    r = c.post("/api/akun/daftar", json={"username": u, "sandi": sandi})
+    assert r.status_code == 201
+    return u, r.json()["kode_pemulihan"]
+
+
+def test_daftar_memberi_kode_pemulihan_dan_bisa_memulihkan():
+    with TestClient(app) as c, TestClient(app) as lain:
+        u, kode = akun_baru(c)
+        assert len(kode.replace("-", "")) == 16 and c.get("/api/akun/saya").json()["punya_kode"]
+        lain.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"})
+        c.post("/api/akun/keluar")
+        # kode salah
+        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": "AAAA-AAAA-AAAA-AAAA", "baru": "sandibaru123"}).status_code == 401
+        # kode benar (huruf kecil & tanpa tanda hubung juga diterima)
+        r = c.post("/api/akun/pulihkan", json={"username": u, "kode": kode.replace("-", "").lower(), "baru": "sandibaru123"})
+        assert r.status_code == 200 and r.json()["kode_pemulihan"] != kode
+        assert c.get("/api/akun/saya").json()["masuk"]
+        assert lain.get("/api/akun/saya").json() == {"masuk": False}          # sesi lain diputus
+        # kode lama hangus, sandi lama tidak berlaku
+        c.post("/api/akun/keluar")
+        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "x" * 10}).status_code == 401
+        assert c.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"}).status_code == 401
+        assert c.post("/api/akun/masuk", json={"username": u, "sandi": "sandibaru123"}).status_code == 200
+
+
+def test_kode_pemulihan_baru_butuh_sandi():
+    with TestClient(app) as c:
+        u, kode = akun_baru(c)
+        assert c.post("/api/akun/kode-pemulihan", json={"sandi": "salah-salah"}).status_code == 401
+        baru = c.post("/api/akun/kode-pemulihan", json={"sandi": "rahasia12345"}).json()["kode_pemulihan"]
+        c.post("/api/akun/keluar")
+        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "y" * 10}).status_code == 401
+        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": baru, "baru": "y" * 10}).status_code == 200
+
+
+def test_admin_membuat_sandi_sementara():
+    from app.routers.admin import admin_token
+    with TestClient(app) as c:
+        u, _ = akun_baru(c)
+        tok = admin_token()
+        assert c.post(f"/api/admin/akun/{u}/reset-sandi").status_code == 401
+        r = c.post(f"/api/admin/akun/{u}/reset-sandi", headers={"X-Admin-Token": tok}).json()
+        assert c.get("/api/akun/saya").json() == {"masuk": False}            # sesi diputus
+        assert c.post("/api/akun/masuk", json={"username": u, "sandi": r["sandi_sementara"]}).status_code == 200
+        assert c.post("/api/admin/akun/tidak_ada/reset-sandi", headers={"X-Admin-Token": tok}).status_code == 404
+
+
+# ------------------------------------------------------------------ lokasi halaman bersama
+
+def test_lokasi_halaman_dibagi_antarpembaca():
+    from tests.bantu import KlienMasuk
+    lok = ["epubcfi(/6/2!/4/1:0)", "epubcfi(/6/4!/4/2/1:0)"]
+    with TestClient(app) as tamu:
+        assert tamu.get("/api/books/17/lokasi").status_code == 401           # wajib masuk
+    with KlienMasuk(app) as c:
+        n = 1000 + int(uuid.uuid4().int % 500)                               # kunci baru tiap uji
+        assert c.get(f"/api/books/17/lokasi?n={n}").status_code == 404
+        assert c.put(f"/api/books/17/lokasi?n={n}", content="[1,2]", headers={"Content-Type": "application/json"}).status_code == 422
+        assert c.put(f"/api/books/17/lokasi?n={n}", content="x", headers={"Content-Type": "text/plain"}).status_code == 415
+        r = c.put(f"/api/books/17/lokasi?n={n}", json=lok)
+        assert r.status_code == 201 and r.json()["baru"]
+        assert c.put(f"/api/books/17/lokasi?n={n}", json=["epubcfi(/6/8!)"]).json()["baru"] is False   # yang pertama dipakai
+        assert c.get(f"/api/books/17/lokasi?n={n}").json() == lok
+        assert c.get("/api/books/38/lokasi").status_code == 404                # bukan EPUB
+
+
+# ------------------------------------------------------------------ data baru ikut tersinkron
+
+def test_sinkron_koleksi_harian_target():
+    with TestClient(app) as c:
+        akun_baru(c)
+        data = [
+            {"jenis": "koleksi", "kunci": "k1", "isi": {"nama": "Bacaan liburan", "buku": [17, 16]}, "t": 5},
+            {"jenis": "harian", "kunci": "2026-11-28:abc", "isi": {"halaman": 12}, "t": 5},
+            {"jenis": "pengaturan", "kunci": "target", "isi": {"buku": 12, "tahun": 2026}, "t": 5},
+        ]
+        got = {d["jenis"]: d["isi"] for d in c.post("/api/sinkron", json={"sejak": 0, "data": data}).json()["data"]}
+        assert got["koleksi"]["nama"] == "Bacaan liburan" and got["harian"]["halaman"] == 12 and got["pengaturan"]["buku"] == 12
+
+
+# ------------------------------------------------------------------ "pintu ajaib"
+
+def test_pintu_ajaib_hanya_doraemon_dan_kata_tak_cocok():
+    with TestClient(app) as c:
+        r = c.get("/api/cari-cerita", params={"q": "pintu ajaib"}).json()
+        assert [b["judul"] for b in r["results"]] == ["Doraemon"] and r["tak_cocok"] == []
+        r = c.get("/api/cari-cerita", params={"q": "pintu ajaib naga terbang"}).json()
+        assert r["results"][0]["judul"] == "Doraemon"
+        assert r["tak_cocok"] == ["naga", "terbang"]
+
+
+# ------------------------------------------------------------------ laman pantau admin
+
+def test_pantau_admin_mencatat_tanpa_data_pribadi():
+    from app.routers.admin import admin_token
+    with TestClient(app) as c, TestClient(app) as d:
+        tok = {"X-Admin-Token": admin_token()}
+        assert c.get("/api/admin/pantau").status_code == 401
+        # dua pengguna menyorot kutipan yang sama; satu kutipan pribadi hanya disorot satu orang
+        sama = {"buku": 17, "cfi": "x", "teks": "Hari yang panas itu berangsur-angsur menjadi dingin", "warna": "kuning"}
+        for k in (c, d):
+            akun_baru(k)
+            k.post("/api/sinkron", json={"data": [
+                {"jenis": "sorotan", "kunci": uuid.uuid4().hex, "isi": sama, "t": 1},
+                {"jenis": "rak", "kunci": "17", "isi": {"status": "sedang"}, "t": 1}]})
+        d.post("/api/sinkron", json={"data": [{"jenis": "sorotan", "kunci": "rahasia", "t": 1,
+                                                "isi": {**sama, "teks": "Kalimat yang hanya disorot satu orang saja", "catatan": "pribadi"}}]})
+        # pencarian ketik-langsung digabung menjadi kueri akhir
+        for q in ("az", "aza", "azab"):
+            c.get("/api/search", params={"q": q})
+        c.get("/api/cari-cerita", params={"q": "zzqx qwvbn"})
+        r = c.get("/api/admin/pantau", headers=tok, params={"hari": 7}).json()
+        assert r["ringkasan"]["pengguna"] >= 2 and r["ringkasan"]["sorotan"] >= 3
+        assert len(r["harian"]) == 7
+        teks = [x["teks"] for x in r["sorotan_populer"]]
+        assert any("hari yang panas" in t.lower() for t in teks)
+        assert not any("hanya disorot satu orang" in t for t in teks)       # privasi
+        assert "pribadi" not in json.dumps(r)
+        judul = [x["kueri"] for x in r["kueri_judul"]]
+        assert "azab" in judul and "az" not in judul and "aza" not in judul
+        assert any(x["kueri"].startswith("zzqx") for x in r["kueri_nol"])
+        azab = next(b for b in r["buku_populer"] if b["id"] == 17)
+        assert azab["sedang"] >= 2
+
+
+def test_cari_cerita_dari_isi_buku_domain_publik():
+    """Adegan yang tidak disebut di sinopsis tetap menemukan buku domain publik lewat isinya,
+    lengkap dengan bab dan kutipan; kueri buku lain tetap mendahulukan sinopsisnya."""
+    from app.config import DATA_DIR
+    from app.routers.admin import admin_token
+    with TestClient(app) as c:
+        # tes admin lain sempat mengganti berkas Student Hidjo dengan PDF contoh: pasang lagi EPUB aslinya
+        hidjo = next(b["id"] for b in c.get("/api/books").json()["results"] if b["judul"] == "Student Hidjo")
+        with open(DATA_DIR / "domain-publik" / "student-hidjo.epub", "rb") as f:
+            c.post(f"/api/admin/books/{hidjo}/berkas", headers={"X-Admin-Token": admin_token()},
+                   data={"hak_akses": "domain_publik"}, files={"berkas": ("student-hidjo.epub", f, "application/epub+zip")})
+        svc = app.state.search
+        assert {svc.books[d]["judul"] for d in svc.isi.buku} == {
+            "Azab dan Sengsara", "Student Hidjo", "Memutuskan Pertalian", "Tjerita Si Umbut Muda",
+            "Si Djamin dan Si Djohan", "Zonder Lentera", "Pembalesan Kedji"}
+        # hanya buku domain publik yang isinya diindeks
+        assert all(svc.books[d]["hak_akses"] == "domain_publik" for d in svc.isi.buku)
+
+        r = c.get("/api/cari-cerita", params={"q": "anak muda pergi ke negeri belanda untuk belajar"}).json()
+        top = r["results"][0]
+        assert top["judul"] == "Student Hidjo"
+        assert top["isi"]["bab"].startswith("Bab I") and "belanda" in [w.lower() for w in top["isi"]["cocok"]]
+        assert "Belanda" in top["isi"]["kutipan"]
+
+        r = c.get("/api/cari-cerita", params={"q": "sungai di sipirok"}).json()
+        assert r["results"][0]["judul"] == "Azab dan Sengsara" and "sungai" not in r["tak_cocok"]
+
+        # kueri yang sinopsisnya jelas milik buku lain: buku domain publik tidak menyalip
+        for q, benar in (("santri di pondok pesantren", "Negeri 5 Menara"),
+                         ("bisa melihat hantu anak belanda", "Danur"),
+                         ("tentara yang melawan para raksasa", "Attack on Titan")):
+            hasil = c.get("/api/cari-cerita", params={"q": q}).json()["results"]
+            assert hasil[0]["judul"] == benar
+            assert all(not b.get("isi") or b["judul"] != benar for b in hasil)
+
+
+def test_profil_karakter_warna_dan_nama():
+    with TestClient(app) as c:
+        akun_baru(c)
+        me = c.get("/api/akun/saya").json()
+        assert me["avatar"] is None and me["warna"] is None
+        r = c.post("/api/akun/profil", json={"avatar": "naga", "warna": "ungu", "nama": "  Pembaca   Naga "})
+        assert r.status_code == 200 and r.json()["avatar"] == "naga" and r.json()["nama"] == "Pembaca Naga"
+        me = c.get("/api/akun/saya").json()
+        assert (me["avatar"], me["warna"], me["nama"]) == ("naga", "ungu", "Pembaca Naga")
+        # yang tidak dikirim tidak berubah; "" = kembali ke huruf awal
+        assert c.post("/api/akun/profil", json={"warna": "biru"}).json()["avatar"] == "naga"
+        assert c.post("/api/akun/profil", json={"avatar": ""}).json()["avatar"] is None
+        # karakter/warna asing, nama kosong, dan formulir non-JSON ditolak
+        assert c.post("/api/akun/profil", json={"avatar": "<script>"}).status_code == 422
+        assert c.post("/api/akun/profil", json={"warna": "red; x"}).status_code == 422
+        assert c.post("/api/akun/profil", json={"nama": "   "}).status_code == 422
+        assert c.post("/api/akun/profil", data={"avatar": "naga"}).status_code in (400, 415, 422)
+        # daftar karakter server sama dengan gambar di static/avatar.js
+        from app.config import STATIC_DIR
+        from app.routers.akun import KARAKTER, WARNA
+        js = (STATIC_DIR / "avatar.js").read_text()
+        assert all(f"{k}: {{" in js for k in KARAKTER) and all(f"{w}: {{ nama" in js for w in WARNA)
+    with TestClient(app) as tamu:
+        assert tamu.post("/api/akun/profil", json={"avatar": "naga"}).status_code == 401
+
+
+def test_buku_domain_publik_baru_bisa_dibaca_dan_bersih():
+    """Lima buku domain publik tambahan: bisa dibaca, bersampul buatan sendiri, dan bagian
+    karya orang lain (kata pengantar cetakan ulang, karangan J. Paimin) tidak ikut."""
+    import zipfile
+    from app.config import DATA_DIR
+    judul = {"Memutuskan Pertalian": "memutuskan-pertalian", "Tjerita Si Umbut Muda": "tjerita-si-umbut-muda",
+             "Si Djamin dan Si Djohan": "si-djamin-dan-si-djohan", "Zonder Lentera": "zonder-lentera",
+             "Pembalesan Kedji": "pembalesan-kedji"}
+    with TestClient(app) as c:
+        rows = {b["judul"]: b for b in c.get("/api/books").json()["results"]}
+        for j in judul:
+            b = rows[j]
+            assert b["bisa_dibaca"] and b["hak_akses"] == "domain_publik" and b["format"] == "epub"
+            assert b["sampul"] and b["keterangan_sampul"].startswith("Bukan sampul asli")
+    for slug in judul.values():
+        with zipfile.ZipFile(DATA_DIR / "domain-publik" / f"{slug}.epub") as z:
+            semua = " ".join(z.read(n).decode("utf8", "ignore") for n in z.namelist() if n.endswith((".xhtml", ".ncx", ".opf")))
+        assert "Kata_Pengantar" not in semua and "Penghiboer_hati" not in semua
+        assert "Hak pengarang dilindungi" not in semua and "Hak Pengarang dilindungi" not in semua

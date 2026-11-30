@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/bookshelf.db
+storage/ebooks/*
+storage/covers/*
+!storage/ebooks/.gitkeep
+!storage/covers/.gitkeep
+.venv/
+storage/.seed-sidik
+storage/.admin-token
+storage/lampiran.json
+storage/tmp/
+.pytest_cache/
+storage/lokasi/
+.env

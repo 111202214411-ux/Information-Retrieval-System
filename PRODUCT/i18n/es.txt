@@ -1,0 +1,884 @@
+# Español
+32dabb Saltar al contenido
+0f482e Mi estante
+f2dd30 Iniciar sesión
+4a57f8 Estás sin conexión. Los libros que ya abriste se pueden seguir leyendo.
+b20781 <b>Lee gratis con una cuenta</b> · guarda en Mi estante y continúa en otros dispositivos.
+2ab873 Crear cuenta
+087214 Encuentra tu próxima novela o cómic.
+150634 Busca por título o autor arriba. ¿Olvidaste el título? Cuéntanos aquí lo que recuerdes.
+98bd2c ¿Recuerdas la historia pero no el título?
+e04e94 Buscar por historia
+450890 Ejemplos:
+42c765 Todo
+1a9fdb Novela
+4eab0c Cómic
+2aa31f Género
+cc3801 Subgénero
+e6191d Ambiente
+3dfaa4 Seguir leyendo
+07768f Guardado en este navegador
+85af87 Ver Mi estante
+279784 Recomendados para ti
+02a1a6 Según los libros de tu estante
+a4dabb Explorar géneros
+6adf53 Novelas y cómics de un mismo género
+6c81f8 Todos los libros
+9f3f4e Ordenar
+35725e Más relevantes
+39c6af Título A–Z
+6dd7e6 Año más reciente
+b53e77 Añadidos recientemente
+575f7e Orden de tomos
+1c8228 Bookshelf · proyecto de la asignatura Recuperación de Información · datos de ejemplo, reemplázalos por tu propio <code>data/books.json</code>
+fde16e Catálogo OPDS para apps de lectura (KOReader, Thorium, Moon+ Reader); inicia sesión con tu cuenta:
+4ddb72 copiar
+4d4ddb Buscar por título o autor…
+7c8471 Buscar por título o autor
+1e527e Sugerencias
+ce10a6 Mi estante: los libros que guardaste
+c6ded9 Cambiar tema
+ffcd7f Cuenta
+5d3349 Escribe lo que recuerdes, por ejemplo: umat manusia melawan raksasa
+939432 Ambiente de la historia
+6e90ce Autores que coinciden
+1d919a Copiar la dirección del catálogo OPDS
+55f87f Un estante digital para lectores de ficción.
+dc5e04 Explora el catálogo libre: busca un título o autor, o simplemente cuenta lo que recuerdes.
+1b3b64 Con una cuenta: lee novelas y cómics gratis y continúa en cualquier dispositivo.
+2274d2 Resalta tus frases favoritas, añade notas y marca páginas.
+22212a Registrarse
+7f64a3 Nombre de usuario
+135d3e Nombre visible
+950992 (opcional)
+14c145 Nombre de usuario de 3–32 caracteres: letras, números, puntos o guiones bajos.
+e82ea2 Código de recuperación
+c4cb89 (mínimo 8 caracteres)
+f78db1 Mostrar
+2fe313 ¿Olvidaste tu contraseña?
+a81280 ← Volver a iniciar sesión
+df9338 Guarda este <b>código de recuperación</b> en un lugar seguro (foto, nota o impreso). Es la única forma de volver a entrar si olvidas tu contraseña y solo se muestra ahora.
+276d05 Copiar
+00de10 Descargar .txt
+2efdcd Ya lo guardé
+563629 Continuar
+de625c Mi estante, la posición de lectura, los resaltados y los marcadores se guardan en tu cuenta y te siguen a otros dispositivos.
+fd4161 ← Volver a explorar el catálogo
+f89332 Estante
+4f4aea Cargando…
+6cde6d Índice
+9408a7 Marcar
+afec63 Compartir
+3fd958 Abriendo el libro…
+4db284 Resaltados
+fdc1ce Marcadores
+3f2275 Buscar
+80b5a5 Exportar resaltados y notas (.md)
+1deeb3 No distingue mayúsculas/minúsculas e incluye la ortografía indonesia antigua (oe, dj, tj, nj).
+9444ce Visualización
+6ae1bc Tema
+3cb303 Claro
+46a14f Sepia
+5920cc Oscuro
+2b3aa0 Tamaño de letra
+a8aab1 Tipo de letra
+a5c78a Serif
+c1ccf8 Sans
+167110 Diseño
+a45627 Por páginas
+009d6e Desplazamiento
+9256c6 Ancho del texto
+8e0d18 Estrecho
+ff9bb4 Medio
+613faa Ancho
+33cfda Alineación
+a541d7 Izquierda
+a773c3 Justificado
+abf187 Interlineado
+5916b7 Compacto
+24b3dc Amplio
+c556c2 Sentido de lectura
+2b3768 Izquierda → derecha
+0464c5 Derecha → izquierda
+da3e21 Lectura en voz alta
+96da3a Leer en voz alta desde esta página
+ac2b75 Usa la voz en indonesio integrada en tu dispositivo. La página cambia sola al terminar de leerse.
+72c927 Idioma de la interfaz
+76320e Atajos de teclado (?)
+0e380b Página
+33a0b2 Automático
+c7e821 Una
+6704cd Significado en KBBI ↗
+0e7763 Traducir ↗
+9f09ae Nota
+fb884d Tarjeta
+9d053c Eliminar
+c8f19e Tu nota
+cafa6e Eliminar resaltado
+87dd92 Guardar
+2b6b1d Nota al pie
+ca3b41 Leyendo en voz alta…
+c11fa2 Atajos de teclado
+3daef9 Página anterior / siguiente
+2fd2a6 <kbd>Espacio</kbd> / <kbd>Shift</kbd>+<kbd>Espacio</kbd>
+c0b9d5 Página siguiente / anterior
+3cdba3 Añadir / quitar el marcador de esta página
+de72a5 <kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>F</kbd>
+86143f Buscar dentro del libro
+01af75 Estos atajos
+7c04e8 Cerrar menú
+f3ea36 En pantallas táctiles: desliza a izquierda/derecha para pasar página y toca el centro para mostrar las barras.
+aa9aff Fin del libro
+177208 Volver al estante
+791968 Marcar esta página
+b5fc90 Marcar esta página (B)
+aeacde Compartir este fragmento
+a74062 Ajustes de visualización
+74d76f Página anterior
+648e40 Página siguiente
+602f61 Posición de lectura
+06cde7 Cerrar
+01a4ae Buscar una palabra en este libro…
+8a5a5a Buscar una palabra en este libro
+7de05a Letra más pequeña
+5d5595 Letra más grande
+810612 Texto seleccionado
+dfab7c Resaltar con un color
+f65d8f Resaltar en amarillo
+0757a1 Resaltar en verde
+c0a64d Resaltar en azul
+3251f8 Resaltar en rosa
+0b93a0 Crear una imagen de la cita para compartir
+adaf2c Escribe lo que piensas sobre este fragmento…
+522793 Pausa
+caf251 Velocidad
+337329 Detener
+4e7afe Admin
+a421ce Cerrar sesión
+66a972 Entrar como administrador
+1852a8 El token está en la variable <code>ADMIN_TOKEN</code> o en el archivo <code>storage/.admin-token</code> del servidor.
+84bd20 Token de administrador
+b74f51 Monitor
+00fb06 Libros
+c81b4d Cuentas de lectores
+1d5fd5 Periodo
+7a462d 7 días
+29366a 30 días
+eab3b4 90 días
+139b85 Recargar
+98d1ba Libros más populares
+b9645f Abiertos en el lector, en estantes y resaltados en este periodo (estante y resaltados: todo el tiempo).
+ddd8c0 Búsquedas de título más frecuentes
+64fb52 Búsquedas por historia más frecuentes
+85098c Búsquedas sin resultados
+f565ca Material para mejorar la recuperación: añade palabras clave o sinónimos (<code>data/sinonim.json</code>) para que estas consultas encuentren su libro.
+652e8e Resaltados populares
+c2d052 Citas resaltadas por al menos 2 lectores distintos. Los resaltados y notas privados nunca se muestran.
+c7c264 Seguridad de las cuentas
+991f31 Sistema
+01c087 Añadir libro
+7e4669 Escribe la sinopsis y las palabras clave con tus propias palabras: estos dos campos alimentan la "búsqueda por historia" y las recomendaciones. Los visitantes solo pueden leer el archivo si el acceso es <b>dominio público</b> o <b>con permiso</b>.
+cbafce Título *
+750637 Autor *
+fabb2b Tipo
+4918f0 Género principal *
+2d1438 Año de publicación
+291c15 Editorial
+6a727e Géneros adicionales (máx. 3)
+cbe25c (según los géneros elegidos)
+0a1f44 Sinopsis
+cc7098 Palabras clave de la historia
+cb70a0 Advertencias de contenido
+14bd12 Serie
+3fd5b0 Número de tomo
+acdcb7 Sentido de lectura (cómic)
+a66817 Acceso
+7f6b72 Catálogo (no se puede leer)
+f95293 Dominio público
+61ee51 Con permiso
+06bf3e Archivo del libro (EPUB, PDF, CBZ)
+f0736e Portada (opcional; si está vacía se toma del archivo)
+f25931 Nota de portada (opcional, p. ej. "No es la portada original")
+fd7697 Guardar libro
+dd9f7d Los libros de <code>data/books.json</code> no se pueden borrar aquí, pero sí se puede añadir o reemplazar su archivo y portada.
+89fa19 Título
+719ee5 Archivo
+ff648a Origen
+bd48aa Para lectores que olvidaron su contraseña <b>y</b> perdieron su código de recuperación. Crea una contraseña temporal, entrégala directamente al titular y pídele que la cambie en la ventana de cuenta.
+40b821 Crear contraseña temporal
+9dcb1f Lista de cuentas
+37bc97 Ordenadas por actividad más reciente. Solo se muestran cantidades, nunca el contenido.
+455523 Secciones de administración
+07aebe Separa con ; si hay más de uno
+3404f3 Separa con comas, p. ej. moto roja, pandilla de motociclistas
+bb3aab Filtrar títulos…
+1fc159 Filtrar títulos
+54ce14 nombre de usuario
+0426e0 Buscar nombres de usuario…
+1f6177 Buscar cuentas
+d0beca Guardar en Mi estante
+9e3369 Idioma
+f1441f Quiero leer
+93990e Leyendo
+943885 Terminado
+753da4 Amarillo
+7c6d0c Verde
+2b96a7 Azul
+28862d Rosa
+7900d9 pág. {n}
+f63e17 Resaltados y notas de Bookshelf · exportado el {tgl}
+e5881a Algo salió mal. Inténtalo de nuevo.
+092904 Tomo {n}
+44fd61 Terminado ✓
+21fe28 Equipo Bookshelf
+77c4b6 Lectura gratis
+fced30 {judul}, {jenis}, de {pengarang}
+186e8e coincide
+df13de en el texto, {bab}
+34b9f4 en el texto del libro
+44fc4a {n} novela ‖ {n} novelas
+79c18f {n} cómic ‖ {n} cómics
+704a60 Aún no hay libros
+bb6213 Último cambio
+654fe6 Como <i>{judul}</i>
+7dadc0 {n} libro ‖ {n} libros
+a55b2e Continuar · {persen}%
+ededb6 Empezar a leer
+2557d2 Ver detalles
+197712 Estado de lectura
+910e9d Resaltados y marcadores
+eb9c8c Colecciones
+05fbbf Estadísticas
+b153f5 Guardado en la cuenta @{username} y sincronizado con tus otros dispositivos.
+4bd092 Guardado en tu cuenta y sincronizado con tus otros dispositivos.
+e26f5a {n} colección tuya ‖ {n} colecciones tuyas
+a50be0 Agrupa libros como quieras, por ejemplo “Lecturas de vacaciones” o “Para la tarea”.
+4e42d4 Vacía
+1938ff Nueva colección
+f1d6db p. ej. Lecturas de vacaciones
+cb1a2b Nombre de la nueva colección
+8df3de Crear
+808746 Estadísticas {tahun}
+79d035 Calculado con las páginas que lees en Bookshelf (todos los dispositivos).
+1e29f6 Meta {tahun}
+1e1194 ¡Meta cumplida! 🎉
+2655c3 Falta {n} libro ‖ Faltan {n} libros
+dba33d ¿Cuántos libros quieres leer este año?
+b65409 p. ej. 12
+a38a17 Meta de número de libros
+0d4e86 Cambiar
+dc743a Fijar meta
+ec19dc Racha de días
+46ebaa día ‖ días
+667549 Sigue así: lee un poco cada día.
+e590c8 Empieza hoy: bastan unas pocas páginas.
+1dc3ae Últimos 7 días
+38eb3b página ‖ páginas
+e3d2f9 Páginas por día
+fd56cf {n} página ‖ {n} páginas
+b25928 Total
+e7652c {n} día de lectura ‖ {n} días de lectura
+9482ce {n} libro terminado en total ‖ {n} libros terminados en total
+233ba9 Terminados este año
+d51dd4 Marca un libro como “Terminado” en sus detalles o cuando estés por acabarlo.
+749d4c Guarda los libros que quieres leer, estás leyendo y ya leíste.
+044fb0 Inicia sesión para usar Mi estante
+676d2d Con una cuenta gratis puedes leer las novelas y cómics disponibles, guardar libros en Mi estante, continuar en otros dispositivos, resaltar y tomar notas.
+d5af40 {n} resaltado ‖ {n} resaltados
+f01fd9 {n} marcador ‖ {n} marcadores
+b36239 de {jumlah}
+cdb129 Aún no hay resaltados ni marcadores
+dbba69 Al leer una novela, selecciona texto y elige un color para resaltarlo, o toca el icono de marcador en la barra superior para marcar una página.
+3270d1 Detalles de {judul}
+aca53b Descargar resaltados y notas en Markdown
+365480 Exportar .md
+e0ae9d Continuar tomo {n}
+3128b1 Empezar tomo {n}
+3086cc {n} tomo ‖ {n} tomos
+4873c4 de {penulis}
+342f82 {selesai} de {n} tomos terminados
+0a6b35 {n} tomo gratis para leer ‖ {n} tomos gratis para leer
+9315ec Esta serie es solo de catálogo
+926079 Renombrar
+780b57 Eliminar colección
+5964da ← Todas las colecciones
+6533ba Todos los tomos
+19c17f En orden desde el primer tomo
+d482dc De tu historia: “{q}”
+b57408 {jumlah} cuya historia coincide mejor · las palabras que coinciden están marcadas
+bedb5f no se encontró en ninguna historia: {kata}
+50c381 “en el texto” = encontrado en el texto completo de un libro de dominio público
+13c34c Resultados para “{q}”
+7b443c Ningún título coincide · mostrando libros de {nama}
+1cab46 {jumlah} encontrados
+a56925 Libros de {nama}
+e448f6 ordenados desde la publicación más antigua
+c0a23d Ambiente: {suasana}
+6c5538 Todos los cómics
+0561d4 Todas las novelas
+69cafd No se pudo cargar
+3f32f1 Revisa tu conexión e inténtalo de nuevo.
+3a4d28 Reintentar
+f84cf2 ¿No es un título?
+c675b4 Buscar “{q}” en las historias
+88f9bd Esta colección aún está vacía
+89da18 Abre los detalles de un libro y elige <b>Colecciones</b> para añadirlo aquí.
+b1a95b Aún no hay libros en “{rak}”
+caf350 Abre los detalles de un libro y elige su estado. Los libros que lees pasan solos a “Leyendo”.
+3e4d01 No encontramos nada con esa historia
+4c2de9 Ningún título ni autor coincide
+0d562d Si lo que escribiste describe la historia, prueba a {tombol}. O prueba otra parte de la palabra, o explora por género.
+3eb1d7 buscar por historia
+78eb9f Aún no hay cómics aquí
+1b2019 Aún no hay novelas aquí
+caa64c Aún no hay libros aquí
+b87500 Prueba otro género o tipo.
+83c6bd Autores
+1eed04 Publicación
+efc1cc tomo {n}
+4b2da8 De derecha a izquierda
+83e781 Desplazando hacia abajo
+74e670 De izquierda a derecha
+77826d Idioma del libro
+6f7c26 Obra del Equipo Bookshelf · ejemplo
+1e3dfd Solo catálogo
+25018e Dominio público · archivo aún no subido
+e31128 Incompleto
+5564f3 Inicia sesión para leer
+45789c Leer de nuevo
+ad3bae Leer ahora
+5a6295 Estado en Mi estante
+c22ff8 Quitar de Mi estante
+50d922 + Guardar en Mi estante
+806b8b Aún no hay colecciones.
+77d975 Nueva colección…
+59d4c9 No es la portada original
+89deb8 Historia incompleta
+152eaa Sobre el texto
+831bf8 Sobre la portada
+18888a Tus resaltados y marcadores
+5e2d41 Ocultas para no revelar la historia. Ábrelas solo si necesitas saberlo.
+00eefe Libros relacionados
+f11ea5 Libro anterior
+31dcdc Inicio del estante
+b5494d {pos} de {n}
+e24b72 Libro siguiente
+dcaf52 Fin del estante
+660b67 Disponible sin conexión
+c1d921 Guardar sin conexión
+fb7663 Guardando… {persen}%
+e2ad20 Libro guardado para leer sin conexión
+9f332b No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.
+cd5eee Eliminado del almacenamiento sin conexión
+610c5a {judul} de {pengarang}
+d5db43 Enlace copiado
+f31f28 ↑ ↓ elegir · Enter abrir · Esc cerrar
+dfbc9b Nombre de la colección:
+3aaf57 ¿Eliminar la colección “{nama}”? Los libros no se borran.
+5c1d0f Colección eliminada
+4eca7a Colección “{nama}” creada
+11f4f2 Añadido a “{nama}”
+354280 Meta de {n} libro fijada ‖ Meta de {n} libros fijada
+d90238 Meta eliminada
+7aee7d Quitado de “{nama}”
+5b2a07 Guardado en “{rak}”
+9e2b37 Quitado de Mi estante
+5d972d Dirección del catálogo OPDS copiada
+e58dc1 justo ahora
+ba73de hace {n} segundo ‖ hace {n} segundos
+f31ca6 hace {n} minuto ‖ hace {n} minutos
+cf25f7 Cuenta {nama}
+735da8 Inicia sesión o crea una cuenta
+102ced Sincronizando…
+90090b Sincronizado
+ec67d9 Error al sincronizar
+1ce733 Guarda Mi estante, la posición de lectura, los resaltados y los marcadores en tu cuenta para continuar en otros dispositivos.
+4ad8a1 3–32 caracteres: letras, números, puntos o guiones bajos.
+4138fa (puede quedar vacío)
+cd8681 Contraseña
+54f20a Mínimo 8 caracteres.
+373aa7 El estante y los resaltados que ya hay en este navegador se unirán a tu cuenta.
+59e2b6 Sincronizado {waktu}
+57fb2b Aún sin sincronizar. Revisa tu conexión e inténtalo de nuevo.
+ecab68 Sesión iniciada como <b>@{username}</b>
+942db8 Editar perfil
+3a31bd Tu cuenta aún no tiene <b>código de recuperación</b>. Sin él, no podrás volver a entrar si olvidas tu contraseña.
+402a42 Crear ahora
+d71ed5 Sincronizar ahora
+e92e89 Crear un nuevo código de recuperación
+77acd4 Crear un código de recuperación
+4e2da1 Guarda este código en un lugar seguro. El código anterior ya no sirve.
+bf63b1 El código de recuperación te permite volver a entrar si olvidas tu contraseña. Crear uno nuevo anula el anterior.
+2e7d02 Mostrar el nuevo código
+2eeb19 Descargar una copia de mis datos (JSON)
+83b0d4 Cambiar contraseña
+c0a6a1 Contraseña anterior
+796b74 Contraseña nueva
+34d81e Guardar contraseña
+5b7706 Los demás dispositivos con esta cuenta tendrán que volver a iniciar sesión.
+700a3d Eliminar cuenta
+b58dae La cuenta y todos sus datos en el servidor (Mi estante, posiciones de lectura, resaltados, marcadores) se eliminarán para siempre y no se podrán recuperar.
+0bb388 Escribe tu contraseña para confirmar
+5f44aa Eliminar la cuenta para siempre
+5a9c29 Al cerrar sesión se borran los datos de lectura de este navegador. Siguen a salvo en tu cuenta.
+dd346c Catálogo OPDS (KOReader, Thorium, Moon+ Reader): {alamat}; inicia sesión con el mismo usuario y contraseña.
+225e9c Inicial de mi nombre
+a5df84 Personaje
+a558e0 Grupos de personajes
+490388 Seleccionado:
+ab0c01 Color de fondo
+7cde9f Guardar perfil
+143353 Cancelar
+f0a485 Campo
+3d6097 {label} es obligatorio.
+d255d0 {label} debe tener al menos {n} caracteres.
+e9b67e El nombre de usuario solo puede tener letras, números, puntos o guiones bajos.
+30aa15 Copiado ✓
+aa67a4 Inicia sesión para leer este libro.
+17b063 Inicia sesión para abrir Mi estante.
+74f4c9 Inicia sesión para guardar libros en Mi estante.
+308bec Inicia sesión para leer, guardar en Mi estante y seguir donde lo dejaste.
+d85cbb Crea una cuenta gratis para leer este libro.
+b9449d Crea una cuenta gratis para abrir Mi estante.
+e1f0db Crea una cuenta gratis para guardar libros en Mi estante.
+57308e Crea una cuenta gratis para leer, guardar en Mi estante y seguir donde lo dejaste.
+7383cd Contraseña olvidada
+10d619 Escribe tu nombre de usuario y el código de recuperación que guardaste al crear la cuenta, y luego elige una contraseña nueva.
+00459e Guardar contraseña nueva
+3876f6 Ocultar
+400bbb Escribe tu nombre de usuario.
+0eae0a El código de recuperación tiene 16 letras/números, por ejemplo ABCD-EFGH-JKLM-NPQR.
+7d4137 Escribe una contraseña nueva.
+14dc26 Escribe tu contraseña.
+52eb25 La contraseña debe tener al menos {n} caracteres.
+5e79bb Guarda tu código de recuperación
+a8b23c La cuenta @{username} está lista.
+d3e960 Código de recuperación de la cuenta de Bookshelf @{username}
+042096 Usa este código en la página de inicio de sesión > “¿Olvidaste tu contraseña?” si olvidas tu contraseña.
+522891 Después de usarlo recibirás un código nuevo.
+0d5372 No se puede conectar con el servidor.
+0a9b99 Volver a los detalles del libro
+941370 No se puede abrir
+ec0080 {n} por ciento
+d110ab Casi terminas. ¿Marcar este libro como terminado?
+cacc2a Marcar como terminado
+c0f602 Marcado como terminado ✓
+a32ae4 Seguir con el tomo {n}
+d50adf Seguir con el siguiente tomo
+23d38d Ver tomo {n}
+1d64b1 Ver el siguiente tomo
+10d5ac Ya está marcado como terminado ✓
+4207c7 Ver todos los tomos
+e7f858 Fin del tomo
+bc3082 Llegaste al final de {judul}.
+232237 Quedarme aquí
+234eeb Ortografía antigua · buscado como “{kata}”
+c9d2b6 Ver su significado en KBBI Daring (diccionario indonesio)
+2d39cd Resaltar este texto
+b4abe8 Editar nota
+c9ee86 Copiado
+8703cd Resaltado
+1b8cf9 Deshacer
+0feb5d Resaltado eliminado
+dae480 Tarjeta de cita descargada
+b49289 Nota guardada
+5a7f86 < 1 min
+c90e0b ~{n} min
+22a2d5 ~{j} h {m} min
+efa974 ~{n} h
+b53ac3 Parte {n}
+b6cea5 pág. {hal} de {n}
+053fc2 quedan {waktu} en este capítulo
+beb9fa Resto del libro: {waktu}
+198e60 Enlace al capítulo copiado
+e35f87 Página {hal} de {n}
+4e0609 quedan {waktu}
+784814 Enlace a la página copiado
+5ac7b8 Portada
+911df1 Página {n}
+bd5e82 Páginas {a}–{b} de {n}
+eec469 Originalmente se lee de derecha a izquierda.
+f04c5b Originalmente se lee desplazando hacia abajo.
+674a4d Originalmente se lee de izquierda a derecha.
+754692 La disposición de las viñetas cambia según el sentido elegido.
+2013de Este cómic solo tiene una disposición de viñetas, así que el sentido solo cambia el orden de las páginas.
+cfc149 página {n}
+54895b Buscar en el libro
+2364b3 Los resaltados de texto están disponibles para novelas (EPUB). En este libro, usa <b>Marcadores</b> para marcar páginas.
+174c53 Aún no hay resaltados. Selecciona texto en el libro (mantén pulsado en pantallas táctiles) y elige un color.
+d181d4 Añadir nota
+59ccd6 Aún no hay marcadores. Toca el icono de marcador en la barra superior (o pulsa <kbd>B</kbd>) para marcar la página que estás leyendo.
+7c980d Escribe al menos 2 letras.
+2fbabc Buscando…
+89de42 Buscando… {persen}% · {n} encontrados
+9497f2 {jumlah} resultado para “{q}” ‖ {jumlah} resultados para “{q}”
+360731 {n} en ortografía antigua
+8fc0f4 No hay “{q}” en este libro.
+832716 ortografía antigua
+f909f0 Leyendo en voz alta (voz predeterminada)…
+3e2bfe Lectura en voz alta terminada hasta el final del libro.
+fb6dce Este navegador aún no admite la lectura en voz alta.
+47fad1 No se encontró una voz en indonesio en este dispositivo; se usa la voz predeterminada.
+4e7c0e Quitar el marcador de esta página
+5e4e64 Quitar marcador (B)
+2b28c6 Marcador eliminado
+7f2e18 Página marcada
+7bf770 Ver marcadores
+788fce Catálogo
+6f143f Lee {judul} en Bookshelf
+622484 Este libro solo está disponible como ficha de catálogo.
+01092e Libro no encontrado.
+c84a80 El formato de este libro aún no es compatible.
+1465b8 No se puede abrir el archivo del libro. Prueba a recargar la página.
+5dc777 Continuando desde donde lo dejaste
+6ef20e Empezar desde el principio
+41341b Este cómic se lee de derecha a izquierda
+3dc734 Estás sin conexión. Las páginas ya cargadas se pueden seguir leyendo.
+9abf39 Con permiso
+2c9e75 El token es incorrecto o ya no es válido.
+45222b Error ({kode})
+6a6630 Reemplazar archivo
+e3d2ed Añadir archivo
+524b95 Ningún libro coincide.
+00e5da ¿Eliminar “{judul}” junto con su archivo y portada? No se puede deshacer.
+97a22b “{judul}” eliminado
+0630e1 Este libro todavía es solo de catálogo. ¿Marcarlo como dominio público para que se pueda leer?
+edf324 Elige Cancelar si esta obra aún no está libre de derechos de autor.
+823575 Subiendo para “{judul}”…
+47692a Guardado
+dee92f El título y el autor son obligatorios.
+92e248 Guardando…
+0fe01e Guardado:
+175169 (hay archivo, pero el acceso es solo de catálogo)
+9d0926 ¿Crear una contraseña temporal para @{username}? La contraseña anterior dejará de funcionar y se cerrará la sesión en todos sus dispositivos.
+2f32ec Contraseña temporal para <b>@{username}</b>: {sandi} (solo se muestra esta vez).
+6ba530 Error.
+085131 hace {n} hora ‖ hace {n} horas
+4a0ea9 hace {n} día ‖ hace {n} días
+c720f7 Usuarios
+999b6a +{baru} en {n} días
+c11c0d Activos en 7 días
+388fe5 {n} sesión activa ‖ {n} sesiones activas
+06a1e2 Páginas leídas
+e0a044 último día ‖ últimos {n} días
+99bf8e Libros abiertos
+c30af2 {bisa} de {n} libros se pueden leer
+a22fed Búsquedas
+c4a776 {n} sin resultados
+c664ec {n} colección ‖ {n} colecciones
+fbd157 Descargas OPDS
+f4271b Con meta de lectura
+e2c80c usuarios
+e10ce7 Páginas leídas por día
+d60a3a Búsquedas por día
+88e884 Libros abiertos por día
+b4e593 Nuevos registros por día
+c69310 Nuevos registros
+47c9a9 total {total}, máximo {maks}
+4c339c Ver como tabla
+807151 Fecha
+374027 Abiertos
+797c6c Lectores
+9ef482 Aún no hay actividad de lectura.
+e84e8b Consulta
+ead535 Búsquedas
+58d21c Resultados medios
+d7ec69 Aún no hay búsquedas.
+d9c814 Título/autor
+dd1bb8 Todas las búsquedas encontraron resultados. 👍
+116c79 resaltado por {n} lector ‖ resaltado por {n} lectores
+9c2637 Aún no hay citas resaltadas por 2 o más lectores.
+9b9e66 Inicios de sesión correctos
+e36de9 Inicios de sesión fallidos
+bb1b0e Recuperaciones de cuenta
+af8ba3 Cuentas bloqueadas temporalmente
+39a470 Sin código de recuperación
+76ae77 {n} cuenta ‖ {n} cuentas
+5fa719 En los últimos {n} días. Cuenta bloqueada = 10 intentos fallidos en 10 minutos.
+ed3a4f Versión
+92107a En marcha desde
+61074f Base de datos
+240458 Archivos de libros
+d0ab45 Portadas subidas
+15433e Paginaciones guardadas
+597438 Registro de actividad
+275a4d (se guarda 180 días)
+a39211 Última actividad
+5264ac Creada
+5c3cb0 Sí
+81939e No
+932d64 Contraseña temporal
+0803a5 Ninguna cuenta coincide.
+472ebf Aún no hay cuentas.
+b8b500 No se pudo cargar.
+7570a3 actualizado a las {jam}
+724338 Bookshelf — novelas y cómics, encuentra tu próxima historia
+d42857 Tomo {n} de la serie {seri}
+53b9d0 Misma serie: {seri}
+1a1121 También del Equipo Bookshelf
+b18e86 Mismo autor: {nama}
+395b10 Mismo género: {genre}
+c51318 Tiene algo de {genre}
+2668ce También con ambiente {suasana}
+bb2a29 Historia parecida: {kata}
+b15d10 Historia parecida
+71c9bf Esa página del catálogo no existe.
+e39b8c Tipo desconocido.
+e2a500 Género desconocido.
+7fc135 Este libro no se puede descargar.
+f52cd9 Libro no encontrado
+80b3e4 Este libro es solo de catálogo; su contenido no está disponible para leer
+692cc1 Las páginas de imagen son solo para cómics CBZ
+f6060f la dirección debe ser ltr o rtl
+7ac2b6 La página no existe
+6eb0fb Serie no encontrada
+4ce671 Solo EPUB.
+fe177d n fuera de rango.
+341cb7 Aún no calculado.
+ef79fe Envía los datos como JSON.
+9ae961 Demasiado grande.
+0a118e No es JSON.
+a28260 Formato de datos de ubicación desconocido.
+ea8eda El token de administrador es incorrecto o falta
+97cf91 El archivo supera los {n} MB
+4cc552 La portada supera los 10 MB
+ff788d La portada debe ser una imagen JPG, PNG o WebP
+50f88a El tipo debe ser novela o cómic
+0d6122 Género desconocido
+197811 El sentido de lectura debe ser ltr, rtl o gulir
+910c5c El acceso debe ser domain_publik, izin o katalog
+40849c Tipo de acceso desconocido
+b477ec Este libro viene de data/books.json; quítalo de ese archivo
+3c5f39 Cuenta no encontrada.
+38be6a Subgénero desconocido
+56d464 Ambiente desconocido
+5f5eb5 Portada no encontrada
+e07900 Autor no encontrado
+189f81 Primero inicia sesión en tu cuenta.
+09bcf5 Personaje desconocido.
+dd563a Color desconocido.
+b5f8f8 Idioma desconocido.
+3cfd2e Escribe un nombre visible.
+df1291 El nombre visible puede tener como máximo 60 caracteres.
+7be4d6 Nombre de usuario de 3–32 caracteres: minúsculas, números, puntos o guiones bajos.
+cf8e8e La contraseña no puede ser igual al nombre de usuario.
+81976a Ese nombre de usuario ya está en uso.
+dd43ac Demasiados intentos. Vuelve a intentarlo en unos minutos.
+ae6f59 Usuario o contraseña incorrectos.
+093794 La contraseña anterior es incorrecta.
+f22dd4 La contraseña nueva debe tener al menos {n} caracteres.
+f1ae4a Usuario o código de recuperación incorrectos.
+4ebcaa Contraseña incorrecta.
+06f6b1 Tipo de dato desconocido
+5e2900 Los datos son demasiado grandes (p. ej., una nota de resaltado demasiado larga).
+91c13a Esta cuenta ya tiene demasiados datos.
+ce3f5b Fantasía
+311930 Mundos mágicos, hechicería, criaturas míticas
+e427cc Fantasía épica
+3844dc Otros mundos
+952553 Magia
+410645 Mitología
+e5e473 Cuentos populares
+f72d8b Ciencia ficción
+ef975f Tecnología, futuro, espacio exterior
+f7fbe4 Espacio
+03f81e Distopía
+297e73 Posapocalíptico
+e2878e Cyberpunk
+226b4d Steampunk
+0c3742 Robots y mechas
+20fd2b Viajes en el tiempo
+a8dc1e Terror
+163e06 Fantasmas y cosas que dan miedo
+3e9310 Fantasmas
+74af2b Sobrenatural
+56d716 Misticismo indonesio
+c7f49c Gótico
+e63d88 Monstruos
+26357f Zombis
+7ce74f Misterio
+a904b2 Enigmas, detectives, crímenes
+2443f2 Detectives
+6a150f Policiaco
+b930ae Misterio ligero
+2628ed Legal y judicial
+4edf2d Thriller
+26fbb7 Tensión, persecuciones, juegos mentales
+88644f Psicológico
+4509a7 Espionaje
+ee7df4 Conspiración
+8e6ddd Catástrofes y supervivencia
+f7cfc6 Romance
+f9a4c3 Historias de amor
+6810a0 Romance juvenil
+3ed204 Comedia romántica
+c9eff0 Romance histórico
+d00108 Romance religioso
+94a0bc Amor trágico
+df41e7 Acción y aventura
+b8e5c0 Viajes, combates, exploración
+c72377 Exploración
+0de90d Piratas y mar
+262590 Guerra
+8bee5f Wéstern
+018a0d Viajes
+c350ff Silat y wuxia
+9533b7 Guerreros, técnicas, el mundo de las artes marciales
+d99039 Silat indonesio
+e25f69 Wuxia
+3cce3e Cultivación
+471586 Ninjas y samuráis
+8876e1 Superhéroes
+5a35c0 Superpoderes, héroes enmascarados
+b72e33 Héroes locales
+3e5c3e Equipos de héroes
+df068b Antihéroe
+28ba70 Comedia
+d8e305 Historias divertidas
+5ebc08 Comedia de situación
+4c8e6d Sátira
+39ed40 Parodia
+24ef71 Humor físico
+cbd319 Drama y vida cotidiana
+ccd336 Familia, escuela, amistad
+284952 Familia
+301409 Escuela
+22ab7d Amistad
+df3b35 Recuentos de la vida
+fc9958 Gastronomía
+6ab0ba Música y arte
+e8a33e Deportes
+92d6b7 Mundo laboral
+3803f8 Médico
+0d1306 Juvenil
+e0204e Crecer, sueños e identidad
+81f537 Crecimiento personal
+ae5a1c Literatura juvenil
+cc50dd Vida universitaria
+a300ba Perseguir sueños
+0af9a7 Infantil
+b6daca Historias para pequeños lectores
+843f04 Cuentos de hadas
+23eeba Fábulas
+9b873c Aventuras infantiles
+7ffb23 Cuentos ilustrados
+7c5ac3 Religioso y espiritual
+220f72 Fe, internados islámicos, viajes interiores
+95257a Internado islámico
+23192f Viaje interior
+e7718b Historias ejemplares
+66fce4 Histórico
+07db4d Historias ambientadas en el pasado
+103409 Reinos de Indonesia
+46b662 Época colonial
+f4c2de Guerra de independencia
+b5f45a Historia mundial
+f9ae25 Biografía novelada
+635560 Literatura
+be262a Literatura clásica y crítica social
+f22a3b Literatura clásica
+5af43d Literatura contemporánea
+63374c Realismo mágico
+55f839 Crítica social
+b60ded Política y exilio
+0618eb Epistolar
+b86a57 Entrañable
+ee9bd7 Divertido
+fc60d1 Romántico
+262ba8 Emocionante
+a8bb32 Aterrador
+8ec247 Triste
+68c5c8 Aventurero
+b2b96a Para reflexionar
+883a80 Violencia
+d153eb Sangre y gore
+3d9599 Muerte
+d97102 Violencia sexual
+98b671 Drogas
+cfc190 Discriminación
+1fc88f Caballero
+0f72bd Mago
+c77c56 Dragoncito
+d048df Astronauta
+7cd45b Robot
+f716db Gato ratón de biblioteca
+3f8847 Búho
+7b11b1 Zorro
+bc81f2 Oso explorador
+14e5b2 Risitas
+7eb044 Ninja
+587f68 Loro pirata
+c04888 Unicornio
+694c14 Alienígena
+f2447d Vampirito
+61601a Calabaza espeluznante
+65c91f Panda
+e1df2e Pingüino
+a6b5c9 Conejo
+0a1295 Orangután
+140071 Dragón de Komodo
+3f933e Rana
+30e1aa Buzo
+e6fb3a Mago de escenario
+0d9535 Perro piloto
+85d3da Abeja reina
+8f3752 Elefante
+42cbf5 Tigre
+74ae77 Koala
+9b7358 Ciervo
+5d8948 Pato
+8e889e Tortuga
+9ba112 Ave de fuego
+372b05 Hongo mágico
+ed35cb Estrellita
+c9eddc Platillo volador
+aeda6c Momia
+64e6f8 Murciélago
+43b8fc Tostada
+705281 Dona
+178934 Morado
+c04679 Rojo
+581e5a Naranja
+56e7e8 Gris
+a70c6b Turquesa
+deec68 Azul marino
+58c179 Marrón
+487c70 Oliva
+eb1ba8 Personajes
+627a0e Animales
+6472f4 Espeluznante y gracioso
+8b412d Mostrar
+
+96e7db Contenido del libro
+4d746a Original
+7f1ef2 Traducción
+c53d41 Traduciendo…
+c8079e Prueba con otras palabras: el nombre de un personaje, un lugar, un objeto o algo que recuerdes que pasa. Por ejemplo, «{a}» o «{b}».
+2e7fec Traducido del indonesio · ver el original
+0843fa Escribe lo que recuerdes, por ejemplo: {contoh}
+d0415a Descargando el modelo de traducción… {persen}%
+b9214f No se pudo descargar el modelo de traducción. Revisa la conexión e inténtalo de nuevo.
+05453a Los cómics son imágenes, así que su texto no se puede traducir automáticamente.
+1e20e8 El contenido de los PDF no se puede traducir automáticamente. Selecciona un texto y toca «Traducir» para ver qué significa.
+a2420b Este navegador todavía no puede traducir el contenido de los libros. Por ahora solo está disponible en las versiones de escritorio más recientes de Chrome y Edge. Aun así, puedes seleccionar texto y tocar «Traducir».
+d39608 Traducido automáticamente por el navegador en tu dispositivo; el libro no se envía a ningún servidor. Puede haber imprecisiones.
+92164e Los resaltados y la búsqueda en el libro solo funcionan con el texto original.
+e9264e Elige «Traducción» para descargar el modelo de traducción una sola vez. La traducción se hace en tu dispositivo; el libro no se envía a ningún servidor.
+e618c2 Usa la voz integrada del dispositivo para {bahasa}. Las páginas pasan solas al terminar la lectura.
+bf3375 Ver original
+5bb368 Este libro todavía no se puede traducir en este navegador, así que se muestra en su idioma original.
+4b1fb2 Buscar el significado en Wikcionario
+c0d378 Significado en Wikcionario ↗
+cc69a0 Este navegador todavía no traduce {asal} → {bahasa}.
+046937 El libro se ha traducido automáticamente con el navegador de tu dispositivo (idioma original: {asal}). Puede haber imprecisiones.
+25467c Literatura universal
+df99e0 Disponibilidad
+227ffe Disponible
+fc2b99 No disponible
+3203a7 Se puede leer gratis en Bookshelf
+c64947 Solo catálogo: información y sinopsis, todavía no se puede leer aquí
+614f52 Aquí todavía no hay libros que se puedan leer
+cbe455 Todos los libros de aquí se pueden leer
+98e4fd {n} libros de esta lista son solo de catálogo (información y sinopsis).
+7c1d21 {n} libros de esta lista se pueden leer gratis.
+7c3f91 Mostrar todos

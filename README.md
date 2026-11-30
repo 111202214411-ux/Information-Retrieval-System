@@ -3,12 +3,13 @@
 Coursework repository for the **Information Retrieval Systems** course
 (*Sistem Temu Kembali Informasi*, STKI) at Universitas Dian Nuswantoro. It holds two kinds of work:
 
-- **[`PRODUCT/`](PRODUCT/)**: the course's main project, *Bookshelf*, a book title search engine.
+- **[`PRODUCT/`](PRODUCT/)**: the course's main project, *Bookshelf*, an ebook web app built around
+  search: by title, by author, and by describing a story you remember.
 - **`WEEK-1` to `WEEK-9`**: weekly progress. Each session of the course has its own
   interactive lab that puts that week's lecture material into practice.
 
-Every project is written in Python with Streamlit, runs on its own, and has a live demo and a
-detailed README of its own.
+Every weekly lab is written in Python with Streamlit, runs on its own, and has a live demo and a
+detailed README of its own. The product is a full web app (FastAPI + vanilla JavaScript).
 
 ## Table of contents
 
@@ -27,7 +28,7 @@ detailed README of its own.
 
 ```
 .
-├── PRODUCT/                         # Main project: Bookshelf, book title search engine
+├── PRODUCT/                         # Main project: Bookshelf, ebook web app with title & story search
 ├── WEEK-1-MINI-SEARCH-ENGINE/       # Session 1: Introduction to IR
 ├── WEEK-2-PREPROCESSING-LAB/        # Session 2: Document preprocessing
 ├── WEEK-3-BOOLEAN-EMBEDDINGS-LAB/   # Session 3: Boolean retrieval & word embeddings
@@ -39,7 +40,7 @@ detailed README of its own.
 └── WEEK-9-TOPIC-MODELING-LAB/       # Session 9: Document clustering & neural topic modeling
 ```
 
-Each folder follows the same layout:
+Each weekly folder follows the same layout:
 
 | Item | Contents |
 |---|---|
@@ -52,37 +53,45 @@ Each folder follows the same layout:
 
 ## Product: Bookshelf
 
-📚 **[`PRODUCT/`](PRODUCT/)** · 🔗 **[Live demo](https://information-retrieval-system-kzqtwhfxy6mnmgcp8ns7el.streamlit.app/)**
+📚 **[`PRODUCT/`](PRODUCT/)** · runs locally (FastAPI), see [Running a project locally](#running-a-project-locally)
 
-A book title search engine built on the **Vector Space Model (TF-IDF + Cosine Similarity)**.
-Type a letter or a word from a book title and the matching books appear on a bookshelf, ordered by
-relevance. Click a book spine to see its cover and details.
+An ebook web app for Indonesian and world literature, novels and comics, built around three kinds of retrieval.
+Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/README.md).
 
-![Bookshelf view](PRODUCT/docs/bookshelf.png)
+![Bookshelf home page](PRODUCT/docs/beranda.png)
 
-- **Search as you type**, with no need to press Enter.
-- **Partial-word search**: `asu` finds *Salah Asuhan*, and the matched part is highlighted on the spine.
-- **Relevance ranking** by cosine similarity (leftmost book = rank 1).
-- **Indonesian stemming** (`menceritakan` → `cerita`) and **English title support**
-  (stopwords, plurals, accented letters).
-- **Transparent process**: every retrieval step for the current query is shown, and the full
-  inverted index can be browsed in the app.
-- **Corpus of 82 books**: Indonesian novels, world classics, Japanese literature, and manga.
-- **Evaluated** on 30 test queries against four simpler baselines (substring match, Boolean AND,
-  VSM with and without stemming). The deployed system ranks the wanted book first on all 30
-  queries (MAP and MRR 1.000, against 0.633 for the substring baseline).
+- **Title & author search as you type**: Vector Space Model (TF-IDF + cosine similarity) with partial-word
+  matching, Indonesian stemming, and typo-tolerant author lookup.
+- **"Remember the story, forgot the title?"**: describe what you remember (*umat manusia melawan raksasa*,
+  "humanity fighting giants") and the matching books appear, with the matched words shown as the reason.
+  Synopses, keywords, synonyms, and the **full text of public-domain books** are indexed; the same search
+  works in **12 languages** (BM25 per language with script-aware tokenization).
+- **Evaluated**: 58 test queries per language (`data/uji_cerita.json` and `i18n/buku/<lang>.txt`);
+  P@1 = 1.00 and MRR = 1.000 in all 12 languages.
+- **Read in the browser**: EPUB, PDF, and comic (CBZ) reader with themes, highlights, bookmarks, read-aloud,
+  KBBI / Wiktionary lookups, and on-device translation of book content (desktop Chrome / Edge).
+- **58 books**, including **22 readable public-domain titles**: 7 Indonesian classics from Wikisource and
+  15 world classics from Standard Ebooks (*Alice in Wonderland*, *Sherlock Holmes*, *Frankenstein*, *Dracula*,
+  *Crime and Punishment*, Tagore, Grimm, …) with their covers. Every creator, including translators,
+  illustrators, and cover painters, died more than 70 years ago.
+- **Accounts & sync** (reading progress, shelf, highlights), an **admin** page with aggregate-only usage
+  monitoring, an OPDS catalog, a PWA, and the whole interface in **12 languages** (incl. right-to-left Arabic).
 
-| File | Contents |
+| Story search | World literature shelf |
 |---|---|
-| `pencarian_buku.py` | Streamlit app (bookshelf interface) |
-| `ir.py` | Retrieval engine: preprocessing, stemming, inverted index, TF-IDF, cosine similarity |
-| `books.json` | Corpus: 82 books with title, author, genre, year, publisher, and cover |
-| `evaluation/` | 30 test queries with relevance judgments (`queries.json`) and the experiment script (`evaluate.py`) |
-| `docs/` | Screenshots used in the README |
-| `.streamlit/config.toml` | App color theme |
-| `requirements.txt` | Python dependencies |
+| ![Story search](PRODUCT/docs/cari-dari-cerita.png) | ![World literature](PRODUCT/docs/sastra-dunia.png) |
+| **Book details** | **Reader** |
+| ![Book details](PRODUCT/docs/detail-buku.png) | ![Reader](PRODUCT/docs/pembaca.png) |
 
-Full documentation: [`PRODUCT/README.md`](PRODUCT/README.md)
+| Folder / file | Contents |
+|---|---|
+| `app/` | FastAPI server: routers, database models (SQLModel/SQLite), services |
+| `app/ir/` | Retrieval: `ir.py` (TF-IDF title search), `cerita.py` (story search), `isi.py` (full-text), `multibahasa.py` (11 more languages), `semantik.py` (optional embeddings) |
+| `static/` | Web interface (HTML, CSS, JavaScript), reader, PWA files |
+| `data/` | `books.json` catalog, public-domain EPUBs and covers, synonyms, test queries |
+| `i18n/` | Interface translations and per-language synopses/keywords |
+| `scripts/` | Data preparation, evaluation, translation build |
+| `tests/` | 109 automated tests (API and browser) |
 
 ## Weekly progress
 
@@ -143,17 +152,27 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-For the product, use `PRODUCT/` and run `streamlit run pencarian_buku.py`.
-The app opens in your browser at `http://localhost:8501`.
+The labs open in your browser at `http://localhost:8501`.
+
+For the product (FastAPI, not Streamlit):
+
+```bash
+cd Information-Retrieval-System/PRODUCT
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Then open `http://127.0.0.1:8000`. The database is created and filled from `data/books.json` on first start.
 
 ## Deploying to Streamlit Community Cloud
 
-Every folder is deployed as a separate app from this same repository:
+Every weekly lab is deployed as a separate app from this same repository (the product is a FastAPI app,
+so it is not deployed on Streamlit Cloud):
 
 1. Go to [share.streamlit.io](https://share.streamlit.io) and choose **Create app**.
 2. Select this repository and the `main` branch.
 3. Set **Main file path** to the app inside the folder, for example
-   `WEEK-1-MINI-SEARCH-ENGINE/app.py` or `PRODUCT/pencarian_buku.py`, then click **Deploy**.
+   `WEEK-1-MINI-SEARCH-ENGINE/app.py`, then click **Deploy**.
 
 Streamlit installs the `requirements.txt` from the same folder as the main file.
 Apps update automatically whenever changes are pushed to GitHub.

@@ -1,0 +1,322 @@
+# Deutsch — Inhaltsangaben, Schlüsselwörter, Hinweise und Testanfragen
+@sampul = Nicht das Originalcover. Das Bookshelf-Team hat dieses Cover neu gestaltet, weil das Cover der Erstausgabe nicht gemeinfrei ist.
+CONTOH: Menschheit kämpft gegen Riesen | rotes Motorrad | Motorradgang besiegt übernatürliche Kräfte | Pirat mit Gummikörper | Schule auf Belitung
+
+## Laskar Pelangi
+S: Zehn Kinder aus armen Familien auf Belitung besuchen eine Muhammadiyah-Grundschule, die kurz vor der Schließung steht. Unter der Anleitung ihrer Lehrerin Bu Muslimah erleben Ikal und seine Freunde Freundschaft, Streiche und große Träume trotz aller Not.
+K: Belitung | baufällige Schule | Schule kurz vor der Schließung | zehn Kinder | arme Kinder | Lehrerin | Freundschaft
+
+## Sang Pemimpi
+S: Ikal, Arai und Jimbron besuchen die Oberschule auf Belitung und arbeiten hart nebenher. Sie träumen davon, in Frankreich weiterzustudieren, obwohl sie in Armut leben.
+K: Oberschule | Belitung | Arai | Traum von Frankreich | Armut
+
+## Edensor
+S: Ikal und Arai erhalten Stipendien für ein Studium in Europa. Sie bereisen viele Länder und suchen dabei nach den Spuren von Ikals erster Liebe.
+K: Stipendium | Europa | Paris | Rucksackreise | Arai | erste Liebe
+
+## Bumi
+S: Raib, ein fünfzehnjähriges Mädchen, das sich unsichtbar machen kann, wird mit ihren Freunden Seli und Ali in eine Parallelwelt namens Mond-Clan gezogen. Sie müssen sich vor Feinden retten, die es auf Raibs Kraft abgesehen haben.
+K: unsichtbar | verschwinden | Parallelwelt | andere Welt | Mond-Clan | Teenager | Mädchen | Kraft
+
+## Bulan
+S: Raib, Seli und Ali kehren zum Sonnen-Clan zurück, um an einem gefährlichen Festival teilzunehmen. Ihr Abenteuer stellt ihre Freundschaft und ihre Kräfte auf die Probe.
+K: Sonnen-Clan | Festival | Parallelwelt | Abenteuer
+
+## Matahari
+S: Ali findet einen Weg zu einem weiteren Clan unter der Erdoberfläche. Er nimmt Raib und Seli mit auf eine Reise, die neue Geheimnisse über die Parallelwelten enthüllt.
+K: Sternen-Clan | unterirdisch | Parallelwelt
+
+## Hujan
+S: In der Zukunft verliert Lail nach einer großen Katastrophe ihre Familie und wächst mit Esok auf. Sie ringt mit ihren Erinnerungen und dem Wunsch, sie mit Technik zu löschen.
+K: Zukunft | Katastrophe | Erinnerungen löschen | Lail | Esok
+
+## Bumi Manusia
+S: Minke, ein junger Einheimischer, der in der niederländischen Kolonialzeit eine HBS-Schule besucht, verliebt sich in Annelies. Ihre Geschichte prallt auf die Ungerechtigkeit des Kolonialrechts.
+K: niederländische Kolonie | Kolonialzeit | Holländer | Minke | junger Einheimischer | Nyai Ontosoroh | Surabaya | HBS | verliebt sich
+
+## Ronggeng Dukuh Paruk
+S: Srintil wird in einem kleinen, armen Weiler zur Ronggeng-Tänzerin gekürt. Rasus, ihr Freund aus Kindertagen, sieht zu, wie Tradition und politische Unruhen ihr Leben verändern.
+K: Ronggeng | Srintil | Dorf | Tänzerin | 1965
+
+## Cantik Itu Luka
+S: Dewi Ayu steigt nach einundzwanzig Jahren Tod aus ihrem Grab. Die Geschichte ihrer Familie reicht von der Kolonialzeit bis in die Jahre nach der Unabhängigkeit und ist voller magischer Elemente.
+K: steigt aus dem Grab | Frau kehrt von den Toten zurück | Halimunda | magischer Realismus | Familie
+
+## Perahu Kertas
+S: Kugy, ein Mädchen, das gern Märchen schreibt, und Keenan, ein junger Mann, der Maler werden will, lernen sich an der Universität in Bandung kennen. Ihre Gefühle stoßen an die Lebensentscheidungen beider.
+K: Papierboot | Märchen | Maler | Bandung | Studium
+
+## Negeri 5 Menara
+S: Alif aus Maninjau wird auf ein islamisches Internat in Ostjava geschickt. Mit fünf Freunden lernt er fleißig und träumt davon, die Welt zu erkunden.
+K: islamisches Internat | Pesantren | Santri | Schüler | Freunde | Maninjau | Türme
+
+## Pulang
+S: Dimas Suryo, ein politischer Exilant in Paris, kann nach den Ereignissen von 1965 nicht nach Indonesien zurück. Seine Tochter Lintang reist später mitten in den Unruhen von 1998 nach Jakarta.
+K: Exil | politischer Exilant | Paris | Restaurant | 1965 | 1998
+
+## Ayat-Ayat Cinta
+S: Fahri, ein indonesischer Student in Kairo, meistert Studium und Alltag in Ägypten. Sein Leben ändert sich, als sich mehrere Frauen in ihn verlieben.
+K: Kairo | Ägypten | indonesischer Student | Student | Al-Azhar
+
+## Danur
+S: Risa sieht seit ihrer Kindheit Geister und freundet sich mit fünf verstorbenen niederländischen Kindern an. Ihre Geschichten erzählen von Freundschaft mit der unsichtbaren Welt.
+K: Geister holländischer Kinder | niederländische Kinder | Geister | Gespenster | ruhelose Seelen | sechster Sinn | Peter | Bandung
+
+## Student Hidjo
+S: Hidjo, Sohn eines reichen Kaufmanns aus Solo, wird zum Studium in die Niederlande geschickt. Dort schwankt er zwischen europäischem Gesellschaftsleben und den Werten, die er aus Java mitgebracht hat.
+K: Solo | Niederlande | Holland | Student | Zeit des nationalen Erwachens
+KI: Diese Datei enthält nur die Kapitel I–IV. Der Text stammt aus Wikisource, das bisher nur die ersten vier Kapitel des Romans abgeschrieben hat (von militanindonesia.org); ab Kapitel V gibt es noch keinen gemeinfreien Text, den wir nutzen können. Weitere Kapitel folgen, sobald der vollständige Text verfügbar ist.
+KS: @sampul
+
+## Azab dan Sengsara
+S: Aminuddin und Mariamin lieben sich seit ihrer Kindheit in Sipirok. Sitte und der Wille der Eltern trennen sie.
+K: Sipirok | Zwangsheirat | Sitte | Brauch | Tradition | getrennte Liebende | Mariamin
+KS: @sampul
+
+## Siti Nurbaya
+S: Siti Nurbaya wird gezwungen, Datuk Meringgih zu heiraten, um die Schulden ihres Vaters zu begleichen, obwohl sie Samsulbahri liebt. Die Geschichte spielt Anfang des 20. Jahrhunderts in Padang.
+K: Padang | Datuk Meringgih | Zwangsheirat | gezwungen zu heiraten | Schulden | Schulden des Vaters
+
+## Si Buta dari Gua Hantu
+S: Barda Mandrawata blendet sich selbst und trainiert dann Silat in einer Höhle. Mit seinem Affen zieht er als Kämpfer umher und bekämpft das Böse.
+K: blinder Kämpfer | blinder Krieger | Silat | Kampfkunst | Affe | Höhle | Stock
+
+## Gundala Putra Petir
+S: Der Wissenschaftler Sancaka wird vom Blitz getroffen und erhält Superkräfte. Als Gundala beschützt er die Stadt vor Verbrechern.
+K: Superheld | Held | Blitz | vom Blitz getroffen | Wissenschaftler | Geschwindigkeit
+
+## Panji Tengkorak
+S: Ein Kämpfer mit Totenkopfmaske zieht umher und trägt die Wunden seiner Vergangenheit mit sich. Er gerät in Silat-Kämpfe und Fragen der Rache.
+K: Totenkopfmaske | Kämpfer | Silat | Wanderer
+
+## Attack on Titan
+S: Die Menschheit lebt hinter riesigen Mauern, um sich vor den Titanen zu schützen, riesigen menschenfressenden Wesen. Nachdem die Mauer seiner Stadt durchbrochen wurde, tritt Eren Yeager der Armee bei, um gegen die Titanen zu kämpfen und ihren Ursprung zu ergründen.
+K: Titanen | Riesen | riesige Mauern | menschenfressende Wesen | Soldaten | Armee | Aufklärungstrupp | Doppelklingen | Eren
+
+## Akira
+S: In Neo-Tokio muss Kaneda, Anführer einer Motorradgang, sich seinem Freund Tetsuo stellen, der nach einem militärischen Experiment psychische Kräfte erhält.
+K: rotes Motorrad | Motorradgang | Rockerbande | Neo-Tokio | psychische Kräfte | übernatürliche Kräfte | militärisches Experiment
+
+## Detektif Conan
+S: Der Oberschüler-Detektiv Shinichi Kudo wird von einer geheimnisvollen Organisation vergiftet und sein Körper schrumpft auf den eines Kindes. Unter dem Namen Conan Edogawa löst er weiter Fälle und jagt die Organisation.
+K: Detektiv | Ermittler | geschrumpfter Körper | in ein Kind verwandelt | Männer in Schwarz | Mordfälle | Junge mit Brille
+
+## Doraemon
+S: Eine Roboterkatze aus dem 22. Jahrhundert kommt in die Gegenwart, um Nobita zu helfen, einem Jungen mit viel Pech. Die Zaubergeräte aus ihrer Tasche sorgen immer für lustige Ereignisse.
+K: Roboterkatze | Roboter Katze | Zaubertasche | Nobita | Zeitmaschine | blaue Katze | aus der Zukunft | Tür nach überall | Bambus-Propeller | Geräte
+
+## One Piece
+S: Monkey D. Luffy, ein junger Mann mit einem Körper aus Gummi, segelt mit seiner Crew auf der Suche nach einem legendären Schatz, um König der Piraten zu werden.
+K: Piraten | Seeräuber | Freibeuter | Gummikörper | Körper aus Gummi | Schatz | Schiff | Strohhut
+
+## Naruto
+S: Naruto Uzumaki, ein junger Ninja, den sein Dorf meidet, träumt davon, Hokage zu werden. Er trainiert hart mit seinem Team und stellt sich mächtigen Feinden.
+K: Ninja | Hokage | Dorf Konoha | neunschwänziger Fuchs | blonde Haare | gelbe Haare | Dorfoberhaupt | Anführer des Dorfes
+
+## Death Note
+S: Light Yagami findet das Notizbuch eines Todesgottes, das jeden töten kann, dessen Name hineingeschrieben wird. Ein geheimnisvoller Detektiv namens L versucht, seine Identität aufzudecken.
+K: Todesnotizbuch | Notizbuch das tötet | Todesgott | Detektiv L | Duell der Köpfe
+
+## Surat dari Kota Hujan
+S: Beispielgeschichte zum Ausprobieren des EPUB-Readers. Jeden Donnerstag erhält Laras einen blauen Umschlag ohne Absender. Die Hinweise darin führen sie zu einem Uhrturm, der seit der großen Flut stillsteht, und zu einem Geheimnis über ihren Bruder, der vor langer Zeit fortging.
+K: blauer Umschlag | Uhrturm | Regenstadt | fortgegangener Bruder | geheimnisvolle Briefe
+
+## Catatan dari Bukit Kapur
+S: Beispielgeschichte zum Ausprobieren des PDF-Readers. Beim Zelten auf dem Kreidehügel hört eine Pfadfindergruppe jede Nacht seltsames Klopfen aus einer Höhle. Dimas entschlüsselt das Muster per Morsecode und findet jemanden, der auf Hilfe wartet.
+K: Pfadfinder | Zelten | Höhle | Morsecode | geheimnisvolles Klopfen
+
+## Penjaga Menara Angin 1
+S: Beispiel-Comic (von rechts nach links zu lesen) zum Ausprobieren des CBZ-Readers. Raka bewacht einen Windradturm auf einem Hügel. Eines Morgens hört der Wind auf zu wehen, und ein Vogel bringt die Nachricht, dass der Wind gestohlen wurde.
+K: Windturm | Windrad | gestohlener Wind | Wind gestohlen | Botenvogel
+
+## Penjaga Menara Angin 2
+S: Abschlussband des Beispiel-Comics. Raka durchquert den Nebel des Stillen Tals, um dem Nebelkönig den Wind wieder abzunehmen.
+K: Nebeltal | Nebelkönig | Wind in der Flasche
+
+## Payung Kuning di Halte Sembilan
+S: Beispielgeschichte. Nadias gelber Regenschirm fliegt Arga vor die Füße, einem Architekturstudenten, der seinen Schirm immer vergisst. Jeden Morgen teilen sie sich den Schirm an der Bushaltestelle Nummer neun, bis Arga eines Tages verschwindet und nur eine Zeichnung am Haltestellenmast hinterlässt.
+K: gelber Regenschirm | Schirm teilen | Bushaltestelle | Regen | Architekturstudent | Geiger | Skizzenbuch
+
+## Rumah Nomor Tiga Belas
+S: Beispielgeschichte. Jede Nacht um zwei Uhr spielt das abgeschlossene Klavier im neuen Haus von Bayus Familie von selbst. Bayu und seine kleine Schwester erforschen die Geschichte der Klavierlehrerin, der das Haus gehörte, und des Liedes, das sie nie vollenden konnte.
+K: altes Haus | Klavier spielt von selbst | Mitternacht | Geist einer Klavierlehrerin | Noten | unvollendetes Lied
+
+## Sinyal dari Orbit Tujuh
+S: Beispielgeschichte. Im Jahr 2089 empfängt eine Bodenstations-Operatorin in Biak ein Signal von einem Wettersatelliten, der seit vierzig Jahren tot ist. Die Quelle liegt nicht am Himmel, sondern auf einer namenlosen Insel und hat mit ihrer Großmutter zu tun.
+K: toter Satellit | geheimnisvolles Signal | Bodenstation | namenlose Insel | Morsecode | Großmutter Ingenieurin
+
+## Kurir Sepeda dari Kotagede
+S: Beispielgeschichte im PDF-Format. Yogyakarta, 1949. Tono, ein vierzehnjähriger Zeitungsjunge, schmuggelt im Lenker seines Fahrrads eine Medikamentenliste für eine Volksküche und muss an einer Patrouillenkontrolle auf der Brücke vorbei.
+K: Zeitungsjunge | Zeitungsverkäufer | Fahrrad | geheimer Brief | schmuggeln | Volksküche | Yogyakarta 1949 | Patrouillenkontrolle
+
+## Robo Warung
+S: Beispiel-Comic, von links nach rechts zu lesen. Pak Darmin kauft einen gebrauchten Roboter für seinen kleinen Laden, aber Robo nimmt jede Bestellung wörtlich: wenig Zucker heißt ein Körnchen, und „einpacken“ heißt, den Kunden einzupacken.
+K: Roboter | kleiner Laden | Missverständnis | missverstandene Bestellungen | Kaffeebestellung | lustig
+
+## Pendekar Layang-Layang
+S: Beispiel-Comic zum Scrollen. Setos Drachen bleibt oben an einer Klippe hängen. Beim Klettern begegnet er einem alten Mann, der ihm vor dem Drachenwettbewerb des Dorfes Wind-Silat beibringt.
+K: Drachen | Klippe | Silat | alter Meister | Wettbewerb | Küstendorf
+
+## Memutuskan Pertalian
+S: Der Lehrer Kasim wird befördert und von Bukittinggi nach Pontianak versetzt, doch seine Schwiegereltern halten Frau und Kind im Dorf zurück. Als seine Frau stirbt, weigert sich die Verwandtschaft nach dem Brauch, ihm den kleinen Syahrul zu überlassen, bis er beschließt, allein fortzugehen.
+K: Minangkabau | Brauch | Lehrer | versetzt | Schwiegereltern | Vater und Sohn | fortgehen | Bukittinggi | Pontianak
+KS: @sampul
+
+## Tjerita Si Umbut Muda
+S: Ein Minangkabau-Kaba über Si Umbut Muda, einen frommen jungen Mann, dessen Heiratsantrag Prinzessin Gelang Banjak verächtlich ablehnt. Durch die Klänge einer Zauberflöte verliebt sich die Prinzessin bis zum Tod in ihn, wird wieder zum Leben erweckt und heiratet ihn. Erzählt in rhythmischen Pantun-Versen, ins Indonesische übertragen von Tulis Sutan Sati.
+K: Kaba | Minangkabau | abgelehnter Antrag | Heiratsantrag | Prinzessin | Zauberflöte | Pantun-Verse
+KS: @sampul
+
+## Si Djamin dan Si Djohan
+S: Zwei arme Brüder in Batavia leiden unter einer opiumsüchtigen, grausamen Stiefmutter. Si Djamin irrt durch die Straßen, während ein gutherziges Ehepaar versucht, ihnen zu helfen. Ein Werk von Merari Siregar nach einer niederländischen Erzählung.
+K: Brüder | arme Geschwister | Stiefmutter | Opium | Sucht | Waisen | Batavia | Betawi | Straßenkinder
+KS: @sampul
+
+## Zonder Lentera
+S: Zwei junge Männer fahren im Regen ohne Lampe mit dem Fahrrad von einem Fußballspiel heim. Tan Tjo Lat, ein Viertelvorsteher, der vor der Polizei tüchtig wirken will, bauscht die Kleinigkeit auf, bis er den Falschen festnimmt und sich selbst hineinreitet.
+K: Fahrrad ohne Lampe | ohne Licht | Viertelvorsteher | Wijkmeester | Polizei | falsche Festnahme | chinesisch-indonesisch
+KS: @sampul
+
+## Pembalesan Kedji
+S: Im alten Batavia hat Soan-nio, die Frau von Kek-soen, eine Affäre mit Ban-tjoan und verschwört sich, ihrem Mann zu schaden. Daneben kümmert sich der aufrichtige Hoei-djin um Bong-loan, ein Mädchen, das von seiner Stiefmutter ständig gequält wird. Jahre später erhalten die Übeltäter ihre Strafe.
+K: chinesisch-indonesisch | untreue Ehefrau | Affäre | Ehemann ermorden | Stiefmutter | Rache | Batavia | Karma
+KS: @sampul
+
+## Alice’s Adventures in Wonderland
+S: Die gelangweilte Alice folgt einem weißen Kaninchen mit Weste und Taschenuhr und fällt in ein sehr tiefes Loch. Im Wunderland wird sie groß und klein, sitzt bei einer chaotischen Teegesellschaft und landet vor dem Gericht der Herzkönigin, die ständig befiehlt, Köpfe abzuschlagen.
+K: weißes Kaninchen | Kaninchenbau | Wunderland | Teegesellschaft | verrückter Hutmacher | Herzkönigin | grinsende Katze | wachsen und schrumpfen | Spielkarten | Raupe
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Amanita“ (1879) von Ivan Shishkin.
+
+## The Adventures of Sherlock Holmes
+S: Zwölf Fälle des Detektivs Sherlock Holmes, erzählt von seinem Freund Dr. Watson aus ihrer Wohnung in der Baker Street in London. Holmes löst jedes Rätsel aus kleinen Hinweisen, die andere übersehen – vom Skandal eines Königs über die Liga der Rothaarigen bis zum tödlichen gesprenkelten Band.
+K: Detektiv | Baker Street | London | Dr. Watson | Deduktion | Irene Adler | Liga der Rothaarigen | gesprenkeltes Band | Erzählungen
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Music“ (1904) von Thomas Eakins.
+
+## Frankenstein
+S: Der junge Wissenschaftler Victor Frankenstein erweckt ein aus Leichenteilen zusammengesetztes Geschöpf zum Leben, flieht dann entsetzt und lässt es allein. Von allen abgelehnt, bringt sich das Geschöpf selbst Sprechen und Lesen bei und rächt sich an seinem Schöpfer bis ins Eis der Arktis.
+K: Wissenschaftler | Geschöpf | Kreatur | Leichen zum Leben erwecken | Monster | Arktis | Genf | Rache | Schöpfer | Experiment
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Portrait of Adam“ (1578) von Giuseppe Arcimboldo.
+
+## Dracula
+S: Der junge Anwalt Jonathan Harker besucht das Schloss des Grafen Dracula in Transsilvanien und wird dort gefangen gehalten. Als der Graf nach England zieht und ihre Liebsten angreift, jagen Mina, Professor Van Helsing und ihre Freunde den Vampir. Erzählt wird in Tagebüchern, Briefen und Zeitungsausschnitten.
+K: Vampir | Transsilvanien | Schloss | Van Helsing | Blut trinken | Knoblauch | Tagebücher | Fledermaus | Sarg
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Italian Landscape of Ruins in the Moonlight“ (1850) von Joseph Magnus Stäck.
+
+## Pride and Prejudice
+S: Die Bennets haben fünf Töchter und eine Mutter, die eifrig reiche Ehemänner für sie sucht. Die kluge, schlagfertige Elizabeth kann den stolzen Mr. Darcy auf Anhieb nicht leiden und merkt erst später, dass auch ihr eigenes Urteil voller Vorurteile war.
+K: fünf Schwestern | Elizabeth Bennet | Mr. Darcy | Ehemann suchen | stolz | Ball | englisches Landleben | Vorurteil | abgelehnter Antrag | Hochzeit
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „A Wet Sunday Morning“ (1896) von Edmund Blair Leighton.
+
+## The Time Machine
+S: Ein Zeitreisender aus London baut eine Maschine und rast ins Jahr 802.701. Dort hat sich die Menschheit gespalten: in die schwachen, sorglosen Eloi an der Oberfläche und die Morlocks, die unter der Erde leben und Jagd auf sie machen. Als seine Maschine gestohlen wird, muss er sie zurückholen.
+K: Zeitmaschine | ferne Zukunft | Eloi | Morlocks | unterirdisch | Zeitreisender | Weltende | Evolution des Menschen
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Black Marble Clock“ (um 1870) von Paul Cézanne.
+
+## Around the World in Eighty Days
+S: Phileas Fogg, ein Engländer, der nach der Uhr lebt, wettet, dass er in achtzig Tagen um die Welt reisen kann. Mit seinem Diener Passepartout reist er per Dampfer, Eisenbahn und sogar auf einem Elefanten, verfolgt von Detektiv Fix, der ihn für einen Bankräuber hält.
+K: Reise um die Welt | Wette | achtzig Tage | Phileas Fogg | Passepartout | Eisenbahn | Dampfer | Elefant | Indien | Detektiv Fix
+KI: Englischer Text in der Übersetzung von George Makepeace Towle (1873). Originalsprache: Französisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Train on the Way“ (um 1895) von Isaac Levitan.
+
+## Crime and Punishment
+S: Raskolnikow, ein armer Student in Sankt Petersburg, redet sich ein, dass außergewöhnliche Menschen das Gesetz brechen dürfen, und erschlägt eine alte Pfandleiherin mit einer Axt. Danach quälen ihn Schuld und Fieber, während der Untersuchungsrichter Porfiri ihn langsam einkreist und Sonja ihn zum Geständnis drängt.
+K: Mord | Axt | Pfandleiherin | Wucherin | armer Student | Sankt Petersburg | Schuld | Raskolnikow | Sonja | Untersuchungsrichter | Russland
+KI: Englischer Text in der Übersetzung von Constance Garnett (1914). Originalsprache: Russisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Self-Portrait with Burning Cigarette“ (1895) von Edvard Munch.
+
+## Treasure Island
+S: Jim Hawkins, dessen Familie ein Gasthaus an der englischen Küste führt, findet in der Truhe eines alten Seemanns eine Schatzkarte. Er segelt los, um die Insel zu suchen, doch ein Teil der Mannschaft ist die alte Bande von Kapitän Flint, angeführt vom einbeinigen Schiffskoch Long John Silver.
+K: Schatzkarte | Schatzinsel | Long John Silver | einbeinig | Papagei | Segelschiff | Kapitän Flint | Jim Hawkins | Meuterei | Pirat
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „One More Step, Mr. Hands“ (1911) von N. C. Wyeth.
+
+## The Strange Case of Dr. Jekyll and Mr. Hyde
+S: Der Anwalt Utterson fragt sich, warum sein angesehener Freund Dr. Jekyll sein Vermögen Edward Hyde vermacht hat, einem grausamen Mann, vor dem sich jeder ekelt, der ihn sieht. Seine Nachforschungen enthüllen das Geheimnis eines Tranks, der die gute und die böse Seite eines Menschen trennt.
+K: gespaltene Persönlichkeit | Doppelleben | Trank | Arzt | dunkle Seite | Verwandlung | London | Anwalt | böser Mann
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Double Portrait of Marées and Lenbach“ (1863) von Hans von Marées.
+
+## The Jungle Book
+S: Mowgli, ein Menschenbaby, das sich im indischen Dschungel verirrt hat, wird von einem Wolfsrudel aufgezogen und lernt vom Bären Balu und vom Panther Baghira das Gesetz des Dschungels, während der Tiger Shir Khan ihm nachstellt. Das Buch enthält weitere Geschichten, etwa die vom mutigen Mungo Rikki-Tikki-Tavi, der gegen zwei Kobras kämpft.
+K: Mowgli | indischer Dschungel | Wölfe | Tiger | Bär | Panther | Gesetz des Dschungels | Mungo | Kobra | von Tieren aufgezogen
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Day of Reckoning“ (um 1900) von Cuthbert Edmund Swan.
+
+## Anne of Green Gables
+S: Die Geschwister Matthew und Marilla Cuthbert wollen einen Jungen adoptieren, der auf dem Hof hilft, doch stattdessen kommt Anne, ein redseliges, fantasievolles rothaariges Waisenmädchen. Im Dorf Avonlea wird Anne durch Freundschaften, die Schule und viele komische Missgeschicke erwachsen.
+K: Waisenkind | Adoption | rote Haare | rothaarig | Avonlea | Prinz-Edward-Insel | Kanada | Bauernhof | beste Freundin | Fantasie
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „A Girl with Flowers on the Grass“ (1878) von Jacob Maris.
+
+## The Home and the World
+S: Bimala, Ehefrau des sanften bengalischen Adligen Nikhil, verlässt die Frauengemächer und verfällt Sandip, dem feurigen Anführer der Swadeshi-Bewegung. Als der Boykott britischer Waren gewalttätig wird, muss sie zwischen ihrem Heim und der Welt draußen wählen. Die drei Figuren erzählen abwechselnd.
+K: Bengalen | Indien | Swadeshi | Boykott britischer Waren | Nationalismus | Dreiecksbeziehung | Adliger | Bimala | Sandip
+KI: Englischer Text in der Übersetzung von Surendranath Tagore (1919). Originalsprache: Bengalisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Rabindranath Tagore“ (um 1893) von Abanindranath Tagore.
+
+## Household Tales
+S: Mehr als zweihundert Märchen, die die Brüder Grimm aus der deutschen Volksüberlieferung gesammelt haben, darunter Hänsel und Gretel, Rotkäppchen, Schneewittchen, Rapunzel, Aschenputtel und der Froschkönig. Viele Originalfassungen sind düsterer als die heute bekannten.
+K: Märchen | Hänsel und Gretel | Rotkäppchen | Schneewittchen | Rapunzel | Aschenputtel | Hexe | Wolf | Froschkönig | Deutschland | Lebkuchenhaus
+KI: Englischer Text in der Übersetzung von Margaret Hunt (1884). Originalsprache: Deutsch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Red Riding Hood“ (1864) von John Everett Millais.
+
+## Peter and Wendy
+S: Peter Pan, der Junge, der nicht erwachsen werden will, fliegt in das Kinderzimmer von Wendy Darling und nimmt sie und ihre zwei Brüder mit ins Nimmerland. Dort leben sie mit den Verlorenen Jungs, begleitet von der Fee Tinker Bell, und stellen sich Kapitän Hook, der Angst vor dem Krokodil hat, das einen tickenden Wecker verschluckt hat.
+K: Peter Pan | Nimmerland | nie erwachsen werden | fliegen | Fee | Tinker Bell | Kapitän Hook | Krokodil | Verlorene Jungs | Wendy
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Landscape with the Fall of Icarus“ (um 1558) von Pieter Bruegel.
+
+## UJI
+Soldaten kämpfen gegen die Riesen => Attack on Titan
+Menschheit kämpft gegen Riesen => Attack on Titan
+rotes Motorrad => Akira
+Motorradgang besiegt übernatürliche Kräfte => Akira
+arme Kinder an einer Schule kurz vor der Schließung => Laskar Pelangi
+Mädchen das in eine andere Welt verschwinden kann => Bumi
+Roboterkatze aus der Zukunft => Doraemon
+Detektiv dessen Körper zu einem Kind schrumpft => Detektif Conan
+ein Notizbuch das Menschen töten kann => Death Note
+Pirat mit Gummikörper => One Piece
+blinder Kämpfer mit einem Affen => Si Buta dari Gua Hantu
+Frau muss heiraten um die Schulden ihres Vaters zu bezahlen => Siti Nurbaya
+sieht Geister holländischer Kinder => Danur
+Schüler in einem islamischen Internat => Negeri 5 Menara
+Roboter versteht Bestellungen falsch => Robo Warung
+Klavier spielt um Mitternacht von selbst => Rumah Nomor Tiga Belas
+Signal von einem toten Satelliten => Sinyal dari Orbit Tujuh
+Zeitungsjunge schmuggelt einen Brief => Kurir Sepeda dari Kotagede
+Mann vom Blitz getroffen wird zum Helden => Gundala Putra Petir
+Ninja will Dorfoberhaupt werden => Naruto
+politischer Exilant in Paris => Pulang
+der Wind wurde gestohlen => Penjaga Menara Angin 1
+Schirm teilen an der Bushaltestelle => Payung Kuning di Halte Sembilan
+indonesischer Student in Ägypten => Ayat-Ayat Cinta
+Frau steigt aus dem Grab => Cantik Itu Luka
+zwei Liebende durch Brauch getrennt => Azab dan Sengsara
+junger Einheimischer verliebt sich in der holländischen Kolonialzeit => Bumi Manusia
+Gespenster holländischer Kinder => Danur
+Seeräuber suchen einen Schatz => One Piece
+Teenager kann in eine andere Welt verschwinden => Bumi
+vom Blitz getroffen und zum Superhelden geworden => Gundala Putra Petir
+Ermittler dessen Körper geschrumpft ist => Detektif Conan
+Geschichte über Freibeuter => One Piece
+ruhelose Seelen => Danur
+Soldaten und Titanen => Attack on Titan
+Armee gegen menschenfressende Wesen => Attack on Titan
+der blonde Junge der Dorfoberhaupt werden will => Naruto
+Kind mit gelben Haaren will sein Dorf anführen => Naruto
+Fahrrad ohne Lampe von der Polizei angehalten => Zonder Lentera
+Lehrer nach Pontianak versetzt => Memutuskan Pertalian
+Prinzessin lehnt einen Heiratsantrag ab => Tjerita Si Umbut Muda
+arme Brüder in Batavia => Si Djamin dan Si Djohan
+untreue Ehefrau ermordet ihren Ehemann => Pembalesan Kedji
+Mädchen fällt in einen Kaninchenbau => Alice’s Adventures in Wonderland
+Detektiv aus der Baker Street => The Adventures of Sherlock Holmes
+Wissenschaftler erweckt ein Geschöpf aus Leichen zum Leben => Frankenstein
+Vampir aus Transsilvanien => Dracula
+fünf Schwestern suchen einen Ehemann => Pride and Prejudice
+Zeitmaschine in die ferne Zukunft => The Time Machine
+Wette um eine Reise um die Welt => Around the World in Eighty Days
+Student erschlägt eine Pfandleiherin mit einer Axt => Crime and Punishment
+Schatzkarte und einbeiniger Pirat => Treasure Island
+Arzt wird durch einen Trank zum bösen Mann => The Strange Case of Dr. Jekyll and Mr. Hyde
+Junge von Wölfen im Dschungel aufgezogen => The Jungle Book
+rothaariges Waisenmädchen wird adoptiert => Anne of Green Gables
+Frau eines Adligen verfällt dem Swadeshi-Anführer => The Home and the World
+Hänsel und Gretel => Household Tales
+Junge, der nicht erwachsen werden will => Peter and Wendy

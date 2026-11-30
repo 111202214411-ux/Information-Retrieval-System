@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--META-->
+  <meta name="theme-color" content="#2F5D50">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/i18n.js"></script>
+  <script>
+    try {
+      const t = localStorage.getItem("bookshelf-tema");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body class="gerbang">
+  <main class="gerbang__wrap">
+    <section class="gerbang__intro" aria-hidden="true">
+      <div class="gerbang__art"></div>
+      <div class="gerbang__copy">
+        <a class="logo gerbang__logo" href="/masuk">Bookshelf</a>
+        <p class="gerbang__tag" data-i18n>Rak buku digital untuk pembaca fiksi.</p>
+        <ul class="gerbang__fitur">
+          <li data-i18n>Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang kamu ingat.</li>
+          <li data-i18n>Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.</li>
+          <li data-i18n>Sorot kalimat favorit, beri catatan, dan tandai halaman.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gerbang__kartu" aria-labelledby="judulMasuk">
+      <a class="logo gerbang__logo--kecil" href="/masuk">Bookshelf</a>
+      <span class="btn btn--ghost btn--kecil gerbang__bahasa" data-bahasa="nama"></span>
+      <h1 id="judulMasuk" class="gerbang__judul">Masuk</h1>
+      <p class="gerbang__lead" id="lead">Masuk untuk membuka rak, membaca, dan melanjutkan bacaanmu.</p>
+      <div class="akun__tabs" role="tablist" id="tabs">
+        <button type="button" role="tab" data-mode="masuk" aria-selected="true" data-i18n>Masuk</button>
+        <button type="button" role="tab" data-mode="daftar" aria-selected="false" data-i18n>Daftar</button>
+      </div>
+      <form class="akun__form" id="form" novalidate>
+        <div class="gerbang__baris">
+          <label class="akun__field"><span data-i18n>Nama pengguna</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required aria-describedby="hintUser"></label>
+          <label class="akun__field" data-daftar hidden><span><span data-i18n>Nama tampilan</span> <i data-i18n>(opsional)</i></span>
+            <input name="nama" autocomplete="nickname" maxlength="60"></label>
+        </div>
+        <small class="akun__hint" id="hintUser" data-daftar hidden data-i18n>Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.</small>
+        <label class="akun__field" data-pulih hidden><span data-i18n>Kode pemulihan</span>
+          <input name="kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+        <label class="akun__field"><span><span id="labelSandi">Kata sandi</span> <i data-baru hidden data-i18n>(minimal 8 karakter)</i></span>
+          <span class="sandi">
+            <input name="sandi" type="password" autocomplete="current-password" maxlength="256" required>
+            <button type="button" class="sandi__lihat" id="lihat" aria-pressed="false" data-i18n>Lihat</button>
+          </span></label>
+        <p class="akun__pesan" id="pesan" role="alert"></p>
+        <button class="btn btn--primary akun__kirim" type="submit" id="kirim">Masuk</button>
+        <p class="gerbang__lupa" data-masuk><button type="button" class="linklike" id="lupa" data-i18n>Lupa kata sandi?</button></p>
+        <p class="gerbang__lupa" data-pulih hidden><button type="button" class="linklike" id="batalPulih" data-i18n>← Kembali ke Masuk</button></p>
+      </form>
+
+      <!-- kode pemulihan: ditunjukkan sekali setelah daftar / pulihkan -->
+      <div class="kode" id="kodeBox" hidden>
+        <p class="kode__info" data-i18n-html>Simpan <b>kode pemulihan</b> ini di tempat aman (foto, catatan, atau cetak). Kode ini satu-satunya cara masuk lagi kalau kamu lupa kata sandi, dan hanya ditampilkan sekarang.</p>
+        <output class="kode__isi" id="kodeIsi"></output>
+        <div class="kode__aksi">
+          <button type="button" class="btn" id="kodeSalin" data-i18n>Salin</button>
+          <button type="button" class="btn" id="kodeUnduh" data-i18n>Unduh .txt</button>
+        </div>
+        <label class="kode__cek"><input type="checkbox" id="kodeSudah"> <span data-i18n>Sudah saya simpan</span></label>
+        <button type="button" class="btn btn--primary akun__kirim" id="kodeLanjut" disabled data-i18n>Lanjut</button>
+      </div>
+
+      <p class="gerbang__catatan" data-i18n>Rakku, posisi baca, sorotan, dan penanda tersimpan di akunmu dan ikut ke perangkat lain.</p>
+      <p class="gerbang__kembali"><a href="/" id="kembali" data-i18n>← Kembali menjelajah katalog</a></p>
+    </section>
+  </main>
+  <script>I18n.terapkan();</script>
+  <script src="/static/masuk.js" defer></script>
+</body>
+</html>

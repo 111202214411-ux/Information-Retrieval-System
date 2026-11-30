@@ -1,0 +1,16 @@
+{
+  "name": "Bookshelf — novel dan komik",
+  "short_name": "Bookshelf",
+  "description": "Rak buku digital untuk pembaca fiksi: jelajahi novel dan komik, cari walau hanya ingat ceritanya, dan baca buku yang pernah dibuka meski offline.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E3E7DC",
+  "theme_color": "#2F5D50",
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
