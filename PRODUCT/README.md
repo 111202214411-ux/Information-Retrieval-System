@@ -1,575 +1,586 @@
 # Bookshelf
 
-Rak buku digital untuk pembaca fiksi: jelajahi novel dan komik per genre, temukan judul walau hanya ingat sepotong, lalu baca yang tersedia gratis.
+A digital bookshelf for fiction readers: browse novels and comics by genre, find a title even when you only remember a fragment of the story, and read the books that are free to read.
 
-Dibuat untuk mata kuliah Sistem Temu Kembali Informasi (STKI). Backend memakai **FastAPI**, data di **SQLite**, pencarian judul memakai **Vector Space Model** (TF-IDF + cosine similarity) di `app/ir/ir.py`, dan pencarian dari cerita memakai TF-IDF atas sinopsis + ekspansi sinonim di `app/ir/cerita.py`.
+Built for the Information Retrieval Systems course (*Sistem Temu Kembali Informasi*, STKI). The backend uses **FastAPI**, data lives in **SQLite**, title search uses the **Vector Space Model** (TF-IDF + cosine similarity) in `app/ir/ir.py`, and story search uses TF-IDF over synopses plus synonym expansion in `app/ir/cerita.py`.
 
-## Tampilan
+## Screenshots
 
-![Beranda Bookshelf](docs/beranda.png)
+![Bookshelf home page](docs/home.png)
 
-| Cari dari cerita | Rak sastra dunia |
+| Search by story | World literature shelf |
 |---|---|
-| ![Cari dari cerita: “umat manusia melawan raksasa” menemukan Attack on Titan](docs/cari-dari-cerita.png) | ![Rak Sastra dunia, hanya buku yang tersedia untuk dibaca](docs/sastra-dunia.png) |
-| **Detail buku** | **Pembaca** |
-| ![Detail buku Frankenstein](docs/detail-buku.png) | ![Pembaca EPUB: Alice’s Adventures in Wonderland dengan ilustrasi John Tenniel](docs/pembaca.png) |
+| ![Search by story: “humanity fighting giants” finds Attack on Titan](docs/story-search.png) | ![World literature shelf, showing only books that are available to read](docs/world-literature.png) |
+| **Book details** | **Reader** |
+| ![Book details for Frankenstein](docs/book-details.png) | ![EPUB reader: Alice’s Adventures in Wonderland with John Tenniel’s illustrations](docs/reader.png) |
 
-![Tampilan dalam bahasa Jepang](docs/bahasa-jepang.png)
+![The interface in Japanese](docs/japanese.png)
 
-*Seluruh tampilan tersedia dalam 12 bahasa; di atas: bahasa Jepang.*
+*The whole interface is available in 12 languages; above: Japanese.*
 
-## Status: tahap 4 selesai
+## Status: stage 4 complete
 
-| Tahap | Isi | Status |
+| Stage | Contents | Status |
 | --- | --- | --- |
-| 1. Backend dasar | FastAPI, SQLite, seed, pencarian judul & penulis, saran saat mengetik, urutan hasil, beranda | Selesai |
-| 2. Pembaca | Pembaca EPUB/PDF/komik, Rakku, halaman seri, kamus KBBI | Selesai |
-| 3. Admin & pengujian | Unggah buku, rekomendasi, cari dari cerita, suasana, Open Graph, PWA | Selesai |
-| 4. Opsional | Akun, sinkronisasi, sorotan & catatan, penanda halaman, OPDS | Selesai |
+| 1. Core backend | FastAPI, SQLite, seeding, title & author search, suggestions while typing, sort orders, home page | Done |
+| 2. Reader | EPUB/PDF/comic reader, My Shelf, series pages, KBBI dictionary | Done |
+| 3. Admin & testing | Book upload, recommendations, search by story, moods, Open Graph, PWA | Done |
+| 4. Optional | Accounts, sync, highlights & notes, bookmarks, OPDS | Done |
 
-## Menjalankan
+## Running it
 
-Butuh Python 3.10 atau lebih baru.
+Requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
 cd Information-Retrieval-System/PRODUCT
-python -m venv .venv && source .venv/bin/activate   # opsional; di Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate   # optional; on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-- Beranda: http://localhost:8000
-- Dokumentasi API: http://localhost:8000/docs
-- Tes: `python -m pytest -q`
+- Home page: http://localhost:8000
+- API documentation: http://localhost:8000/docs
+- Tests: `python -m pytest -q`
 
-Kalau database belum ada, server mengisinya otomatis dari `data/books.json` saat pertama kali menyala.
+If the database does not exist yet, the server fills it automatically from `data/books.json` the first time it starts.
 
-Untuk membuka dari HP atau aplikasi OPDS di jaringan Wi-Fi yang sama, jalankan `uvicorn app.main:app --host 0.0.0.0 --port 8000` lalu buka `http://<IP-laptop>:8000` (atau `…/opds` di aplikasi pembaca ebook). Akun tidak butuh pengaturan apa pun; datanya ada di database yang sama (`data/bookshelf.db`).
+To open it from a phone or an OPDS app on the same Wi-Fi network, run `uvicorn app.main:app --host 0.0.0.0 --port 8000` and open `http://<laptop-IP>:8000` (or `…/opds` in an ebook reader app). Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
 
-## Fitur beranda (tahap 1)
+The interface language follows the browser, so an English browser shows the English interface. It can be changed with the globe button in the top bar.
 
-- Satu kolom cari untuk **judul dan nama penulis**, dengan **saran saat mengetik** (↑ ↓ Enter Esc). Tombol `/` langsung ke kolom cari.
-- Pencarian judul berperingkat (VSM), tahan bentuk kata berbeda (stemming) dan potongan kata. Kata yang cocok disorot kuning.
-- Pencarian penulis tanpa stemming, tahan ejaan lama (`oe→u`, `dj→j`, `tj→c`) dan salah ketik satu huruf. Kalau tidak ada judul yang cocok, rak langsung menampilkan buku penulis itu.
-- Filter **Semua / Novel / Komik** dan chip **16 genre**, serta kartu **Jelajah genre** bergambar. Setelah memilih genre, muncul baris **Subgenre** (lihat *Genre dan subgenre* di bawah).
-- Rak kayu dengan **sampul menghadap depan**. Buku tanpa gambar mendapat sampul pengganti dari judul dan penulisnya.
-- Panel detail (lembar dari bawah di HP): penulis bisa diklik, seri, sinopsis, buku yang berkaitan, tombol Bagikan.
-- Urutan hasil: paling relevan, judul A–Z, tahun terbaru, baru ditambahkan.
-- Mode terang/gelap, alamat halaman mengikuti filter (bisa dibagikan, tombol Kembali jalan).
+## Home page features (stage 1)
 
-## Fitur pembaca (tahap 2)
+- One search box for **titles and author names**, with **suggestions while typing** (↑ ↓ Enter Esc). The `/` key jumps to the search box.
+- Ranked title search (VSM) that handles different word forms (stemming) and partial words. Matching words are highlighted in yellow.
+- Author search without stemming that tolerates old Indonesian spelling (`oe→u`, `dj→j`, `tj→c`) and one-letter typos. If no title matches, the shelf shows that author's books right away.
+- **16 genre** chips and illustrated **Explore genres** cards. Choosing a genre shows a **Subgenre** row (see *Genres and subgenres* below).
+- Under the list title (for example *All books*): a **Type** choice (*All / Novel / Comic*) and an **Availability** choice (*All / Available / Not available*). *Available* means the book can be read for free on Bookshelf; *Not available* means it is in the catalog only (details and synopsis). The buttons show how many books of the current list fall in each group. Both choices also apply to search results, genres, My Shelf, and collections, and are kept in the URL (`?jenis=komik&tersedia=ya`).
+- A wooden shelf with **covers facing forward**. Books without an image get a generated cover from their title and author.
+- Details panel (a bottom sheet on phones): clickable author, series, synopsis, related books, and a Share button.
+- Sort orders: most relevant, title A–Z, newest year, recently added.
+- Light/dark mode; the page address follows the filters (shareable, and the Back button works).
 
-Tombol **Baca sekarang** muncul hanya untuk buku berhak akses `domain_publik` atau `izin` yang berkasnya sudah dipasang. Buku `katalog` tidak pernah dikirim isinya; `/baca/{id}` mengalihkan ke detailnya.
+## Reader features (stage 2)
 
-- **Novel EPUB** (epub.js): halaman per halaman, tema Terang/Sepia/Gelap, ukuran huruf, Serif/Sans, jarak baris, daftar isi, persentase baca.
-- **Novel PDF** (PDF.js): satu halaman pas layar, daftar isi dari bookmark PDF.
-- **Komik CBZ**: arah baca **kiri→kanan, kanan→kiri (manga), atau gulir**, bisa diubah per komik. Dua halaman sekaligus di layar lebar mendatar (sampul tetap sendiri), ketuk dua kali untuk memperbesar, slider ikut terbalik pada mode kanan→kiri, dan tombol **Lanjut ke jilid berikutnya** di akhir jilid.
-- Ketuk sisi kiri/kanan atau tombol panah untuk pindah halaman; ketuk tengah untuk menyembunyikan bilah.
-- **Kamus**: ketuk dua kali sebuah kata di EPUB → tombol *Arti di KBBI* (membuka KBBI Daring resmi) dan *Salin*. Ejaan lama diubah dulu (`djalan` → `jalan`, `soedah` → `sudah`) supaya karya klasik tetap ketemu. Definisi tidak disalin ke aplikasi.
-- **Posisi terakhir** tersimpan; saat dibuka lagi muncul *Lanjut dari posisi terakhir* (dengan pilihan *Mulai dari awal*). Di 90% muncul tawaran *Tandai selesai*.
-- **Bagikan** di pembaca menyalin tautan ke bab/halaman saat ini (`/baca/12#bab-3`, `/baca/30#hal-5`).
+The **Read now** button appears only for books with access level `domain_publik` (public domain) or `izin` (permission granted) whose file has been attached. The contents of `katalog` (catalog-only) books are never sent; `/baca/{id}` redirects to their details.
 
-Di beranda:
+- **EPUB novels** (epub.js): page by page, Light/Sepia/Dark themes, font size, Serif/Sans, line spacing, table of contents, reading percentage.
+- **PDF novels** (PDF.js): one page fitted to the screen, table of contents from the PDF bookmarks.
+- **CBZ comics**: reading direction **left→right, right→left (manga), or scroll**, adjustable per comic. Two pages at once on wide landscape screens (the cover stays alone), double-tap to zoom, the slider is mirrored in right→left mode, and a **Continue to the next volume** button at the end of a volume.
+- Tap the left/right side or the arrow buttons to turn pages; tap the middle to hide the bars.
+- **Dictionary**: double-tap a word in an EPUB → *Meaning in KBBI* (opens the official online Indonesian dictionary, KBBI Daring) and *Copy*. Old spellings are converted first (`djalan` → `jalan`, `soedah` → `sudah`) so classic works still find their words. Definitions are not copied into the app. For books in other languages, the link goes to Wiktionary in that language instead.
+- **Last position** is saved; when the book is opened again, *Continuing from where you left off* appears (with a *Start from the beginning* option). At 90% the reader offers *Mark as finished*.
+- **Share** in the reader copies a link to the current chapter/page (`/baca/12#bab-3`, `/baca/30#hal-5`).
 
-- **Rakku** (tombol di bilah atas): tiga rak *Sedang dibaca*, *Ingin dibaca*, *Selesai*, dengan filter Novel/Komik dan urutan. Status dipilih lewat detail buku; membuka pembaca otomatis memasukkan buku ke *Sedang dibaca*.
-- **Lanjutkan membaca** di beranda, lengkap dengan bilah progres.
-- **Halaman seri** (`/?seri=penjaga-menara-angin`, klik nama seri di detail buku): semua jilid berurutan, tanda progres/selesai di tiap sampul, dan tombol *Lanjutkan jilid n*.
-- Detail buku: tombol berubah menjadi *Lanjutkan · 42%* atau *Baca lagi*.
+On the home page:
 
-Rakku dan progres disimpan di `localStorage` browser; dengan akun (tahap 4) ikut tersinkron ke perangkat lain.
+- **My Shelf** (button in the top bar): three shelves, *Reading*, *Want to read*, and *Finished*, with the Type filter and sort orders. The status is chosen in the book details; opening the reader automatically puts a book on *Reading*.
+- **Continue reading** on the home page, with progress bars.
+- **Series pages** (`/?seri=penjaga-menara-angin`, click the series name in the book details): all volumes in order, a progress/finished mark on each cover, and a *Continue volume n* button.
+- Book details: the button changes to *Continue · 42%* or *Read again*.
 
-### Buku contoh yang bisa dibaca
+My Shelf and reading progress are stored in the browser's `localStorage`; with an account (stage 4) they are also synced to other devices.
 
-Karena belum ada berkas karya asli, `scripts/make_demo_files.py` membuat sepuluh buku contoh yang cerita dan gambarnya dibuat sendiri (penerbit *Bookshelf (contoh)*, penulis *Tim Bookshelf*). Setiap genre punya minimal satu, dan ketiga arah baca komik ada contohnya:
+### Readable sample books
 
-| Judul | Jenis · genre | Format | Untuk mencoba |
+Because the original works' files were not available, `scripts/make_demo_files.py` creates ten sample books whose stories and pictures were made for this project (publisher *Bookshelf (contoh)*, author *Tim Bookshelf*). Every genre has at least one, and all three comic reading directions have an example:
+
+| Title | Type · genre | Format | Good for trying |
 | --- | --- | --- | --- |
-| Surat dari Kota Hujan | Novel · Drama | EPUB | tema, huruf, kamus, daftar isi |
-| Payung Kuning di Halte Sembilan | Novel · Romansa | EPUB | |
-| Rumah Nomor Tiga Belas | Novel · Horor | EPUB | |
-| Sinyal dari Orbit Tujuh | Novel · Fiksi ilmiah | EPUB | |
-| Catatan dari Bukit Kapur | Novel · Misteri | PDF | pembaca PDF, bookmark |
-| Kurir Sepeda dari Kotagede | Novel · Sejarah | PDF | |
-| Penjaga Menara Angin 1–2 | Komik · Fantasi | CBZ kanan→kiri | manga, dua halaman, seri, lanjut jilid |
-| Robo Warung | Komik · Komedi | CBZ kiri→kanan | komik biasa |
-| Pendekar Layang-Layang | Komik · Aksi & petualangan | CBZ gulir | format webtoon |
+| Surat dari Kota Hujan | Novel · Drama | EPUB | themes, fonts, dictionary, table of contents |
+| Payung Kuning di Halte Sembilan | Novel · Romance | EPUB | |
+| Rumah Nomor Tiga Belas | Novel · Horror | EPUB | |
+| Sinyal dari Orbit Tujuh | Novel · Science fiction | EPUB | |
+| Catatan dari Bukit Kapur | Novel · Mystery | PDF | PDF reader, bookmarks |
+| Kurir Sepeda dari Kotagede | Novel · Historical | PDF | |
+| Penjaga Menara Angin 1–2 | Comic · Fantasy | CBZ right→left | manga, two-page spreads, series, next volume |
+| Robo Warung | Comic · Comedy | CBZ left→right | regular comics |
+| Pendekar Layang-Layang | Comic · Action & adventure | CBZ scroll | webtoon format |
 
-Di rak (beranda, genre, Novel/Komik), buku dengan penulis *Tim Bookshelf* selalu ditaruh paling depan dan sampulnya diberi pita **TIM BOOKSHELF**; pilihan urutan tetap berlaku di dalam kelompoknya. Hasil pencarian tetap diurutkan menurut relevansi. Nama penulisnya diatur di `TIM_BOOKSHELF` (`app/config.py`).
+On the shelves (home page, genres, Novel/Comic), books by *Tim Bookshelf* always come first and their covers carry a **BOOKSHELF TEAM** ribbon; the chosen sort order still applies within each group. Search results are still ordered by relevance. The author name is set in `TIM_BOOKSHELF` (`app/config.py`).
 
-Berkasnya sudah ada di `data/demo/`; jalankan ulang skrip itu kalau ingin membuatnya lagi. Sampul bergambar tiap buku ada di `data/demo/sampul/<nama-berkas>.jpg` (600×900) dan dipasang ke dalam EPUB, PDF, dan CBZ oleh skrip itu; kalau gambarnya dihapus, skrip kembali membuat sampul polos dari judul. Hapus entrinya dari `data/books.json` kalau tidak diperlukan.
+The files are already in `data/demo/`; run the script again to recreate them. Each book's illustrated cover is in `data/demo/sampul/<file-name>.jpg` (600×900) and is embedded into the EPUB, PDF, and CBZ by the script; if the image is deleted, the script falls back to a plain cover made from the title. Remove an entry from `data/books.json` if you do not need it.
 
-**Sampul buatan sendiri.** Semua buku domain publik (*Azab dan Sengsara*, *Student Hidjo*, dan kelima buku tambahan di bawah) memakai sampul buatan Tim Bookshelf (`scripts/make_pd_covers.py`), karena sampul edisi pertamanya tidak tersedia sebagai domain publik. Kolom `keterangan_sampul` di `books.json` (atau di formulir /admin) menampilkan catatan **Bukan sampul asli** di bawah sampul dan penjelasannya di detail buku.
+**Covers made by the team.** All Indonesian public-domain books (*Azab dan Sengsara*, *Student Hidjo*, and the five additional books below) use covers drawn by the Bookshelf team (`scripts/make_pd_covers.py`), because the first-edition covers are not available in the public domain. The `keterangan_sampul` field in `books.json` (or in the /admin form) shows a **Not the original cover** note under the cover and an explanation in the book details.
 
-**Berkas domain publik.** Teks EPUB *Azab dan Sengsara* (lengkap, 9 bab) dan *Student Hidjo* diekspor dari Wikisumber dan disimpan di `data/domain-publik/`. *Student Hidjo* baru memuat bab I–IV karena Wikisumber belum menyalin bab berikutnya; bukunya diberi `"tidak_lengkap": true` dan `keterangan_isi` di `books.json` (tampil sebagai badge **Tidak lengkap** dan kotak penjelasan di detail buku), dan EPUB-nya diberi halaman *Catatan Bookshelf* dengan `scripts/catatan_epub.py`.
-**Buku domain publik tambahan.** Lima buku lagi diambil dari Wikisumber. Syaratnya: penciptanya wafat lebih dari 70 tahun lalu, jadi aman menurut UU No. 28 Tahun 2014, bukan sekadar terbit lebih dari 50 tahun lalu. Karena itu *Sitti Nurbaya* (Marah Rusli, wafat 1968) tetap hanya katalog walaupun teksnya ada di Wikisumber.
+**Public-domain files.** The EPUB texts of *Azab dan Sengsara* (complete, 9 chapters) and *Student Hidjo* were exported from Indonesian Wikisource (Wikisumber) and stored in `data/domain-publik/`. *Student Hidjo* only contains chapters I–IV because Wikisource has not transcribed the later chapters yet; the book has `"tidak_lengkap": true` and a `keterangan_isi` in `books.json` (shown as an **Incomplete** badge and an explanation box in the book details), and its EPUB has a *Catatan Bookshelf* (Bookshelf note) page added with `scripts/catatan_epub.py`.
 
-| Judul | Pencipta (wafat) | Catatan |
+**Additional public-domain books.** Five more books were taken from Wikisource. The rule: their creators died more than 70 years ago, which makes them safe under Indonesian Copyright Law No. 28 of 2014, rather than merely having been published more than 50 years ago. That is why *Sitti Nurbaya* (Marah Rusli, died 1968) stays catalog-only even though its text is on Wikisource.
+
+| Title | Creator (died) | Notes |
 | --- | --- | --- |
-| Memutuskan Pertalian (1932) | Tulis Sutan Sati (1942) | Teks dari cetakan ulang 1978. Halaman depan dan kata pengantar cetakan itu dibuang. |
-| Tjerita Si Umbut Muda | kaba Minangkabau, diindonesiakan Tulis Sutan Sati | Teks dari cetakan keempat (1969). Halaman depannya dibuang dan kotak lisensi ditambahkan. |
-| Si Djamin dan Si Djohan (1918) | Merari Siregar (1941) | Lengkap dengan gambar cetakan aslinya. Karangan tambahan *Penghiboer Hati* oleh J. Paimin dibuang karena tahun wafatnya tidak diketahui. |
-| Zonder Lentera (1930) | Kwee Tek Hoay (1951) | Lengkap: permulaan kata, bab I–X, dan penutup. |
-| Pembalesan Kedji | Hauw San Liang, nama samaran Tjoe Bou San (1925) | Lengkap: 30 bab dan penutup. |
+| Memutuskan Pertalian (1932) | Tulis Sutan Sati (1942) | Text from the 1978 reprint. That reprint's front matter and foreword were removed. |
+| Tjerita Si Umbut Muda | Minangkabau *kaba*, rendered in Indonesian by Tulis Sutan Sati | Text from the fourth printing (1969). Its front matter was removed and a license box added. |
+| Si Djamin dan Si Djohan (1918) | Merari Siregar (1941) | Complete, with the original printing's pictures. The extra piece *Penghiboer Hati* by J. Paimin was removed because his year of death is unknown. |
+| Zonder Lentera (1930) | Kwee Tek Hoay (1951) | Complete: foreword, chapters I–X, and closing. |
+| Pembalesan Kedji | Hauw San Liang, pen name Tjoe Bou San (1925) | Complete: 30 chapters and closing. |
 
-- Setiap buku yang bagiannya dibuang diberi halaman *Catatan Bookshelf* yang menjelaskan apa yang dibuang dan alasannya.
-- Ada calon lain yang tidak dimasukkan. *Sengsara Membawa Nikmat* dan *Tjinta dan Hawa Nafsoe* belum disalin teksnya di Wikisumber, dan *Doea Kapala Batoe* ternyata tulisan nonfiksi.
-- Isi kelima buku ikut dicari lewat *cari dari cerita*. Kelimanya juga mendapat satu kueri uji masing-masing di `data/uji_cerita.json`.
+- Every book with removed parts has a *Catatan Bookshelf* page explaining what was removed and why.
+- Some candidates were left out. *Sengsara Membawa Nikmat* and *Tjinta dan Hawa Nafsoe* have not been transcribed on Wikisource yet, and *Doea Kapala Batoe* turned out to be non-fiction.
+- The text of all five books is searched by *Search by story*. Each also has one test query in `data/uji_cerita.json`.
 
-Semua EPUB domain publik dibangun ulang dari hasil ekspor mentahnya (`data/domain-publik/mentah/`) dengan `python scripts/siapkan_domain_publik.py`, yang menjalankan `scripts/rapikan_wikisumber.py`: halaman judul baru (judul, pengarang, terbitan, sumber teks), judul bab seragam yang selalu mulai di halaman baru, daftar isi tanpa butir dengan nomor halaman, kotak lisensi di awal dan ikut tema, catatan kaki bergaris pemisah, sisa pemenggalan kata dari pindaian dibetulkan, pesan untuk penyunting wiki dihapus, dan halaman *Tentang* dibuat ringkas. Pembaca juga membuat semua kotak berwarna latar di dalam EPUB ikut tema.
+All Indonesian public-domain EPUBs are rebuilt from their raw exports (`data/domain-publik/mentah/`) with `python scripts/siapkan_domain_publik.py`, which runs `scripts/rapikan_wikisumber.py`: a new title page (title, author, edition, text source), consistent chapter headings that always start on a new page, a table of contents without bullets and with page numbers, a license box at the start that follows the theme, footnotes with a separator line, leftover hyphenation from the scans fixed, messages for wiki editors removed, and a short *About* page. The reader also makes every colored box inside an EPUB follow the theme.
 
-**Tata letak novel.** EPUB selalu tampil satu halaman di tengah layar (lebar maksimal ±800 px, tidak dibagi dua halaman kiri-kanan) dengan paragraf rata kiri-kanan (*justify*); judul bab dan teks yang memang diatur ke tengah tetap di tengah. Tampilan dua halaman hanya untuk komik.
+**Novel layout.** EPUBs are always shown as a single page in the middle of the screen (at most ±800 px wide, never split into left and right pages) with justified paragraphs; chapter headings and text that is meant to be centered stay centered. Two-page spreads are only for comics.
 
-**Nomor halaman di daftar isi.** Panel *Daftar isi* menampilkan nomor halaman tiap bab untuk semua format: PDF dan komik memakai halaman aslinya, sedangkan EPUB (yang teksnya mengalir mengikuti layar) dibagi menjadi halaman tetap sepanjang ±1.500 huruf (`HURUF_PER_HALAMAN` di `static/reader.js`), kira-kira satu halaman buku cetak, sehingga nomornya sama di layar dan ukuran huruf apa pun. Bilah bawah menunjukkan `hal. n dari N` dan bab yang sedang dibaca, dan halaman daftar isi di dalam buku (mis. *Daftar Isi* Wikisumber) ikut diberi nomor halaman. Pembagian halaman disimpan di browser supaya tidak dihitung ulang.
+**Page numbers in the table of contents.** The *Contents* panel shows each chapter's page number in every format: PDFs and comics use their real pages, while EPUBs (whose text reflows to fit the screen) are divided into fixed pages of ±1,500 characters (`HURUF_PER_HALAMAN` in `static/reader.js`), roughly one printed page, so the numbers are the same on any screen and font size. The bottom bar shows `p. n of N` and the current chapter, and tables of contents inside the book (e.g. Wikisource's *Daftar Isi*) also get page numbers. The page division is stored in the browser so it is not recalculated.
 
-**Mengganti sampul.** Timpa gambarnya di `data/demo/sampul/` dengan nama yang sama, lalu mulai ulang server. Saat server mulai, Bookshelf memeriksa `books.json` beserta berkas buku dan sampul yang dirujuknya; kalau ada yang berubah, katalog dimuat ulang otomatis (sidiknya disimpan di `storage/.seed-sidik`). Alamat sampul memakai `?v=` sehingga browser langsung menampilkan sampul baru, tidak memakai salinan lama dari cache. Jalankan `python scripts/make_demo_files.py` juga kalau ingin sampul di dalam berkas EPUB/PDF/CBZ ikut berganti.
+**Replacing a cover.** Overwrite the image in `data/demo/sampul/` with the same name and restart the server. When the server starts, Bookshelf checks `books.json` and the book and cover files it refers to; if anything changed, the catalog is reloaded automatically (its fingerprint is stored in `storage/.seed-sidik`). Cover URLs carry `?v=`, so the browser shows the new cover immediately instead of a cached copy. Also run `python scripts/make_demo_files.py` if the covers inside the EPUB/PDF/CBZ files should change too.
 
-### Memasang berkas buku sungguhan
+### Attaching real book files
 
-Untuk karya **domain publik** (misalnya *Student Hidjo* atau *Azab dan Sengsara* dari Wikisource) atau buku yang **sudah ada izinnya**:
+For **public-domain** works (for example *Student Hidjo* or *Azab dan Sengsara* from Wikisource) or books **with permission**:
 
 ```bash
-python scripts/attach_file.py "Student Hidjo" ~/Unduhan/student-hidjo.epub --domain-publik
-python scripts/attach_file.py 31 jilid1.cbz --izin --sampul-baru
+python scripts/attach_file.py "Student Hidjo" ~/Downloads/student-hidjo.epub --domain-publik
+python scripts/attach_file.py 31 volume1.cbz --izin --sampul-baru
 ```
 
-Buku bisa dipilih lewat id, slug, atau judul. Skrip memeriksa isi berkas (bukan nama berkasnya), menyalinnya ke `storage/ebooks/`, dan mengambil sampul dari berkas itu (EPUB: gambar sampul di OPF, PDF: halaman pertama, CBZ: gambar pertama). Mulai ulang server sesudahnya. Bisa juga lewat `data/books.json` dengan kolom `"file": "demo/nama-berkas.epub"` (relatif ke folder `data/`).
+A book can be chosen by id, slug, or title. The script checks the file's contents (not its name), copies it to `storage/ebooks/`, and takes the cover from the file (EPUB: the cover image in the OPF, PDF: the first page, CBZ: the first image). Restart the server afterwards. It can also be done in `data/books.json` with a `"file": "demo/file-name.epub"` field (relative to the `data/` folder).
 
-Komik CBZ cukup berupa zip berisi gambar `.jpg/.png/.webp`; urutan halaman mengikuti nama berkas secara alami (`2.jpg` sebelum `10.jpg`). Kalau komiknya punya dua susunan panel, simpan di folder `ltr/` dan `rtl/` di dalam zip (jumlah halamannya sama). Pembaca lalu memakai susunan yang cocok dengan arah yang dipilih: di *kiri → kanan* panel 1 ada di kiri, di *kanan → kiri* panel 1 ada di kanan (hanya posisi panel yang berpindah; ilustrasi di dalam panel tidak dicerminkan), dan halaman pada tampilan dua halaman ikut berurutan sesuai arahnya. Semua komik contoh Tim Bookshelf dibuat seperti ini. CBZ yang hanya punya satu susunan tetap bisa dibaca; pilihan arah lalu hanya membalik urutan halaman.
+A CBZ comic is simply a zip of `.jpg/.png/.webp` images; page order follows the file names naturally (`2.jpg` before `10.jpg`). If a comic has two panel layouts, put them in `ltr/` and `rtl/` folders inside the zip (with the same number of pages). The reader then uses the layout that matches the chosen direction: in *left → right* panel 1 is on the left, in *right → left* panel 1 is on the right (only the panel positions move; the artwork inside a panel is not mirrored), and pages in the two-page view follow the same direction. All of the team's sample comics are made this way. A CBZ with only one layout can still be read; the direction choice then only reverses the page order.
 
-## Fitur tahap 3
+## Stage 3 features
 
-### Cari dari cerita
+### Search by story
 
-Kolom **"Ingat ceritanya, lupa judulnya?"** di beranda menerima gambaran cerita dalam bahasa sehari-hari:
+The **"Remember the story but not the title?"** box on the home page accepts a description of the story in everyday language:
 
-| Kalimat pembaca | Hasil teratas |
+| What the reader types | Top result |
 | --- | --- |
-| tentara yang melawan para raksasa | Attack on Titan |
-| umat manusia melawan raksasa | Attack on Titan |
-| motor merah | Akira |
-| geng motor mengalahkan kekuatan supernatural | Akira |
+| tentara yang melawan para raksasa (*soldiers fighting giants*) | Attack on Titan |
+| umat manusia melawan raksasa (*humanity fighting giants*) | Attack on Titan |
+| motor merah (*red motorbike*) | Akira |
+| geng motor mengalahkan kekuatan supernatural (*biker gang defeating supernatural powers*) | Akira |
 
-Cara kerjanya (`app/ir/cerita.py`):
+How it works (`app/ir/cerita.py`):
 
-1. Dokumen = sinopsis + kata kunci (kata kunci dihitung dua kali).
-2. Prapemrosesan sama dengan pencarian judul: case folding, tokenisasi, stopword (ditambah kata umum kalimat pembaca seperti *seorang, bisa, jadi*), stemming Nazief–Adriani yang divalidasi kamus.
-3. TF-IDF sublinear `w = (1 + log10 tf) × log10(N/df)` dan cosine similarity.
-4. **Ekspansi sinonim** dari `data/sinonim.json` (*tentara ↔ pasukan, prajurit*; *supernatural ↔ psikis, gaib*), berbobot 0,6.
-5. Bonus **cakupan** (berapa banyak kata kueri yang ditemukan) dan bonus **frasa** (kata kunci seperti *motor merah* yang cocok utuh).
-6. Hasil yang skornya kurang dari 35% hasil teratas dibuang. Kalau hasil teratas cocok dengan dua bagian cerita atau lebih, buku yang hanya cocok satu kata juga dibuang. Contoh: *si rambut kuning yang ingin menjadi kepala desa* hanya menampilkan Naruto, tanpa buku lain yang kebetulan memuat kata *desa* atau *kuning*.
+1. Document = synopsis + keywords (keywords are counted twice).
+2. The same preprocessing as title search: case folding, tokenization, stopwords (plus common words from readers' sentences such as *seorang, bisa, jadi*), and Nazief–Adriani stemming validated against a dictionary.
+3. Sublinear TF-IDF `w = (1 + log10 tf) × log10(N/df)` and cosine similarity.
+4. **Synonym expansion** from `data/sinonim.json` (*tentara ↔ pasukan, prajurit*; *supernatural ↔ psikis, gaib*), with weight 0.6.
+5. A **coverage** bonus (how many query words were found) and a **phrase** bonus (keywords such as *motor merah* that match as a whole).
+6. Results scoring less than 35% of the top result are dropped. If the top result matches two or more parts of the story, books that match only one word are dropped too. Example: *si rambut kuning yang ingin menjadi kepala desa* (*the blond kid who wants to become village chief*) shows only Naruto, without other books that happen to contain *desa* (village) or *kuning* (yellow).
 
-Tips mengisi kata kunci: masukkan juga **ciri tokoh yang mudah diingat** (*rambut kuning*, *topi jerami*, *anak berkacamata*), karena pembaca sering mengingat tokoh dari penampilannya, bukan namanya.
+Tip for writing keywords: also include **memorable character traits** (*rambut kuning* "blond hair", *topi jerami* "straw hat", *anak berkacamata* "boy with glasses"), because readers often remember characters by how they look rather than by name.
 
-**Isi lengkap buku domain publik** (`app/ir/isi.py`). Untuk buku berhak akses `domain_publik` yang berkasnya EPUB (sekarang tujuh buku, termasuk *Azab dan Sengsara* dan *Student Hidjo*), sistem juga membaca teks lengkapnya. Jadi adegan, tokoh, atau tempat yang tidak disebut di sinopsis tetap bisa menemukan bukunya.
+**Full text of public-domain books** (`app/ir/isi.py`). For `domain_publik` books whose file is an Indonesian-language EPUB (currently seven books, including *Azab dan Sengsara* and *Student Hidjo*), the system also reads the full text. So scenes, characters, or places that the synopsis does not mention can still find the book.
 
-| Kalimat pembaca | Hasil teratas | Ditemukan di |
+| What the reader types | Top result | Found in |
 | --- | --- | --- |
-| anak muda pergi ke negeri belanda untuk belajar | Student Hidjo | isi Bab I |
-| sungai di sipirok | Azab dan Sengsara | isi Bab 1 |
-| gadis dipaksa menikah dengan lelaki kasar dari medan | Azab dan Sengsara | sinopsis + isi Bab 7 |
+| anak muda pergi ke negeri belanda untuk belajar (*young man goes to the Netherlands to study*) | Student Hidjo | text of Chapter I |
+| sungai di sipirok (*river in Sipirok*) | Azab dan Sengsara | text of Chapter 1 |
+| gadis dipaksa menikah dengan lelaki kasar dari medan (*girl forced to marry a rough man from Medan*) | Azab dan Sengsara | synopsis + text of Chapter 7 |
 
-1. Teks EPUB dipotong menjadi penggalan ±120 kata yang tidak melewati batas bab. Sampul, daftar isi, keterangan lisensi, dan catatan Bookshelf dilewati. Judul bab ikut dihitung.
-2. Prapemrosesannya sama: stopword, stemming yang divalidasi kamus, dan sinonim.
-3. Skor penggalan = **cakupan berbobot IDF**, yaitu jumlah idf kata kueri yang ada di penggalan dibagi jumlah idf semua kata kueri. Penggalan baru dihitung kalau skornya ≥ 0,6 dan memuat minimal dua kata kueri. Kata umum seperti *rumah* hanya menyumbang sedikit.
-4. Penggabungan dengan hasil sinopsis:
-   - buku yang juga cocok dari sinopsis mendapat tambahan 0,2 × cakupan;
-   - buku yang hanya cocok dari isinya mendapat skor 0,4 × cakupan, dan hanya ditampilkan kalau skornya ≥ separuh skor teratas.
+1. The EPUB text is cut into passages of ±120 words that never cross a chapter boundary. The cover, table of contents, license notes, and Bookshelf notes are skipped. Chapter headings are included.
+2. The same preprocessing: stopwords, dictionary-validated stemming, and synonyms.
+3. Passage score = **IDF-weighted coverage**, i.e. the sum of the idf of the query words present in the passage divided by the sum of the idf of all query words. A passage only counts if its score is ≥ 0.6 and it contains at least two query words. Common words such as *rumah* (house) contribute little.
+4. Merging with the synopsis results:
+   - a book that also matches by synopsis gets an extra 0.2 × coverage;
+   - a book that matches only by its text gets a score of 0.4 × coverage, and is only shown if that score is ≥ half the top score.
 
-   Teks yang panjang memuat banyak kata umum, jadi aturan ini menjaga buku yang sinopsisnya memang menggambarkan kueri tetap di atas. *Santri di pondok pesantren* tetap menampilkan Negeri 5 Menara saja.
-5. Hasilnya menunjukkan bab dan kata yang cocok (*di isi Bab I: **anak**, **muda***). Kalau buku hanya cocok dari isinya, kutipan singkat penggalannya juga ditampilkan.
+   Long texts contain many common words, so this rule keeps books whose synopsis really describes the query on top. *Santri di pondok pesantren* (*a student at an Islamic boarding school*) still shows only Negeri 5 Menara.
+5. Results show the chapter and the matching words (*in the text, Chapter I: **anak**, **muda***). If a book matches only by its text, a short excerpt of the passage is shown as well.
 
-Buku berhak cipta tidak pernah diindeks isinya. Indeks isi dibangun sekali saat server menyala (±1 detik untuk tujuh buku) dan baru dibangun ulang kalau berkas EPUB-nya berganti. Evaluasi 43 kueri uji tetap P@1 = 1,00 dan MRR = 1,000 setelah isi buku ikut dicari. Buku yang hanya cocok dari isinya baru ditampilkan kalau hampir semua kata kuerinya (cakupan ≥ 0,8) ada di satu penggalan.
+**World literature: the whole story is searchable too.** The 15 world classics are indexed the same way, by their full English text (±8,000 passages, English tokenization), so a query about any scene finds the book: *croquet with flamingos* → Alice (chapter VIII), *stake through the heart* → Dracula, *Weena* → The Time Machine. For Indonesian queries, `data/alur.json` holds a hand-written Indonesian **plot summary per scene** for each of these books (154 scenes), indexed as extra passages: *kroket dengan flamingo* → Alice, *pasak di jantung vampir* → Dracula, *ular di tali lonceng* → The Adventures of Sherlock Holmes. Such results say *in the plot summary* instead of naming a chapter. Rules that keep the long English texts from overruling the synopses:
 
-Setiap hasil menampilkan alasannya, misalnya *cocok: **geng motor**, **kekuatan psikis***. Kalau seseorang mengetik kalimat panjang di kolom judul, halaman menawarkan "Cari dari ceritanya".
+- a book that matches only by its text needs ≥ 80% of the query (IDF-weighted) in one passage **and** at least two query words, unless the single word appears in only one book (a character name such as *Weena* or *Raskolnikov*);
+- its score is `0.25 × coverage + 0.05 × matched words (max 4) + 0.08 if the words are close together + 0.02 per extra matching passage (max 5)`, so a synopsis that describes the query still comes first (*woman forced to marry to pay her father's debt* stays Siti Nurbaya, not Pride and Prejudice);
+- a book that already matches by its synopsis only gets a bonus from the English text when ≥ 80% of the query is in one passage.
 
-**Evaluasi** (berguna untuk laporan STKI): `data/uji_cerita.json` berisi 58 kueri uji beserta judul yang benar.
+`data/uji_isi_dunia.json` holds 21 scene queries (English and Indonesian) whose answers are not in any synopsis; all 21 rank the right book first (`tests/test_bahasa.py`). The other evaluations are unchanged: 58/58 Indonesian queries and P@1 = 1.00 in all 11 other languages.
+
+Copyrighted books are never indexed by their text. The text indexes are built when the server first starts (±7 seconds for all 22 public-domain books) and saved in `storage/.indeks-isi-*.pkl`, so later starts take about a second; they are only rebuilt when an EPUB file changes. The test queries (now 58) still give P@1 = 1.00 and MRR = 1.000 with the book text included. A book that matches only by its text is only shown if nearly all of the query words (coverage ≥ 0.8) are in one passage.
+
+Each result shows its reason, for example *matches: **geng motor**, **kekuatan psikis***. If someone types a long sentence into the title search box, the page offers to search by story instead.
+
+**Evaluation** (useful for the STKI report): `data/uji_cerita.json` holds 58 test queries with the correct title.
 
 ```bash
 python scripts/evaluasi_cerita.py                 # P@1 = 1.00 | P@3 = 1.00 | MRR = 1.000
-python scripts/evaluasi_cerita.py --tanpa-sinonim # P@1 = 0.95 (kueri seperti "kisah para perompak" gagal)
+python scripts/evaluasi_cerita.py --tanpa-sinonim # P@1 = 0.95 (queries such as "kisah para perompak" fail)
 ```
 
-Angka sempurna di sini wajar karena katalognya kecil dan kuerinya ditulis untuk data ini; tambahkan kueri dari teman sekelas supaya evaluasinya lebih jujur.
+Perfect numbers are expected here because the catalog is small and the queries were written for this data; add queries from classmates to make the evaluation more honest.
 
-**Pencarian makna (opsional).** Kalau dipasang `sentence-transformers` dan server dijalankan dengan `BOOKSHELF_SEMANTIK=1`, kalimat pembaca juga dibandingkan maknanya dengan sinopsis memakai model `intfloat/multilingual-e5-small`, lalu kedua peringkat digabung dengan **Reciprocal Rank Fusion** (k = 60). Tanpa itu, aplikasi otomatis memakai TF-IDF + sinonim saja. Jalur ini sudah diuji dengan encoder tiruan, tapi belum dengan model sungguhan karena model tidak bisa diunduh di lingkungan pembuatan proyek ini.
+**Semantic search (optional).** If `sentence-transformers` is installed and the server is started with `BOOKSHELF_SEMANTIK=1`, the reader's sentence is also compared in meaning with the synopses using the `intfloat/multilingual-e5-small` model, and both rankings are combined with **Reciprocal Rank Fusion** (k = 60). Without it, the app automatically uses TF-IDF + synonyms only. This path has been tested with a stub encoder, but not with the real model, because the model could not be downloaded in the environment where this project was built.
 
-### Genre dan subgenre
+### Genres and subgenres
 
-Katalog memakai **16 genre utama**, masing-masing dengan subgenrenya. Totalnya 78 subgenre, dan nama subgenre tidak ada yang kembar, jadi setiap subgenre tahu genre induknya. Daftarnya ada di `GENRE_TREE` (`app/config.py`).
+The catalog uses **16 main genres**, each with its own subgenres. There are 79 subgenres in total, and no subgenre name is repeated, so every subgenre knows its parent genre. The list is in `GENRE_TREE` (`app/config.py`).
 
-| Genre | Subgenre |
+| Genre | Subgenres |
 | --- | --- |
-| Fantasi | Fantasi epik, Dunia lain, Sihir, Mitologi, Cerita rakyat |
-| Fiksi ilmiah | Luar angkasa, Distopia, Pascaapokaliptik, Cyberpunk, Steampunk, Robot & mecha, Perjalanan waktu |
-| Horor | Hantu, Supranatural, Mistis Nusantara, Gotik, Monster, Zombi |
-| Misteri | Detektif, Kriminal, Misteri ringan, Hukum & pengadilan |
-| Thriller | Psikologis, Spionase, Konspirasi, Bencana & bertahan hidup |
-| Romansa | Romansa remaja, Komedi romantis, Romansa sejarah, Romansa religi, Cinta tragis |
-| Aksi & petualangan | Penjelajahan, Bajak laut & lautan, Perang, Koboi, Perjalanan |
-| Silat & wuxia | Silat Nusantara, Wuxia, Kultivasi, Ninja & samurai |
-| Superhero | Pahlawan lokal, Tim pahlawan, Antihero |
-| Komedi | Komedi situasi, Satire, Parodi, Slapstick |
-| Drama & keseharian | Keluarga, Sekolah, Persahabatan, Irisan kehidupan, Kuliner, Musik & seni, Olahraga, Dunia kerja, Medis |
-| Remaja | Tumbuh dewasa, Teenlit, Kehidupan kampus, Mengejar mimpi |
-| Anak-anak | Dongeng, Fabel, Petualangan anak, Cerita bergambar |
-| Religi & spiritual | Pesantren, Perjalanan batin, Kisah teladan |
-| Sejarah | Kerajaan Nusantara, Masa kolonial, Perang kemerdekaan, Sejarah dunia, Biografi fiksi |
-| Sastra | Sastra klasik, Sastra kontemporer, Realisme magis, Kritik sosial, Politik & eksil, Kisah lewat surat |
+| Fantasy | Epic fantasy, Other worlds, Magic, Mythology, Folk tales |
+| Science fiction | Space, Dystopia, Post-apocalyptic, Cyberpunk, Steampunk, Robots & mecha, Time travel |
+| Horror | Ghosts, Supernatural, Indonesian folk mysticism, Gothic, Monsters, Zombies |
+| Mystery | Detective, Crime, Cozy mystery, Legal & courtroom |
+| Thriller | Psychological, Espionage, Conspiracy, Disaster & survival |
+| Romance | Teen romance, Romantic comedy, Historical romance, Religious romance, Tragic love |
+| Action & adventure | Exploration, Pirates & the sea, War, Western, Journeys |
+| Silat & wuxia | Indonesian silat, Wuxia, Cultivation, Ninjas & samurai |
+| Superhero | Local heroes, Hero teams, Antihero |
+| Comedy | Situational comedy, Satire, Parody, Slapstick |
+| Drama & everyday life | Family, School, Friendship, Slice of life, Food, Music & art, Sports, Workplace, Medical |
+| Young adult | Coming of age, Teen lit, Campus life, Chasing dreams |
+| Children | Fairy tales, Fables, Children's adventure, Picture stories |
+| Religious & spiritual | Islamic boarding school, Inner journey, Inspiring role models |
+| Historical | Indonesian kingdoms, Colonial era, War of independence, World history, Fictional biography |
+| Literature | Classic literature, World literature, Contemporary literature, Magical realism, Social criticism, Politics & exile, Epistolary |
 
-- Setiap buku punya satu genre utama, paling banyak **tiga** genre tambahan, dan beberapa subgenre. Contohnya, *Negeri 5 Menara* bergenre Drama & keseharian + Remaja + Religi & spiritual, dengan subgenre Pesantren, Persahabatan, Mengejar mimpi, dan Tumbuh dewasa.
-- Ada tujuh genre baru: Thriller, Silat & wuxia, Superhero, Remaja, Anak-anak, Religi & spiritual, dan Sastra. Masing-masing mendapat ilustrasi kartu sendiri, digambar dengan gaya yang sama (`static/genres/`). *Si Buta dari Gua Hantu* dan *Panji Tengkorak* sekarang bergenre utama Silat & wuxia, dan *Gundala Putra Petir* bergenre utama Superhero.
-- Di beranda, memilih genre memunculkan baris **Subgenre** (`/?genre=Sastra&sub=Sastra+klasik`). Subgenre yang belum punya buku tetap tampil redup, supaya daftarnya lengkap. Subgenre di detail buku bisa diklik.
-- Subgenre ikut dihitung sebagai kata kunci di *cari dari cerita*. Contohnya, *cerita silat* menemukan ketiga komik silat. Evaluasi kueri uji (sekarang 58) tetap P@1 = 1,00.
-- Di admin, pilihan subgenre menyesuaikan genre utama dan genre tambahan yang dicentang.
+The names are stored in Indonesian in `app/config.py` and translated in the interface; the table shows the English interface names.
 
-### Rekomendasi
+- Every book has one main genre, at most **three** additional genres, and several subgenres. For example, *Negeri 5 Menara* is Drama & everyday life + Young adult + Religious & spiritual, with the subgenres Islamic boarding school, Friendship, Chasing dreams, and Coming of age.
+- Seven genres were added later: Thriller, Silat & wuxia, Superhero, Young adult, Children, Religious & spiritual, and Literature. Each has its own card illustration, drawn in the same style (`static/genres/`). *Si Buta dari Gua Hantu* and *Panji Tengkorak* now have Silat & wuxia as their main genre, and *Gundala Putra Petir* has Superhero.
+- On the home page, choosing a genre shows a **Subgenre** row (`/?genre=Sastra&sub=Sastra+klasik`). Subgenres without books are still shown, dimmed, so the list is complete. Subgenres in the book details are clickable.
+- Subgenres also count as keywords in *Search by story*. For example, *cerita silat* (*martial arts stories*) finds all three silat comics. The test queries (now 58) still give P@1 = 1.00.
+- In the admin page, the subgenre choices follow the main genre and the additional genres that are ticked.
 
-- **Buku yang berkaitan** di detail buku (`/api/books/{id}/mirip`): skor gabungan dari seri yang sama (jilid berikutnya paling atas), penulis yang sama, genre, suasana, dan kemiripan sinopsis (cosine TF-IDF). Setiap buku membawa alasan, misalnya *Jilid 2 dari seri Tetralogi Laskar Pelangi* atau *Sama-sama komedi*.
-- **Rekomendasi untukmu** di beranda (`/api/rekomendasi`): dihitung dari Rakku (Selesai berbobot 1, Sedang dibaca 0,8, Ingin dibaca 0,5). Buku yang sudah ada di Rakku tidak disarankan lagi, dan setiap saran menyebut *karena kamu membaca …*. Label *Tim Bookshelf* diberi bobot kecil supaya buku contoh tidak mendominasi.
+### Recommendations
 
-### Suasana dan peringatan konten
+- **Related books** in the book details (`/api/books/{id}/mirip`): a combined score from the same series (the next volume first), the same author, genre, mood, and synopsis similarity (TF-IDF cosine). Every book comes with a reason, for example *Volume 2 of the series Tetralogi Laskar Pelangi* or *Both are comedies*.
+- **Recommended for you** on the home page (`/api/rekomendasi`): computed from My Shelf (Finished weighs 1, Reading 0.8, Want to read 0.5). Books already on My Shelf are not suggested again, and each suggestion says *because you read …*. The *Tim Bookshelf* label gets a small weight so the sample books do not dominate.
 
-- Setiap buku punya 1–3 **suasana** (Hangat, Lucu, Romantis, Menegangkan, Seram, Sedih, Penuh petualangan, Bikin mikir). Baris **"Lagi ingin cerita yang…"** di beranda menyaring rak per suasana (`/?suasana=Lucu`), bisa digabung dengan Novel/Komik dan genre.
-- **Peringatan konten** (Kekerasan, Darah & gore, Kematian, Kekerasan seksual, Narkoba, Perang, Diskriminasi) tampil di detail buku dalam keadaan tertutup, supaya tidak membocorkan cerita.
-- Isian di `data/books.json`: `"suasana": [...]`, `"peringatan": [...]`. Nilai yang tidak ada di daftar resmi (`app/config.py`) diabaikan. Penilaian untuk 28 buku katalog saya buat dari pengetahuan umum tentang ceritanya; periksa lagi sebelum dipakai serius.
+### Moods and content warnings
 
-### Halaman admin
+- Every book has 1–3 **moods** (Heartwarming, Funny, Romantic, Thrilling, Scary, Sad, Adventurous, Thought-provoking). The **Mood** row on the home page filters the shelf by mood (`/?suasana=Lucu`), and can be combined with Novel/Comic and genre.
+- **Content warnings** (Violence, Blood & gore, Death, Sexual violence, Drugs, War, Discrimination) are shown collapsed in the book details, so they do not spoil the story.
+- Fields in `data/books.json`: `"suasana": [...]` (moods) and `"peringatan": [...]` (warnings), using the Indonesian names. Values that are not in the official list (`app/config.py`) are ignored. The ratings for the 28 original catalog books were written from general knowledge of their stories; check them again before serious use.
 
-Buka **http://localhost:8000/admin**. Token admin diambil dari variabel `ADMIN_TOKEN`; kalau kosong, token acak dibuat sekali dan disimpan di `storage/.admin-token` (lokasinya juga dicetak saat server menyala).
+### Admin page
 
-- **Tambah buku** lengkap dengan sinopsis, kata kunci, suasana, peringatan, seri, berkas (EPUB/PDF/CBZ, maks. `MAX_UPLOAD_MB`, default 50 MB), dan sampul. Kalau sampul kosong, diambil dari berkas.
-- **Pasang/ganti berkas dan sampul** untuk buku mana pun. Untuk buku katalog, halaman menanyakan apakah karyanya memang domain publik sebelum membuatnya bisa dibaca.
-- **Hapus** buku tambahan admin.
-- Buku admin memakai id mulai 10001, dan **tidak hilang** saat katalog dimuat ulang dari `books.json`. Buku dari `books.json` selalu mendapat id 1, 2, 3, … sesuai urutan di berkas, jadi tautan dan Rakku pembaca tidak bergeser. Berkas/sampul yang dipasang ke buku `books.json` dicatat di `storage/lampiran.json` dan dipasang lagi setelah seed.
+Open **http://localhost:8000/admin**. The admin token comes from the `ADMIN_TOKEN` variable; if it is empty, a random token is created once and stored in `storage/.admin-token` (its location is also printed when the server starts).
 
-### Pratinjau tautan dan mode offline
+- **Add a book** with synopsis, keywords, moods, warnings, series, file (EPUB/PDF/CBZ, at most `MAX_UPLOAD_MB`, 50 MB by default), and cover. If no cover is given, it is taken from the file.
+- **Attach/replace the file and cover** of any book. For catalog-only books, the page asks whether the work really is in the public domain before making it readable.
+- **Delete** books added by the admin.
+- Admin books get ids from 10001 and are **not lost** when the catalog is reloaded from `books.json`. Books from `books.json` always get ids 1, 2, 3, … in file order, so links and readers' shelves do not shift. Files/covers attached to `books.json` books are recorded in `storage/lampiran.json` and re-attached after seeding.
 
-- **Open Graph**: tautan `/?buku=12`, `/?seri=…`, dan `/baca/12` yang dibagikan ke WhatsApp/Telegram/X menampilkan judul, sinopsis singkat, dan sampul. Tag ditulis server (penanda `<!--META-->` di `index.html` dan `reader.html`). Beranda memakai `static/og.png`.
-- **PWA**: Bookshelf bisa dipasang sebagai aplikasi (manifest + ikon). Service worker (`static/sw.js`, dilayani di `/sw.js`) membuat beranda tetap terbuka saat offline, dan **buku yang pernah dibuka tetap bisa dibaca**: komik diunduh semua halamannya di belakang layar saat pertama dibuka, EPUB/PDF disimpan utuh. Detail buku menampilkan tanda *Bisa dibaca offline*. Kode dan data tetap diambil dari jaringan dulu saat online, jadi tidak ada masalah versi lama.
-- Database tahap 1/2 dilengkapi otomatis (kolom baru ditambahkan dengan `ALTER TABLE` saat server menyala).
+### Link previews and offline mode
 
-## Fitur tahap 4
+- **Open Graph**: links to `/?buku=12`, `/?seri=…`, and `/baca/12` shared on WhatsApp/Telegram/X show the title, a short synopsis, and the cover. The tags are written by the server (the `<!--META-->` marker in `index.html` and `reader.html`). The home page uses `static/og.png`.
+- **PWA**: Bookshelf can be installed as an app (manifest + icons). The service worker (`static/sw.js`, served at `/sw.js`) keeps the home page available offline, and **books that have been opened can still be read**: all pages of a comic are downloaded in the background the first time it is opened, and EPUB/PDF files are stored whole. Book details show an *Available offline* mark. Code and data are still fetched from the network first when online, so there are no stale versions.
+- Stage 1/2 databases are upgraded automatically (new columns are added with `ALTER TABLE` when the server starts).
 
-### Akun dan sinkronisasi
+## Stage 4 features
 
-**Menjelajah katalog bebas, fitur lainnya wajib masuk** (`app/gerbang.py`).
+### Accounts and sync
 
-| Tanpa akun (tamu) | Wajib masuk |
+**Browsing the catalog is open; everything else requires signing in** (`app/gerbang.py`).
+
+| Without an account (guest) | Sign-in required |
 | --- | --- |
-| Beranda, cari judul/penulis, cari dari cerita, genre, suasana, seri, detail buku, sampul, menelusuri katalog OPDS | Membaca (`/baca/{id}`, berkas, manifest, halaman komik), Rakku, lanjut membaca, rekomendasi, sorotan, catatan, penanda, sinkronisasi, unduhan OPDS |
+| Home page, title/author search, search by story, genres, moods, series, book details, covers, browsing the OPDS catalog | Reading (`/baca/{id}`, files, manifest, comic pages), My Shelf, continue reading, recommendations, highlights, notes, bookmarks, sync, OPDS downloads |
 
-Tamu melihat pita ajakan masuk di beranda, tombol **Masuk untuk membaca** dan **Simpan ke Rakku** (ikon gembok) di detail buku, dan ajakan masuk di Rakku. Halaman yang wajib masuk mengalihkan ke `/masuk?lanjut=<alamat>`; setelah masuk atau membuat akun, pembaca langsung kembali ke tujuan (hanya alamat di situs ini). Tautan `/baca/12` yang dibagikan tetap menampilkan pratinjau buku itu. API yang wajib masuk membalas 401. Setelah masuk, tombol nama di bilah atas membuka jendela akun.
+Guests see a sign-in banner on the home page, **Sign in to read** and **Save to My Shelf** buttons (with a lock icon) in the book details, and a sign-in prompt in My Shelf. Pages that require signing in redirect to `/masuk?lanjut=<address>`; after signing in or creating an account, the reader goes straight back to where they were heading (only addresses on this site). A shared `/baca/12` link still shows that book's preview. APIs that require signing in answer 401. After signing in, the name button in the top bar opens the account window.
 
-- Yang disinkronkan: Rakku, posisi baca, sorotan & catatan, dan penanda halaman. Pengaturan tampilan pembaca (tema, ukuran huruf) tetap per perangkat.
-- Saat masuk pertama kali di sebuah browser, data yang sudah ada di browser itu **digabung** ke akun.
-- Cara kerja (`static/store.js`, `POST /api/sinkron`): setiap data punya waktu ubah `t`; browser mengirim yang berubah sejak sinkron terakhir, server menyimpan yang lebih baru (*last write wins*) dan membalas semua yang berubah sejak `sejak`. Penghapusan disimpan sebagai *tombstone* (`isi: null`) supaya ikut terhapus di perangkat lain. Sinkron berjalan 2,5 detik setelah ada perubahan, saat tab ditinggalkan, dan tiap menit. Pembaca menunggu sinkron pertama (maks. 2 detik) supaya posisi baca dari perangkat lain langsung dipakai.
-- Keluar dari akun menghapus data baca di browser itu (aman untuk komputer bersama); datanya tetap ada di akun. Kalau sesi habis lalu yang masuk akun lain, data akun sebelumnya di browser itu tidak dicampur.
-- Di jendela akun: sinkronkan sekarang, unduh salinan data (JSON), ganti kata sandi (memutus sesi perangkat lain), hapus akun beserta semua datanya.
-- Keamanan: kata sandi disimpan sebagai hash **scrypt** bergaram; sesi berupa token acak di cookie `HttpOnly; SameSite=Lax` (+ `Secure` di HTTPS) dan yang disimpan server hanya hash-nya (berlaku 60 hari); endpoint yang mengubah data hanya menerima JSON, sehingga tidak bisa dipicu formulir dari situs lain; percobaan masuk yang gagal dibatasi 10 kali per 10 menit per nama pengguna dan per IP. Data akun tidak disimpan oleh service worker.
+- What is synced: My Shelf, reading positions, highlights & notes, and bookmarks. Reader display settings (theme, font size) stay per device.
+- When signing in for the first time in a browser, the data already in that browser is **merged** into the account.
+- How it works (`static/store.js`, `POST /api/sinkron`): every item has a modification time `t`; the browser sends what changed since the last sync, the server keeps the newer version (*last write wins*) and answers with everything that changed since `sejak`. Deletions are stored as *tombstones* (`isi: null`) so they are deleted on other devices too. Sync runs 2.5 seconds after a change, when the tab is left, and every minute. The reader waits for the first sync (at most 2 seconds) so reading positions from other devices are used immediately.
+- Signing out removes the reading data from that browser (safe for shared computers); the data stays in the account. If the session expires and another account signs in, the previous account's data in that browser is not mixed in.
+- In the account window: sync now, download a copy of the data (JSON), change password (signs out other devices), delete the account with all its data.
+- Security: passwords are stored as salted **scrypt** hashes; sessions are random tokens in an `HttpOnly; SameSite=Lax` cookie (+ `Secure` over HTTPS) and the server stores only their hash (valid for 60 days); endpoints that change data only accept JSON, so they cannot be triggered by forms on other sites; failed sign-ins are limited to 10 per 10 minutes per username and per IP. Account data is not stored by the service worker.
 
-### Profil: karakter dan warna
+### Profile: character and color
 
-Di jendela akun (klik nama di pojok kanan atas), tombol **Ubah profil** membuka pilihan:
+In the account window (click the name in the top-right corner), **Edit profile** opens the choices:
 
-- **42 karakter** dalam 4 kelompok (tab di atas daftar pilihan):
-  - Semua (42): seluruh karakter sekaligus, dikelompokkan per judul (tab bawaan);
-  - Tokoh (10): Kesatria, Penyihir, Astronot, Detektif, Ninja, Beo Bajak Laut, Penyelam, Pesulap, Anjing Pilot, Ratu Lebah;
-  - Hewan (16): Kucing Kutu Buku, Burung Hantu, Rubah, Beruang Penjelajah, Panda, Penguin, Kelinci, Orangutan, Komodo, Katak, Gajah, Harimau, Koala, Rusa, Bebek, Kura-kura;
-  - Fantasi (8): Naga Kecil, Robot, Unicorn, Alien, Burung Api, Jamur Ajaib, Bintang Kecil, Piring Terbang;
-  - Seram & lucu (8): Hantu, Si Tawa, Vampir Kecil, Labu Seram, Mumi, Kelelawar, Roti Bakar, Donat.
+- **42 characters** in 4 groups (tabs above the list):
+  - All (42): every character at once, grouped by heading (the default tab);
+  - People (10): Knight, Wizard, Astronaut, Detective, Ninja, Pirate Parrot, Diver, Magician, Pilot Dog, Queen Bee;
+  - Animals (16): Bookworm Cat, Owl, Fox, Explorer Bear, Panda, Penguin, Rabbit, Orangutan, Komodo Dragon, Frog, Elephant, Tiger, Koala, Deer, Duck, Turtle;
+  - Fantasy (8): Little Dragon, Robot, Unicorn, Alien, Firebird, Magic Mushroom, Little Star, Flying Saucer;
+  - Spooky & silly (8): Ghost, Giggles, Little Vampire, Spooky Pumpkin, Mummy, Bat, Toast, Donut.
 
-  Pembaca juga bisa memakai huruf awal namanya saja (bawaan untuk akun baru).
-- **12 warna latar**: hijau, biru, ungu, merah, jingga, kuning, merah muda, abu-abu, toska, biru tua, cokelat, dan zaitun.
-- **Nama tampilan**.
+  Readers can also use just their initial (the default for new accounts).
+- **12 background colors**: green, blue, purple, red, orange, yellow, pink, gray, teal, navy, brown, and olive.
+- **Display name**.
 
-Pratinjaunya langsung berubah sebelum disimpan. Profil disimpan di akun (`POST /api/akun/profil`), jadi ikut ke perangkat lain dan tampil di tombol akun serta daftar akun di laman admin. Semua karakter digambar sendiri sebagai SVG di `static/avatar.js`. Server hanya menerima id karakter dan warna yang ada di daftar `KARAKTER` dan `WARNA` (`app/routers/akun.py`).
+The preview changes immediately, before saving. The profile is stored in the account (`POST /api/akun/profil`), so it follows the reader to other devices and appears on the account button and in the account list on the admin page. All characters are hand-drawn SVGs in `static/avatar.js`. The server only accepts character ids and colors from the `KARAKTER` and `WARNA` lists (`app/routers/akun.py`).
 
-### Sorotan, catatan, dan penanda
+### Highlights, notes, and bookmarks
 
-- **Sorotan (EPUB):** pilih teks (tekan lama di layar sentuh) → pilih salah satu dari empat warna, atau **Catatan** untuk menyorot sekaligus menulis catatan. Mengetuk sorotan membuka menu ganti warna / ubah catatan / hapus (dengan *Urungkan*). Satu kata yang dipilih tetap menampilkan tautan ke KBBI Daring.
-- **Penanda halaman (semua format):** ikon penanda di bilah atas atau tombol **B**. Ikon terisi kalau halaman yang tampil sudah ditandai.
-- Panel kiri pembaca punya tab **Daftar isi · Sorotan · Penanda**; setiap item bisa diketuk untuk melompat ke tempatnya.
-- Di beranda: Rakku punya tab **Sorotan & penanda** (dikelompokkan per buku), dan detail buku menampilkan sorotan & penanda buku itu. Tautannya membuka pembaca tepat di tempatnya (`/baca/17#sorotan-<id>`, `#penanda-<id>`).
-- Posisi sorotan disimpan sebagai EPUB CFI, jadi tetap tepat walau ukuran huruf atau layar berubah.
+- **Highlights (EPUB):** select text (long-press on touch screens) → pick one of four colors, or **Note** to highlight and write a note at once. Tapping a highlight opens a menu to change its color, edit the note, or delete it (with *Undo*). Selecting a single word still shows the dictionary link.
+- **Bookmarks (all formats):** the bookmark icon in the top bar or the **B** key. The icon is filled when the current page is bookmarked.
+- The reader's left panel has **Contents · Highlights · Bookmarks** tabs; every item can be tapped to jump to its place.
+- On the home page: My Shelf has a **Highlights & bookmarks** tab (grouped by book), and the book details show that book's highlights and bookmarks. Their links open the reader at the exact place (`/baca/17#sorotan-<id>`, `#penanda-<id>`).
+- Highlight positions are stored as EPUB CFIs, so they stay accurate when the font size or screen changes.
 
-### Katalog OPDS
+### OPDS catalog
 
-Bookshelf juga bisa dibuka dari aplikasi pembaca ebook yang mendukung **OPDS 1.2** (KOReader, Thorium Reader, Moon+ Reader, Calibre). Tambahkan alamat `http://<alamat-server>:8000/opds` sebagai katalog (alamat lengkapnya juga ada di kaki halaman beranda, dengan tombol salin).
+Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (KOReader, Thorium Reader, Moon+ Reader, Calibre). Add `http://<server-address>:8000/opds` as a catalog.
 
-- Akar katalog: *Bisa dibaca gratis*, *Semua buku*, *Novel*, *Komik*, *Menurut genre*.
-- Setiap buku membawa judul, penulis, genre, tahun, penerbit, sinopsis, dan sampul. Hanya buku domain publik/berizin yang punya tautan unduh (`/opds/unduh/{id}`), dengan tipe berkas yang benar (EPUB/PDF/CBZ). Buku katalog tetap tampil tanpa tautan unduh. Satu halaman berisi 50 buku (`rel="next"`).
-- Menelusuri katalog boleh tanpa akun; **mengunduh wajib masuk**. Aplikasi OPDS memakai HTTP Basic: saat mengunduh, server membalas 401 + `WWW-Authenticate`, lalu aplikasi meminta nama pengguna dan kata sandi akun Bookshelf (di KOReader/Thorium bisa juga diisi saat menambahkan katalog). Pasangan yang benar diingat 10 menit di memori (hanya hash-nya) supaya scrypt tidak dihitung tiap permintaan; percobaan yang salah ikut dibatasi.
-- Pencarian di aplikasi memakai **OpenSearch** (`/opds/opensearch.xml` → `/opds/cari?q=`). Kuerinya dicari dengan VSM judul/penulis; kalau tidak ada judul yang cocok, dicari dari gambaran cerita (jadi "ninja yang ingin menjadi hokage" tetap ketemu).
+- Catalog root (feed titles are in Indonesian): *Bisa dibaca gratis* (free to read), *Semua buku* (all books), *Novel*, *Komik* (comics), *Menurut genre* (by genre).
+- Every book carries its title, author, genre, year, publisher, synopsis, and cover. Only public-domain/permitted books have a download link (`/opds/unduh/{id}`), with the correct file type (EPUB/PDF/CBZ). Catalog-only books are still listed, without a download link. One page holds 50 books (`rel="next"`).
+- Browsing the catalog needs no account; **downloading requires signing in**. OPDS apps use HTTP Basic: on download the server answers 401 + `WWW-Authenticate`, and the app asks for the Bookshelf username and password (in KOReader/Thorium they can also be entered when adding the catalog). A correct pair is remembered in memory for 10 minutes (only its hash) so scrypt is not computed on every request; failed attempts are rate-limited too.
+- Search in the app uses **OpenSearch** (`/opds/opensearch.xml` → `/opds/cari?q=`). The query is searched with the title/author VSM; if no title matches, it is searched as a story description (so "ninja yang ingin menjadi hokage" — *ninja who wants to become Hokage* — still finds it).
 
-## Fitur tambahan (setelah tahap 4)
+## More features (after stage 4)
 
-**Lupa kata sandi.** Saat membuat akun, pembaca mendapat **kode pemulihan** 16 karakter (ditampilkan sekali, bisa disalin atau diunduh sebagai .txt; server hanya menyimpan hash-nya). Di halaman Masuk → *Lupa kata sandi?* kode itu dipakai untuk membuat kata sandi baru; kode lama hangus, kode baru diberikan, dan semua sesi lama diputus. Kode baru juga bisa dibuat dari jendela akun (butuh kata sandi). Kalau kodenya juga hilang, admin membuat **kata sandi sementara** di `/admin` → *Akun pembaca*.
+**Forgot your password.** When creating an account, the reader gets a 16-character **recovery code** (shown once, can be copied or downloaded as a .txt; the server stores only its hash). On the Sign in page → *Forgot your password?*, the code is used to set a new password; the old code expires, a new one is given, and all old sessions are signed out. A new code can also be created from the account window (requires the password). If the code is lost too, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
 
-**Pembaca**
-- **Cari di dalam buku** (EPUB & PDF): panel kiri → tab *Cari*, atau tekan `/` / `Ctrl+F`. Tidak peka huruf besar/kecil dan diakritik, dan ikut mencocokkan **ejaan lama** (`uang` ↔ `oewang`, `jaman` ↔ `djaman`, `cerita` ↔ `tjerita`). Hasilnya menampilkan bab, halaman, dan potongan kalimat; diketuk untuk membuka dan menggarisbawahi tempatnya.
-- **Geser** ke kiri/kanan untuk ganti halaman di layar sentuh (novel, PDF, komik; komik kanan→kiri otomatis terbalik).
-- **Mode gulir** untuk novel, **lebar teks** (sempit/sedang/lebar), dan **perataan** (rata kiri / kiri-kanan) di menu *Aa*.
-- **Perkiraan waktu baca** di bilah bawah (`±4 mnt lagi di bab ini`, sisa buku di tooltip), dipelajari dari kecepatan baca sendiri.
-- **Catatan kaki** muncul sebagai pop-up di tempat, tidak melompat ke akhir bab.
-- **Dibacakan** (menu *Aa*): suara bahasa Indonesia bawaan perangkat (Web Speech API), halaman berganti sendiri; bisa dijeda dan diatur kecepatannya.
-- **Kartu kutipan**: dari teks terpilih atau sorotan → gambar 1080×1350 (kutipan, judul, penulis, sampul) untuk dibagikan.
-- **Ekspor sorotan & catatan** ke Markdown (tab *Sorotan* di pembaca, atau Rakku → *Sorotan & penanda*).
-- Pintasan keyboard (`?`), pengumuman posisi halaman untuk pembaca layar (`aria-live`).
+**Reader**
+- **Search inside the book** (EPUB & PDF): left panel → *Search* tab, or press `/` / `Ctrl+F`. Not sensitive to case or diacritics, and also matches **old Indonesian spelling** (`uang` ↔ `oewang`, `jaman` ↔ `djaman`, `cerita` ↔ `tjerita`). Results show the chapter, page, and a snippet; tap one to open and underline the spot.
+- **Swipe** left/right to turn pages on touch screens (novels, PDFs, comics; right→left comics are reversed automatically).
+- **Scroll mode** for novels, **text width** (narrow/medium/wide), and **alignment** (left / justified) in the *Aa* menu.
+- **Estimated reading time** in the bottom bar (`~4 min left in this chapter`, the rest of the book in the tooltip), learned from the reader's own pace.
+- **Footnotes** open as a pop-up in place instead of jumping to the end of the chapter.
+- **Read aloud** (*Aa* menu): the device's built-in voice for the book's language (Web Speech API), turning pages by itself; it can be paused and its speed adjusted.
+- **Quote cards**: from selected text or a highlight → a 1080×1350 image (quote, title, author, cover) to share.
+- **Export highlights & notes** to Markdown (the *Highlights* tab in the reader, or My Shelf → *Highlights & bookmarks*).
+- Keyboard shortcuts (`?`), and page position announcements for screen readers (`aria-live`).
 
-**Rakku**
-- **Koleksi** buatan sendiri (mis. "Bacaan liburan"): tombol *Koleksi* di detail buku, tab *Koleksi* di Rakku (ganti nama, hapus).
-- **Statistik**: target baca tahunan, hari berturut-turut membaca, grafik halaman 7 hari terakhir, buku yang selesai tahun ini. Halaman dihitung per hari per perangkat lalu dijumlahkan, jadi dua perangkat tidak saling menimpa.
-- Koleksi, statistik, dan target ikut tersinkron ke akun.
+**My Shelf**
+- Custom **Collections** (e.g. "Holiday reading"): the *Collections* button in the book details and the *Collections* tab in My Shelf (rename, delete).
+- **Statistics**: a yearly reading goal, reading streak in days, a chart of pages over the last 7 days, and books finished this year. Pages are counted per day per device and then added up, so two devices do not overwrite each other.
+- Collections, statistics, and the goal are synced to the account too.
 
-**Teknis**
-- **Pembagian halaman EPUB bersama**: pembaca pertama menghitung lokasi halaman lalu mengirimnya ke `PUT /api/books/{id}/lokasi`; pembaca berikutnya tinggal mengambil (kunci = waktu ubah berkas + huruf per halaman, data divalidasi, yang pertama dipakai).
-- **Simpan offline** di detail buku: berkas buku (dan semua halaman komik) disimpan service worker dengan status *Tersedia offline* dan tombol *Hapus*.
-- **Pencarian cerita "pintu ajaib"**: kata *ajaib* tidak lagi satu kelompok sinonim dengan *psikis/magis* (dulu Akira dan Cantik Itu Luka ikut muncul), Doraemon diberi kata kunci khas (*pintu ke mana saja*, *baling-baling bambu*, *alat ajaib*), dan kata dari kueri yang tidak ditemukan di cerita mana pun ditampilkan (`tak_cocok` di `/api/cari-cerita`).
-- **Uji tampilan** di browser sungguhan: `tests/test_e2e.py` (Playwright; dilewati otomatis kalau belum terpasang — `pip install playwright && python -m playwright install chromium`).
+**Technical**
+- **Shared EPUB page division**: the first reader computes the page locations and sends them to `PUT /api/books/{id}/lokasi`; later readers just fetch them (key = file modification time + characters per page; the data is validated, and the first one wins).
+- **Save offline** in the book details: the book file (and all comic pages) is stored by the service worker, with an *Available offline* status and a *Delete* button.
+- **The "magic door" story search**: the word *ajaib* (magic) is no longer in the same synonym group as *psikis/magis* (Akira and Cantik Itu Luka used to show up), Doraemon got distinctive keywords (*pintu ke mana saja* "anywhere door", *baling-baling bambu* "bamboo-copter", *alat ajaib* "gadget"), and query words that are not found in any story are reported (`tak_cocok` in `/api/cari-cerita`).
+- **Browser tests** in a real browser: `tests/test_e2e.py` (Playwright; skipped automatically if it is not installed — `pip install playwright && python -m playwright install chromium`).
 
-- **Jenis & ketersediaan di bawah judul daftar**: pilihan *Semua / Novel / Komik* dipindah ke bawah judul daftar
-  (mis. *Semua buku*), disusul pilihan **Ketersediaan: Semua / Tersedia / Tidak tersedia**. *Tersedia* = bisa dibaca
-  gratis di Bookshelf; *Tidak tersedia* = hanya katalog (info dan sinopsis). Tombolnya menampilkan jumlah buku di daftar
-  yang sedang dilihat, berlaku juga untuk hasil pencarian, genre, Rakku, dan koleksi, dan tersimpan di URL (`?tersedia=ya|tidak`).
+## Interface languages (12)
 
-## Bahasa tampilan (12 bahasa)
-
-Seluruh tampilan (beranda, detail buku, Rakku, masuk/daftar, jendela akun, pembaca, dan admin) tersedia dalam
+The whole interface (home page, book details, My Shelf, sign in/sign up, account window, reader, and admin) is available in
 **Bahasa Indonesia, English, Español, Français, Deutsch, Português, Русский, العربية, हिन्दी, 中文, 日本語, 한국어**.
 
-- Bahasa awal mengikuti bahasa browser (bahasa Melayu memakai bahasa Indonesia); selain itu bahasa Indonesia.
-- Ganti lewat tombol bola dunia di bilah atas, kaki halaman, halaman Masuk, jendela akun, menu *Aa* di pembaca, atau laman admin.
-- Pilihan disimpan di browser **dan** di akun (`POST /api/akun/profil` dengan `{"bahasa": "ja"}`), jadi ikut ke perangkat lain.
-- Bahasa Arab memakai tata letak **kanan-ke-kiri**; isi buku, sinopsis, dan penggeser posisi baca tetap mengikuti arah buku.
-- Tanggal, angka, dan bentuk jamak mengikuti aturan tiap bahasa (`Intl`; mis. bahasa Rusia 3 bentuk, Arab 6 bentuk).
-- Nama genre, subgenre, suasana, peringatan konten, karakter profil, pesan galat dari server, dan alasan rekomendasi ikut diterjemahkan.
-- Judul buku dan nama penulis tidak diterjemahkan (nama diri).
+- The starting language follows the browser language (Malay uses Indonesian); otherwise Indonesian.
+- Change it with the globe button in the top bar, on the Sign in page, in the account window, in the reader's *Aa* menu, or on the admin page.
+- The choice is stored in the browser **and** in the account (`POST /api/akun/profil` with `{"bahasa": "ja"}`), so it follows the reader to other devices.
+- Arabic uses a **right-to-left** layout; book content, synopses, and the reading-position slider keep the book's direction.
+- Dates, numbers, and plural forms follow each language's rules (`Intl`; e.g. Russian has 3 forms, Arabic 6).
+- Genre, subgenre, mood, content-warning, and profile-character names, server error messages, and recommendation reasons are translated too.
+- Book titles and author names are not translated (proper names).
 
-### Sinopsis, cari dari cerita, dan isi buku ikut bahasa
+### Synopses, story search, and book content follow the language
 
-| Bagian | Bagaimana | Di mana |
+| Part | How | Where |
 |---|---|---|
-| Sinopsis, keterangan isi & sampul | Diterjemahkan tim (ditulis tangan, bukan mesin) untuk ke-58 buku di 11 bahasa. Aslinya bisa dibuka lewat *Diterjemahkan dari bahasa Indonesia · lihat aslinya*. Buku baru yang belum diterjemahkan tetap tampil asli + tautan **Terjemahkan ↗**. | Semua browser |
-| Cari dari cerita | Kueri dicocokkan ke indeks bahasa Indonesia **dan** indeks bahasa tampilan (BM25 per bahasa, tokenisasi sesuai aksara). Contoh kueri di bawah kotak juga dalam bahasa tampilan. Kueri bahasa Indonesia tetap jalan di bahasa apa pun. | Semua browser |
-| Isi buku (EPUB) | *Aa → Isi buku: Asli / Terjemahan* (muncul kalau bahasa buku ≠ bahasa tampilan, jadi buku berbahasa Inggris bisa dibaca dalam bahasa Indonesia). Diterjemahkan per bab oleh **Translator API bawaan browser**, di perangkat pembaca; isi buku tidak dikirim ke server mana pun. Model diunduh sekali. | Chrome 138+ / Edge desktop. Browser lain (termasuk ponsel) tetap asli, dengan keterangan. |
-| Isi PDF & komik | Tidak diterjemahkan otomatis (PDF: pilih teks → *Terjemahkan ↗*; komik berupa gambar). | — |
+| Synopses, text & cover notes | Translated by hand (not by machine) for all 58 books in 11 languages. The original can be opened with *Translated from Indonesian · see the original*. New books that are not translated yet show the original + a **Translate ↗** link. | All browsers |
+| Search by story | The query is matched against the Indonesian index **and** the index of the interface language (BM25 per language, tokenization that fits the script). The example queries under the box are in the interface language too. Indonesian queries still work in any language. | All browsers |
+| Book content (EPUB) | *Aa → Book content: Original / Translation* (shown when the book's language differs from the interface language, so English books can be read in Indonesian). Translated chapter by chapter by the **browser's built-in Translator API**, on the reader's device; the book content is never sent to any server. The model is downloaded once. | Desktop Chrome 138+ / Edge. Other browsers (including phones) keep the original, with a note. |
+| PDF & comic content | Not translated automatically (PDF: select text → *Translate ↗*; comics are images). | — |
 
-Catatan mode terjemahan isi: sorotan dan *cari di buku* hanya untuk teks asli (posisinya mengacu ke teks asli); nomor halaman
-tetap dihitung dari teks asli supaya sama untuk semua pembaca; *Dibacakan* memakai suara bahasa tampilan; judul bab di daftar isi
-ikut diterjemahkan. Kalau API-nya ada tapi tidak menjawab dalam 2,5 detik, pembaca menganggapnya tidak tersedia.
+Notes on translated mode: highlights and *search inside the book* work on the original text only (their positions refer to the original); page numbers are still computed from the original text so they are the same for every reader; *Read aloud* uses a voice for the interface language; chapter titles in the table of contents are translated too. If the API exists but does not answer within 2.5 seconds, the reader treats it as unavailable.
 
-Sumber terjemahan buku: `i18n/buku/<kode>.txt` (format dijelaskan di kepala `i18n/buku/en.txt`):
+Source of the book translations: `i18n/buku/<code>.txt` (the format is described at the top of `i18n/buku/en.txt`):
 
 ```
-@sampul = <keterangan sampul yang dipakai berulang>
-CONTOH: <3 contoh kotak cari> | <2 contoh untuk pesan "belum ketemu">
-## <judul buku persis seperti di data/books.json>
-S: <sinopsis>
-K: <kata kunci untuk cari dari cerita, dipisah |>
-KI: <keterangan isi>      KS: <keterangan sampul atau @sampul>
+@sampul = <a cover note used more than once>
+CONTOH: <3 search box examples> | <2 examples for the "not found" message>
+## <book title exactly as in data/books.json>
+S: <synopsis>
+K: <keywords for search by story, separated by |>
+KI: <text note>      KS: <cover note or @sampul>
 ## UJI
-<kueri dalam bahasa itu> => <judul yang benar>
+<query in that language> => <correct title>
 ```
 
-Hasil gabungan semua indeks disaring dengan aturan yang sama seperti indeks bahasa Indonesia: hasil di bawah 50% skor
-teratas dibuang, begitu juga hasil yang hanya cocok satu kata padahal hasil teratas cocok beberapa kata
-(`RASIO_GABUNG` di `app/services/search_service.py`). Jadi kueri spesifik seperti *humanity fighting giants* hanya
-menampilkan Attack on Titan, sedangkan kueri umum (*detektif*, *bajak laut*) tetap menampilkan beberapa buku.
+The merged results of all indexes are filtered with the same rules as the Indonesian index: results below 50% of the top score are dropped, and so are results that match only one word while the top result matches several (`RASIO_GABUNG` in `app/services/search_service.py`). So a specific query such as *humanity fighting giants* shows only Attack on Titan, while broad queries (*detektif*, *bajak laut* "pirates") still show several books.
 
-Ketepatan cari dari cerita per bahasa (58 kueri uji tiap bahasa, terjemahan dari `data/uji_cerita.json`):
-P@1 = 1,00 dan MRR = 1,00 untuk en, es, fr, de, pt, ru, ar, hi, zh, ja, ko; bahasa Indonesia tetap P@1 = 1,00.
-`tests/test_bahasa.py` menjaga ambang P@1 ≥ 0,95 per bahasa.
+Story search accuracy per language (58 test queries per language, translated from `data/uji_cerita.json`):
+P@1 = 1.00 and MRR = 1.00 for en, es, fr, de, pt, ru, ar, hi, zh, ja, ko; Indonesian stays at P@1 = 1.00.
+`tests/test_bahasa.py` enforces P@1 ≥ 0.95 per language, and that each of the three example queries under the search box returns exactly one book.
 
-Cara kerjanya:
+How the interface translation works:
 
-- Teks sumber ditulis dalam bahasa Indonesia dan dipakai langsung sebagai kunci: `T("Simpan ke Rakku")` di JavaScript,
-  atribut `data-i18n` / `data-i18n-html` / `data-i18n-attr` di HTML (`static/i18n.js`).
-- Terjemahan ditulis di `i18n/<kode>.txt`, satu baris per teks: `<id> <terjemahan>`. `<id>` adalah 6 huruf sha1 teks sumber
-  (daftarnya di `i18n/kunci.txt`). Bentuk jamak dipisah ` ‖ `.
-- `python scripts/bangun_bahasa.py` mengumpulkan semua teks sumber (JS, HTML, pesan galat server, data genre/avatar),
-  memeriksa setiap bahasa (teks yang belum diterjemahkan, variabel `{x}` yang hilang, tag HTML yang berbeda), lalu
-  membuat `static/lang/<kode>.js`. Jalankan setiap kali teks tampilan diubah; `tests/test_bahasa.py` gagal kalau ada yang terlewat.
-- Menambah bahasa baru: tambahkan kodenya di `BAHASA` (`app/config.py`) dan `DAFTAR` (`static/i18n.js`), lalu tulis `i18n/<kode>.txt`.
+- Source texts are written in Indonesian and used directly as keys: `T("Simpan ke Rakku")` in JavaScript,
+  and the `data-i18n` / `data-i18n-html` / `data-i18n-attr` attributes in HTML (`static/i18n.js`).
+- Translations are written in `i18n/<code>.txt`, one line per text: `<id> <translation>`. `<id>` is the first 6 characters of the source text's sha1
+  (listed in `i18n/kunci.txt`). Plural forms are separated by ` ‖ `.
+- `python scripts/bangun_bahasa.py` collects every source text (JS, HTML, server error messages, genre/avatar data),
+  checks each language (untranslated texts, missing `{x}` variables, mismatched HTML tags), and then
+  builds `static/lang/<code>.js`. Run it whenever interface text changes; `tests/test_bahasa.py` fails if anything is missing.
+- To add a language: add its code to `BAHASA` (`app/config.py`) and `DAFTAR` (`static/i18n.js`), then write `i18n/<code>.txt`.
 
-## Literatur dunia (15 buku domain publik)
+## World literature (15 public-domain books)
 
-Rak **Sastra → Sastra dunia** berisi 15 karya klasik dari luar negeri yang bisa dibaca penuh, lengkap dengan sampulnya:
+The **Literature → World literature** shelf holds 15 classics from outside Indonesia that can be read in full, with their covers:
 
-| Judul | Pengarang (asal) | Catatan |
+| Title | Author (origin) | Notes |
 |---|---|---|
-| Alice’s Adventures in Wonderland | Lewis Carroll (Inggris) | 42 ilustrasi John Tenniel |
-| The Adventures of Sherlock Holmes | Arthur Conan Doyle (Skotlandia) | |
-| Frankenstein | Mary Shelley (Inggris) | |
-| Dracula | Bram Stoker (Irlandia) | |
-| Pride and Prejudice | Jane Austen (Inggris) | |
-| The Time Machine | H. G. Wells (Inggris) | |
-| Around the World in Eighty Days | Jules Verne (Prancis) | terj. George Makepeace Towle |
-| Crime and Punishment | Fyodor Dostoevsky (Rusia) | terj. Constance Garnett |
-| Treasure Island | Robert Louis Stevenson (Skotlandia) | |
+| Alice’s Adventures in Wonderland | Lewis Carroll (England) | 42 illustrations by John Tenniel |
+| The Adventures of Sherlock Holmes | Arthur Conan Doyle (Scotland) | |
+| Frankenstein | Mary Shelley (England) | |
+| Dracula | Bram Stoker (Ireland) | |
+| Pride and Prejudice | Jane Austen (England) | |
+| The Time Machine | H. G. Wells (England) | |
+| Around the World in Eighty Days | Jules Verne (France) | tr. George Makepeace Towle |
+| Crime and Punishment | Fyodor Dostoevsky (Russia) | tr. Constance Garnett |
+| Treasure Island | Robert Louis Stevenson (Scotland) | |
 | The Strange Case of Dr. Jekyll and Mr. Hyde | Robert Louis Stevenson | |
-| The Jungle Book | Rudyard Kipling (India/Inggris) | |
-| Anne of Green Gables | L. M. Montgomery (Kanada) | |
-| The Home and the World | Rabindranath Tagore (India) | terj. Surendranath Tagore |
-| Household Tales | Jacob & Wilhelm Grimm (Jerman) | terj. Margaret Hunt |
-| Peter and Wendy | J. M. Barrie (Skotlandia) | |
+| The Jungle Book | Rudyard Kipling (India/England) | |
+| Anne of Green Gables | L. M. Montgomery (Canada) | |
+| The Home and the World | Rabindranath Tagore (India) | tr. Surendranath Tagore |
+| Household Tales | Jacob & Wilhelm Grimm (Germany) | tr. Margaret Hunt |
+| Peter and Wendy | J. M. Barrie (Scotland) | |
 
-- **Sumber**: edisi [Standard Ebooks](https://standardebooks.org) (teks dikoreksi relawan, dilepas CC0), diambil dari GitHub
-  dan dibangun dengan alat resmi mereka (`se build`); langkahnya di kepala `scripts/siapkan_literatur_dunia.py`.
-- **Status domain publik**: dipakai kriteria yang sama dengan buku Indonesia: *semua* pencipta wafat lebih dari 70 tahun lalu,
-  termasuk penerjemah, ilustrator, dan pelukis sampul (yang termuda Abanindranath Tagore, wafat 1951). Tahun wafatnya
-  tercatat di `DAFTAR` skrip itu dan diperiksa tes.
-- **Sampul**: sampul Standard Ebooks, yaitu lukisan domain publik + judul. Nama lukisan dan pelukisnya disebut di *Tentang sampul*.
-- **Bahasa buku**: kolom baru `bahasa` (bawaan `id`). Buku berbahasa lain diberi label kode bahasa di sampulnya (EN), detailnya
-  menyebut *Bahasa buku*, dan pembaca menyesuaikan diri: kamus kata terpilih memakai Wiktionary bahasa itu (KBBI hanya untuk
-  buku berbahasa Indonesia), *Dibacakan* memakai suara bahasa buku, dan terjemahan isi berangkat dari bahasa buku.
-- Sinopsis tetap ditulis dalam bahasa Indonesia (dengan kata-kata sendiri) dan diterjemahkan ke 11 bahasa seperti buku lain,
-  jadi *cari dari cerita* menemukannya dari bahasa apa pun. Indeks isi lengkap (stemmer bahasa Indonesia) hanya memuat buku
-  berbahasa Indonesia.
-- Ilustrasi SVG hasil trace yang berat diganti PNG dari pindaian sumbernya (Alice: 14,7 MB → 5,4 MB).
+- **Source**: the [Standard Ebooks](https://standardebooks.org) editions (texts proofread by volunteers, released under CC0), taken from GitHub
+  and built with their official tool (`se build`); the steps are at the top of `scripts/siapkan_literatur_dunia.py`.
+- **Public-domain status**: the same rule as for the Indonesian books: *every* creator died more than 70 years ago,
+  including translators, illustrators, and cover painters (the most recent is Abanindranath Tagore, died 1951). The years of death
+  are recorded in that script's `DAFTAR` and checked by the tests.
+- **Covers**: the Standard Ebooks covers, i.e. a public-domain painting + the title. The painting and its painter are named under *About the cover*.
+- **Book language**: a new `bahasa` field (default `id`). Books in other languages get a language code label on their cover (EN), their details
+  show *Book language*, and the reader adapts: the dictionary for a selected word uses Wiktionary in that language (KBBI only for
+  Indonesian books), *Read aloud* uses a voice for the book's language, and content translation starts from the book's language.
+- Synopses are still written in Indonesian (in my own words) and translated into 11 languages like the other books,
+  so *Search by story* finds them from any language. Their **full English text** is indexed too, and an Indonesian
+  **plot summary per scene** (`data/alur.json`), so scenes that the synopsis does not mention can be found
+  (see *Search by story* above).
+- Heavy traced SVG illustrations were replaced by PNGs from the source scans (Alice: 14.7 MB → 5.4 MB).
 
-## Laman pantau admin
+## Admin monitoring page
 
-`/admin` sekarang punya tiga tab: **Pantau**, **Buku** (tambah & kelola buku seperti sebelumnya), dan **Akun pembaca**.
+`/admin` has three tabs: **Monitor**, **Books** (add and manage books as before), and **Reader accounts**.
 
-- **Pantau** (rentang 7/30/90 hari):
-  - ringkasan: pengguna (dan yang baru), aktif 7 hari, sesi masuk aktif, halaman dibaca, buku dibuka, pencarian (dan yang tanpa hasil), sorotan/penanda/koleksi, unduhan OPDS, pengguna yang memasang target;
-  - grafik harian: halaman dibaca, pencarian, buku dibuka, pendaftar baru (arahkan kursor untuk angka per hari; tiap grafik bisa dilihat sebagai tabel);
-  - buku paling diminati (dibuka, sedang dibaca, di Rakku, disorot, diunduh lewat OPDS);
-  - pencarian judul & cari dari cerita teratas, dan **pencarian tanpa hasil** sebagai bahan memperbaiki kata kunci/sinonim;
-  - sorotan populer, keamanan akun (masuk, gagal masuk, akun terkunci sementara, akun tanpa kode pemulihan), dan sistem (versi, ukuran database & berkas, pembagian halaman tersimpan).
-- **Akun pembaca**: daftar akun (terakhir aktif, jumlah isi Rakku/sorotan/penanda/koleksi, ada tidaknya kode pemulihan) dan tombol kata sandi sementara.
-- **Privasi**: aktivitas dicatat di tabel `peristiwa` **tanpa** id pengguna maupun alamat IP (hanya jenis, kueri atau id buku, jumlah hasil, waktu) dan dibuang setelah 180 hari. Ketik-langsung di kotak cari digabung menjadi satu kueri akhir. Isi sorotan dan catatan pribadi tidak pernah ditampilkan; *sorotan populer* hanya memuat kutipan yang disorot oleh minimal 2 pembaca berbeda.
-- API: `GET /api/admin/pantau?hari=30` (butuh token admin).
+- **Monitor** (7/30/90-day range):
+  - summary: users (and new ones), active in 7 days, active sign-in sessions, pages read, books opened, searches (and those with no results), highlights/bookmarks/collections, OPDS downloads, users who set a goal;
+  - daily charts: pages read, searches, books opened, new sign-ups (hover for the daily numbers; every chart can also be shown as a table);
+  - most popular books (opened, being read, on My Shelf, highlighted, downloaded via OPDS);
+  - top title searches and story searches, and **searches with no results** as material for improving keywords/synonyms;
+  - popular highlights, account security (sign-ins, failed sign-ins, temporarily locked accounts, accounts without a recovery code), and system (version, database & file sizes, stored page divisions).
+- **Reader accounts**: the list of accounts (last active, number of My Shelf items/highlights/bookmarks/collections, whether a recovery code exists) and the temporary password button.
+- **Privacy**: activity is recorded in the `peristiwa` table **without** user ids or IP addresses (only the type, the query or book id, the number of results, and the time) and deleted after 180 days. Typing in the search box is merged into one final query. The contents of private highlights and notes are never shown; *popular highlights* only contains passages highlighted by at least 2 different readers.
+- API: `GET /api/admin/pantau?hari=30` (requires the admin token).
 
-## Struktur
+## Structure
 
 ```text
 app/
-  main.py                 # app FastAPI, memuat indeks saat menyala
-  config.py               # path, daftar genre
+  main.py                 # FastAPI app, loads the indexes at startup
+  config.py               # paths, genre list
   db.py, models.py        # SQLite + SQLModel (book, book_genre, author, book_author, user, sesi, datapembaca)
-  ir/ir.py                # mesin VSM (bisa ditukar dengan ir.py proyek STKI)
+  ir/ir.py                # VSM engine (can be swapped for the STKI project's ir.py)
   services/
-    search_service.py     # membungkus ir.py + indeks penulis
-    author_index.py       # pencarian nama penulis
+    search_service.py     # wraps ir.py + the author index
+    author_index.py       # author name search
     seed.py               # books.json -> database
-    ebook_service.py      # cek format, sampul, halaman komik, pasang berkas, lampiran
-    meta.py               # tag Open Graph per halaman
+    ebook_service.py      # format checks, covers, comic pages, attaching files, attachments
+    meta.py               # Open Graph tags per page
   routers/books.py, search.py
-  routers/reader.py       # /baca, berkas, manifest, halaman komik, seri
-  routers/admin.py        # /admin dan /api/admin/* (butuh token)
-  gerbang.py              # siapa boleh apa: katalog terbuka, membaca dkk. wajib masuk
-  routers/akun.py         # akun, sesi, /api/sinkron (tahap 4)
-  routers/opds.py         # katalog OPDS 1.2 (tahap 4)
-  routers/pantau.py       # ringkasan pemakaian untuk laman pantau admin
-  services/pantau.py      # pencatat aktivitas tanpa data pribadi
-  services/akun.py        # hash kata sandi (scrypt) dan sesi
-  ir/cerita.py            # cari dari cerita: TF-IDF sinopsis + sinonim
-  ir/isi.py               # cari dari cerita: isi lengkap EPUB buku domain publik
-  ir/semantik.py          # opsional: embedding + Reciprocal Rank Fusion
-  ir/multibahasa.py       # cari dari cerita dalam 11 bahasa lain (BM25 per bahasa) + terjemahan sinopsis
+  routers/reader.py       # /baca, files, manifest, comic pages, series
+  routers/admin.py        # /admin and /api/admin/* (requires the token)
+  gerbang.py              # who may do what: open catalog, reading etc. requires signing in
+  routers/akun.py         # accounts, sessions, /api/sinkron (stage 4)
+  routers/opds.py         # OPDS 1.2 catalog (stage 4)
+  routers/pantau.py       # usage summary for the admin monitoring page
+  services/pantau.py      # activity logger without personal data
+  services/akun.py        # password hashing (scrypt) and sessions
+  ir/cerita.py            # search by story: TF-IDF over synopses + synonyms
+  ir/isi.py               # search by story: full text of public-domain EPUBs (one index per book language)
+  ir/semantik.py          # optional: embeddings + Reciprocal Rank Fusion
+  ir/multibahasa.py       # search by story in 11 more languages (BM25 per language) + synopsis translations
 static/index.html, style.css, script.js
-static/store.js           # Rakku, progres, sorotan, penanda (localStorage) + sinkron ke akun
-static/akun.js            # tombol & jendela akun di beranda
-static/masuk.html, masuk.js   # halaman masuk / daftar
+static/store.js           # My Shelf, progress, highlights, bookmarks (localStorage) + sync to the account
+static/akun.js            # account button & window on the home page
+static/masuk.html, masuk.js   # sign-in / sign-up page
 static/reader.html, reader.css, reader.js
 static/admin.html, admin.css, admin.js
-static/i18n.js            # bahasa tampilan: T(), pemilih bahasa, RTL
-static/terjemah.js        # terjemahan isi EPUB di perangkat (Translator API bawaan browser)
-static/lang/*.js          # kamus 11 bahasa (dibuat oleh scripts/bangun_bahasa.py)
-i18n/                     # sumber terjemahan: kunci.txt + <kode>.txt; buku/<kode>.txt = sinopsis & kata kunci per bahasa
-static/sw.js, manifest.webmanifest, icons/, og.png   # PWA dan pratinjau tautan
-static/vendor/            # epub.js, JSZip, PDF.js (+ lisensinya)
-static/genres/*.webp      # ilustrasi latar 16 kartu genre
-data/books.json           # DATA CONTOH
-data/demo/                # berkas buku contoh (EPUB, PDF, CBZ)
-data/sinonim.json         # kelompok kata searti untuk cari dari cerita
-data/uji_cerita.json      # kueri uji + jawaban benar untuk evaluasi
-data/demo/sampul/         # sampul bergambar buku contoh (JPG 600x900)
-storage/ebooks, covers    # berkas dan sampul yang dipasang
-scripts/seed_from_json.py, attach_file.py, make_demo_files.py, evaluasi_cerita.py, bangun_bahasa.py
+static/i18n.js            # interface language: T(), language picker, RTL
+static/terjemah.js        # on-device EPUB content translation (the browser's built-in Translator API)
+static/lang/*.js          # dictionaries for 11 languages (built by scripts/bangun_bahasa.py)
+i18n/                     # translation sources: kunci.txt + <code>.txt; buku/<code>.txt = synopses & keywords per language
+static/sw.js, manifest.webmanifest, icons/, og.png   # PWA and link previews
+static/vendor/            # epub.js, JSZip, PDF.js (+ their licenses)
+static/genres/*.webp      # background illustrations for the 16 genre cards
+data/books.json           # the catalog
+data/demo/                # sample book files (EPUB, PDF, CBZ)
+data/demo/sampul/         # illustrated covers of the sample books (JPG 600x900)
+data/domain-publik/       # public-domain EPUBs, their covers (sampul/), and raw Wikisource exports (mentah/)
+data/sinonim.json         # synonym groups for search by story
+data/uji_cerita.json      # test queries + correct answers for evaluation
+data/alur.json            # Indonesian plot summary per scene for the world literature books
+data/uji_isi_dunia.json   # scene test queries for world literature (answers not in any synopsis)
+docs/                     # screenshots used in this README
+storage/ebooks, covers    # attached files and covers
+scripts/seed_from_json.py, attach_file.py, make_demo_files.py, evaluasi_cerita.py, bangun_bahasa.py,
+        siapkan_domain_publik.py, siapkan_literatur_dunia.py
 tests/
 ```
 
-## Mengganti dengan data dan `ir.py` milikmu
+## Using your own data and `ir.py`
 
-**Data.** `data/books.json` saat ini berisi 58 buku; 32 di antaranya bisa dibaca (10 buku contoh Tim Bookshelf dan 22 buku domain publik). Ganti dengan milikmu lalu jalankan `python scripts/seed_from_json.py`. Bentuk lama (`judul`, `pengarang`, `genre`, `tahun`, `penerbit`) tetap diterima: jenis Novel/Komik dan genre ditebak dari kolom `genre` (misalnya "manga" → komik). Kolom tambahan yang didukung:
+**Data.** `data/books.json` currently holds 58 books; 32 of them can be read (10 Bookshelf team samples and 22 public-domain books). Replace it with your own and run `python scripts/seed_from_json.py`. The old shape (`judul`, `pengarang`, `genre`, `tahun`, `penerbit` — title, author, genre, year, publisher) is still accepted: the Novel/Comic type and the genre are guessed from the `genre` field (for example "manga" → comic). Supported extra fields:
 
-| Kolom | Contoh |
+| Field | Example |
 | --- | --- |
-| `jenis` | `"novel"` atau `"komik"` |
-| `genre` | salah satu dari 16 genre di `GENRE_TREE` (`app/config.py`) |
-| `genre_tambahan` | `["Fantasi"]` (paling banyak tiga) |
-| `subgenre` | `["Detektif", "Kriminal"]`. Hanya subgenre milik genre utama atau genre tambahan buku itu yang diterima. |
-| `pengarang` | `"Tsugumi Ohba; Takeshi Obata"` untuk lebih dari satu nama |
-| `sinopsis`, `kata_kunci` | dipakai rekomendasi dan cari dari cerita (tahap 3) |
-| `seri`, `nomor_seri` | untuk halaman seri |
-| `arah_baca` | `"ltr"`, `"rtl"` (manga), `"gulir"` |
-| `hak_akses` | `"katalog"`, `"domain_publik"`, `"izin"` |
-| `file` | `"demo/surat-dari-kota-hujan.epub"` (berkas yang dipasang saat seed) |
-| `sampul` | `"demo/sampul/surat-dari-kota-hujan.jpg"` (gambar sampul, relatif ke `data/`) |
+| `jenis` (type) | `"novel"` or `"komik"` |
+| `genre` | one of the 16 genres in `GENRE_TREE` (`app/config.py`) |
+| `genre_tambahan` (additional genres) | `["Fantasi"]` (at most three) |
+| `subgenre` | `["Detektif", "Kriminal"]`. Only subgenres of the book's main or additional genres are accepted. |
+| `pengarang` (author) | `"Tsugumi Ohba; Takeshi Obata"` for more than one name |
+| `sinopsis`, `kata_kunci` (synopsis, keywords) | used by recommendations and search by story (stage 3) |
+| `seri`, `nomor_seri` (series, volume number) | for series pages |
+| `arah_baca` (reading direction) | `"ltr"`, `"rtl"` (manga), `"gulir"` (scroll) |
+| `hak_akses` (access level) | `"katalog"`, `"domain_publik"`, `"izin"` |
+| `bahasa` (book language) | `"id"` (default), `"en"`, … |
+| `file` | `"demo/surat-dari-kota-hujan.epub"` (the file attached during seeding) |
+| `sampul` (cover) | `"demo/sampul/surat-dari-kota-hujan.jpg"` (cover image, relative to `data/`) |
 
-Metadata contoh (tahun, penerbit, sinopsis) ditulis dari ingatan; periksa ulang sebelum dipakai di laporan.
+The sample metadata (years, publishers, synopses) was written from memory; double-check it before using it in a report.
 
-**Mesin pencarian.** Aplikasi hanya memakai kelas `IRIndex` dari `app/ir/ir.py`:
+**Search engine.** The app only uses the `IRIndex` class from `app/ir/ir.py`:
 
 ```python
-ix = IRIndex(daftar_judul)          # bangun indeks
-hits = ix.search(kueri)             # -> list Hit(doc, score, matched, kind)
+ix = IRIndex(title_list)            # build the index
+hits = ix.search(query)             # -> list of Hit(doc, score, matched, kind)
 ```
 
-Kalau `ir.py` dari proyek STKI dipakai, cukup buat pembungkus kecil dengan bentuk yang sama, atau sesuaikan dua baris di `app/services/search_service.py` (`IRIndex(...)` di `rebuild` dan `self.title_index.search(...)`).
+To use the STKI project's `ir.py`, write a small wrapper with the same shape, or adjust two lines in `app/services/search_service.py` (`IRIndex(...)` in `rebuild` and `self.title_index.search(...)`).
 
 ## API
 
-| Metode | Path | Fungsi |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/books?genre=&subgenre=&jenis=&penulis=&urut=` | Daftar buku dengan filter |
-| GET | `/api/books/{id}` | Detail buku |
-| GET | `/api/books/{id}/cover` | Gambar sampul (404 kalau belum ada) |
-| GET | `/api/search?q=&jenis=&urut=&limit=` | Hasil berperingkat + penulis yang cocok |
-| GET | `/api/suggest?q=` | 5 judul + 2 penulis untuk saran |
-| GET | `/api/authors/{slug}` | Penulis dan semua bukunya |
-| GET | `/api/genres` | 16 genre beserta jumlah novel, komik, dan jumlah buku per subgenre |
-| GET | `/api/series/{slug}` | Seri dan semua jilidnya, urut nomor |
-| GET | `/baca/{id}` | Halaman pembaca (dialihkan ke detail kalau buku hanya katalog) |
-| GET | `/api/books/{id}/manifest` | Format, arah baca, jumlah halaman, jilid sebelum/sesudah |
-| GET | `/api/books/{id}/file` | Berkas EPUB/PDF/CBZ (wajib masuk; 403 untuk buku katalog) |
-| GET | `/api/books/{id}/pages/{n}` | Halaman ke-n komik CBZ |
-| GET | `/api/cari-cerita?q=&bahasa=` | Cari dari gambaran cerita; hasil membawa `cocok` dan `frasa`. `bahasa` (kode 2 huruf) ikut mencocokkan indeks bahasa itu |
-| GET | `/api/terjemahan/{kode}` | Sinopsis & keterangan buku dalam bahasa `kode` (per id buku) + contoh kueri cari dari cerita |
-| GET | `/api/books/{id}/mirip` | Buku yang berkaitan beserta alasannya |
-| GET | `/api/rekomendasi?selesai=&sedang=&ingin=` | Rekomendasi dari Rakku (id dipisah koma) |
-| GET | `/api/suasana` | Daftar suasana dan jumlah bukunya; `/api/books?suasana=Lucu` untuk menyaring |
-| GET/POST/DELETE | `/api/admin/...` | Tambah buku, pasang berkas/sampul, hapus (header `X-Admin-Token`) |
-| GET | `/api/akun/saya` | Status masuk (`{"masuk": false}` atau nama pengguna) |
-| POST | `/api/akun/daftar`, `/masuk`, `/keluar` | Daftar, masuk, keluar (JSON; sesi di cookie) |
-| POST | `/api/akun/ganti-sandi`, `/hapus` | Ganti kata sandi; hapus akun + semua datanya |
-| POST | `/api/akun/profil` | Ubah nama tampilan, karakter profil, warna latarnya, dan bahasa tampilan |
-| GET | `/api/akun/ekspor` | Unduh semua data akun (JSON) |
-| POST | `/api/sinkron` | `{sejak, data: [{jenis, kunci, isi, t}]}` → perubahan sejak `sejak` + `sekarang` |
-| GET | `/opds`, `/opds/baca`, `/opds/semua`, `/opds/jenis/{novel,komik}`, `/opds/genre[/{nama}]` | Katalog OPDS |
-| GET | `/opds/cari?q=`, `/opds/opensearch.xml` | Pencarian OPDS |
-| POST | `/api/akun/pulihkan`, `/api/akun/kode-pemulihan` | Lupa kata sandi (kode pemulihan); buat kode baru |
-| POST | `/api/admin/akun/{username}/reset-sandi` | Kata sandi sementara (butuh token admin) |
-| GET/PUT | `/api/books/{id}/lokasi?n=` | Pembagian halaman EPUB bersama (wajib masuk) |
-| GET | `/opds/unduh/{id}` | Unduh buku untuk aplikasi OPDS (wajib masuk, HTTP Basic) |
-| GET | `/masuk?lanjut=` | Halaman masuk/daftar; yang sudah masuk langsung dialihkan |
-| GET | `/api/health` | Cek server |
+| GET | `/api/books?genre=&subgenre=&jenis=&penulis=&urut=` | Book list with filters |
+| GET | `/api/books/{id}` | Book details |
+| GET | `/api/books/{id}/cover` | Cover image (404 if there is none) |
+| GET | `/api/search?q=&jenis=&urut=&limit=` | Ranked results + matching authors |
+| GET | `/api/suggest?q=` | 5 titles + 2 authors for suggestions |
+| GET | `/api/authors/{slug}` | An author and all their books |
+| GET | `/api/genres` | The 16 genres with their numbers of novels and comics and the number of books per subgenre |
+| GET | `/api/series/{slug}` | A series and all its volumes, in order |
+| GET | `/baca/{id}` | Reader page (redirects to the details if the book is catalog-only) |
+| GET | `/api/books/{id}/manifest` | Format, reading direction, book language, number of pages, previous/next volume |
+| GET | `/api/books/{id}/file` | EPUB/PDF/CBZ file (requires signing in; 403 for catalog-only books) |
+| GET | `/api/books/{id}/pages/{n}` | Page n of a CBZ comic |
+| GET | `/api/cari-cerita?q=&bahasa=` | Search by story description; results carry `cocok` (matched words) and `frasa` (phrases). `bahasa` (2-letter code) also matches against that language's index |
+| GET | `/api/terjemahan/{code}` | Book synopses & notes in language `code` (per book id) + example story-search queries |
+| GET | `/api/books/{id}/mirip` | Related books with their reasons |
+| GET | `/api/rekomendasi?selesai=&sedang=&ingin=` | Recommendations from My Shelf (comma-separated ids) |
+| GET | `/api/suasana` | Moods and their number of books; `/api/books?suasana=Lucu` to filter |
+| GET/POST/DELETE | `/api/admin/...` | Add books, attach files/covers, delete (`X-Admin-Token` header) |
+| GET | `/api/akun/saya` | Sign-in status (`{"masuk": false}` or the username) |
+| POST | `/api/akun/daftar`, `/masuk`, `/keluar` | Sign up, sign in, sign out (JSON; session in a cookie) |
+| POST | `/api/akun/ganti-sandi`, `/hapus` | Change password; delete the account + all its data |
+| POST | `/api/akun/profil` | Change display name, profile character, its background color, and interface language |
+| GET | `/api/akun/ekspor` | Download all account data (JSON) |
+| POST | `/api/sinkron` | `{sejak, data: [{jenis, kunci, isi, t}]}` → changes since `sejak` + `sekarang` |
+| GET | `/opds`, `/opds/baca`, `/opds/semua`, `/opds/jenis/{novel,komik}`, `/opds/genre[/{nama}]` | OPDS catalog |
+| GET | `/opds/cari?q=`, `/opds/opensearch.xml` | OPDS search |
+| POST | `/api/akun/pulihkan`, `/api/akun/kode-pemulihan` | Forgotten password (recovery code); create a new code |
+| POST | `/api/admin/akun/{username}/reset-sandi` | Temporary password (requires the admin token) |
+| GET/PUT | `/api/books/{id}/lokasi?n=` | Shared EPUB page division (requires signing in) |
+| GET | `/opds/unduh/{id}` | Download a book for OPDS apps (requires signing in, HTTP Basic) |
+| GET | `/masuk?lanjut=` | Sign-in/sign-up page; signed-in users are redirected right away |
+| GET | `/api/health` | Server check |
 
-## Pustaka pihak ketiga
+## Third-party libraries
 
-| Pustaka | Dipakai untuk | Lisensi |
+| Library | Used for | License |
 | --- | --- | --- |
-| epub.js 0.3.93, JSZip 3.10 | membaca EPUB di browser | BSD-2 / MIT (`static/vendor/`) |
-| PDF.js 6.5 | membaca PDF di browser | Apache-2.0 |
-| pypdfium2 | sampul dari halaman pertama PDF | Apache-2.0 / BSD-3 |
-| Pillow | memperkecil sampul | MIT-CMU |
-| reportlab | hanya untuk membuat PDF contoh | BSD |
+| epub.js 0.3.93, JSZip 3.10 | reading EPUBs in the browser | BSD-2 / MIT (`static/vendor/`) |
+| PDF.js 6.5 | reading PDFs in the browser | Apache-2.0 |
+| pypdfium2 | covers from the first page of a PDF | Apache-2.0 / BSD-3 |
+| Pillow | resizing covers | MIT-CMU |
+| reportlab | only for creating the sample PDFs | BSD |
 
-pypdfium2 dipilih sebagai pengganti PyMuPDF karena PyMuPDF berlisensi AGPL.
+pypdfium2 was chosen instead of PyMuPDF because PyMuPDF is licensed under the AGPL.
 
 ---
 
-Dibuat oleh **Rizqi Aditya**, Teknik Informatika, Universitas Dian Nuswantoro.
+Made by **Rizqi Aditya**, Informatics Engineering, Universitas Dian Nuswantoro.

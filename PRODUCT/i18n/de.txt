@@ -30,9 +30,6 @@ a4dabb Genres entdecken
 6dd7e6 Neuestes Jahr
 b53e77 Zuletzt hinzugefügt
 575f7e Bandreihenfolge
-1c8228 Bookshelf · Projekt im Kurs Information Retrieval · Beispieldaten, ersetze sie durch deine eigene <code>data/books.json</code>
-fde16e OPDS-Katalog für E-Book-Apps (KOReader, Thorium, Moon+ Reader), melde dich mit deinem Konto an:
-4ddb72 kopieren
 4d4ddb Titel oder Autor suchen…
 7c8471 Titel oder Autor suchen
 1e527e Vorschläge
@@ -42,7 +39,6 @@ ffcd7f Konto
 5d3349 Schreib, woran du dich erinnerst, zum Beispiel: umat manusia melawan raksasa
 939432 Stimmung der Geschichte
 6e90ce Passende Autoren
-1d919a Adresse des OPDS-Katalogs kopieren
 55f87f Ein digitales Bücherregal für Fiction-Leser.
 dc5e04 Stöbere frei im Katalog: suche nach Titel oder Autor oder beschreib einfach, woran du dich erinnerst.
 1b3b64 Mit Konto: Romane und Comics kostenlos lesen und auf jedem Gerät weiterlesen.
@@ -383,7 +379,6 @@ d90238 Ziel entfernt
 7aee7d Aus „{nama}“ entfernt
 5b2a07 Unter „{rak}“ gespeichert
 9e2b37 Aus Mein Regal entfernt
-5d972d Adresse des OPDS-Katalogs kopiert
 e58dc1 gerade eben
 ba73de vor {n} Sekunde ‖ vor {n} Sekunden
 f31ca6 vor {n} Minute ‖ vor {n} Minuten
@@ -882,3 +877,4 @@ cbe455 Alle Bücher hier sind lesbar
 98e4fd {n} Bücher in dieser Liste gibt es nur im Katalog (Infos und Inhaltsangabe).
 7c1d21 {n} Bücher in dieser Liste sind kostenlos lesbar.
 7c3f91 Alle anzeigen
+23ac63 in der Handlungsübersicht

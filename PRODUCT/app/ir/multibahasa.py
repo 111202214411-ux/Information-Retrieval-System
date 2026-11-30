@@ -103,6 +103,8 @@ def tokens(text: str, kode: str) -> list[tuple[str, str]]:
         t = _latin(w).replace("ё", "е")
         if t in stop or len(t) < 2:
             continue
+        if kode == "en" and len(t) > 3 and t.endswith("s") and not t.endswith(("ss", "us", "is")):
+            t = t[:-1]                        # jamak sederhana: bets -> bet, hands -> hand
         out.append((t[:5], w))
     return out
 

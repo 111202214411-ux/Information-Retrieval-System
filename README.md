@@ -56,16 +56,18 @@ Each weekly folder follows the same layout:
 📚 **[`PRODUCT/`](PRODUCT/)** · runs locally (FastAPI), see [Running a project locally](#running-a-project-locally)
 
 An ebook web app for Indonesian and world literature, novels and comics, built around three kinds of retrieval.
-Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/README.md).
+Its full documentation is in [`PRODUCT/README.md`](PRODUCT/README.md).
 
-![Bookshelf home page](PRODUCT/docs/beranda.png)
+![Bookshelf home page](PRODUCT/docs/home.png)
 
 - **Title & author search as you type**: Vector Space Model (TF-IDF + cosine similarity) with partial-word
   matching, Indonesian stemming, and typo-tolerant author lookup.
 - **"Remember the story, forgot the title?"**: describe what you remember (*umat manusia melawan raksasa*,
   "humanity fighting giants") and the matching books appear, with the matched words shown as the reason.
-  Synopses, keywords, synonyms, and the **full text of public-domain books** are indexed; the same search
-  works in **12 languages** (BM25 per language with script-aware tokenization).
+  Synopses, keywords, synonyms, and the **full text of public-domain books** are indexed (Indonesian classics
+  and the full English text of the 15 world classics, plus an Indonesian plot summary per scene for them), so a
+  scene the synopsis never mentions still finds its book (*croquet with flamingos* → *Alice in Wonderland*);
+  the same search works in **12 languages** (BM25 per language with script-aware tokenization).
 - **Evaluated**: 58 test queries per language (`data/uji_cerita.json` and `i18n/buku/<lang>.txt`);
   P@1 = 1.00 and MRR = 1.000 in all 12 languages.
 - **Read in the browser**: EPUB, PDF, and comic (CBZ) reader with themes, highlights, bookmarks, read-aloud,
@@ -79,11 +81,11 @@ Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/READM
 
 | Story search | World literature shelf |
 |---|---|
-| ![Story search](PRODUCT/docs/cari-dari-cerita.png) | ![World literature](PRODUCT/docs/sastra-dunia.png) |
+| ![Story search](PRODUCT/docs/story-search.png) | ![World literature](PRODUCT/docs/world-literature.png) |
 | **Book details** | **Reader** |
-| ![Book details](PRODUCT/docs/detail-buku.png) | ![Reader](PRODUCT/docs/pembaca.png) |
+| ![Book details](PRODUCT/docs/book-details.png) | ![Reader](PRODUCT/docs/reader.png) |
 
-![Bookshelf in Japanese](PRODUCT/docs/bahasa-jepang.png)
+![Bookshelf in Japanese](PRODUCT/docs/japanese.png)
 
 *The whole interface is available in 12 languages; above: Japanese.*
 
@@ -106,7 +108,7 @@ Then open `http://127.0.0.1:8000`. The database is created and filled from `data
 | `data/` | `books.json` catalog, public-domain EPUBs and covers, synonyms, test queries |
 | `i18n/` | Interface translations and per-language synopses/keywords |
 | `scripts/` | Data preparation, evaluation, translation build |
-| `tests/` | 109 automated tests (API and browser) |
+| `tests/` | 110 automated tests (API and browser) |
 
 ## Weekly progress
 

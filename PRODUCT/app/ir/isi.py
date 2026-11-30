@@ -14,6 +14,12 @@ Kata yang tidak ada di buku mana pun diberi idf tertinggi, sehingga kueri yang
 sebagian besar katanya tidak ada di isi buku tidak akan lolos. Kata yang sangat
 umum ("rumah", "hari") hanya menyumbang sedikit. Skor buku = skor penggalan
 terbaiknya, ditampilkan bersama bab dan kutipan singkatnya sebagai alasan.
+
+Satu indeks = satu bahasa. Buku berbahasa Indonesia memakai stemmer + sinonim bahasa
+Indonesia; buku berbahasa lain (literatur dunia dari Standard Ebooks, bahasa Inggris)
+memakai tokenisasi bahasa itu dari multibahasa.py. Selain teks lengkap, sebuah indeks
+juga bisa menerima penggalan tambahan (mis. ringkasan alur per adegan yang ditulis
+dalam bahasa Indonesia untuk buku berbahasa Inggris).
 """
 from __future__ import annotations
 
@@ -27,6 +33,7 @@ from posixpath import dirname, join, normpath
 
 from .cerita import STOP_CERITA
 from .ir import stem, tokenize
+from . import multibahasa
 
 PANJANG = 120          # target kata per penggalan
 MIN_KATA_BAB = 150     # dokumen lebih pendek dari ini (sampul, daftar isi, lisensi) dilewati
@@ -51,6 +58,9 @@ class IsiHit:
     cocok: list[str] = field(default_factory=list)
     kata: set[str] = field(default_factory=set)      # stem kueri yang tertutup
     rapat: float = 0.0
+    dekat: bool = False      # semua kata kueri yang cocok muncul berdekatan (dalam satu frasa/kalimat pendek)
+    jumlah: int = 1          # berapa penggalan di buku ini yang lolos (adegan yang sama disebut berulang)
+    unik: bool = False       # kueri satu kata yang hanya ada di satu buku (mis. nama tokoh "Weena")
 
 
 def _teks(fragmen: str) -> str:
@@ -76,11 +86,22 @@ def baca_epub(path: Path) -> list[tuple[str, str]]:
             if not href or LEWATI.search(href):
                 continue
             raw = z.read(normpath(join(base, href))).decode("utf-8", "ignore")
-            raw = re.sub(r"<(aside|nav|script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+            # Standard Ebooks: halaman depan/belakang (kolofon, lisensi, daftar ilustrasi, catatan akhir) dilewati,
+            # dan nama bab diambil dari <title> berkas ("I: Down the Rabbit-Hole", "A Scandal in Bohemia")
+            body = re.search(r"<body\b[^>]*>", raw)
+            se_bab = None
+            if body and "epub:type" in body.group(0):
+                if re.search(r"frontmatter|backmatter", body.group(0)):
+                    continue
+                t = re.search(r"<title>(.*?)</title>", raw, flags=re.S)
+                se_bab = _teks(t.group(1)) if t else ""
+            raw = re.sub(r"<(aside|nav|script|style|figure)\b.*?</\1>", " ", raw, flags=re.S | re.I)
             raw = re.sub(r'<(section|div)\b[^>]*class="[^"]*(catatan|footnote|bs-kaki)[^"]*".*?</\1>', " ", raw, flags=re.S | re.I)
             if len(_teks(raw).split()) < MIN_KATA_BAB:
                 continue
-            bab = ""
+            bab = se_bab or ""
+            if se_bab is not None:
+                raw = re.sub(r"<hgroup\b.*?</hgroup>|<h[1-6]\b.*?</h[1-6]>|<header\b.*?</header>", " ", raw, flags=re.S | re.I)
             for m in re.finditer(r"<(h[1-3])\b[^>]*>(.*?)</\1>|<p\b[^>]*>(.*?)</p>", raw, flags=re.S | re.I):
                 if m.group(1):
                     judul = m.group(2)
@@ -116,8 +137,12 @@ def potong(paragraf: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 class IsiIndex:
     def __init__(self, sumber: dict[int, Path], kamus: set[str] | None = None,
-                 synonyms: list[list[str]] | None = None):
-        """sumber: {indeks buku: path EPUB}. kamus: kosakata tambahan untuk validasi stemming."""
+                 synonyms: list[list[str]] | None = None, bahasa: str = "id",
+                 tambahan: list[tuple[int, str, str]] | None = None):
+        """sumber: {indeks buku: path EPUB}. kamus: kosakata tambahan untuk validasi stemming.
+        bahasa: bahasa teksnya ("id" = stemmer bahasa Indonesia, selain itu tokenisasi multibahasa.py).
+        tambahan: penggalan lain [(indeks buku, label, teks)], mis. ringkasan alur per adegan."""
+        self.bahasa = bahasa
         self.penggalan: list[Penggalan] = []
         for doc, path in sumber.items():
             try:
@@ -125,19 +150,22 @@ class IsiIndex:
                     self.penggalan.append(Penggalan(doc, bab, teks))
             except (OSError, KeyError, AttributeError, zipfile.BadZipFile):
                 continue                                   # berkas rusak/hilang: buku itu tidak diindeks isinya
+        for doc, label, teks in tambahan or []:
+            self.penggalan.append(Penggalan(doc, label, teks))
         # judul bab ikut dihitung ("Banjir", "Dalam Rumah Bambu Mariamin") karena merangkum isi bab itu
-        toks = [tokenize(f"{re.sub(r'^Bab [^:]*:', '', p.bab or '')} {p.teks}") for p in self.penggalan]
+        teks_p = [f"{re.sub(r'^Bab [^:]*:', '', p.bab or '')} {p.teks}" for p in self.penggalan]
+        toks = [tokenize(t) for t in teks_p] if bahasa == "id" else [[] for _ in teks_p]
         self.kamus = set(kamus or ()) | {t for ts in toks for t in ts}
         self._stem: dict[str, str] = {}
         self.sets: list[dict[str, int]] = []      # stem -> jumlah kemunculan di penggalan
         self.surface: list[dict[str, str]] = []
+        self.urut: list[list[str]] = []           # stem sesuai urutan di penggalan (untuk mengukur kedekatan)
         df: dict[str, int] = {}
-        for ts in toks:
+        for i, ts in enumerate(toks):
             st, surf = {}, {}
-            for t in ts:
-                if t in STOP_CERITA or len(t) <= 1:
-                    continue
-                s = self.stem(t)
+            pasangan = self._istilah(ts) if bahasa == "id" else multibahasa.tokens(teks_p[i], bahasa)
+            self.urut.append([s for s, _ in pasangan])
+            for s, t in pasangan:
                 st[s] = st.get(s, 0) + 1
                 surf.setdefault(s, t)
             self.sets.append(st)
@@ -148,35 +176,48 @@ class IsiIndex:
         self.idf = {s: math.log10((self.N + 1) / (n + 0.5)) for s, n in df.items()}
         self.idf_maks = math.log10((self.N + 1) / 0.5) if self.N else 1.0
         self.syn: dict[str, set[str]] = {}
-        for group in synonyms or []:
+        for group in (synonyms or []) if bahasa == "id" else []:
             stems = {self.stem(t) for phrase in group for t in tokenize(phrase) if t not in STOP_CERITA}
             for s in stems:
                 self.syn.setdefault(s, set()).update(stems - {s})
         self.buku = {p.buku for p in self.penggalan}
+        # di buku mana saja sebuah istilah muncul (kueri satu kata yang hanya ada di satu buku = khas buku itu)
+        self.buku_istilah: dict[str, set[int]] = {}
+        for p, st in zip(self.penggalan, self.sets):
+            for s in st:
+                self.buku_istilah.setdefault(s, set()).add(p.buku)
 
     def stem(self, word: str) -> str:
+        if self.bahasa != "id":
+            t = multibahasa.tokens(word, self.bahasa)
+            return t[0][0] if t else word.lower()
         if word not in self._stem:
             self._stem[word] = stem(word, self.kamus)
         return self._stem[word]
+
+    def _istilah(self, ts: list[str]) -> list[tuple[str, str]]:
+        """[(stem, kata asli)] untuk kata bahasa Indonesia yang sudah ditokenisasi (tanpa stopword)."""
+        return [(self.stem(t), t) for t in ts if t not in STOP_CERITA and len(t) > 1]
+
+    def istilah_kueri(self, query: str) -> list[str]:
+        """Istilah kueri menurut indeks ini (urut, tanpa duplikat)."""
+        pasangan = self._istilah(tokenize(query)) if self.bahasa == "id" else multibahasa.tokens(query, self.bahasa)
+        return list(dict.fromkeys(s for s, _ in pasangan))
 
     def search(self, query: str, ambang: float = 0.6) -> dict[int, IsiHit]:
         """{indeks buku: hit terbaik} untuk buku yang punya penggalan dengan skor >= ambang."""
         if not self.N:
             return {}
-        terms = []
-        for t in tokenize(query):
-            if t in STOP_CERITA or len(t) <= 1:
-                continue
-            s = self.stem(t)
-            if s not in terms:
-                terms.append(s)
+        terms = self.istilah_kueri(query)
         if not terms:
             return {}
         alts = {t: {t} | self.syn.get(t, set()) for t in terms}
         bobot = {t: max((self.idf.get(a, 0.0) for a in alts[t] if a in self.idf), default=self.idf_maks) for t in terms}
         total = sum(bobot.values()) or 1.0
         minimal = 1 if len(terms) == 1 else 2
+        unik = len(terms) == 1 and len(set().union(*(self.buku_istilah.get(a, set()) for a in alts[terms[0]]))) == 1
         best: dict[int, IsiHit] = {}
+        jumlah: dict[int, int] = {}
         for i, st in enumerate(self.sets):
             covered = [t for t in terms if any(a in st for a in alts[t])]
             if len(covered) < minimal:
@@ -188,14 +229,32 @@ class IsiIndex:
             if score < ambang:
                 continue
             p = self.penggalan[i]
+            jumlah[p.buku] = jumlah.get(p.buku, 0) + 1
             # skor sama: penggalan yang lebih sering menyebut kata-kata itu lebih mewakili
             rapat = sum(math.log1p(st.get(a, 0)) for t in covered for a in alts[t])
+            dekat = self._dekat(i, [alts[t] for t in covered])
             cur = best.get(p.buku)
-            if cur and (cur.score, cur.rapat) >= (round(score, 4), rapat):
+            if cur and (cur.score, cur.dekat, cur.rapat) >= (round(score, 4), dekat, rapat):
                 continue
             cocok = sorted({self.surface[i][a] for a in kata})
-            best[p.buku] = IsiHit(p.buku, round(score, 4), p.bab, self.kutipan(p.teks, cocok), cocok, set(covered), rapat)
+            best[p.buku] = IsiHit(p.buku, round(score, 4), p.bab, self.kutipan(p.teks, cocok), cocok, set(covered),
+                                  rapat=rapat, dekat=dekat, unik=unik)
+        for d, h in best.items():
+            h.jumlah = jumlah[d]
         return best
+
+    def _dekat(self, i: int, kelompok: list[set[str]]) -> bool:
+        """Apakah ada jendela pendek di penggalan i yang memuat semua kelompok kata (masing-masing satu)?"""
+        if len(kelompok) < 2:
+            return True
+        lebar = 2 * len(kelompok) + 3
+        pos = [(j, k) for j, s in enumerate(self.urut[i]) for k, g in enumerate(kelompok) if s in g]
+        terakhir: dict[int, int] = {}
+        for j, k in pos:
+            terakhir[k] = j
+            if len(terakhir) == len(kelompok) and j - min(terakhir.values()) < lebar:
+                return True
+        return False
 
     @staticmethod
     def kutipan(teks: str, cocok: list[str], lebar: int = 28) -> str:

@@ -1,6 +1,7 @@
 """Bahasa tampilan: kamus lengkap untuk 12 bahasa, bahasa tersimpan di akun, alasan rekomendasi bisa
 diterjemahkan, dan halaman benar-benar tampil dalam bahasa yang dipilih (termasuk kanan-ke-kiri)."""
 import importlib.util
+import json
 import os
 import socket
 import subprocess
@@ -351,9 +352,9 @@ def test_literatur_dunia_domain_publik_lengkap():
             with zipfile.ZipFile(ROOT / "data" / "domain-publik" / f"{slug}.epub") as z:
                 assert z.read("mimetype") == b"application/epub+zip" and z.testzip() is None
             assert (ROOT / "data" / "domain-publik" / "sampul" / f"{slug}.jpg").stat().st_size > 20_000
-        # indeks isi lengkap (stemmer bahasa Indonesia) hanya memuat buku berbahasa Indonesia
+        # isi lengkap semua EPUB domain publik diindeks: bahasa Indonesia (stemmer) dan bahasa Inggris (literatur dunia)
         r = c.get("/api/cari-cerita", params={"q": "raksasa"}).json()
-        assert r["isi_diindeks"] == sum(1 for b in semua if b["bahasa"] == "id" and b["bisa_dibaca"] and b["format"] == "epub" and b["hak_akses"] == "domain_publik")
+        assert r["isi_diindeks"] == sum(1 for b in semua if b["bisa_dibaca"] and b["format"] == "epub" and b["hak_akses"] == "domain_publik")
         # cari dari cerita (bahasa Indonesia) menemukan buku berbahasa Inggris dari sinopsisnya
         hasil = c.get("/api/cari-cerita", params={"q": "anak dibesarkan serigala di hutan"}).json()["results"]
         assert hasil[0]["judul"] == "The Jungle Book"
@@ -391,3 +392,29 @@ def test_buku_inggris_di_tampilan_indonesia(server, browser):
     page.wait_for_function("[...document.querySelectorAll('#epubView iframe')].some(f => (f.contentDocument?.body?.textContent || '').includes('〔ID〕'))")
     assert not galat
     page.context.close()
+
+
+def test_adegan_literatur_dunia_ditemukan_dari_isi_dan_ringkasan_alur():
+    """Adegan yang tidak disebut di sinopsis: kueri bahasa Inggris dicocokkan ke isi lengkap EPUB,
+    kueri bahasa Indonesia ke ringkasan alur per adegan (data/alur.json)."""
+    uji = json.loads((ROOT / "data" / "uji_isi_dunia.json").read_text(encoding="utf-8"))["kueri"]
+    alur = json.loads((ROOT / "data" / "alur.json").read_text(encoding="utf-8"))
+    with TestClient(app) as c:
+        semua = c.get("/api/books?limit=500").json()["results"]
+        asing = {b["judul"] for b in semua if b["bahasa"] != "id"}
+        assert asing <= set(alur), "setiap buku berbahasa asing punya ringkasan alur"
+        benar = 0
+        for q, kode, judul in uji:
+            hasil = c.get("/api/cari-cerita", params={"q": q, "bahasa": kode}).json()["results"]
+            if hasil and hasil[0]["judul"] == judul:
+                benar += 1
+                assert hasil[0]["isi"]["jenis"] in ("teks", "alur")
+        assert benar == len(uji), f"{benar}/{len(uji)}"
+        # contoh nyata: bab aslinya ikut ditunjukkan
+        h = c.get("/api/cari-cerita", params={"q": "croquet with flamingos", "bahasa": "en"}).json()["results"][0]
+        assert h["isi"]["bab"].startswith("VIII") and h["isi"]["jenis"] == "teks"
+        h = c.get("/api/cari-cerita", params={"q": "kroket dengan flamingo"}).json()["results"][0]
+        assert h["isi"]["jenis"] == "alur"
+        # kata umum satu kata tidak memunculkan buku hanya karena ada di isinya
+        assert [b["judul"] for b in c.get("/api/cari-cerita", params={"q": "pirates", "bahasa": "en"}).json()["results"]] \
+            == ["Treasure Island", "One Piece"]

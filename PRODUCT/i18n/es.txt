@@ -30,9 +30,6 @@ a4dabb Explorar géneros
 6dd7e6 Año más reciente
 b53e77 Añadidos recientemente
 575f7e Orden de tomos
-1c8228 Bookshelf · proyecto de la asignatura Recuperación de Información · datos de ejemplo, reemplázalos por tu propio <code>data/books.json</code>
-fde16e Catálogo OPDS para apps de lectura (KOReader, Thorium, Moon+ Reader); inicia sesión con tu cuenta:
-4ddb72 copiar
 4d4ddb Buscar por título o autor…
 7c8471 Buscar por título o autor
 1e527e Sugerencias
@@ -42,7 +39,6 @@ ffcd7f Cuenta
 5d3349 Escribe lo que recuerdes, por ejemplo: umat manusia melawan raksasa
 939432 Ambiente de la historia
 6e90ce Autores que coinciden
-1d919a Copiar la dirección del catálogo OPDS
 55f87f Un estante digital para lectores de ficción.
 dc5e04 Explora el catálogo libre: busca un título o autor, o simplemente cuenta lo que recuerdes.
 1b3b64 Con una cuenta: lee novelas y cómics gratis y continúa en cualquier dispositivo.
@@ -383,7 +379,6 @@ d90238 Meta eliminada
 7aee7d Quitado de “{nama}”
 5b2a07 Guardado en “{rak}”
 9e2b37 Quitado de Mi estante
-5d972d Dirección del catálogo OPDS copiada
 e58dc1 justo ahora
 ba73de hace {n} segundo ‖ hace {n} segundos
 f31ca6 hace {n} minuto ‖ hace {n} minutos
@@ -882,3 +877,4 @@ cbe455 Todos los libros de aquí se pueden leer
 98e4fd {n} libros de esta lista son solo de catálogo (información y sinopsis).
 7c1d21 {n} libros de esta lista se pueden leer gratis.
 7c3f91 Mostrar todos
+23ac63 en el resumen del argumento

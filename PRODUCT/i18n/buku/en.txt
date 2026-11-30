@@ -226,7 +226,7 @@ KS: Cover from the Standard Ebooks edition (released into the public domain, CC0
 
 ## Treasure Island
 S: Jim Hawkins, whose family runs an inn on the English coast, finds a treasure map in an old sailor's chest. He sails off to find the island, but part of the crew turns out to be Captain Flint's old gang, led by the one-legged cook Long John Silver.
-K: treasure map | treasure island | pirates | buccaneers | Long John Silver | one-legged | parrot | sailing ship | Captain Flint | Jim Hawkins | mutiny
+K: treasure map | treasure island | pirates | Long John Silver | one-legged | parrot | sailing ship | Captain Flint | Jim Hawkins | mutiny
 KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “One More Step, Mr. Hands” (1911) by N. C. Wyeth.
 
 ## The Strange Case of Dr. Jekyll and Mr. Hyde

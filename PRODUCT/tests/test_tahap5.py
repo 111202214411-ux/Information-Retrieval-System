@@ -155,11 +155,16 @@ def test_cari_cerita_dari_isi_buku_domain_publik():
             c.post(f"/api/admin/books/{hidjo}/berkas", headers={"X-Admin-Token": admin_token()},
                    data={"hak_akses": "domain_publik"}, files={"berkas": ("student-hidjo.epub", f, "application/epub+zip")})
         svc = app.state.search
-        assert {svc.books[d]["judul"] for d in svc.isi.buku} == {
+        # teks lengkap berbahasa Indonesia (di luar ringkasan alur buku berbahasa asing)
+        teks_id = {p.buku for p in svc.isi.penggalan if p.bab != "Ringkasan alur"}
+        assert {svc.books[d]["judul"] for d in teks_id} == {
             "Azab dan Sengsara", "Student Hidjo", "Memutuskan Pertalian", "Tjerita Si Umbut Muda",
             "Si Djamin dan Si Djohan", "Zonder Lentera", "Pembalesan Kedji"}
+        assert {svc.books[d]["judul"] for d in svc.isi_lain["en"].buku} == {
+            b["judul"] for b in svc.books if b["bahasa"] == "en"}
         # hanya buku domain publik yang isinya diindeks
-        assert all(svc.books[d]["hak_akses"] == "domain_publik" for d in svc.isi.buku)
+        assert all(svc.books[d]["hak_akses"] == "domain_publik"
+                   for d in svc.isi.buku | svc.isi_lain["en"].buku)
 
         r = c.get("/api/cari-cerita", params={"q": "anak muda pergi ke negeri belanda untuk belajar"}).json()
         top = r["results"][0]

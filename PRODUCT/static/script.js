@@ -160,7 +160,8 @@ function storyWhy(b) {
     // ditemukan di isi lengkap buku domain publik: sebut babnya dan tunjukkan kutipan singkat
     const bab = (b.isi.bab || "").split(":")[0];
     const tambah = b.isi.cocok.filter((w) => !words.some((x) => fold(x) === fold(w))).slice(0, 4);
-    out += `${out ? "<br>" : ""}${bab ? T("di isi {bab}", { bab: esc(bab) }) : T("di isi buku")}${tambah.length ? `: ${tandai(tambah)}` : ""}`;
+    const tempat = b.isi.jenis === "alur" ? T("di ringkasan alur") : bab ? T("di isi {bab}", { bab: esc(bab) }) : T("di isi buku");
+    out += `${out ? "<br>" : ""}${tempat}${tambah.length ? `: ${tandai(tambah)}` : ""}`;
     if (!words.length) out += `<q class="book__kutipan" title="${esc(b.isi.bab)}">${esc(b.isi.kutipan)}</q>`;
   }
   return out;
@@ -1270,17 +1271,6 @@ window.addEventListener("sinkron:data", () => {
   paintRakCount();
   if (!el.detail.open) { if (state.rak || state.seri) load(); else renderReading(); }
 });
-// alamat katalog OPDS di kaki halaman
-(() => {
-  const btn = $("opdsBtn"), code = $("opdsUrl");
-  if (!btn) return;
-  const url = `${location.origin}/opds`;
-  code.textContent = url;
-  btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(url); toast(T("Alamat katalog OPDS disalin")); }
-    catch (e) { toast(url); }
-  });
-})();
 // kembali dari pembaca lewat tombol Back: halaman bisa dipulihkan dari cache, jadi segarkan progres
 window.addEventListener("pageshow", (e) => { if (e.persisted) { paintRakCount(); load(); } });
 

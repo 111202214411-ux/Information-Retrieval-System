@@ -13,3 +13,4 @@ storage/tmp/
 .pytest_cache/
 storage/lokasi/
 .env
+storage/.indeks-isi-*.pkl
