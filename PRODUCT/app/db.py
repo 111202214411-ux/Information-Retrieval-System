@@ -20,7 +20,7 @@ _NEW_COLUMNS = {
              ("keterangan_sampul", "VARCHAR"), ("keterangan_isi", "VARCHAR"),
              ("tidak_lengkap", "BOOLEAN NOT NULL DEFAULT 0"), ("subgenre", "VARCHAR"),
              ("bahasa", "VARCHAR NOT NULL DEFAULT 'id'")],
-    "user": [("pemulihan_hash", "VARCHAR"), ("avatar", "VARCHAR"), ("warna", "VARCHAR"), ("bahasa", "VARCHAR")],
+    "user": [("pemulihan_hash", "VARCHAR"), ("pemulihan_sampai", "FLOAT"), ("avatar", "VARCHAR"), ("warna", "VARCHAR"), ("bahasa", "VARCHAR")],
 }
 
 

@@ -53,11 +53,7 @@ c4cb89 (8 caractères minimum)
 f78db1 Afficher
 2fe313 Mot de passe oublié ?
 a81280 ← Retour à la connexion
-df9338 Conservez ce <b>code de récupération</b> en lieu sûr (photo, note ou impression). C’est le seul moyen de vous reconnecter si vous oubliez votre mot de passe, et il n’est affiché que maintenant.
 276d05 Copier
-00de10 Télécharger .txt
-2efdcd Je l’ai enregistré
-563629 Continuer
 de625c Mon étagère, la position de lecture, les surlignages et les signets sont enregistrés dans votre compte et vous suivent sur vos autres appareils.
 fd4161 ← Retour au catalogue
 f89332 Étagère
@@ -397,14 +393,7 @@ cd8681 Mot de passe
 57fb2b Pas encore synchronisé. Vérifiez votre connexion et réessayez.
 ecab68 Connecté en tant que <b>@{username}</b>
 942db8 Modifier le profil
-3a31bd Votre compte n’a pas encore de <b>code de récupération</b>. Sans lui, impossible de rouvrir le compte si vous oubliez votre mot de passe.
-402a42 Le créer maintenant
 d71ed5 Synchroniser maintenant
-e92e89 Créer un nouveau code de récupération
-77acd4 Créer un code de récupération
-4e2da1 Conservez ce code en lieu sûr. L’ancien code ne fonctionne plus.
-bf63b1 Le code de récupération permet de vous reconnecter si vous oubliez votre mot de passe. En créer un nouveau annule l’ancien.
-2e7d02 Afficher le nouveau code
 2eeb19 Télécharger une copie de mes données (JSON)
 83b0d4 Changer le mot de passe
 c0a6a1 Ancien mot de passe
@@ -438,7 +427,6 @@ b9449d Créez un compte gratuit pour ouvrir Mon étagère.
 e1f0db Créez un compte gratuit pour enregistrer des livres dans Mon étagère.
 57308e Créez un compte gratuit pour lire, enregistrer dans Mon étagère et reprendre là où vous en étiez.
 7383cd Mot de passe oublié
-10d619 Saisissez votre nom d’utilisateur et le code de récupération enregistré à la création du compte, puis choisissez un nouveau mot de passe.
 00459e Enregistrer le nouveau mot de passe
 3876f6 Masquer
 400bbb Saisissez votre nom d’utilisateur.
@@ -446,11 +434,6 @@ e1f0db Créez un compte gratuit pour enregistrer des livres dans Mon étagère.
 7d4137 Saisissez un nouveau mot de passe.
 14dc26 Saisissez votre mot de passe.
 52eb25 Le mot de passe doit contenir au moins {n} caractères.
-5e79bb Conservez votre code de récupération
-a8b23c Le compte @{username} est prêt.
-d3e960 Code de récupération du compte Bookshelf @{username}
-042096 Utilisez ce code sur la page de connexion > « Mot de passe oublié ? » si vous oubliez votre mot de passe.
-522891 Après utilisation, vous recevrez un nouveau code.
 0d5372 Impossible de joindre le serveur.
 0a9b99 Retour aux détails du livre
 941370 Ouverture impossible
@@ -587,8 +570,6 @@ dd1bb8 Toutes les recherches ont trouvé des résultats. 👍
 e36de9 Connexions échouées
 bb1b0e Récupérations de compte
 af8ba3 Comptes bloqués temporairement
-39a470 Sans code de récupération
-76ae77 {n} compte ‖ {n} comptes
 5fa719 Sur les {n} derniers jours. Compte bloqué = 10 échecs de connexion en 10 minutes.
 ed3a4f Version
 92107a En service depuis
@@ -600,8 +581,6 @@ d0ab45 Couvertures importées
 275a4d (conservé 180 jours)
 a39211 Dernière activité
 5264ac Créé
-5c3cb0 Oui
-81939e Non
 932d64 Mot de passe temporaire
 0803a5 Aucun compte ne correspond.
 472ebf Pas encore de comptes.
@@ -662,7 +641,6 @@ dd43ac Trop de tentatives. Réessayez dans quelques minutes.
 ae6f59 Nom d’utilisateur ou mot de passe incorrect.
 093794 L’ancien mot de passe est incorrect.
 f22dd4 Le nouveau mot de passe doit contenir au moins {n} caractères.
-f1ae4a Nom d’utilisateur ou code de récupération incorrect.
 4ebcaa Mot de passe incorrect.
 06f6b1 Type de données inconnu
 5e2900 Données trop volumineuses (ex. une note de surlignage trop longue).
@@ -878,3 +856,14 @@ cbe455 Tous les livres ici sont lisibles
 7c1d21 {n} livres de cette liste sont lisibles gratuitement.
 7c3f91 Tout afficher
 23ac63 dans le résumé de l'intrigue
+f879ba Ouvrez Bookshelf sur un appareil <b>encore connecté</b> à votre compte (un autre téléphone ou ordinateur).
+fbc82f Cliquez sur votre nom en haut à droite, puis sur <b>Obtenir un code de récupération</b>.
+54fa45 Saisissez ci-dessous votre nom d'utilisateur, ce code et un nouveau mot de passe. Le code est valable 24 heures et ne sert qu'une fois.
+be3323 Aucun appareil encore connecté ? Demandez un mot de passe temporaire à l'administrateur de Bookshelf.
+3b3799 Obtenir un code de récupération
+ce0971 Ouvrez <b>Se connecter → Mot de passe oublié ?</b> sur l'autre appareil, puis saisissez votre nom d'utilisateur et ce code. Le code est valable 24 heures et ne sert qu'une fois.
+3def8f Mot de passe oublié sur un autre appareil ? Obtenez ici un code de récupération, puis utilisez-le sur la page Mot de passe oublié pour en créer un nouveau. Tout code précédent devient invalide.
+ef00ec Afficher le code de récupération
+810d90 Créez un nouveau mot de passe avec un code de récupération.
+d205cb Introuvable
+5085f3 Nom d'utilisateur ou code de récupération incorrect, ou code expiré.

@@ -1,5 +1,6 @@
 """Tahap lanjutan: lupa kata sandi, lokasi halaman bersama, pencarian cerita (pintu ajaib)."""
 import json
+import time
 import uuid
 
 import pytest
@@ -20,37 +21,52 @@ def akun_baru(c, sandi="rahasia12345"):
     u = "uji_" + uuid.uuid4().hex[:8]
     r = c.post("/api/akun/daftar", json={"username": u, "sandi": sandi})
     assert r.status_code == 201
-    return u, r.json()["kode_pemulihan"]
+    assert "kode_pemulihan" not in r.json()            # tidak ada kode yang harus diingat sejak daftar
+    return u, None
 
 
-def test_daftar_memberi_kode_pemulihan_dan_bisa_memulihkan():
-    with TestClient(app) as c, TestClient(app) as lain:
-        u, kode = akun_baru(c)
-        assert len(kode.replace("-", "")) == 16 and c.get("/api/akun/saya").json()["punya_kode"]
-        lain.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"})
-        c.post("/api/akun/keluar")
-        # kode salah
-        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": "AAAA-AAAA-AAAA-AAAA", "baru": "sandibaru123"}).status_code == 401
-        # kode benar (huruf kecil & tanpa tanda hubung juga diterima)
-        r = c.post("/api/akun/pulihkan", json={"username": u, "kode": kode.replace("-", "").lower(), "baru": "sandibaru123"})
-        assert r.status_code == 200 and r.json()["kode_pemulihan"] != kode
-        assert c.get("/api/akun/saya").json()["masuk"]
-        assert lain.get("/api/akun/saya").json() == {"masuk": False}          # sesi lain diputus
-        # kode lama hangus, sandi lama tidak berlaku
-        c.post("/api/akun/keluar")
-        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "x" * 10}).status_code == 401
-        assert c.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"}).status_code == 401
-        assert c.post("/api/akun/masuk", json={"username": u, "sandi": "sandibaru123"}).status_code == 200
+def test_kode_pemulihan_hanya_saat_diminta_dari_perangkat_yang_masih_masuk():
+    """Lupa kata sandi: pemilik meminta kode di perangkat yang masih masuk (tanpa kata sandi),
+    lalu memakainya di perangkat lain. Kode sekali pakai dan memutus semua sesi lama."""
+    with TestClient(app) as hp, TestClient(app) as laptop:
+        u, _ = akun_baru(hp)
+        # tamu tidak bisa meminta kode
+        assert laptop.post("/api/akun/kode-pemulihan", json={}).status_code == 401
+        # belum ada kode: pemulihan apa pun gagal
+        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": "AAAA-AAAA-AAAA-AAAA", "baru": "sandibaru123"}).status_code == 401
+        # di HP yang masih masuk: "Dapatkan kode pemulihan", cukup dengan sesi (sandinya sudah lupa)
+        r = hp.post("/api/akun/kode-pemulihan", json={}).json()
+        kode = r["kode_pemulihan"]
+        assert len(kode.replace("-", "")) == 16 and r["berlaku_sampai"] > time.time() + 23 * 3600
+        # meminta lagi membatalkan kode sebelumnya
+        kode2 = hp.post("/api/akun/kode-pemulihan", json={}).json()["kode_pemulihan"]
+        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "sandibaru123"}).status_code == 401
+        # di laptop: kode benar (huruf kecil & tanpa tanda hubung juga diterima)
+        r = laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode2.replace("-", "").lower(), "baru": "sandibaru123"})
+        assert r.status_code == 200 and "kode_pemulihan" not in r.json()
+        assert laptop.get("/api/akun/saya").json()["masuk"]
+        assert hp.get("/api/akun/saya").json() == {"masuk": False}          # sesi lain diputus
+        # kode sekali pakai, sandi lama tidak berlaku
+        laptop.post("/api/akun/keluar")
+        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode2, "baru": "x" * 10}).status_code == 401
+        assert laptop.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"}).status_code == 401
+        assert laptop.post("/api/akun/masuk", json={"username": u, "sandi": "sandibaru123"}).status_code == 200
 
 
-def test_kode_pemulihan_baru_butuh_sandi():
+def test_kode_pemulihan_kedaluwarsa_setelah_24_jam():
+    from sqlmodel import Session, select
+    from app.db import engine
+    from app.models import User
     with TestClient(app) as c:
-        u, kode = akun_baru(c)
-        assert c.post("/api/akun/kode-pemulihan", json={"sandi": "salah-salah"}).status_code == 401
-        baru = c.post("/api/akun/kode-pemulihan", json={"sandi": "rahasia12345"}).json()["kode_pemulihan"]
+        u, _ = akun_baru(c)
+        kode = c.post("/api/akun/kode-pemulihan", json={}).json()["kode_pemulihan"]
+        with Session(engine) as s:
+            row = s.exec(select(User).where(User.username == u)).one()
+            row.pemulihan_sampai = time.time() - 1
+            s.add(row); s.commit()
         c.post("/api/akun/keluar")
-        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "y" * 10}).status_code == 401
-        assert c.post("/api/akun/pulihkan", json={"username": u, "kode": baru, "baru": "y" * 10}).status_code == 200
+        r = c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "sandibaru123"})
+        assert r.status_code == 401 and "kedaluwarsa" in r.json()["detail"]
 
 
 def test_admin_membuat_sandi_sementara():
@@ -156,7 +172,7 @@ def test_cari_cerita_dari_isi_buku_domain_publik():
                    data={"hak_akses": "domain_publik"}, files={"berkas": ("student-hidjo.epub", f, "application/epub+zip")})
         svc = app.state.search
         # teks lengkap berbahasa Indonesia (di luar ringkasan alur buku berbahasa asing)
-        teks_id = {p.buku for p in svc.isi.penggalan if p.bab != "Ringkasan alur"}
+        teks_id = svc.isi.buku
         assert {svc.books[d]["judul"] for d in teks_id} == {
             "Azab dan Sengsara", "Student Hidjo", "Memutuskan Pertalian", "Tjerita Si Umbut Muda",
             "Si Djamin dan Si Djohan", "Zonder Lentera", "Pembalesan Kedji"}
@@ -229,3 +245,37 @@ def test_buku_domain_publik_baru_bisa_dibaca_dan_bersih():
             semua = " ".join(z.read(n).decode("utf8", "ignore") for n in z.namelist() if n.endswith((".xhtml", ".ncx", ".opf")))
         assert "Kata_Pengantar" not in semua and "Penghiboer_hati" not in semua
         assert "Hak pengarang dilindungi" not in semua and "Hak Pengarang dilindungi" not in semua
+
+
+# ------------------------------------------------------------------ admin hanya dari komputer server
+
+def test_admin_hanya_dari_komputer_server(monkeypatch):
+    from app.routers import admin
+    from app.routers.admin import admin_token
+    tok = {"X-Admin-Token": admin_token()}
+    with TestClient(app) as lokal, TestClient(app, client=("192.168.1.23", 51000)) as wifi:
+        # dari komputer server: laman & API admin jalan
+        assert lokal.get("/admin").status_code == 200
+        assert lokal.get("/api/admin/pantau", headers=tok).status_code == 200
+        # lewat tunnel/proxy (alamatnya tetap loopback, tapi ada header proxy): seolah tidak ada
+        for h in ({"X-Forwarded-For": "203.0.113.9"}, {"CF-Connecting-IP": "203.0.113.9"}, {"Forwarded": "for=203.0.113.9"}):
+            assert lokal.get("/admin", headers=h).status_code == 404
+            assert lokal.get("/api/admin/pantau", headers={**tok, **h}).status_code == 404
+            assert lokal.get("/api/admin/akun", headers={**tok, **h}).status_code == 404
+        # dari perangkat lain di Wi-Fi: 404 juga, walau tokennya benar
+        assert wifi.get("/admin").status_code == 404
+        assert wifi.get("/api/admin/akun", headers=tok).status_code == 404
+        assert wifi.post("/api/admin/akun/siapa/reset-sandi", headers=tok).status_code == 404
+        # katalog untuk pembaca tetap terbuka dari mana saja
+        assert wifi.get("/api/books").status_code == 200
+        # bisa dibuka dari jaringan kalau sengaja diizinkan
+        monkeypatch.setattr(admin, "ADMIN_JARAK_JAUH", True)
+        assert wifi.get("/admin").status_code == 200
+        assert wifi.get("/api/admin/akun", headers=tok).status_code == 200
+
+
+def test_cookie_secure_lewat_tunnel_https():
+    with TestClient(app) as c:
+        u = "uji_" + uuid.uuid4().hex[:8]
+        r = c.post("/api/akun/daftar", json={"username": u, "sandi": "rahasia12345"}, headers={"X-Forwarded-Proto": "https"})
+        assert "secure" in r.headers["set-cookie"].lower() and "httponly" in r.headers["set-cookie"].lower()

@@ -74,22 +74,20 @@
         </div>
       </div>
       ${panel === "profil" ? formProfil(u) : ""}
-      ${u.punya_kode ? "" : `<p class="akun__peringatan">${T("Akunmu belum punya <b>kode pemulihan</b>. Tanpa kode ini, akun tidak bisa dibuka lagi kalau kamu lupa kata sandi.")} <button type="button" class="linklike" data-panel="kode">${T("Buat sekarang")}</button></p>`}
       <div class="akun__sinkron" data-status="${esc(Sinkron.status)}">
         <i class="akun__dot" data-status="${esc(Sinkron.status)}"></i><span>${esc(st)}</span>
         <button class="btn btn--ghost btn--kecil" type="button" data-aksi="sinkron">${T("Sinkronkan sekarang")}</button>
       </div>
       <ul class="akun__menu">
-        <li><button class="akun__link" type="button" data-panel="kode" aria-expanded="${panel === "kode"}">${u.punya_kode ? T("Buat kode pemulihan baru") : T("Buat kode pemulihan")}</button>
+        <li><button class="akun__link" type="button" data-panel="kode" aria-expanded="${panel === "kode"}">${T("Dapatkan kode pemulihan")}</button>
           ${panel === "kode" ? (kodeBaru ? `<div class="akun__form akun__form--sub kode">
-              <p class="kode__info">${T("Simpan kode ini di tempat aman. Kode lama tidak berlaku lagi.")}</p>
+              <p class="kode__info">${T("Buka laman <b>Masuk → Lupa kata sandi?</b> di perangkat lain, lalu masukkan nama pengguna dan kode ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.")}</p>
               <output class="kode__isi">${esc(kodeBaru)}</output>
               <div class="kode__aksi"><button type="button" class="btn" data-aksi="kode-salin">${T("Salin")}</button></div></div>`
             : `<form class="akun__form akun__form--sub" id="kodeForm" novalidate>
-              <p class="akun__catatan" style="margin:0">${T("Kode pemulihan dipakai untuk masuk lagi kalau kamu lupa kata sandi. Membuat kode baru membatalkan kode lama.")}</p>
-              <label class="akun__field"><span>${T("Kata sandi")}</span><input name="sandi" type="password" autocomplete="current-password" required></label>
+              <p class="akun__catatan" style="margin:0">${T("Lupa kata sandi di perangkat lain? Minta kode pemulihan di sini, lalu pakai kode itu di laman Lupa kata sandi untuk membuat kata sandi baru. Kode lama tidak berlaku lagi.")}</p>
               <p class="akun__pesan" role="alert">${esc(pesan)}</p>
-              <button class="btn btn--primary" type="submit">${T("Tampilkan kode baru")}</button></form>`) : ""}</li>
+              <button class="btn btn--primary" type="submit">${T("Tampilkan kode pemulihan")}</button></form>`) : ""}</li>
         <li><span class="akun__link akun__bahasa"><span>${T("Bahasa tampilan")}</span><span class="btn btn--ghost btn--kecil" data-bahasa="nama"></span></span></li>
         <li><a class="akun__link" href="/api/akun/ekspor" download>${T("Unduh salinan dataku (JSON)")}</a></li>
         <li><button class="akun__link" type="button" data-panel="sandi" aria-expanded="${panel === "sandi"}">${T("Ganti kata sandi")}</button>
@@ -247,11 +245,9 @@
       if (!valid(f)) return;
       if (await kirim(f, (d) => Sinkron.gantiSandi(d.get("lama"), d.get("baru")))) { panel = ""; pesan = ""; render(); }
     } else if (f.id === "kodeForm") {
-      if (!valid(f)) return;
-      await kirim(f, async (d) => {
-        const r = await Sinkron.akun("kode-pemulihan", { sandi: d.get("sandi") });
+      await kirim(f, async () => {
+        const r = await Sinkron.akun("kode-pemulihan", {});
         kodeBaru = r.kode_pemulihan;
-        Sinkron.user.punya_kode = true;
       });
       if (kodeBaru) render();
     } else if (f.id === "hapusForm") {

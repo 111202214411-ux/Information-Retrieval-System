@@ -111,8 +111,10 @@ def lupakan_basic(user_id: int) -> None:
 
 
 # ------------------------------------------------------------------ kode pemulihan (lupa kata sandi)
-# Tanpa email, akun dipulihkan dengan kode acak yang ditunjukkan SEKALI saat daftar (atau dibuat ulang
-# di jendela akun). Server hanya menyimpan hash-nya. Setelah dipakai, kode lama tidak berlaku lagi.
+# Tanpa email, akun dipulihkan dengan kode acak yang dibuat HANYA saat pemiliknya memintanya ("Get recovery
+# code" di jendela akun, dari perangkat yang masih masuk). Tidak ada kode yang harus diingat sejak daftar.
+# Server hanya menyimpan hash-nya; kode berlaku KODE_BERLAKU detik dan hanya sekali pakai.
+KODE_BERLAKU = 24 * 3600
 _ABJAD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"        # tanpa 0/O dan 1/I/L supaya tidak salah baca
 
 

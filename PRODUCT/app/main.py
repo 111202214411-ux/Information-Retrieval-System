@@ -27,6 +27,9 @@ async def lifespan(app: FastAPI):
     admin.admin_token()
     if not admin.ADMIN_TOKEN:
         print(f"[admin] halaman /admin aktif; tokennya ada di {admin.TOKEN_FILE}")
+    if not admin.ADMIN_JARAK_JAUH:
+        print("[admin] /admin hanya bisa dibuka dari komputer ini (http://127.0.0.1:<port>/admin); "
+              "dari jaringan atau tunnel dijawab 404")
     yield
 
 

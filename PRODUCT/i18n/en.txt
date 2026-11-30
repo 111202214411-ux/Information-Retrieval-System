@@ -53,11 +53,7 @@ c4cb89 (at least 8 characters)
 f78db1 Show
 2fe313 Forgot your password?
 a81280 ← Back to sign in
-df9338 Keep this <b>recovery code</b> somewhere safe (a photo, a note, or a printout). It is the only way to get back in if you forget your password, and it is shown only now.
 276d05 Copy
-00de10 Download .txt
-2efdcd I've saved it
-563629 Continue
 de625c My Shelf, reading positions, highlights, and bookmarks are saved to your account and follow you to other devices.
 fd4161 ← Back to browsing the catalog
 f89332 Shelf
@@ -397,14 +393,7 @@ cd8681 Password
 57fb2b Not synced yet. Check your connection and try again.
 ecab68 Signed in as <b>@{username}</b>
 942db8 Edit profile
-3a31bd Your account doesn't have a <b>recovery code</b> yet. Without it, the account can't be opened again if you forget your password.
-402a42 Create it now
 d71ed5 Sync now
-e92e89 Create a new recovery code
-77acd4 Create a recovery code
-4e2da1 Keep this code somewhere safe. The old code no longer works.
-bf63b1 The recovery code lets you sign in again if you forget your password. Creating a new code cancels the old one.
-2e7d02 Show the new code
 2eeb19 Download a copy of my data (JSON)
 83b0d4 Change password
 c0a6a1 Old password
@@ -438,7 +427,6 @@ b9449d Create a free account to open My Shelf.
 e1f0db Create a free account to save books to My Shelf.
 57308e Create a free account to read, save to My Shelf, and pick up where you left off.
 7383cd Forgot password
-10d619 Enter your username and the recovery code you saved when creating your account, then choose a new password.
 00459e Save new password
 3876f6 Hide
 400bbb Please enter your username.
@@ -446,11 +434,6 @@ e1f0db Create a free account to save books to My Shelf.
 7d4137 Please enter a new password.
 14dc26 Please enter your password.
 52eb25 The password must be at least {n} characters.
-5e79bb Save your recovery code
-a8b23c The @{username} account is ready.
-d3e960 Recovery code for Bookshelf account @{username}
-042096 Use this code on the sign-in page > “Forgot your password?” if you forget your password.
-522891 After you use it, you'll get a new code.
 0d5372 Can't connect to the server.
 0a9b99 Back to the book details
 941370 Can't be opened
@@ -587,8 +570,6 @@ dd1bb8 Every search found results. 👍
 e36de9 Failed sign-ins
 bb1b0e Account recoveries
 af8ba3 Temporarily locked accounts
-39a470 Without a recovery code
-76ae77 {n} account ‖ {n} accounts
 5fa719 In the last {n} days. Locked account = 10 failed sign-ins within 10 minutes.
 ed3a4f Version
 92107a Running since
@@ -600,8 +581,6 @@ d0ab45 Uploaded covers
 275a4d (kept for 180 days)
 a39211 Last active
 5264ac Created
-5c3cb0 Yes
-81939e No
 932d64 Temporary password
 0803a5 No matching accounts.
 472ebf No accounts yet.
@@ -662,7 +641,6 @@ dd43ac Too many attempts. Try again in a few minutes.
 ae6f59 Wrong username or password.
 093794 The old password is wrong.
 f22dd4 The new password must be at least {n} characters.
-f1ae4a Wrong username or recovery code.
 4ebcaa Wrong password.
 06f6b1 Unknown data type
 5e2900 The data is too large (e.g. a highlight note is too long).
@@ -878,3 +856,14 @@ cbe455 Every book here can be read
 7c1d21 {n} books in this list can be read for free.
 7c3f91 Show all
 23ac63 in the plot summary
+f879ba Open Bookshelf on a device that is <b>still signed in</b> to your account (another phone or laptop).
+fbc82f Click your name in the top-right corner, then <b>Get recovery code</b>.
+54fa45 Enter your username, that code, and a new password below. The code is valid for 24 hours and can be used only once.
+be3323 No device still signed in? Ask the Bookshelf administrator for a temporary password.
+3b3799 Get recovery code
+ce0971 Open <b>Sign in → Forgot your password?</b> on the other device, then enter your username and this code. The code is valid for 24 hours and can be used only once.
+3def8f Forgot your password on another device? Get a recovery code here, then use it on the Forgot password page to set a new password. Any older code stops working.
+ef00ec Show recovery code
+810d90 Set a new password with a recovery code.
+d205cb Not found
+5085f3 Wrong username or recovery code, or the code has expired.

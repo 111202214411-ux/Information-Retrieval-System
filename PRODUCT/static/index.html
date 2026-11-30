@@ -160,20 +160,28 @@
           </div>
           <!-- jenis buku & ketersediaan: tepat di bawah judul daftar, berlaku untuk daftar ini -->
           <div class="shelf-controls" id="shelfControls">
-            <div class="shelf-controls__row">
-              <span class="shelf-controls__label" id="jenisLabel" data-i18n>Jenis</span>
-              <div class="seg" role="group" aria-labelledby="jenisLabel" id="jenisGroup">
-                <button type="button" data-jenis="" aria-pressed="true" data-i18n>Semua</button>
-                <button type="button" data-jenis="novel" aria-pressed="false" data-i18n>Novel</button>
-                <button type="button" data-jenis="komik" aria-pressed="false" data-i18n>Komik</button>
+            <div class="pilih">
+              <button type="button" class="pilih__btn" id="jenisBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="jenisGroup">
+                <span class="pilih__label" data-i18n>Jenis</span>
+                <span class="pilih__nilai" id="jenisNilai" data-i18n>Semua</span>
+                <svg class="pilih__panah" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pilih__menu" role="menu" id="jenisGroup" aria-labelledby="jenisBtn" hidden>
+                <button type="button" role="menuitemradio" data-jenis="" aria-checked="true" data-i18n>Semua</button>
+                <button type="button" role="menuitemradio" data-jenis="novel" aria-checked="false" data-i18n>Novel</button>
+                <button type="button" role="menuitemradio" data-jenis="komik" aria-checked="false" data-i18n>Komik</button>
               </div>
             </div>
-            <div class="shelf-controls__row">
-              <span class="shelf-controls__label" id="tersediaLabel" data-i18n>Ketersediaan</span>
-              <div class="seg" role="group" aria-labelledby="tersediaLabel" id="tersediaGroup">
-                <button type="button" data-tersedia="" aria-pressed="true" data-i18n>Semua</button>
-                <button type="button" data-tersedia="ya" aria-pressed="false" title="Bisa dibaca gratis di Bookshelf" data-i18n-attr="title"><span data-i18n>Tersedia</span> <i class="seg__n" id="nTersedia"></i></button>
-                <button type="button" data-tersedia="tidak" aria-pressed="false" title="Hanya katalog: info dan sinopsis, belum bisa dibaca di sini" data-i18n-attr="title"><span data-i18n>Tidak tersedia</span> <i class="seg__n" id="nTidak"></i></button>
+            <div class="pilih">
+              <button type="button" class="pilih__btn" id="tersediaBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="tersediaGroup">
+                <span class="pilih__label" data-i18n>Ketersediaan</span>
+                <span class="pilih__nilai" id="tersediaNilai" data-i18n>Semua</span>
+                <svg class="pilih__panah" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pilih__menu" role="menu" id="tersediaGroup" aria-labelledby="tersediaBtn" hidden>
+                <button type="button" role="menuitemradio" data-tersedia="" aria-checked="true" data-i18n>Semua</button>
+                <button type="button" role="menuitemradio" data-tersedia="ya" aria-checked="false" title="Bisa dibaca gratis di Bookshelf" data-i18n-attr="title"><span data-i18n>Tersedia</span> <i class="seg__n" id="nTersedia"></i></button>
+                <button type="button" role="menuitemradio" data-tersedia="tidak" aria-checked="false" title="Hanya katalog: info dan sinopsis, belum bisa dibaca di sini" data-i18n-attr="title"><span data-i18n>Tidak tersedia</span> <i class="seg__n" id="nTidak"></i></button>
               </div>
             </div>
           </div>

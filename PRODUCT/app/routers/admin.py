@@ -3,6 +3,12 @@
 Semua endpoint /api/admin/* butuh header X-Admin-Token. Tokennya diambil dari variabel
 lingkungan ADMIN_TOKEN; kalau kosong, token acak dibuat sekali dan disimpan di
 storage/.admin-token (hanya bisa dibaca dari komputer server).
+
+Selain token, laman /admin dan /api/admin/* secara bawaan HANYA melayani permintaan dari komputer
+server itu sendiri: alamat loopback (127.0.0.1 / ::1) tanpa header proxy. Permintaan dari Wi-Fi,
+internet, atau lewat tunnel/proxy (Cloudflare Tunnel, ngrok, nginx: semuanya menambahkan header
+seperti X-Forwarded-For / CF-Connecting-IP) dijawab 404, seolah-olah laman ini tidak ada.
+BOOKSHELF_ADMIN_JARAK_JAUH=1 mematikan pembatasan ini.
 """
 from __future__ import annotations
 
@@ -16,7 +22,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Reque
 from fastapi.responses import FileResponse
 from sqlmodel import Session, delete, select
 
-from ..config import (ADMIN_ID_START, ADMIN_TOKEN, COVER_DIR, EBOOK_DIR, GENRE_NAMES, HAK_AKSES, JENIS,
+from ..config import (ADMIN_ID_START, ADMIN_JARAK_JAUH, ADMIN_TOKEN, COVER_DIR, EBOOK_DIR, GENRE_NAMES, HAK_AKSES, JENIS,
                       MAKS_GENRE_TAMBAHAN, MAX_UPLOAD_MB, PERINGATAN, STATIC_DIR, STORAGE_DIR, SUASANA, GENRE_TREE)
 from ..db import engine
 from ..models import Author, Book, BookAuthor, BookGenre, User
@@ -45,7 +51,26 @@ def admin_token() -> str:
     return tok
 
 
-def require_admin(x_admin_token: Optional[str] = Header(None)) -> None:
+_LOOPBACK = {"127.0.0.1", "::1", "localhost", "testclient"}       # "testclient" = TestClient (bukan alamat jaringan)
+_HEADER_PROXY = ("x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip",
+                 "cf-connecting-ip", "cf-ray", "true-client-ip")
+
+
+def dari_komputer_server(request: Request) -> bool:
+    """Permintaan datang langsung dari komputer server (bukan dari jaringan, proxy, atau tunnel)?"""
+    host = request.client.host if request.client else ""
+    if host not in _LOOPBACK and not host.startswith("127."):
+        return False
+    return not any(h in request.headers for h in _HEADER_PROXY)
+
+
+def hanya_dari_server(request: Request) -> None:
+    if not ADMIN_JARAK_JAUH and not dari_komputer_server(request):
+        raise HTTPException(404, "Not Found")
+
+
+def require_admin(request: Request, x_admin_token: Optional[str] = Header(None)) -> None:
+    hanya_dari_server(request)
     if not x_admin_token or not secrets.compare_digest(x_admin_token, admin_token()):
         raise HTTPException(401, "Token admin salah atau belum diisi")
 
@@ -94,7 +119,7 @@ def _summary(svc, book_id: int) -> dict:
                               "bisa_dibaca", "sumber", "sampul")}
 
 
-@router.get("/admin", include_in_schema=False)
+@router.get("/admin", include_in_schema=False, dependencies=[Depends(hanya_dari_server)])
 def admin_page():
     return FileResponse(STATIC_DIR / "admin.html")
 

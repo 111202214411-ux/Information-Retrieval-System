@@ -137,8 +137,7 @@
       <dt>${T("Berhasil masuk")}</dt><dd>${angka(a.masuk)}</dd>
       <dt>${T("Gagal masuk")}</dt><dd>${angka(a.masuk_gagal)}</dd>
       <dt>${T("Pemulihan akun")}</dt><dd>${angka(a.pulihkan)}</dd>
-      <dt>${T("Akun terkunci sementara")}</dt><dd>${status(!a.akun_terkunci_sekarang, angka(a.akun_terkunci_sekarang))}</dd>
-      <dt>${T("Tanpa kode pemulihan")}</dt><dd>${status(!a.tanpa_kode_pemulihan, T("{n} akun", { n: a.tanpa_kode_pemulihan }))}</dd></dl>
+      <dt>${T("Akun terkunci sementara")}</dt><dd>${status(!a.akun_terkunci_sekarang, angka(a.akun_terkunci_sekarang))}</dd></dl>
       <p class="muted kecil">${T("Dalam {n} hari terakhir. Akun terkunci = 10 kali gagal masuk dalam 10 menit.", { n: data.hari })}</p>`;
     const s = data.sistem;
     $("pSistem").innerHTML = `<dl class="dl">
@@ -156,10 +155,9 @@
     const q = ($("akunCari").value || "").trim().toLowerCase();
     const rows = data.akun.filter((a) => !q || a.username.includes(q) || a.nama.toLowerCase().includes(q));
     $("pAkun").innerHTML = tabel(
-      [{ t: T("Akun") }, { t: T("Terakhir aktif") }, { t: T("Dibuat") }, { t: T("Rakku"), num: 1 }, { t: T("Sorotan"), num: 1 }, { t: T("Penanda"), num: 1 }, { t: T("Koleksi"), num: 1 }, { t: T("Kode pemulihan") }, { t: "" }],
+      [{ t: T("Akun") }, { t: T("Terakhir aktif") }, { t: T("Dibuat") }, { t: T("Rakku"), num: 1 }, { t: T("Sorotan"), num: 1 }, { t: T("Penanda"), num: 1 }, { t: T("Koleksi"), num: 1 }, { t: "" }],
       rows.map((a) => `<tr><td><div class="akun-sel">${window.Avatar ? Avatar.svg(a.avatar, a.warna, a.nama, "avatar") : ""}<div><span class="t">${esc(a.nama)}</span><small>@${esc(a.username)}</small></div></div></td><td>${kapan(a.aktif)}</td><td>${kapan(a.dibuat)}</td>
         <td class="num">${angka(a.rak)}</td><td class="num">${angka(a.sorotan)}</td><td class="num">${angka(a.penanda)}</td><td class="num">${angka(a.koleksi)}</td>
-        <td>${a.punya_kode ? `<span class="pill pill--ok">${T("Ada")}</span>` : `<span class="pill">${T("Belum")}</span>`}</td>
         <td><button class="btn btn--small" type="button" data-reset="${esc(a.username)}">${T("Sandi sementara")}</button></td></tr>`),
       q ? T("Tidak ada akun yang cocok.") : T("Belum ada akun."));
   }

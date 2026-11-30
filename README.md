@@ -108,7 +108,18 @@ Then open `http://127.0.0.1:8000`. The database is created and filled from `data
 | `data/` | `books.json` catalog, public-domain EPUBs and covers, synonyms, test queries |
 | `i18n/` | Interface translations and per-language synopses/keywords |
 | `scripts/` | Data preparation, evaluation, translation build |
-| `tests/` | 110 automated tests (API and browser) |
+| `tests/` | 113 automated tests (API, search evaluation, and real-browser tests with Playwright) |
+
+**Technical overview** (details in [`PRODUCT/README.md` → Technical overview](PRODUCT/README.md#technical-overview)):
+
+| Layer | What it uses |
+|---|---|
+| Server | Python 3.10+, FastAPI + Uvicorn, SQLModel on SQLite (`data/bookshelf.db`, created on first start, never committed) |
+| Interface | Plain HTML, CSS, and JavaScript (no build step); epub.js, PDF.js, and JSZip for the reader; a service worker for offline reading |
+| Title search | Vector Space Model: tokenizing, stopword removal, dictionary-checked Nazief–Adriani stemming, inverted index, TF-IDF `tf × log10(N/df)`, cosine similarity |
+| Story search | TF-IDF over synopses + keywords with synonym expansion and coverage/phrase bonuses (Indonesian); BM25 `k1 = 1.2, b = 0.75` per language (11 more languages); passage index over the full text of public-domain EPUBs; optional embeddings fused with Reciprocal Rank Fusion |
+| Evaluation | P@1, P@3, MRR on 58 queries per language, plus 21 scene queries answered only by the book text |
+| Security | scrypt password hashes, hashed session tokens in `HttpOnly` cookies (`Secure` over HTTPS), JSON-only write endpoints, sign-in rate limiting, recovery codes on request (24 h, single use), admin page reachable only from the server computer |
 
 ## Weekly progress
 

@@ -53,11 +53,7 @@ c4cb89 (mínimo 8 caracteres)
 f78db1 Mostrar
 2fe313 ¿Olvidaste tu contraseña?
 a81280 ← Volver a iniciar sesión
-df9338 Guarda este <b>código de recuperación</b> en un lugar seguro (foto, nota o impreso). Es la única forma de volver a entrar si olvidas tu contraseña y solo se muestra ahora.
 276d05 Copiar
-00de10 Descargar .txt
-2efdcd Ya lo guardé
-563629 Continuar
 de625c Mi estante, la posición de lectura, los resaltados y los marcadores se guardan en tu cuenta y te siguen a otros dispositivos.
 fd4161 ← Volver a explorar el catálogo
 f89332 Estante
@@ -397,14 +393,7 @@ cd8681 Contraseña
 57fb2b Aún sin sincronizar. Revisa tu conexión e inténtalo de nuevo.
 ecab68 Sesión iniciada como <b>@{username}</b>
 942db8 Editar perfil
-3a31bd Tu cuenta aún no tiene <b>código de recuperación</b>. Sin él, no podrás volver a entrar si olvidas tu contraseña.
-402a42 Crear ahora
 d71ed5 Sincronizar ahora
-e92e89 Crear un nuevo código de recuperación
-77acd4 Crear un código de recuperación
-4e2da1 Guarda este código en un lugar seguro. El código anterior ya no sirve.
-bf63b1 El código de recuperación te permite volver a entrar si olvidas tu contraseña. Crear uno nuevo anula el anterior.
-2e7d02 Mostrar el nuevo código
 2eeb19 Descargar una copia de mis datos (JSON)
 83b0d4 Cambiar contraseña
 c0a6a1 Contraseña anterior
@@ -438,7 +427,6 @@ b9449d Crea una cuenta gratis para abrir Mi estante.
 e1f0db Crea una cuenta gratis para guardar libros en Mi estante.
 57308e Crea una cuenta gratis para leer, guardar en Mi estante y seguir donde lo dejaste.
 7383cd Contraseña olvidada
-10d619 Escribe tu nombre de usuario y el código de recuperación que guardaste al crear la cuenta, y luego elige una contraseña nueva.
 00459e Guardar contraseña nueva
 3876f6 Ocultar
 400bbb Escribe tu nombre de usuario.
@@ -446,11 +434,6 @@ e1f0db Crea una cuenta gratis para guardar libros en Mi estante.
 7d4137 Escribe una contraseña nueva.
 14dc26 Escribe tu contraseña.
 52eb25 La contraseña debe tener al menos {n} caracteres.
-5e79bb Guarda tu código de recuperación
-a8b23c La cuenta @{username} está lista.
-d3e960 Código de recuperación de la cuenta de Bookshelf @{username}
-042096 Usa este código en la página de inicio de sesión > “¿Olvidaste tu contraseña?” si olvidas tu contraseña.
-522891 Después de usarlo recibirás un código nuevo.
 0d5372 No se puede conectar con el servidor.
 0a9b99 Volver a los detalles del libro
 941370 No se puede abrir
@@ -587,8 +570,6 @@ dd1bb8 Todas las búsquedas encontraron resultados. 👍
 e36de9 Inicios de sesión fallidos
 bb1b0e Recuperaciones de cuenta
 af8ba3 Cuentas bloqueadas temporalmente
-39a470 Sin código de recuperación
-76ae77 {n} cuenta ‖ {n} cuentas
 5fa719 En los últimos {n} días. Cuenta bloqueada = 10 intentos fallidos en 10 minutos.
 ed3a4f Versión
 92107a En marcha desde
@@ -600,8 +581,6 @@ d0ab45 Portadas subidas
 275a4d (se guarda 180 días)
 a39211 Última actividad
 5264ac Creada
-5c3cb0 Sí
-81939e No
 932d64 Contraseña temporal
 0803a5 Ninguna cuenta coincide.
 472ebf Aún no hay cuentas.
@@ -662,7 +641,6 @@ dd43ac Demasiados intentos. Vuelve a intentarlo en unos minutos.
 ae6f59 Usuario o contraseña incorrectos.
 093794 La contraseña anterior es incorrecta.
 f22dd4 La contraseña nueva debe tener al menos {n} caracteres.
-f1ae4a Usuario o código de recuperación incorrectos.
 4ebcaa Contraseña incorrecta.
 06f6b1 Tipo de dato desconocido
 5e2900 Los datos son demasiado grandes (p. ej., una nota de resaltado demasiado larga).
@@ -878,3 +856,14 @@ cbe455 Todos los libros de aquí se pueden leer
 7c1d21 {n} libros de esta lista se pueden leer gratis.
 7c3f91 Mostrar todos
 23ac63 en el resumen del argumento
+f879ba Abre Bookshelf en un dispositivo que <b>siga con la sesión iniciada</b> en tu cuenta (otro teléfono o portátil).
+fbc82f Haz clic en tu nombre arriba a la derecha y luego en <b>Obtener código de recuperación</b>.
+54fa45 Escribe abajo tu nombre de usuario, ese código y una contraseña nueva. El código vale 24 horas y solo se puede usar una vez.
+be3323 ¿No tienes ningún dispositivo con la sesión iniciada? Pide al administrador de Bookshelf una contraseña temporal.
+3b3799 Obtener código de recuperación
+ce0971 Abre <b>Iniciar sesión → ¿Olvidaste tu contraseña?</b> en el otro dispositivo y escribe tu nombre de usuario y este código. El código vale 24 horas y solo se puede usar una vez.
+3def8f ¿Olvidaste tu contraseña en otro dispositivo? Obtén aquí un código de recuperación y úsalo en la página de contraseña olvidada para crear una nueva. Cualquier código anterior deja de valer.
+ef00ec Mostrar código de recuperación
+810d90 Crea una contraseña nueva con un código de recuperación.
+d205cb No encontrado
+5085f3 Nombre de usuario o código de recuperación incorrectos, o el código ha caducado.

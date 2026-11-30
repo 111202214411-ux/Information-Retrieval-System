@@ -12,6 +12,9 @@ COVER_DIR = STORAGE_DIR / "covers"
 DB_PATH = Path(os.environ.get("BOOKSHELF_DB", DATA_DIR / "bookshelf.db"))
 BOOKS_JSON = Path(os.environ.get("BOOKSHELF_BOOKS_JSON", DATA_DIR / "books.json"))
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
+# Laman admin hanya bisa dibuka dari komputer server itu sendiri (localhost, tanpa proxy/tunnel).
+# Set BOOKSHELF_ADMIN_JARAK_JAUH=1 untuk mengizinkannya dari jaringan (pakai HTTPS dan ADMIN_TOKEN yang kuat).
+ADMIN_JARAK_JAUH = os.environ.get("BOOKSHELF_ADMIN_JARAK_JAUH", "") == "1"
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "50"))
 
 # Genre yang dipakai seluruh aplikasi (urutan = urutan tampil): nama, deskripsi singkat, dan subgenre.

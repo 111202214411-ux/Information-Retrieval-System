@@ -60,16 +60,14 @@ def browser():
 
 
 def daftar(page, base):
+    """Daftar langsung masuk ke beranda (tanpa layar kode pemulihan)."""
+    nama = "e2e_" + uuid.uuid4().hex[:6]
     page.goto(base + "/masuk?daftar")
-    page.fill("input[name=username]", "e2e_" + uuid.uuid4().hex[:6])
+    page.fill("input[name=username]", nama)
     page.fill("input[name=sandi]", "rahasia12345")
     page.click("#kirim")
-    page.wait_for_selector("#kodeBox:not([hidden])")
-    kode = page.inner_text("#kodeIsi")
-    page.check("#kodeSudah")
-    page.click("#kodeLanjut")
     page.wait_for_url(base + "/")
-    return kode
+    return nama
 
 
 def test_tamu_menjelajah_lalu_diminta_masuk(server, browser):
@@ -91,8 +89,7 @@ def test_daftar_baca_sorot_cari_penanda(server, browser):
     page = browser.new_page(locale="id-ID", viewport={"width": 1100, "height": 720})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    kode = daftar(page, server)
-    assert len(kode.replace("-", "")) == 16
+    nama = daftar(page, server)
 
     page.goto(server + "/baca/17#bab-3")
     page.wait_for_function("document.getElementById('where').textContent.includes('Bab 1')", timeout=15000)
@@ -167,30 +164,73 @@ def test_akun_baru_tidak_mewarisi_data_browser(server, browser):
 
 
 def test_jenis_dan_ketersediaan_di_bawah_judul_daftar(server, browser):
-    """Pilihan Semua/Novel/Komik ada di bawah judul "Semua buku", disusul pilihan ketersediaan."""
+    """Type dan Availability: dua tombol pilihan bersebelahan di bawah judul "Semua buku", masing-masing membuka menu."""
     page = browser.new_page(locale="id-ID")
     page.goto(server + "/")
     page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false' && document.querySelector('#nTersedia').textContent !== ''")
-    # urutan di halaman: judul daftar → jenis → ketersediaan → rak buku
-    urutan = page.evaluate("""() => ['shelfTitle', 'jenisGroup', 'tersediaGroup', 'shelf']
-        .map((id) => document.getElementById(id).getBoundingClientRect().top)""")
-    assert urutan == sorted(urutan)
-    assert page.locator(".filters #jenisGroup").count() == 0
+    # bersebelahan (satu baris), di antara judul daftar dan rak buku
+    pos = page.evaluate("""() => Object.fromEntries(['shelfTitle', 'jenisBtn', 'tersediaBtn', 'shelf']
+        .map((id) => [id, document.getElementById(id).getBoundingClientRect()]).map(([k, r]) => [k, [r.top, r.left, r.right]]))""")
+    assert pos["shelfTitle"][0] < pos["jenisBtn"][0] < pos["shelf"][0]
+    assert abs(pos["jenisBtn"][0] - pos["tersediaBtn"][0]) < 2 and pos["jenisBtn"][2] < pos["tersediaBtn"][1]
+    assert page.locator(".filters #jenisBtn").count() == 0
+    assert page.is_hidden("#jenisGroup") and page.is_hidden("#tersediaGroup")
+    assert page.inner_text("#jenisNilai") == "Semua" and page.inner_text("#tersediaNilai") == "Semua"
     total = page.locator("#shelf .book").count()
     n_ya, n_tidak = int(page.inner_text("#nTersedia")), int(page.inner_text("#nTidak"))
     assert n_ya + n_tidak == total and n_ya >= 15 and n_tidak > 0
-    # hanya yang bisa dibaca
+    # buka menu Availability, pilih "Tersedia"
+    page.click("#tersediaBtn")
+    assert page.get_attribute("#tersediaBtn", "aria-expanded") == "true" and page.is_visible("#tersediaGroup")
     page.click("#tersediaGroup [data-tersedia=ya]")
     page.wait_for_function(f"document.querySelectorAll('#shelf .book').length === {n_ya}")
-    assert "tersedia=ya" in page.url
+    assert "tersedia=ya" in page.url and page.is_hidden("#tersediaGroup")
+    assert page.inner_text("#tersediaNilai") == "Tersedia"
     assert page.locator("#shelf .book").count() == page.locator("#shelf .book .book__badge").count()
-    # hanya katalog
-    page.click("#tersediaGroup [data-tersedia=tidak]")
+    # dengan keyboard: panah bawah membuka menu, Escape menutupnya, Enter memilih
+    page.focus("#tersediaBtn")
+    page.keyboard.press("ArrowDown")
+    assert page.is_visible("#tersediaGroup")
+    page.keyboard.press("Escape")
+    assert page.is_hidden("#tersediaGroup")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")          # dari "Tersedia" (terpilih) ke "Tidak tersedia"
+    page.keyboard.press("Enter")
     page.wait_for_function(f"document.querySelectorAll('#shelf .book').length === {n_tidak}")
     assert page.locator("#shelf .book .book__badge").count() == 0
-    # digabung dengan jenis: komik yang bisa dibaca
-    page.click("#tersediaGroup [data-tersedia=ya]")
-    page.click("#jenisGroup [data-jenis=komik]")
+    # klik di luar menutup menu
+    page.click("#jenisBtn")
+    page.mouse.click(5, 5)
+    assert page.is_hidden("#jenisGroup")
+    # digabung dengan Type: komik yang bisa dibaca
+    page.click("#tersediaBtn"); page.click("#tersediaGroup [data-tersedia=ya]")
+    page.click("#jenisBtn"); page.click("#jenisGroup [data-jenis=komik]")
     page.wait_for_function("location.search.includes('jenis=komik') && location.search.includes('tersedia=ya') && document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+    assert page.inner_text("#jenisNilai") == "Komik"
     assert page.locator("#shelf .book").count() == page.locator("#shelf .book .cover__tag").count() > 0
     page.close()
+
+
+def test_lupa_sandi_dengan_kode_dari_perangkat_yang_masih_masuk(server, browser):
+    """Kode pemulihan baru muncul saat pemiliknya mengklik "Dapatkan kode pemulihan" di jendela akun,
+    lalu dipakai di laman Lupa kata sandi pada perangkat lain."""
+    hp = browser.new_context(locale="id-ID")
+    p = hp.new_page()
+    nama = daftar(p, server)
+    p.click("#akunBtn")
+    p.click('[data-panel="kode"]')
+    p.click('#kodeForm button[type="submit"]')
+    p.wait_for_selector(".kode__isi")
+    kode = p.inner_text(".kode__isi")
+    assert len(kode.replace("-", "")) == 16 and "24" in p.inner_text(".kode__info")
+    laptop = browser.new_context(locale="id-ID")
+    q = laptop.new_page()
+    q.goto(server + "/masuk?lupa")
+    assert q.is_visible(".gerbang__langkah") and "Dapatkan kode pemulihan" in q.inner_text(".gerbang__langkah")
+    q.fill("input[name=username]", nama)
+    q.fill("input[name=kode]", kode)
+    q.fill("input[name=sandi]", "sandibaru123")
+    q.click("#kirim")
+    q.wait_for_url(server + "/")
+    assert q.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.masuk)")
+    hp.close(); laptop.close()

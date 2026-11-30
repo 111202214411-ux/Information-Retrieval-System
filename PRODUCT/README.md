@@ -55,7 +55,7 @@ The interface language follows the browser, so an English browser shows the Engl
 - Ranked title search (VSM) that handles different word forms (stemming) and partial words. Matching words are highlighted in yellow.
 - Author search without stemming that tolerates old Indonesian spelling (`oe→u`, `dj→j`, `tj→c`) and one-letter typos. If no title matches, the shelf shows that author's books right away.
 - **16 genre** chips and illustrated **Explore genres** cards. Choosing a genre shows a **Subgenre** row (see *Genres and subgenres* below).
-- Under the list title (for example *All books*): a **Type** choice (*All / Novel / Comic*) and an **Availability** choice (*All / Available / Not available*). *Available* means the book can be read for free on Bookshelf; *Not available* means it is in the catalog only (details and synopsis). The buttons show how many books of the current list fall in each group. Both choices also apply to search results, genres, My Shelf, and collections, and are kept in the URL (`?jenis=komik&tersedia=ya`).
+- Under the list title (for example *All books*): two compact drop-down buttons side by side, **Type** (*All / Novel / Comic*) and **Availability** (*All / Available / Not available*), styled like the *Sort by* control. They work with the mouse, touch, and keyboard (↑ ↓ Home End Esc). *Available* means the book can be read for free on Bookshelf; *Not available* means it is in the catalog only (details and synopsis). The Availability menu shows how many books of the current list fall in each group. Both choices also apply to search results, genres, My Shelf, and collections, and are kept in the URL (`?jenis=komik&tersedia=ya`).
 - A wooden shelf with **covers facing forward**. Books without an image get a generated cover from their title and author.
 - Details panel (a bottom sheet on phones): clickable author, series, synopsis, related books, and a Share button.
 - Sort orders: most relevant, title A–Z, newest year, recently added.
@@ -250,7 +250,7 @@ The names are stored in Indonesian in `app/config.py` and translated in the inte
 
 ### Admin page
 
-Open **http://localhost:8000/admin**. The admin token comes from the `ADMIN_TOKEN` variable; if it is empty, a random token is created once and stored in `storage/.admin-token` (its location is also printed when the server starts).
+Open **http://localhost:8000/admin** on the computer that runs the server. The admin page and every `/api/admin/*` endpoint only answer requests that come from that computer itself (`127.0.0.1`/`::1`, with no proxy headers). From another device on the Wi-Fi, or through a tunnel such as Cloudflare, they answer **404**, as if the page did not exist. To allow remote admin access on purpose (only behind HTTPS), start the server with `BOOKSHELF_ADMIN_JARAK_JAUH=1`. The admin token comes from the `ADMIN_TOKEN` variable; if it is empty, a random token is created once and stored in `storage/.admin-token` (its location is also printed when the server starts).
 
 - **Add a book** with synopsis, keywords, moods, warnings, series, file (EPUB/PDF/CBZ, at most `MAX_UPLOAD_MB`, 50 MB by default), and cover. If no cover is given, it is taken from the file.
 - **Attach/replace the file and cover** of any book. For catalog-only books, the page asks whether the work really is in the public domain before making it readable.
@@ -318,7 +318,7 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 
 ## More features (after stage 4)
 
-**Forgot your password.** When creating an account, the reader gets a 16-character **recovery code** (shown once, can be copied or downloaded as a .txt; the server stores only its hash). On the Sign in page → *Forgot your password?*, the code is used to set a new password; the old code expires, a new one is given, and all old sessions are signed out. A new code can also be created from the account window (requires the password). If the code is lost too, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
+**Forgot your password.** No recovery code is shown at sign-up (people lose codes they never asked for). Instead, a code is created **only when the owner asks for it**, from a device that is still signed in: account window → **Get recovery code** → *Show recovery code*. The 16-character code is valid for **24 hours** and can be used **once**; creating a new one cancels the old one, and the server stores only its hash. On the other device, *Sign in → Forgot your password?* explains these steps; entering the username, the code, and a new password sets the password and signs out all old sessions. A code cannot be requested by someone who is not signed in, because anyone could then take over an account just by knowing its username. If no device is still signed in, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
 
 **Reader**
 - **Search inside the book** (EPUB & PDF): left panel → *Search* tab, or press `/` / `Ctrl+F`. Not sensitive to case or diacritics, and also matches **old Indonesian spelling** (`uang` ↔ `oewang`, `jaman` ↔ `djaman`, `cerita` ↔ `tjerita`). Results show the chapter, page, and a snippet; tap one to open and underline the spot.
@@ -442,10 +442,71 @@ The **Literature → World literature** shelf holds 15 classics from outside Ind
   - daily charts: pages read, searches, books opened, new sign-ups (hover for the daily numbers; every chart can also be shown as a table);
   - most popular books (opened, being read, on My Shelf, highlighted, downloaded via OPDS);
   - top title searches and story searches, and **searches with no results** as material for improving keywords/synonyms;
-  - popular highlights, account security (sign-ins, failed sign-ins, temporarily locked accounts, accounts without a recovery code), and system (version, database & file sizes, stored page divisions).
-- **Reader accounts**: the list of accounts (last active, number of My Shelf items/highlights/bookmarks/collections, whether a recovery code exists) and the temporary password button.
+  - popular highlights, account security (sign-ins, failed sign-ins, passwords recovered, temporarily locked accounts), and system (version, database & file sizes, stored page divisions).
+- **Reader accounts**: the list of accounts (last active, number of My Shelf items/highlights/bookmarks/collections) and the temporary password button.
 - **Privacy**: activity is recorded in the `peristiwa` table **without** user ids or IP addresses (only the type, the query or book id, the number of results, and the time) and deleted after 180 days. Typing in the search box is merged into one final query. The contents of private highlights and notes are never shown; *popular highlights* only contains passages highlighted by at least 2 different readers.
 - API: `GET /api/admin/pantau?hari=30` (requires the admin token).
+
+## Technical overview
+
+### Architecture
+
+```text
+Browser (HTML/CSS/vanilla JS, no build step)          Server (Python 3.10+, one process)
+ ├─ index.html + script.js   home page, shelf         ├─ FastAPI routers  books, search, reader, akun, opds, admin, pantau
+ ├─ reader.html + reader.js  epub.js / PDF.js / CBZ    ├─ services         search_service, seed, ebook_service, akun, pantau
+ ├─ store.js                 localStorage + sync       ├─ ir/              ir.py, cerita.py, multibahasa.py, isi.py, semantik.py
+ ├─ i18n.js + lang/*.js      12 interface languages    ├─ SQLite (SQLModel)  data/bookshelf.db
+ └─ sw.js                    PWA, offline books        └─ storage/          book files, covers, page divisions, index caches
+```
+
+- **Stack:** FastAPI + Uvicorn, SQLModel on SQLite, Pillow and pypdfium2 for covers. The front end is plain HTML, CSS, and JavaScript served as static files; there is no bundler or framework. epub.js, JSZip, and PDF.js are vendored in `static/vendor/`.
+- **Startup** (`app/main.py`): create/upgrade the tables (`ALTER TABLE` for new columns), seed from `data/books.json` if the database is empty, re-attach files from `storage/lampiran.json`, then build every search index in memory (`SearchService.rebuild`). The indexes are rebuilt after the admin adds or changes a book.
+- **Data model** (`app/models.py`): `book`, `book_genre`, `author`, `book_author` (catalog); `user`, `sesi` (sessions), `datapembaca` (synced reader data: one row per user + kind + key, with a modification time); `peristiwa` (anonymous usage events for the monitoring page).
+- **Access levels:** every book is `katalog` (details only), `domain_publik`, or `izin` (published with permission). Only the last two have readable files; `app/gerbang.py` decides which routes need a signed-in reader.
+
+### Retrieval pipeline
+
+| Search | Index | Model and scoring |
+| --- | --- | --- |
+| Title | `ir/ir.py` `IRIndex` | Case folding → tokenizing → stopword removal → dictionary-checked Nazief–Adriani stemming → inverted index → TF-IDF `w = tf × log10(N/df)` → cosine similarity. Word fragments: 1 letter matches the start of a title, 2+ letters the start of a word, 3+ letters inside a word. |
+| Author | `services/author_index.py` | No stemming; old-spelling normalization (`oe→u`, `dj→j`, `tj→c`) and one-letter typo tolerance. |
+| Story (Indonesian) | `ir/cerita.py` `StoryIndex` | TF-IDF over synopsis + keywords (keywords count ×2), sublinear tf `1 + log10(tf)`, synonym expansion (weight 0.6). Score = cosine + 0.25 × coverage + 0.15 per matching keyword phrase (max 0.3). Results under 35% of the top score are dropped. |
+| Story (11 other languages) | `ir/multibahasa.py` | BM25 (`k1 = 1.2`, `b = 0.75`) per language over the translated synopses and keywords, with tokenization that fits the script (word splitting, CJK character bigrams). |
+| Story (book text) | `ir/isi.py` `IsiIndex` | Public-domain EPUBs are cut into ~120-word passages, one index per book language, plus a separate index for the Indonesian scene summaries (`data/alur.json`). A passage scores by the IDF-weighted share of query words it contains; extra signals are whether the words appear close together, whether a single word occurs in only one book, and how many passages match. |
+| Meaning (optional) | `ir/semantik.py` | Sentence embeddings fused with the keyword ranking by Reciprocal Rank Fusion; only active with `BOOKSHELF_SEMANTIK=1` and `sentence-transformers` installed. |
+
+The story results of all indexes are merged in `SearchService.story_search`: each language index is weighted by the share of query words it recognizes, a book found by both its synopsis and its text gets a small bonus, and a book found only by its text must contain at least 80% of the query words in one passage. The merged list is then filtered (under 50% of the top score, or matching one word while the top result matches several → dropped). Query words found nowhere are returned as `tak_cocok`.
+
+**Caches.** The text indexes take about 7 seconds to build for all 22 public-domain books, so they are pickled to `storage/.indeks-isi-<slot>-<sha1>.pkl`. The cache key is a SHA-1 of the file names, sizes, and modification times plus the dictionary, synonyms, and index version, so the cache is rebuilt only when a book or the index code changes; later starts take about a second.
+
+### Reader and sync
+
+- EPUBs are paginated by epub.js; the page division is computed once and shared through `PUT /api/books/{id}/lokasi`, so every reader sees the same page numbers. Highlights are stored as EPUB CFIs.
+- Comics (CBZ) are served page by page (`/api/books/{id}/pages/{n}`), so a large volume does not have to be downloaded before the first page appears.
+- `static/store.js` keeps My Shelf, positions, highlights, bookmarks, collections, and statistics in `localStorage` and syncs them with `POST /api/sinkron` (last write wins per item, deletions as tombstones).
+- The service worker caches the app shell and the books a reader opened, so they can be read offline.
+
+### Security
+
+- **Passwords:** salted scrypt hashes; never stored or shown in plain text, not even to the admin.
+- **Sessions:** a random token in an `HttpOnly; SameSite=Lax` cookie, valid for 60 days; the server stores only its hash. The cookie is marked `Secure` when the request arrives over HTTPS, including behind a proxy or tunnel that sends `X-Forwarded-Proto: https`.
+- **Cross-site requests:** endpoints that change data accept JSON only, so a form on another site cannot trigger them.
+- **Brute force:** at most 10 failed sign-ins per 10 minutes per username and per IP.
+- **Recovery codes:** created only from a signed-in session, valid 24 hours, single use, stored as a hash.
+- **Admin:** token-protected (`X-Admin-Token`), and reachable only from the server computer itself (any other client gets 404) unless `BOOKSHELF_ADMIN_JARAK_JAUH=1` is set. The monitoring page shows aggregates only: no passwords, no private highlights, and usage events carry no user ids or IP addresses.
+- **Data at rest:** `data/bookshelf.db` is never served over HTTP and is listed in `.gitignore`, so user data is not pushed to GitHub. Uploaded files and the admin token in `storage/` are ignored too.
+- **In transit:** plain `http://` on a shared network can be read by others on that network. To put Bookshelf on the internet, serve it over HTTPS (for example a Cloudflare Tunnel or a reverse proxy with a certificate).
+
+### Interface languages
+
+Indonesian source strings are the keys (`T("…")`, `data-i18n`). `scripts/bangun_bahasa.py` collects every string from JS, HTML, and server messages, checks each language file in `i18n/` for missing texts, `{x}` variables, and HTML tags, and writes `static/lang/<code>.js`. Arabic switches the page to right-to-left.
+
+### Tests and evaluation
+
+- `python -m pytest -q` runs the API, search, reader, account, OPDS, admin, and language tests; `tests/test_e2e.py` drives a real Chromium through Playwright (skipped if Playwright is not installed).
+- `python scripts/evaluasi_cerita.py` reports P@1, P@3, and MRR for story search on `data/uji_cerita.json`.
+- Current results: 58/58 Indonesian story queries ranked first (P@1 = MRR = 1.00), P@1 = 1.00 in the 11 other languages, and 21/21 world-literature scene queries whose answers are only in the book text or scene summaries.
 
 ## Structure
 
@@ -553,7 +614,7 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | GET | `/api/books/{id}/mirip` | Related books with their reasons |
 | GET | `/api/rekomendasi?selesai=&sedang=&ingin=` | Recommendations from My Shelf (comma-separated ids) |
 | GET | `/api/suasana` | Moods and their number of books; `/api/books?suasana=Lucu` to filter |
-| GET/POST/DELETE | `/api/admin/...` | Add books, attach files/covers, delete (`X-Admin-Token` header) |
+| GET/POST/DELETE | `/api/admin/...` | Add books, attach files/covers, delete (`X-Admin-Token` header; only from the server computer) |
 | GET | `/api/akun/saya` | Sign-in status (`{"masuk": false}` or the username) |
 | POST | `/api/akun/daftar`, `/masuk`, `/keluar` | Sign up, sign in, sign out (JSON; session in a cookie) |
 | POST | `/api/akun/ganti-sandi`, `/hapus` | Change password; delete the account + all its data |
@@ -562,7 +623,8 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | POST | `/api/sinkron` | `{sejak, data: [{jenis, kunci, isi, t}]}` → changes since `sejak` + `sekarang` |
 | GET | `/opds`, `/opds/baca`, `/opds/semua`, `/opds/jenis/{novel,komik}`, `/opds/genre[/{nama}]` | OPDS catalog |
 | GET | `/opds/cari?q=`, `/opds/opensearch.xml` | OPDS search |
-| POST | `/api/akun/pulihkan`, `/api/akun/kode-pemulihan` | Forgotten password (recovery code); create a new code |
+| POST | `/api/akun/kode-pemulihan` | Create a recovery code (requires signing in; valid 24 hours, single use) |
+| POST | `/api/akun/pulihkan` | Set a new password with the username + recovery code |
 | POST | `/api/admin/akun/{username}/reset-sandi` | Temporary password (requires the admin token) |
 | GET/PUT | `/api/books/{id}/lokasi?n=` | Shared EPUB page division (requires signing in) |
 | GET | `/opds/unduh/{id}` | Download a book for OPDS apps (requires signing in, HTTP Basic) |

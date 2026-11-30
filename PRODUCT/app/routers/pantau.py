@@ -143,7 +143,7 @@ def pantau(request: Request, hari: int = Query(30, ge=7, le=180)):
 
     akun = sorted(({
         "username": u.username, "nama": u.nama, "avatar": u.avatar, "warna": u.warna, "dibuat": _utc(u.created_at).isoformat(),
-        "aktif": aktif_terakhir(u), "punya_kode": bool(u.pemulihan_hash),
+        "aktif": aktif_terakhir(u),
         "rak": per_user[u.id]["rak"], "sorotan": per_user[u.id]["sorotan"], "penanda": per_user[u.id]["penanda"],
         "koleksi": per_user[u.id]["koleksi"],
     } for u in users), key=lambda a: a["aktif"] or a["dibuat"], reverse=True)
@@ -192,7 +192,7 @@ def pantau(request: Request, hari: int = Query(30, ge=7, le=180)):
         "akun": akun[:30],
         "keamanan": {
             "masuk": jumlah("masuk"), "masuk_gagal": jumlah("masuk_gagal"), "pulihkan": jumlah("pulihkan"),
-            "akun_terkunci_sekarang": terkunci, "tanpa_kode_pemulihan": sum(1 for u in users if not u.pemulihan_hash),
+            "akun_terkunci_sekarang": terkunci,
         },
         "sistem": {
             "versi": request.app.version, "python": platform.python_version(),
