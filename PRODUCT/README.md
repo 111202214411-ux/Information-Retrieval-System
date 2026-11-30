@@ -4,6 +4,20 @@ Rak buku digital untuk pembaca fiksi: jelajahi novel dan komik per genre, temuka
 
 Dibuat untuk mata kuliah Sistem Temu Kembali Informasi (STKI). Backend memakai **FastAPI**, data di **SQLite**, pencarian judul memakai **Vector Space Model** (TF-IDF + cosine similarity) di `app/ir/ir.py`, dan pencarian dari cerita memakai TF-IDF atas sinopsis + ekspansi sinonim di `app/ir/cerita.py`.
 
+## Tampilan
+
+![Beranda Bookshelf](docs/beranda.png)
+
+| Cari dari cerita | Rak sastra dunia |
+|---|---|
+| ![Cari dari cerita: “umat manusia melawan raksasa” menemukan Attack on Titan](docs/cari-dari-cerita.png) | ![Rak Sastra dunia, hanya buku yang tersedia untuk dibaca](docs/sastra-dunia.png) |
+| **Detail buku** | **Pembaca** |
+| ![Detail buku Frankenstein](docs/detail-buku.png) | ![Pembaca EPUB: Alice’s Adventures in Wonderland dengan ilustrasi John Tenniel](docs/pembaca.png) |
+
+![Tampilan dalam bahasa Jepang](docs/bahasa-jepang.png)
+
+*Seluruh tampilan tersedia dalam 12 bahasa; di atas: bahasa Jepang.*
+
 ## Status: tahap 4 selesai
 
 | Tahap | Isi | Status |
@@ -15,10 +29,13 @@ Dibuat untuk mata kuliah Sistem Temu Kembali Informasi (STKI). Backend memakai *
 
 ## Menjalankan
 
+Butuh Python 3.10 atau lebih baru.
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
+cd Information-Retrieval-System/PRODUCT
+python -m venv .venv && source .venv/bin/activate   # opsional; di Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/seed_from_json.py      # isi database dari data/books.json
 uvicorn app.main:app --reload
 ```
 
@@ -477,7 +494,7 @@ tests/
 
 ## Mengganti dengan data dan `ir.py` milikmu
 
-**Data.** `data/books.json` saat ini berisi 28 buku contoh ditambah 10 buku contoh yang bisa dibaca. Ganti dengan milikmu lalu jalankan `python scripts/seed_from_json.py`. Bentuk lama (`judul`, `pengarang`, `genre`, `tahun`, `penerbit`) tetap diterima: jenis Novel/Komik dan genre ditebak dari kolom `genre` (misalnya "manga" → komik). Kolom tambahan yang didukung:
+**Data.** `data/books.json` saat ini berisi 58 buku; 32 di antaranya bisa dibaca (10 buku contoh Tim Bookshelf dan 22 buku domain publik). Ganti dengan milikmu lalu jalankan `python scripts/seed_from_json.py`. Bentuk lama (`judul`, `pengarang`, `genre`, `tahun`, `penerbit`) tetap diterima: jenis Novel/Komik dan genre ditebak dari kolom `genre` (misalnya "manga" → komik). Kolom tambahan yang didukung:
 
 | Kolom | Contoh |
 | --- | --- |

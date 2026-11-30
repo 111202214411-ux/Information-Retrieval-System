@@ -83,6 +83,21 @@ Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/READM
 | **Book details** | **Reader** |
 | ![Book details](PRODUCT/docs/detail-buku.png) | ![Reader](PRODUCT/docs/pembaca.png) |
 
+![Bookshelf in Japanese](PRODUCT/docs/bahasa-jepang.png)
+
+*The whole interface is available in 12 languages; above: Japanese.*
+
+**Run it locally** (Python 3.10 or newer):
+
+```bash
+git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
+cd Information-Retrieval-System/PRODUCT
+pip install -r requirements.txt
+uvicorn app.main:app
+```
+
+Then open `http://127.0.0.1:8000`. The database is created and filled from `data/books.json` on first start.
+
 | Folder / file | Contents |
 |---|---|
 | `app/` | FastAPI server: routers, database models (SQLModel/SQLite), services |
@@ -157,9 +172,10 @@ The labs open in your browser at `http://localhost:8501`.
 For the product (FastAPI, not Streamlit):
 
 ```bash
+git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
 cd Information-Retrieval-System/PRODUCT
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+uvicorn app.main:app
 ```
 
 Then open `http://127.0.0.1:8000`. The database is created and filled from `data/books.json` on first start.
