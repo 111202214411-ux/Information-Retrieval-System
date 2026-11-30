@@ -190,7 +190,7 @@ def test_opds_bisa_dibaca_punya_tautan_unduh():
         azab = judul["Azab dan Sengsara"]
         acq = [l for l in azab.findall(ATOM + "link") if l.get("rel") == "http://opds-spec.org/acquisition"]
         assert acq and acq[0].get("type") == "application/epub+zip"
-        assert c.get(acq[0].get("href").replace("http://testserver", "")).status_code == 200
+        assert c.get(acq[0].get("href").replace("https://testserver", "")).status_code == 200
 
 
 def test_opds_buku_katalog_tanpa_unduhan():
@@ -270,7 +270,7 @@ def test_opds_menelusuri_bebas_mengunduh_minta_sandi():
         feed = parse(c.get("/opds/baca"))
         azab = {e.find(ATOM + "title").text: e for e in feed.findall(ATOM + "entry")}["Azab dan Sengsara"]
         href = [l.get("href") for l in azab.findall(ATOM + "link") if l.get("rel", "").startswith("http://opds-spec.org/acquisition")][0]
-        path = href.replace("http://testserver", "")
+        path = href.replace("https://testserver", "")
         assert path == "/opds/unduh/17"
         r = c.get(path)
         assert r.status_code == 401 and r.headers["www-authenticate"].startswith("Basic")

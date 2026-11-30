@@ -878,3 +878,4 @@ ee13cf <b>무료로 읽기</b> 표시가 있는 책은 퍼블릭 도메인 작�
 d727db 고전 텍스트 출처: <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a>, <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
 977e84 제작: Rizqi Aditya, Universitas Dian Nuswantoro 정보공학과
 598f35 맨 위로
+024c27 CA 인증서가 아직 만들어지지 않았습니다. python run.py를 실행하세요

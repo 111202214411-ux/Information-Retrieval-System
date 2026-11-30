@@ -102,7 +102,7 @@ def test_open_graph_dan_pwa():
         html = c.get("/?buku=22").text
         assert '<meta property="og:title" content="Attack on Titan' in html and "<!--META-->" not in html
         baca = c.get(f"/baca/{next(b['id'] for b in c.get('/api/books').json()['results'] if b['judul'] == 'Robo Warung')}").text
-        assert 'og:image" content="http://testserver/api/books/' in baca
+        assert 'og:image" content="https://testserver/api/books/' in baca
         assert c.get("/").text.count("og:image") == 1
         assert c.get("/sw.js").headers["content-type"].startswith("application/javascript")
         m = c.get("/manifest.webmanifest").json()

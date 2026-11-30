@@ -878,3 +878,4 @@ ee13cf <b>無料で読める</b>の印がある本は、パブリックドメイ
 d727db 古典のテキストは <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> と <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a> から。
 977e84 制作：Rizqi Aditya（Universitas Dian Nuswantoro 情報工学科）
 598f35 ページの先頭へ
+024c27 CA 証明書はまだ作成されていません。python run.py を実行してください

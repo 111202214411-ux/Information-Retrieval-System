@@ -878,3 +878,4 @@ ee13cf Les livres marqués <b>Lecture gratuite</b> sont dans le domaine public (
 d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> et de <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
 977e84 Réalisé par Rizqi Aditya, génie informatique, Universitas Dian Nuswantoro
 598f35 Retour en haut
+024c27 Le certificat de l'autorité n'a pas encore été créé ; lancez python run.py

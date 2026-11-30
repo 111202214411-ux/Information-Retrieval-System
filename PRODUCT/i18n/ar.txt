@@ -878,3 +878,4 @@ ee13cf الكتب الموسومة بـ <b>قراءة مجانية</b> ملكي�
 d727db نصوص كلاسيكية من <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> و<a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
 977e84 من إعداد Rizqi Aditya، هندسة المعلوماتية، Universitas Dian Nuswantoro
 598f35 العودة إلى الأعلى
+024c27 لم تُنشأ شهادة المرجع المصدّق بعد؛ شغّل python run.py

@@ -650,6 +650,7 @@ I18n.kamus({
 "Seri tidak ditemukan": "找不到该系列",
 "Seri yang sama: {seri}": "同一系列：{seri}",
 "Serif": "衬线",
+"Sertifikat CA belum dibuat; jalankan python run.py": "尚未创建 CA 证书；请运行 python run.py",
 "Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.": "退出后，此浏览器中的阅读数据会被清除。数据仍安全保存在你的账号中。",
 "Si Tawa": "笑哈哈",
 "Sihir": "魔法",

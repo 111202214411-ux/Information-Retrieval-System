@@ -39,7 +39,7 @@ pip install -r requirements.txt
 python run.py
 ```
 
-- Home page: https://127.0.0.1:8443 (the old address http://127.0.0.1:8000 redirects there)
+- Home page: https://127.0.0.1:8443
 - API documentation: https://127.0.0.1:8443/docs
 - Tests: `python -m pytest -q`
 
@@ -47,7 +47,7 @@ If the database does not exist yet, the server fills it automatically from `data
 
 ### HTTPS
 
-Bookshelf runs over **HTTPS** (`run.py`, `app/tls.py`). On first start it creates a certificate in `storage/tls/` for `localhost`, `127.0.0.1`, the computer's name, and its Wi-Fi address, and renews it by itself when that address changes or the certificate is about to expire. Port 8443 serves HTTPS; port 8000 only redirects to it.
+Bookshelf runs over **HTTPS** (`run.py`, `app/tls.py`). On first start it creates a certificate in `storage/tls/` for `localhost`, `127.0.0.1`, the computer's name, and its Wi-Fi address, and renews it by itself when that address changes or the certificate is about to expire. **There is no HTTP port**: Bookshelf listens only on HTTPS (port 8443), and a plain-HTTP request is refused (400) rather than redirected, so passwords and session cookies never travel unencrypted.
 
 So that the browser trusts the certificate without a warning, install [mkcert](https://github.com/FiloSottile/mkcert) once and start Bookshelf again:
 
@@ -59,11 +59,12 @@ python run.py
 
 Without mkcert, Bookshelf signs the certificate with its own local CA (`storage/tls/ca.pem`). The site still uses HTTPS, but the browser shows a warning until that CA is imported as a trusted authority.
 
-- **Phone or tablet on the same Wi-Fi:** `python run.py --host 0.0.0.0`, then open the `https://<laptop-IP>:8443` address printed in the terminal. To remove the warning on the phone, download `http://<laptop-IP>:8000/ca.crt` there and install it as a CA certificate (Android: *Settings → Security → Encryption & credentials → Install a certificate → CA certificate*; iPhone: install the profile, then enable it in *Settings → General → About → Certificate Trust Settings*). With mkcert, the file is mkcert's root CA.
-- **Cloudflare Tunnel** (or another HTTPS proxy): keep pointing it at `http://localhost:8000`. Requests that arrive with `X-Forwarded-Proto: https` are served directly instead of redirected, so readers use the tunnel's HTTPS address; the session cookie is marked `Secure` and the domain gets an HSTS header.
-- Options: `--port` (HTTPS, default 8443), `--http-port` (default 8000; `0` turns it off), `--tanpa-mkcert` (always use the local CA).
-- Browser data is kept per address, so after moving from `http://…:8000` to `https://…:8443` sign in once; everything synced to the account comes back.
-- For development, `uvicorn app.main:app --reload` still starts a plain HTTP server on port 8000.
+- **Phone or tablet on the same Wi-Fi:** `python run.py --host 0.0.0.0`, then open the `https://<laptop-IP>:8443` address printed in the terminal. To remove the warning on the phone, download `https://<laptop-IP>:8443/ca.crt` there (accept the warning once for this download) and install it as a CA certificate (Android: *Settings → Security → Encryption & credentials → Install a certificate → CA certificate*; iPhone: install the profile, then enable it in *Settings → General → About → Certificate Trust Settings*). With mkcert, the file is mkcert's root CA.
+- **Cloudflare Tunnel:** point it at the HTTPS port and let it check the certificate:
+  `cloudflared tunnel --url https://localhost:8443 --origin-ca-pool "$(mkcert -CAROOT)/rootCA.pem"`
+  (without mkcert: `--origin-ca-pool storage/tls/ca.pem`). Readers use the tunnel's `https://` address; the session cookie is marked `Secure` and the domain gets an HSTS header.
+- Options: `--host` (default `127.0.0.1`; `0.0.0.0` for the local network), `--port` (default 8443), `--tanpa-mkcert` (always use the local CA), `--reload` (restart when the code changes, for development).
+- Browser data is kept per address, so readers who used an older version must sign in once at the new address; everything synced to the account comes back.
 
 Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
 
@@ -516,8 +517,8 @@ The story results of all indexes are merged in `SearchService.story_search`: eac
 - **Brute force:** at most 10 failed sign-ins per 10 minutes per username and per IP.
 - **Recovery codes:** created only from a signed-in session, valid 24 hours, single use, stored as a hash.
 - **Admin:** token-protected (`X-Admin-Token`), and reachable only from the server computer itself (any other client gets 404) unless `BOOKSHELF_ADMIN_JARAK_JAUH=1` is set. The monitoring page shows aggregates only: no passwords, no private highlights, and usage events carry no user ids or IP addresses.
-- **Data at rest:** `data/bookshelf.db` is never served over HTTP and is listed in `.gitignore`, so user data is not pushed to GitHub. Uploaded files and the admin token in `storage/` are ignored too.
-- **In transit:** `run.py` serves Bookshelf over HTTPS only (TLS certificate from mkcert or a local CA; port 8000 redirects with 307), so passwords and session cookies are encrypted on the network. Behind an HTTPS tunnel or proxy the domain also gets `Strict-Transport-Security`.
+- **Data at rest:** `data/bookshelf.db` is never served by the web server and is listed in `.gitignore`, so user data is not pushed to GitHub. Uploaded files and the admin token in `storage/` are ignored too.
+- **In transit:** HTTPS only. `run.py` opens no HTTP port, and the app itself answers any plain-HTTP request with 400 (no redirect), so passwords and session cookies are always encrypted on the network. Behind an HTTPS tunnel or proxy the domain also gets `Strict-Transport-Security`.
 
 ### Interface languages
 
@@ -535,7 +536,7 @@ Indonesian source strings are the keys (`T("…")`, `data-i18n`). `scripts/bangu
 run.py                    # start Bookshelf with HTTPS (python run.py)
 app/
   main.py                 # FastAPI app, loads the indexes at startup
-  tls.py                  # HTTPS: local certificate (mkcert or own CA) and the HTTP → HTTPS redirect port
+  tls.py                  # HTTPS: local TLS certificate (mkcert or own CA)
   config.py               # paths, genre list
   db.py, models.py        # SQLite + SQLModel (book, book_genre, author, book_author, user, sesi, datapembaca)
   ir/ir.py                # VSM engine (can be swapped for the STKI project's ir.py)
@@ -652,6 +653,7 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | GET/PUT | `/api/books/{id}/lokasi?n=` | Shared EPUB page division (requires signing in) |
 | GET | `/opds/unduh/{id}` | Download a book for OPDS apps (requires signing in, HTTP Basic) |
 | GET | `/masuk?lanjut=` | Sign-in/sign-up page; signed-in users are redirected right away |
+| GET | `/ca.crt` | The local CA certificate (public part only), to install on phones and other devices |
 | GET | `/api/health` | Server check |
 
 ## Third-party libraries

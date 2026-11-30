@@ -1,7 +1,7 @@
 """Katalog OPDS 1.2 (tahap 4).
 
 Aplikasi pembaca ebook (KOReader, Thorium Reader, Moon+ Reader, Calibre, ...) bisa menambahkan
-alamat  http://<server>/opds  sebagai katalog untuk menelusuri, mencari, dan mengunduh buku.
+alamat  https://<server>:8443/opds  sebagai katalog untuk menelusuri, mencari, dan mengunduh buku.
 
 - /opds                     umpan navigasi (akar)
 - /opds/baca                buku yang bisa dibaca/diunduh (domain publik & berizin)

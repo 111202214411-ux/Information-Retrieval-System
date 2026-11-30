@@ -1,4 +1,4 @@
-"""HTTPS untuk Bookshelf: sertifikat lokal dan pintu HTTP yang mengalihkan ke HTTPS.
+"""HTTPS untuk Bookshelf: sertifikat TLS lokal. Bookshelf hanya melayani HTTPS (tidak ada port HTTP).
 
 Dipakai oleh run.py. Ada dua cara mendapatkan sertifikat:
 
@@ -6,7 +6,7 @@ Dipakai oleh run.py. Ada dua cara mendapatkan sertifikat:
    sertifikatnya langsung dipercaya browser di komputer ini, tanpa peringatan.
 2. CA lokal Bookshelf. Bila mkcert tidak ada, dibuat CA sendiri (storage/tls/ca.pem) yang menandatangani
    sertifikat server. Browser memberi peringatan sampai ca.pem diimpor sebagai otoritas tepercaya;
-   berkasnya bisa diunduh dari http://<alamat>:<port-http>/ca.crt (misalnya untuk dipasang di HP).
+   berkasnya bisa diunduh dari https://<alamat>:8443/ca.crt (misalnya untuk dipasang di HP).
 
 Sertifikat server memuat localhost, 127.0.0.1, ::1, nama komputer, dan alamat IP jaringan lokal, dan
 dibuat ulang otomatis bila nama/alamat itu berubah atau masa berlakunya tinggal kurang dari 30 hari.
@@ -20,7 +20,6 @@ import shutil
 import socket
 import subprocess
 from pathlib import Path
-from urllib.parse import quote
 
 CA_NAMA = "Bookshelf Local CA"
 HARI_SERVER = 397          # batas umur sertifikat server yang diterima browser
@@ -174,58 +173,10 @@ def siapkan(folder: Path, nama: list[str] | None = None, pakai_mkcert: bool = Tr
     return {"cert": cert, "key": key, "ca": Path(info["ca"]), "sumber": info["sumber"], "nama": nama}
 
 
-# ------------------------------------------------------------------ pintu HTTP
-
-def _diteruskan_https(headers: dict[bytes, bytes]) -> bool:
-    """Permintaan dari tunnel/proxy yang sudah HTTPS di sisi pembaca (Cloudflare Tunnel, Nginx, ...)."""
-    proto = headers.get(b"x-forwarded-proto", b"").decode("latin-1").split(",")[0].strip().lower()
-    if proto == "https":
-        return True
-    return b"cf-visitor" in headers and b'"https"' in headers[b"cf-visitor"]
-
-
-def pintu_http(app, port_https: int, ca_path: Path | None = None):
-    """Aplikasi ASGI untuk port HTTP.
-
-    - Permintaan dari tunnel/proxy HTTPS diteruskan ke aplikasi (jadi tunnel lama yang menunjuk ke
-      http://localhost:8000 tetap jalan, dan pembaca tetap memakai HTTPS di sisi tunnel).
-    - /ca.crt mengunduh sertifikat CA lokal (untuk dipasang di HP/perangkat lain).
-    - Selain itu dialihkan (307: sementara, jadi browser tidak menyimpannya bila nanti port ini dipakai HTTP biasa) ke https://<host>:<port_https>/<jalur>.
-    """
-    async def asgi(scope, receive, send):
-        if scope["type"] == "lifespan":           # siklus hidup aplikasi diurus server HTTPS
-            msg = await receive()
-            while msg["type"] != "lifespan.shutdown":
-                if msg["type"] == "lifespan.startup":
-                    await send({"type": "lifespan.startup.complete"})
-                msg = await receive()
-            await send({"type": "lifespan.shutdown.complete"})
-            return
-        headers = dict(scope.get("headers") or [])
-        if scope["type"] in ("http", "websocket") and _diteruskan_https(headers):
-            return await app(scope, receive, send)
-        if scope["type"] != "http":
-            return
-        path = scope.get("path") or "/"
-        if path == "/ca.crt" and ca_path and ca_path.exists():
-            isi = ca_path.read_bytes()
-            await send({"type": "http.response.start", "status": 200, "headers": [
-                (b"content-type", b"application/x-x509-ca-cert"),
-                (b"content-disposition", b'attachment; filename="bookshelf-ca.crt"'),
-                (b"content-length", str(len(isi)).encode())]})
-            await send({"type": "http.response.body", "body": isi})
-            return
-        host = headers.get(b"host", b"localhost").decode("latin-1")
-        if host.startswith("["):                       # IPv6: [::1]:8000
-            host = host[: host.index("]") + 1]
-        else:
-            host = host.rsplit(":", 1)[0] if host.count(":") == 1 else host
-        tujuan = f"https://{host}{'' if port_https == 443 else f':{port_https}'}{quote(path, safe='/%:@!$&()*+,;=-._~')}"
-        if scope.get("query_string"):
-            tujuan += "?" + scope["query_string"].decode("latin-1")
-        teks = f"Bookshelf memakai HTTPS: {tujuan}\n".encode()
-        await send({"type": "http.response.start", "status": 307, "headers": [
-            (b"location", tujuan.encode("latin-1")), (b"content-type", b"text/plain; charset=utf-8"),
-            (b"content-length", str(len(teks)).encode()), (b"cache-control", b"no-store")]})
-        await send({"type": "http.response.body", "body": teks})
-    return asgi
+def ca_aktif(folder: Path) -> Path | None:
+    """Lokasi sertifikat CA yang menandatangani sertifikat server sekarang (untuk /ca.crt)."""
+    try:
+        ca = Path(json.loads((folder / "info.json").read_text())["ca"])
+    except (OSError, ValueError, KeyError):
+        return None
+    return ca if ca.exists() else None

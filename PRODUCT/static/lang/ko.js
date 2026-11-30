@@ -650,6 +650,7 @@ I18n.kamus({
 "Seri tidak ditemukan": "시리즈를 찾을 수 없어요",
 "Seri yang sama: {seri}": "같은 시리즈: {seri}",
 "Serif": "명조",
+"Sertifikat CA belum dibuat; jalankan python run.py": "CA 인증서가 아직 만들어지지 않았습니다. python run.py를 실행하세요",
 "Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.": "로그아웃하면 이 브라우저의 독서 데이터가 지워져요. 데이터는 계정에 안전하게 남아 있어요.",
 "Si Tawa": "깔깔이",
 "Sihir": "마법",
