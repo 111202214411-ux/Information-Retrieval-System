@@ -813,6 +813,7 @@ I18n.kamus({
 "dari {jumlah}": "{jumlah} から",
 "di isi buku": "本文中",
 "di isi {bab}": "本文中（{bab}）",
+"di ringkasan alur": "あらすじ要約に",
 "diperbarui {jam}": "{jam} に更新",
 "disorot {n} pembaca": "{n} 人がマーカー",
 "diurutkan dari terbit paling lama": "出版が古い順",

@@ -877,3 +877,4 @@ cbe455 Alle Bücher hier sind lesbar
 98e4fd {n} Bücher in dieser Liste gibt es nur im Katalog (Infos und Inhaltsangabe).
 7c1d21 {n} Bücher in dieser Liste sind kostenlos lesbar.
 7c3f91 Alle anzeigen
+23ac63 in der Handlungsübersicht

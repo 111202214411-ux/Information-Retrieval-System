@@ -170,7 +170,7 @@ def test_jenis_dan_ketersediaan_di_bawah_judul_daftar(server, browser):
     """Pilihan Semua/Novel/Komik ada di bawah judul "Semua buku", disusul pilihan ketersediaan."""
     page = browser.new_page(locale="id-ID")
     page.goto(server + "/")
-    page.wait_for_selector("#shelf .book")
+    page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false' && document.querySelector('#nTersedia').textContent !== ''")
     # urutan di halaman: judul daftar → jenis → ketersediaan → rak buku
     urutan = page.evaluate("""() => ['shelfTitle', 'jenisGroup', 'tersediaGroup', 'shelf']
         .map((id) => document.getElementById(id).getBoundingClientRect().top)""")

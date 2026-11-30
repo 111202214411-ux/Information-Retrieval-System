@@ -183,7 +183,15 @@ Tip for writing keywords: also include **memorable character traits** (*rambut k
    Long texts contain many common words, so this rule keeps books whose synopsis really describes the query on top. *Santri di pondok pesantren* (*a student at an Islamic boarding school*) still shows only Negeri 5 Menara.
 5. Results show the chapter and the matching words (*in the text, Chapter I: **anak**, **muda***). If a book matches only by its text, a short excerpt of the passage is shown as well.
 
-Copyrighted books are never indexed by their text. The text index is built once when the server starts (±1 second for seven books) and only rebuilt when an EPUB file changes. The test queries (now 58) still give P@1 = 1.00 and MRR = 1.000 with the book text included. A book that matches only by its text is only shown if nearly all of the query words (coverage ≥ 0.8) are in one passage.
+**World literature: the whole story is searchable too.** The 15 world classics are indexed the same way, by their full English text (±8,000 passages, English tokenization), so a query about any scene finds the book: *croquet with flamingos* → Alice (chapter VIII), *stake through the heart* → Dracula, *Weena* → The Time Machine. For Indonesian queries, `data/alur.json` holds a hand-written Indonesian **plot summary per scene** for each of these books (154 scenes), indexed as extra passages: *kroket dengan flamingo* → Alice, *pasak di jantung vampir* → Dracula, *ular di tali lonceng* → The Adventures of Sherlock Holmes. Such results say *in the plot summary* instead of naming a chapter. Rules that keep the long English texts from overruling the synopses:
+
+- a book that matches only by its text needs ≥ 80% of the query (IDF-weighted) in one passage **and** at least two query words, unless the single word appears in only one book (a character name such as *Weena* or *Raskolnikov*);
+- its score is `0.25 × coverage + 0.05 × matched words (max 4) + 0.08 if the words are close together + 0.02 per extra matching passage (max 5)`, so a synopsis that describes the query still comes first (*woman forced to marry to pay her father's debt* stays Siti Nurbaya, not Pride and Prejudice);
+- a book that already matches by its synopsis only gets a bonus from the English text when ≥ 80% of the query is in one passage.
+
+`data/uji_isi_dunia.json` holds 21 scene queries (English and Indonesian) whose answers are not in any synopsis; all 21 rank the right book first (`tests/test_bahasa.py`). The other evaluations are unchanged: 58/58 Indonesian queries and P@1 = 1.00 in all 11 other languages.
+
+Copyrighted books are never indexed by their text. The text indexes are built when the server first starts (±7 seconds for all 22 public-domain books) and saved in `storage/.indeks-isi-*.pkl`, so later starts take about a second; they are only rebuilt when an EPUB file changes. The test queries (now 58) still give P@1 = 1.00 and MRR = 1.000 with the book text included. A book that matches only by its text is only shown if nearly all of the query words (coverage ≥ 0.8) are in one passage.
 
 Each result shows its reason, for example *matches: **geng motor**, **kekuatan psikis***. If someone types a long sentence into the title search box, the page offers to search by story instead.
 
@@ -420,8 +428,9 @@ The **Literature → World literature** shelf holds 15 classics from outside Ind
   show *Book language*, and the reader adapts: the dictionary for a selected word uses Wiktionary in that language (KBBI only for
   Indonesian books), *Read aloud* uses a voice for the book's language, and content translation starts from the book's language.
 - Synopses are still written in Indonesian (in my own words) and translated into 11 languages like the other books,
-  so *Search by story* finds them from any language. The full-text index (Indonesian stemmer) only contains
-  Indonesian books.
+  so *Search by story* finds them from any language. Their **full English text** is indexed too, and an Indonesian
+  **plot summary per scene** (`data/alur.json`), so scenes that the synopsis does not mention can be found
+  (see *Search by story* above).
 - Heavy traced SVG illustrations were replaced by PNGs from the source scans (Alice: 14.7 MB → 5.4 MB).
 
 ## Admin monitoring page
@@ -462,7 +471,7 @@ app/
   services/pantau.py      # activity logger without personal data
   services/akun.py        # password hashing (scrypt) and sessions
   ir/cerita.py            # search by story: TF-IDF over synopses + synonyms
-  ir/isi.py               # search by story: full text of public-domain EPUBs
+  ir/isi.py               # search by story: full text of public-domain EPUBs (one index per book language)
   ir/semantik.py          # optional: embeddings + Reciprocal Rank Fusion
   ir/multibahasa.py       # search by story in 11 more languages (BM25 per language) + synopsis translations
 static/index.html, style.css, script.js
@@ -484,6 +493,8 @@ data/demo/sampul/         # illustrated covers of the sample books (JPG 600x900)
 data/domain-publik/       # public-domain EPUBs, their covers (sampul/), and raw Wikisource exports (mentah/)
 data/sinonim.json         # synonym groups for search by story
 data/uji_cerita.json      # test queries + correct answers for evaluation
+data/alur.json            # Indonesian plot summary per scene for the world literature books
+data/uji_isi_dunia.json   # scene test queries for world literature (answers not in any synopsis)
 docs/                     # screenshots used in this README
 storage/ebooks, covers    # attached files and covers
 scripts/seed_from_json.py, attach_file.py, make_demo_files.py, evaluasi_cerita.py, bangun_bahasa.py,

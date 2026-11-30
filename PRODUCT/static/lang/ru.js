@@ -818,6 +818,7 @@ I18n.kamus({
 "dari {jumlah}": "из {jumlah}",
 "di isi buku": "в тексте книги",
 "di isi {bab}": "в тексте, {bab}",
+"di ringkasan alur": "в кратком пересказе сюжета",
 "diperbarui {jam}": "обновлено в {jam}",
 "disorot {n} pembaca": [
 "выделили {n} читатель",

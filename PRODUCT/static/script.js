@@ -160,7 +160,8 @@ function storyWhy(b) {
     // ditemukan di isi lengkap buku domain publik: sebut babnya dan tunjukkan kutipan singkat
     const bab = (b.isi.bab || "").split(":")[0];
     const tambah = b.isi.cocok.filter((w) => !words.some((x) => fold(x) === fold(w))).slice(0, 4);
-    out += `${out ? "<br>" : ""}${bab ? T("di isi {bab}", { bab: esc(bab) }) : T("di isi buku")}${tambah.length ? `: ${tandai(tambah)}` : ""}`;
+    const tempat = b.isi.jenis === "alur" ? T("di ringkasan alur") : bab ? T("di isi {bab}", { bab: esc(bab) }) : T("di isi buku");
+    out += `${out ? "<br>" : ""}${tempat}${tambah.length ? `: ${tandai(tambah)}` : ""}`;
     if (!words.length) out += `<q class="book__kutipan" title="${esc(b.isi.bab)}">${esc(b.isi.kutipan)}</q>`;
   }
   return out;

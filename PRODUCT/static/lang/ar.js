@@ -820,6 +820,7 @@ I18n.kamus({
 "dari {jumlah}": "من {jumlah}",
 "di isi buku": "في نص الكتاب",
 "di isi {bab}": "في النص، {bab}",
+"di ringkasan alur": "في ملخص الحبكة",
 "diperbarui {jam}": "آخر تحديث {jam}",
 "disorot {n} pembaca": "ظلّله {n} قارئ",
 "diurutkan dari terbit paling lama": "مرتبة من الأقدم نشرًا",

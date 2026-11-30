@@ -813,6 +813,7 @@ I18n.kamus({
 "dari {jumlah}": "{jumlah} 중",
 "di isi buku": "본문에서",
 "di isi {bab}": "본문 {bab}",
+"di ringkasan alur": "줄거리 요약에서",
 "diperbarui {jam}": "{jam} 업데이트",
 "disorot {n} pembaca": "독자 {n}명이 형광펜",
 "diurutkan dari terbit paling lama": "출간이 오래된 순",

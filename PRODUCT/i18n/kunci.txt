@@ -239,6 +239,7 @@ e5881a	Terjadi kesalahan. Coba lagi.
 77c4b6	Baca gratis
 fced30	{judul}, {jenis}, oleh {pengarang}
 186e8e	cocok
+23ac63	di ringkasan alur
 df13de	di isi {bab}
 34b9f4	di isi buku
 44fc4a	{n} novel

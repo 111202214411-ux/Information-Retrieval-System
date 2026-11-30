@@ -1,0 +1,26 @@
+{
+  "_keterangan": "Kueri uji adegan dari literatur dunia: adegan, tokoh, atau benda yang TIDAK disebut di sinopsis, jadi hanya bisa ditemukan dari isi lengkap buku (kueri bahasa Inggris) atau dari ringkasan alur data/alur.json (kueri bahasa Indonesia). Format: [kueri, kode bahasa tampilan, judul yang benar].",
+  "kueri": [
+    ["croquet with flamingos", "en", "Alice’s Adventures in Wonderland"],
+    ["cheshire cat grin", "en", "Alice’s Adventures in Wonderland"],
+    ["Mr Darcy proposes at Hunsford", "en", "Pride and Prejudice"],
+    ["stake through the heart", "en", "Dracula"],
+    ["monster made from corpses", "en", "Frankenstein"],
+    ["Weena", "en", "The Time Machine"],
+    ["speckled band snake bell rope", "id", "The Adventures of Sherlock Holmes"],
+    ["kroket dengan flamingo", "id", "Alice’s Adventures in Wonderland"],
+    ["bayi berubah menjadi babi", "id", "Alice’s Adventures in Wonderland"],
+    ["pasak di jantung vampir", "id", "Dracula"],
+    ["ular di tali lonceng", "id", "The Adventures of Sherlock Holmes"],
+    ["rambut jadi hijau", "id", "Anne of Green Gables"],
+    ["anjing pengasuh", "id", "Peter and Wendy"],
+    ["Raskolnikov", "id", "Crime and Punishment"],
+    ["rumah dari roti penyihir oven", "id", "Household Tales"],
+    ["gajah melintasi hutan india", "id", "Around the World in Eighty Days"],
+    ["burung beo keping delapan", "id", "Treasure Island"],
+    ["luwak melawan kobra", "id", "The Jungle Book"],
+    ["istri mencuri rupee dari brankas suaminya", "id", "The Home and the World"],
+    ["mesin waktu sfinks putih", "id", "The Time Machine"],
+    ["menginjak anak perempuan di jalan", "id", "The Strange Case of Dr. Jekyll and Mr. Hyde"]
+  ]
+}

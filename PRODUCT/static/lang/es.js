@@ -816,6 +816,7 @@ I18n.kamus({
 "dari {jumlah}": "de {jumlah}",
 "di isi buku": "en el texto del libro",
 "di isi {bab}": "en el texto, {bab}",
+"di ringkasan alur": "en el resumen del argumento",
 "diperbarui {jam}": "actualizado a las {jam}",
 "disorot {n} pembaca": [
 "resaltado por {n} lector",

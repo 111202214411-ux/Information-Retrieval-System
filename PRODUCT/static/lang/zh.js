@@ -813,6 +813,7 @@ I18n.kamus({
 "dari {jumlah}": "来自 {jumlah}",
 "di isi buku": "正文中",
 "di isi {bab}": "正文中，{bab}",
+"di ringkasan alur": "在情节梗概中",
 "diperbarui {jam}": "更新于 {jam}",
 "disorot {n} pembaca": "{n} 位读者划线",
 "diurutkan dari terbit paling lama": "按出版时间从早到晚",

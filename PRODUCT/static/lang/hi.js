@@ -816,6 +816,7 @@ I18n.kamus({
 "dari {jumlah}": "{jumlah} में से",
 "di isi buku": "किताब के पाठ में",
 "di isi {bab}": "पाठ में, {bab}",
+"di ringkasan alur": "कथानक सारांश में",
 "diperbarui {jam}": "{jam} पर अपडेट हुआ",
 "disorot {n} pembaca": [
 "{n} पाठक ने हाइलाइट किया",
