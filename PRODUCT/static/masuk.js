@@ -1,5 +1,6 @@
 /* Halaman masuk / daftar / lupa kata sandi. Setelah berhasil, kembali ke ?lanjut= (alamat di situs ini).
-   Setelah daftar atau memulihkan akun, kode pemulihan ditunjukkan sekali dulu sebelum lanjut. */
+   Kode pemulihan tidak dibuat saat daftar: pemiliknya memintanya ("Dapatkan kode pemulihan" di jendela akun,
+   dari perangkat yang masih masuk) ketika lupa kata sandi, lalu memakainya di sini. */
 (function () {
   const $ = (id) => document.getElementById(id);
   const form = $("form"), pesan = $("pesan"), kirim = $("kirim");
@@ -20,7 +21,7 @@
   const TEKS = {
     masuk: { judul: T("Masuk"), lead: LEAD.masuk[tujuanKe], tombol: T("Masuk"), sandi: T("Kata sandi") },
     daftar: { judul: T("Buat akun"), lead: LEAD.daftar[tujuanKe], tombol: T("Buat akun"), sandi: T("Kata sandi") },
-    pulihkan: { judul: T("Lupa kata sandi"), lead: T("Masukkan nama pengguna dan kode pemulihan yang kamu simpan saat membuat akun, lalu buat kata sandi baru."), tombol: T("Simpan kata sandi baru"), sandi: T("Kata sandi baru") },
+    pulihkan: { judul: T("Lupa kata sandi"), lead: T("Buat kata sandi baru dengan kode pemulihan."), tombol: T("Simpan kata sandi baru"), sandi: T("Kata sandi baru") },
   };
 
   let setMode = function (m) {
@@ -88,30 +89,6 @@
   }
   function selesai() { location.replace(tujuan()); }
 
-  /* kode pemulihan ditunjukkan sekali */
-  function tunjukkanKode(kode, username) {
-    form.hidden = true;
-    $("tabs").hidden = true;
-    $("judulMasuk").textContent = T("Simpan kode pemulihan");
-    $("lead").textContent = T("Akun @{username} siap dipakai.", { username });
-    $("kodeIsi").textContent = kode;
-    $("kodeBox").hidden = false;
-    $("kodeSalin").onclick = async () => {
-      try { await navigator.clipboard.writeText(kode); $("kodeSalin").textContent = T("Tersalin ✓"); } catch (e) { /* abaikan */ }
-    };
-    $("kodeUnduh").onclick = () => {
-      const isi = `${T("Kode pemulihan akun Bookshelf @{username}", { username })}\n\n${kode}\n\n${T("Pakai kode ini di halaman Masuk > “Lupa kata sandi?” kalau kamu lupa kata sandi.")}\n${T("Setelah dipakai, kamu akan mendapat kode baru.")}\n`;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([isi], { type: "text/plain" }));
-      a.download = `bookshelf-kode-pemulihan-${username}.txt`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
-    $("kodeSudah").onchange = (e) => { $("kodeLanjut").disabled = !e.target.checked; };
-    $("kodeLanjut").onclick = selesai;
-    $("kodeSalin").focus();
-  }
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const bad = cek();
@@ -130,8 +107,7 @@
       let j = {};
       try { j = await r.json(); } catch (_) { /* abaikan */ }
       if (!r.ok) throw new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Terjadi kesalahan. Coba lagi."));
-      if (j.kode_pemulihan) tunjukkanKode(j.kode_pemulihan, j.username);
-      else selesai();
+      selesai();
     } catch (err) {
       pesan.textContent = err.message === "Failed to fetch" ? T("Tidak bisa terhubung ke server.") : err.message;
       (mode === "pulihkan" ? form.kode : form.sandi).focus();

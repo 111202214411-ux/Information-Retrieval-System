@@ -223,8 +223,10 @@ function renderSubgenres() {
 }
 
 function syncControls() {
-  for (const b of el.jenisGroup.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.jenis === state.jenis));
-  for (const b of $("tersediaGroup").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.tersedia === state.tersedia));
+  for (const b of el.jenisGroup.querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.jenis === state.jenis));
+  for (const b of $("tersediaGroup").querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.tersedia === state.tersedia));
+  $("jenisNilai").textContent = state.jenis === "komik" ? T("Komik") : state.jenis === "novel" ? T("Novel") : T("Semua");
+  $("tersediaNilai").textContent = state.tersedia === "ya" ? T("Tersedia") : state.tersedia === "tidak" ? T("Tidak tersedia") : T("Semua");
   for (const c of el.genreChips.querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c.dataset.genre === state.genre));
   renderSubgenres();
   if (document.activeElement !== el.q) el.q.value = state.q;
@@ -1067,9 +1069,48 @@ function waitLoad() {
   });
 }
 
+// ---------- tombol pilihan Type / Availability (menu seperti Sort by) ----------
+function pasangPilih(btn, menu) {
+  const items = () => [...menu.querySelectorAll('[role="menuitemradio"]')];
+  const buka = (fokus) => {
+    tutupSemuaPilih(menu);
+    menu.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const pilih = items().find((b) => b.getAttribute("aria-checked") === "true") || items()[0];
+    if (fokus) (fokus === "akhir" ? items().at(-1) : pilih).focus();
+  };
+  const tutup = (kembali) => {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (kembali) btn.focus();
+  };
+  menu._tutup = tutup;
+  btn.addEventListener("click", () => (menu.hidden ? buka(true) : tutup()));
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); buka(e.key === "ArrowUp" ? "akhir" : true); }
+  });
+  menu.addEventListener("keydown", (e) => {
+    const l = items(), i = l.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); tutup(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); l[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); l.at(-1).focus(); }
+    else if (e.key === "Tab") tutup();
+  });
+  menu.addEventListener("click", (e) => { if (e.target.closest("button")) tutup(true); });
+}
+function tutupSemuaPilih(kecuali) {
+  for (const m of document.querySelectorAll(".pilih__menu")) if (m !== kecuali) m._tutup?.();
+}
+pasangPilih($("jenisBtn"), el.jenisGroup);
+pasangPilih($("tersediaBtn"), $("tersediaGroup"));
+document.addEventListener("click", (e) => { if (!e.target.closest(".pilih")) tutupSemuaPilih(); });
+
 $("tersediaGroup").addEventListener("click", (e) => {
   const b = e.target.closest("button");
-  if (b) goTo({ tersedia: b.dataset.tersedia, buku: state.buku });
+  if (b && b.dataset.tersedia !== state.tersedia) goTo({ tersedia: b.dataset.tersedia, buku: state.buku });
 });
 el.empty.addEventListener("click", (e) => {
   const b = e.target.closest("[data-tersedia-set]");
@@ -1078,13 +1119,7 @@ el.empty.addEventListener("click", (e) => {
 el.jenisGroup.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.jenis === "" && !state.jenis) {
-    // "Semua" yang sudah aktif: kembali ke semua buku (lepas genre, pencarian, penulis)
-    el.q.value = "";
-    goTo({ jenis: "", genre: "", suasana: "", q: "", cerita: "", penulis: "", rak: "", seri: "" });
-  } else {
-    goTo({ jenis: b.dataset.jenis, buku: state.buku });
-  }
+  if (b.dataset.jenis !== state.jenis) goTo({ jenis: b.dataset.jenis, buku: state.buku });
 });
 document.addEventListener("click", (e) => {
   const subDetail = e.target.closest("[data-genre-sub]");
@@ -1315,8 +1350,6 @@ el.themeBtn.addEventListener("click", () => {
   const labels = [...document.querySelectorAll(".filter-line__label")];
   document.querySelector(".filters").style.setProperty("--label-w", `${Math.max(70, ...labels.map((l) => l.scrollWidth + 2))}px`);
   subLine.hidden = subTersembunyi;
-  const labelRak = [...document.querySelectorAll(".shelf-controls__label")];
-  $("shelfControls").style.setProperty("--label-w", `${Math.max(56, ...labelRak.map((l) => l.scrollWidth + 2))}px`);
   await Promise.race([Sinkron.akunSiap, new Promise((r) => setTimeout(r, 1500))]);
   await load();
   if (state.buku) openBook(state.buku, { push: false });

@@ -45,6 +45,12 @@
         <button type="button" role="tab" data-mode="masuk" aria-selected="true" data-i18n>Masuk</button>
         <button type="button" role="tab" data-mode="daftar" aria-selected="false" data-i18n>Daftar</button>
       </div>
+      <ol class="gerbang__langkah" data-pulih hidden>
+        <li data-i18n-html>Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akunmu (HP atau laptop lain).</li>
+        <li data-i18n-html>Klik namamu di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.</li>
+        <li data-i18n>Masukkan nama pengguna, kode itu, dan kata sandi baru di bawah ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.</li>
+      </ol>
+      <p class="gerbang__catatan gerbang__catatan--pulih" data-pulih hidden data-i18n>Tidak ada perangkat yang masih masuk? Minta pengelola Bookshelf membuatkan kata sandi sementara.</p>
       <form class="akun__form" id="form" novalidate>
         <div class="gerbang__baris">
           <label class="akun__field"><span data-i18n>Nama pengguna</span>
@@ -67,17 +73,6 @@
       </form>
 
       <!-- kode pemulihan: ditunjukkan sekali setelah daftar / pulihkan -->
-      <div class="kode" id="kodeBox" hidden>
-        <p class="kode__info" data-i18n-html>Simpan <b>kode pemulihan</b> ini di tempat aman (foto, catatan, atau cetak). Kode ini satu-satunya cara masuk lagi kalau kamu lupa kata sandi, dan hanya ditampilkan sekarang.</p>
-        <output class="kode__isi" id="kodeIsi"></output>
-        <div class="kode__aksi">
-          <button type="button" class="btn" id="kodeSalin" data-i18n>Salin</button>
-          <button type="button" class="btn" id="kodeUnduh" data-i18n>Unduh .txt</button>
-        </div>
-        <label class="kode__cek"><input type="checkbox" id="kodeSudah"> <span data-i18n>Sudah saya simpan</span></label>
-        <button type="button" class="btn btn--primary akun__kirim" id="kodeLanjut" disabled data-i18n>Lanjut</button>
-      </div>
-
       <p class="gerbang__catatan" data-i18n>Rakku, posisi baca, sorotan, dan penanda tersimpan di akunmu dan ikut ke perangkat lain.</p>
       <p class="gerbang__kembali"><a href="/" id="kembali" data-i18n>← Kembali menjelajah katalog</a></p>
     </section>

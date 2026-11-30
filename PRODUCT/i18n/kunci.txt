@@ -49,6 +49,10 @@ dc5e04	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang kam
 1b3b64	Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.
 2274d2	Sorot kalimat favorit, beri catatan, dan tandai halaman.
 22212a	Daftar
+f879ba	Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akunmu (HP atau laptop lain).
+fbc82f	Klik namamu di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.
+54fa45	Masukkan nama pengguna, kode itu, dan kata sandi baru di bawah ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
+be3323	Tidak ada perangkat yang masih masuk? Minta pengelola Bookshelf membuatkan kata sandi sementara.
 7f64a3	Nama pengguna
 135d3e	Nama tampilan
 950992	(opsional)
@@ -58,11 +62,6 @@ c4cb89	(minimal 8 karakter)
 f78db1	Lihat
 2fe313	Lupa kata sandi?
 a81280	← Kembali ke Masuk
-df9338	Simpan <b>kode pemulihan</b> ini di tempat aman (foto, catatan, atau cetak). Kode ini satu-satunya cara masuk lagi kalau kamu lupa kata sandi, dan hanya ditampilkan sekarang.
-276d05	Salin
-00de10	Unduh .txt
-2efdcd	Sudah saya simpan
-563629	Lanjut
 de625c	Rakku, posisi baca, sorotan, dan penanda tersimpan di akunmu dan ikut ke perangkat lain.
 fd4161	← Kembali menjelajah katalog
 f89332	Rak
@@ -115,6 +114,7 @@ c7e821	Satu
 6704cd	Arti di KBBI ↗
 0e7763	Terjemahkan ↗
 9f09ae	Catatan
+276d05	Salin
 fb884d	Kartu
 9d053c	Hapus
 c8f19e	Catatanmu
@@ -416,14 +416,11 @@ cd8681	Kata sandi
 57fb2b	Belum tersinkron. Periksa koneksi lalu coba lagi.
 ecab68	Masuk sebagai <b>@{username}</b>
 942db8	Ubah profil
-3a31bd	Akunmu belum punya <b>kode pemulihan</b>. Tanpa kode ini, akun tidak bisa dibuka lagi kalau kamu lupa kata sandi.
-402a42	Buat sekarang
 d71ed5	Sinkronkan sekarang
-e92e89	Buat kode pemulihan baru
-77acd4	Buat kode pemulihan
-4e2da1	Simpan kode ini di tempat aman. Kode lama tidak berlaku lagi.
-bf63b1	Kode pemulihan dipakai untuk masuk lagi kalau kamu lupa kata sandi. Membuat kode baru membatalkan kode lama.
-2e7d02	Tampilkan kode baru
+3b3799	Dapatkan kode pemulihan
+ce0971	Buka laman <b>Masuk → Lupa kata sandi?</b> di perangkat lain, lalu masukkan nama pengguna dan kode ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
+3def8f	Lupa kata sandi di perangkat lain? Minta kode pemulihan di sini, lalu pakai kode itu di laman Lupa kata sandi untuk membuat kata sandi baru. Kode lama tidak berlaku lagi.
+ef00ec	Tampilkan kode pemulihan
 2eeb19	Unduh salinan dataku (JSON)
 83b0d4	Ganti kata sandi
 c0a6a1	Kata sandi lama
@@ -457,18 +454,13 @@ b9449d	Buat akun gratis untuk membuka Rakku.
 e1f0db	Buat akun gratis untuk menyimpan buku ke Rakku.
 57308e	Buat akun gratis untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.
 7383cd	Lupa kata sandi
-10d619	Masukkan nama pengguna dan kode pemulihan yang kamu simpan saat membuat akun, lalu buat kata sandi baru.
+810d90	Buat kata sandi baru dengan kode pemulihan.
 00459e	Simpan kata sandi baru
 400bbb	Nama pengguna belum diisi.
 0eae0a	Kode pemulihan terdiri dari 16 huruf/angka, misalnya ABCD-EFGH-JKLM-NPQR.
 7d4137	Kata sandi baru belum diisi.
 14dc26	Kata sandi belum diisi.
 52eb25	Kata sandi minimal {n} karakter.
-5e79bb	Simpan kode pemulihan
-a8b23c	Akun @{username} siap dipakai.
-d3e960	Kode pemulihan akun Bookshelf @{username}
-042096	Pakai kode ini di halaman Masuk > “Lupa kata sandi?” kalau kamu lupa kata sandi.
-522891	Setelah dipakai, kamu akan mendapat kode baru.
 0d5372	Tidak bisa terhubung ke server.
 0a9b99	Kembali ke detail buku
 941370	Tidak bisa dibuka
@@ -620,8 +612,6 @@ dd1bb8	Semua pencarian menemukan hasil. 👍
 e36de9	Gagal masuk
 bb1b0e	Pemulihan akun
 af8ba3	Akun terkunci sementara
-39a470	Tanpa kode pemulihan
-76ae77	{n} akun
 5fa719	Dalam {n} hari terakhir. Akun terkunci = 10 kali gagal masuk dalam 10 menit.
 ed3a4f	Versi
 92107a	Menyala sejak
@@ -633,8 +623,6 @@ d0ab45	Sampul unggahan
 275a4d	(disimpan 180 hari)
 a39211	Terakhir aktif
 5264ac	Dibuat
-5c3cb0	Ada
-81939e	Belum
 932d64	Sandi sementara
 0803a5	Tidak ada akun yang cocok.
 472ebf	Belum ada akun.
@@ -668,6 +656,7 @@ ef79fe	Kirim data sebagai JSON.
 9ae961	Terlalu besar.
 0a118e	Bukan JSON.
 a28260	Bentuk data lokasi tidak dikenal.
+d205cb	Not Found
 ea8eda	Token admin salah atau belum diisi
 97cf91	Berkas lebih dari {n} MB
 4cc552	Sampul lebih dari 10 MB
@@ -695,7 +684,7 @@ dd43ac	Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
 ae6f59	Nama pengguna atau kata sandi salah.
 093794	Kata sandi lama salah.
 f22dd4	Kata sandi baru minimal {n} karakter.
-f1ae4a	Nama pengguna atau kode pemulihan salah.
+5085f3	Nama pengguna atau kode pemulihan salah, atau kodenya sudah kedaluwarsa.
 4ebcaa	Kata sandi salah.
 06f6b1	Jenis data tidak dikenal
 5e2900	Data terlalu besar (mis. catatan sorotan terlalu panjang).

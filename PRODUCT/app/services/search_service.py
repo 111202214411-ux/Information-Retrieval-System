@@ -41,7 +41,7 @@ def _sort(rows: list[dict], urut: str) -> list[dict]:
 _ISI_CACHE: dict = {}
 
 
-VERSI_INDEKS_ISI = 4      # naikkan kalau cara membangun IsiIndex berubah (membatalkan cache di disk)
+VERSI_INDEKS_ISI = 5      # naikkan kalau cara membangun IsiIndex berubah (membatalkan cache di disk)
 LABEL_ALUR = "Ringkasan alur"
 
 
@@ -56,10 +56,11 @@ def _isi_index(sumber: dict, kamus: set[str] | None, sinonim: list[list[str]] | 
              len(kamus or ()), hashlib.sha1("\n".join(sorted(kamus or ())).encode("utf-8")).hexdigest(),
              json.dumps(sinonim or [], sort_keys=True),
              json.dumps(tambahan or [], ensure_ascii=False))
-    if kunci in _ISI_CACHE.get(bahasa, {}):
-        return _ISI_CACHE[bahasa][kunci]
+    slot = f"{bahasa}-alur" if tambahan else bahasa
+    if kunci in _ISI_CACHE.get(slot, {}):
+        return _ISI_CACHE[slot][kunci]
     sidik = hashlib.sha1(repr(kunci).encode("utf-8")).hexdigest()[:16]
-    berkas = STORAGE_DIR / f".indeks-isi-{bahasa}-{sidik}.pkl"
+    berkas = STORAGE_DIR / f".indeks-isi-{slot}-{sidik}.pkl"
     ix = None
     if berkas.is_file():
         try:
@@ -71,21 +72,22 @@ def _isi_index(sumber: dict, kamus: set[str] | None, sinonim: list[list[str]] | 
         ix = IsiIndex(sumber, kamus=kamus, synonyms=sinonim, bahasa=bahasa, tambahan=tambahan)
         try:
             STORAGE_DIR.mkdir(parents=True, exist_ok=True)
-            for lama in STORAGE_DIR.glob(f".indeks-isi-{bahasa}-*.pkl"):
-                lama.unlink(missing_ok=True)
+            for lama in STORAGE_DIR.glob(f".indeks-isi-{slot}-*.pkl"):
+                if (lama.name.count("-alur-") > 0) == bool(tambahan):
+                    lama.unlink(missing_ok=True)
             tmp = berkas.with_suffix(".tmp")
             with tmp.open("wb") as f:
                 pickle.dump(ix, f, protocol=pickle.HIGHEST_PROTOCOL)
             tmp.replace(berkas)
         except OSError:
             pass
-    _ISI_CACHE[bahasa] = {kunci: ix}
+    _ISI_CACHE[slot] = {kunci: ix}
     return ix
 
 
 
 def _skor_isi(ih) -> float:
-    """Skor buku yang hanya cocok dari isinya (bukan dari sinopsis): cakupan kata kueri di satu penggalan,
+    """Skor buku yang hanya cocok dari isi teks berbahasa lain (literatur dunia): cakupan kata kueri di satu penggalan,
     ditambah jumlah kata yang cocok (maks. 4) dan kedekatannya. Satu kata saja hanya cukup kalau khas satu buku
     (nama tokoh); kata umum ("hantu") yang muncul di banyak buku tidak memberi skor dari isi."""
     if len(ih.kata) < 2 and not ih.unik:
@@ -158,7 +160,9 @@ class SearchService:
             alur = json.loads((DATA_DIR / "alur.json").read_text(encoding="utf-8"))
         tambahan = [(i, LABEL_ALUR, teks) for i, b in enumerate(self.books)
                     for teks in alur.get(b["judul"], []) if b["bahasa"] != "id"]
-        self.isi = _isi_index(sumber, self.story_index.dictionary, sinonim, tambahan=tambahan)
+        self.isi = _isi_index(sumber, self.story_index.dictionary, sinonim)
+        # indeks terpisah supaya ringkasan alur tidak menggeser bobot (idf) indeks teks bahasa Indonesia
+        self.isi_alur = _isi_index({}, self.story_index.dictionary, sinonim, bahasa="id", tambahan=tambahan)
         self.isi_lain: dict[str, IsiIndex] = {}
         for kode in sorted({b["bahasa"] for b in dapat_dibaca.values()} - {"id"}):
             src = {i: self.files[b["id"]] for i, b in dapat_dibaca.items() if b["bahasa"] == kode}
@@ -311,6 +315,9 @@ class SearchService:
         #   (skor 0,4 × cakupan, cakupan minimal 0,8, dan harus >= separuh skor teratas), supaya kata umum di teks
         #   yang panjang tidak menggeser buku yang sinopsisnya memang menggambarkan kueri.
         isi_id = self.isi.search(q)
+        # ringkasan alur (bahasa Indonesia, ditulis tangan) untuk buku berbahasa lain: lebih padat dari teks
+        # lengkap, jadi diberi bobot sedikit lebih besar (lihat skor di bawah)
+        isi_alur = self.isi_alur.search(q)
         # isi lengkap buku berbahasa lain (mis. bahasa Inggris), dicari dengan kueri apa adanya
         isi_ln: dict = {}
         for ix in self.isi_lain.values():
@@ -319,7 +326,17 @@ class SearchService:
                     isi_ln[d] = ih
         skor = {h.doc: h.score for h in hits}
         for d, ih in isi_id.items():
-            skor[d] = skor[d] + 0.2 * ih.score if d in skor else _skor_isi(ih)
+            # teks & ringkasan alur berbahasa Indonesia: aturan lama (0,4 × cakupan) yang sudah teruji;
+            # satu kata saja hanya kalau khas satu buku (nama tokoh, mis. "Raskolnikov" di ringkasan alur)
+            skor[d] = (skor[d] + 0.2 * ih.score if d in skor
+                       else 0.4 * ih.score if (len(ih.kata) >= 2 or ih.unik) else 0.0)
+        for d, ih in isi_alur.items():
+            if d in isi_id:
+                continue
+            if len(ih.kata) < 2 and not ih.unik:
+                continue                       # satu kata umum (atau sinonimnya) tidak cukup sebagai bukti adegan
+            isi_id[d] = ih
+            skor[d] = skor[d] + 0.2 * ih.score if d in skor else 0.5 * ih.score
         if lain:
             # bobot tiap indeks = bagian kata kueri yang dikenalnya, supaya kata asing yang kebetulan sama
             # ("man" dalam "man jadda wajada") tidak mengalahkan kueri yang jelas berbahasa lain
@@ -388,7 +405,7 @@ class SearchService:
                 break
         tertutup = {t for ih in isi_hits.values() for t in ih.kata}
         tak_cocok = [w for w in self.story_index.unmatched(q, hits)
-                     if self.isi.stem(w) not in tertutup
+                     if self.isi.stem(w) not in tertutup and self.isi_alur.stem(w) not in tertutup
                      and not any(ix.stem(w) in tertutup for ix in self.isi_lain.values())]
         if lain:
             # kata yang tidak dikenal di indeks bahasa kueri maupun indeks bahasa Indonesia
@@ -396,8 +413,7 @@ class SearchService:
             tak_cocok = [w for w in tak_lain if w.lower() in tak]
         return {"query": q, "metode": metode, "total": len(results), "results": results,
                 "tak_cocok": tak_cocok,
-                "isi_diindeks": len({p.buku for p in self.isi.penggalan if p.bab != LABEL_ALUR}
-                                    | {d for ix in self.isi_lain.values() for d in ix.buku})}
+                "isi_diindeks": len(self.isi.buku | {d for ix in self.isi_lain.values() for d in ix.buku})}
 
     # ---------- rekomendasi ----------
     def _sim_story(self, book_id: int) -> dict[int, tuple[float, list[str]]]:

@@ -79,7 +79,12 @@ def wajib_masuk(request: Request, s: Session) -> User:
 
 def _pasang_cookie(resp: Response, request: Request, token: str) -> None:
     resp.set_cookie(A.COOKIE, token, max_age=int(A.UMUR_SESI.total_seconds()), httponly=True,
-                    samesite="lax", secure=request.url.scheme == "https", path="/")
+                    samesite="lax", secure=_https(request), path="/")
+
+
+def _https(request: Request) -> bool:
+    """HTTPS langsung, atau lewat tunnel/proxy HTTPS (Cloudflare Tunnel meneruskan sebagai http + X-Forwarded-Proto)."""
+    return request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").split(",")[0].strip() == "https"
 
 
 # karakter profil yang boleh dipilih (gambarnya ada di static/avatar.js)
@@ -94,7 +99,7 @@ WARNA = ("hijau", "biru", "ungu", "merah", "jingga", "kuning", "merahmuda", "abu
 
 
 def _profil(u: User) -> dict:
-    return {"masuk": True, "username": u.username, "nama": u.nama, "punya_kode": bool(u.pemulihan_hash),
+    return {"masuk": True, "username": u.username, "nama": u.nama,
             "avatar": u.avatar, "warna": u.warna, "bahasa": u.bahasa}
 
 
@@ -184,15 +189,14 @@ def daftar(body: Daftar, request: Request, response: Response):
     with Session(engine) as s:
         if s.exec(select(User).where(User.username == username)).first():
             raise HTTPException(409, "Nama pengguna itu sudah dipakai.")
-        kode = A.buat_kode_pemulihan()
-        u = User(username=username, nama=(body.nama.strip() or username)[:60], sandi_hash=A.hash_sandi(body.sandi),
-                 pemulihan_hash=A.hash_kode(kode))
+        # tidak ada kode pemulihan saat daftar: kode baru dibuat kalau pemiliknya memintanya (lihat kode_baru)
+        u = User(username=username, nama=(body.nama.strip() or username)[:60], sandi_hash=A.hash_sandi(body.sandi))
         s.add(u)
         s.commit()
         s.refresh(u)
         _pasang_cookie(response, request, A.buat_sesi(s, u))
-        pantau.catat("daftar" if request.url.path.endswith("daftar") else "pulihkan")
-        return {**_profil(u), "kode_pemulihan": kode}
+        pantau.catat("daftar")
+        return _profil(u)
 
 
 @router.post("/api/akun/masuk")
@@ -242,7 +246,7 @@ def ganti_sandi(body: GantiSandi, request: Request, response: Response):
 @router.post("/api/akun/pulihkan")
 def pulihkan(body: Pulihkan, request: Request, response: Response):
     """Lupa kata sandi: nama pengguna + kode pemulihan -> kata sandi baru.
-    Kode lama hangus; kode baru dikirim sekali di balasan. Semua sesi lama diputus."""
+    Kodenya langsung hangus (sekali pakai) dan semua sesi lama diputus."""
     _json_saja(request)
     username = A.normal_username(body.username)
     ip = request.client.host if request.client else "?"
@@ -252,33 +256,35 @@ def pulihkan(body: Pulihkan, request: Request, response: Response):
         raise HTTPException(422, f"Kata sandi baru minimal {A.SANDI_MIN} karakter.")
     with Session(engine) as s:
         u = s.exec(select(User).where(User.username == username)).first()
-        if not u or not A.cek_kode(body.kode, u.pemulihan_hash):
+        kedaluwarsa = u is not None and u.pemulihan_sampai is not None and u.pemulihan_sampai < time.time()
+        if not u or kedaluwarsa or not A.cek_kode(body.kode, u.pemulihan_hash):
             _catat_gagal(f"u:{username}", f"ip:{ip}")
-            raise HTTPException(401, "Nama pengguna atau kode pemulihan salah.")
-        kode = A.buat_kode_pemulihan()
-        u.sandi_hash, u.pemulihan_hash = A.hash_sandi(body.baru), A.hash_kode(kode)
+            raise HTTPException(401, "Nama pengguna atau kode pemulihan salah, atau kodenya sudah kedaluwarsa.")
+        u.sandi_hash, u.pemulihan_hash, u.pemulihan_sampai = A.hash_sandi(body.baru), None, None
         s.add(u)
         s.commit()
         A.hapus_semua_sesi(s, u.id)
         A.lupakan_basic(u.id)
         _pasang_cookie(response, request, A.buat_sesi(s, u))
-        pantau.catat("daftar" if request.url.path.endswith("daftar") else "pulihkan")
-        return {**_profil(u), "kode_pemulihan": kode}
+        pantau.catat("pulihkan")
+        return _profil(u)
 
 
 @router.post("/api/akun/kode-pemulihan")
-def kode_baru(body: Konfirmasi, request: Request):
-    """Buat kode pemulihan baru (kode lama hangus). Butuh kata sandi."""
+def kode_baru(request: Request):
+    """"Get recovery code": buat kode pemulihan (kode lama hangus), berlaku 24 jam dan sekali pakai.
+
+    Cukup dengan sesi yang masih masuk, tanpa kata sandi: kode ini justru dipakai saat pemiliknya
+    sudah lupa kata sandinya, tapi masih masuk di perangkat lain (sesi berlaku 60 hari)."""
     _json_saja(request)
     with Session(engine) as s:
         u = wajib_masuk(request, s)
-        if not A.cek_sandi(body.sandi, u.sandi_hash):
-            raise HTTPException(401, "Kata sandi salah.")
         kode = A.buat_kode_pemulihan()
-        u.pemulihan_hash = A.hash_kode(kode)
+        u.pemulihan_hash, u.pemulihan_sampai = A.hash_kode(kode), time.time() + A.KODE_BERLAKU
         s.add(u)
         s.commit()
-        return {"kode_pemulihan": kode}
+        pantau.catat("kode_pemulihan")
+        return {"kode_pemulihan": kode, "berlaku_sampai": u.pemulihan_sampai}
 
 
 @router.get("/api/akun/ekspor")

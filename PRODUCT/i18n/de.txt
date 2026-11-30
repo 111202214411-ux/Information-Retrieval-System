@@ -53,11 +53,7 @@ c4cb89 (mindestens 8 Zeichen)
 f78db1 Anzeigen
 2fe313 Passwort vergessen?
 a81280 ← Zurück zur Anmeldung
-df9338 Bewahre diesen <b>Wiederherstellungscode</b> sicher auf (Foto, Notiz oder Ausdruck). Er ist die einzige Möglichkeit, wieder hineinzukommen, wenn du dein Passwort vergisst, und wird nur jetzt angezeigt.
 276d05 Kopieren
-00de10 .txt herunterladen
-2efdcd Ich habe ihn gespeichert
-563629 Weiter
 de625c Mein Regal, Leseposition, Markierungen und Lesezeichen werden in deinem Konto gespeichert und begleiten dich auf andere Geräte.
 fd4161 ← Zurück zum Katalog
 f89332 Regal
@@ -397,14 +393,7 @@ cd8681 Passwort
 57fb2b Noch nicht synchronisiert. Prüfe deine Verbindung und versuch es noch einmal.
 ecab68 Angemeldet als <b>@{username}</b>
 942db8 Profil bearbeiten
-3a31bd Dein Konto hat noch keinen <b>Wiederherstellungscode</b>. Ohne ihn lässt sich das Konto nicht mehr öffnen, wenn du dein Passwort vergisst.
-402a42 Jetzt erstellen
 d71ed5 Jetzt synchronisieren
-e92e89 Neuen Wiederherstellungscode erstellen
-77acd4 Wiederherstellungscode erstellen
-4e2da1 Bewahre diesen Code sicher auf. Der alte Code gilt nicht mehr.
-bf63b1 Mit dem Wiederherstellungscode kannst du dich wieder anmelden, wenn du dein Passwort vergisst. Ein neuer Code macht den alten ungültig.
-2e7d02 Neuen Code anzeigen
 2eeb19 Kopie meiner Daten herunterladen (JSON)
 83b0d4 Passwort ändern
 c0a6a1 Altes Passwort
@@ -438,7 +427,6 @@ b9449d Erstelle ein kostenloses Konto, um Mein Regal zu öffnen.
 e1f0db Erstelle ein kostenloses Konto, um Bücher in Mein Regal zu speichern.
 57308e Erstelle ein kostenloses Konto, um zu lesen, in Mein Regal zu speichern und dort weiterzulesen, wo du aufgehört hast.
 7383cd Passwort vergessen
-10d619 Gib deinen Benutzernamen und den Wiederherstellungscode ein, den du beim Erstellen des Kontos gespeichert hast, und wähle dann ein neues Passwort.
 00459e Neues Passwort speichern
 3876f6 Verbergen
 400bbb Bitte gib deinen Benutzernamen ein.
@@ -446,11 +434,6 @@ e1f0db Erstelle ein kostenloses Konto, um Bücher in Mein Regal zu speichern.
 7d4137 Bitte gib ein neues Passwort ein.
 14dc26 Bitte gib dein Passwort ein.
 52eb25 Das Passwort braucht mindestens {n} Zeichen.
-5e79bb Wiederherstellungscode speichern
-a8b23c Das Konto @{username} ist bereit.
-d3e960 Wiederherstellungscode für das Bookshelf-Konto @{username}
-042096 Verwende diesen Code auf der Anmeldeseite unter „Passwort vergessen?“, wenn du dein Passwort vergisst.
-522891 Danach erhältst du einen neuen Code.
 0d5372 Keine Verbindung zum Server.
 0a9b99 Zurück zu den Buchdetails
 941370 Kann nicht geöffnet werden
@@ -587,8 +570,6 @@ dd1bb8 Jede Suche hat etwas gefunden. 👍
 e36de9 Fehlgeschlagene Anmeldungen
 bb1b0e Kontowiederherstellungen
 af8ba3 Vorübergehend gesperrte Konten
-39a470 Ohne Wiederherstellungscode
-76ae77 {n} Konto ‖ {n} Konten
 5fa719 In den letzten {n} Tagen. Gesperrtes Konto = 10 fehlgeschlagene Anmeldungen in 10 Minuten.
 ed3a4f Version
 92107a Läuft seit
@@ -600,8 +581,6 @@ d0ab45 Hochgeladene Cover
 275a4d (180 Tage aufbewahrt)
 a39211 Zuletzt aktiv
 5264ac Erstellt
-5c3cb0 Ja
-81939e Nein
 932d64 Vorläufiges Passwort
 0803a5 Keine passenden Konten.
 472ebf Noch keine Konten.
@@ -662,7 +641,6 @@ dd43ac Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.
 ae6f59 Benutzername oder Passwort falsch.
 093794 Das alte Passwort ist falsch.
 f22dd4 Das neue Passwort braucht mindestens {n} Zeichen.
-f1ae4a Benutzername oder Wiederherstellungscode falsch.
 4ebcaa Falsches Passwort.
 06f6b1 Unbekannte Datenart
 5e2900 Die Daten sind zu groß (z. B. eine zu lange Notiz zu einer Markierung).
@@ -878,3 +856,14 @@ cbe455 Alle Bücher hier sind lesbar
 7c1d21 {n} Bücher in dieser Liste sind kostenlos lesbar.
 7c3f91 Alle anzeigen
 23ac63 in der Handlungsübersicht
+f879ba Öffne Bookshelf auf einem Gerät, auf dem du <b>noch angemeldet</b> bist (anderes Handy oder anderer Laptop).
+fbc82f Klicke oben rechts auf deinen Namen und dann auf <b>Wiederherstellungscode anfordern</b>.
+54fa45 Gib unten deinen Benutzernamen, diesen Code und ein neues Passwort ein. Der Code gilt 24 Stunden und nur einmal.
+be3323 Kein Gerät mehr angemeldet? Bitte die Bookshelf-Verwaltung um ein vorläufiges Passwort.
+3b3799 Wiederherstellungscode anfordern
+ce0971 Öffne auf dem anderen Gerät <b>Anmelden → Passwort vergessen?</b> und gib deinen Benutzernamen und diesen Code ein. Der Code gilt 24 Stunden und nur einmal.
+3def8f Passwort auf einem anderen Gerät vergessen? Hol dir hier einen Wiederherstellungscode und setze damit auf der Seite „Passwort vergessen“ ein neues Passwort. Ältere Codes werden ungültig.
+ef00ec Wiederherstellungscode anzeigen
+810d90 Lege mit einem Wiederherstellungscode ein neues Passwort fest.
+d205cb Nicht gefunden
+5085f3 Benutzername oder Wiederherstellungscode falsch, oder der Code ist abgelaufen.

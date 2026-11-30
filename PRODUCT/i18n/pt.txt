@@ -53,11 +53,7 @@ c4cb89 (mínimo de 8 caracteres)
 f78db1 Mostrar
 2fe313 Esqueceu a senha?
 a81280 ← Voltar para entrar
-df9338 Guarde este <b>código de recuperação</b> em um lugar seguro (foto, anotação ou impresso). É a única forma de voltar a entrar se você esquecer a senha, e ele só aparece agora.
 276d05 Copiar
-00de10 Baixar .txt
-2efdcd Já guardei
-563629 Continuar
 de625c Minha estante, posição de leitura, destaques e marcadores ficam salvos na sua conta e acompanham você em outros dispositivos.
 fd4161 ← Voltar a explorar o catálogo
 f89332 Estante
@@ -397,14 +393,7 @@ cd8681 Senha
 57fb2b Ainda não sincronizado. Verifique sua conexão e tente novamente.
 ecab68 Conectado como <b>@{username}</b>
 942db8 Editar perfil
-3a31bd Sua conta ainda não tem <b>código de recuperação</b>. Sem ele, não dá para reabrir a conta se você esquecer a senha.
-402a42 Criar agora
 d71ed5 Sincronizar agora
-e92e89 Criar novo código de recuperação
-77acd4 Criar código de recuperação
-4e2da1 Guarde este código em um lugar seguro. O código antigo não vale mais.
-bf63b1 O código de recuperação permite entrar de novo se você esquecer a senha. Criar um novo cancela o anterior.
-2e7d02 Mostrar o novo código
 2eeb19 Baixar uma cópia dos meus dados (JSON)
 83b0d4 Alterar senha
 c0a6a1 Senha atual
@@ -438,7 +427,6 @@ b9449d Crie uma conta grátis para abrir a Minha estante.
 e1f0db Crie uma conta grátis para salvar livros na Minha estante.
 57308e Crie uma conta grátis para ler, salvar na Minha estante e continuar de onde parou.
 7383cd Esqueci a senha
-10d619 Digite seu nome de usuário e o código de recuperação que você guardou ao criar a conta, depois escolha uma nova senha.
 00459e Salvar nova senha
 3876f6 Ocultar
 400bbb Digite seu nome de usuário.
@@ -446,11 +434,6 @@ e1f0db Crie uma conta grátis para salvar livros na Minha estante.
 7d4137 Digite uma nova senha.
 14dc26 Digite sua senha.
 52eb25 A senha precisa ter pelo menos {n} caracteres.
-5e79bb Guarde seu código de recuperação
-a8b23c A conta @{username} está pronta.
-d3e960 Código de recuperação da conta Bookshelf @{username}
-042096 Use este código na página de entrada > “Esqueceu a senha?” se você esquecer a senha.
-522891 Depois de usá-lo, você receberá um novo código.
 0d5372 Não foi possível conectar ao servidor.
 0a9b99 Voltar aos detalhes do livro
 941370 Não foi possível abrir
@@ -587,8 +570,6 @@ dd1bb8 Todas as buscas encontraram resultados. 👍
 e36de9 Entradas com falha
 bb1b0e Recuperações de conta
 af8ba3 Contas bloqueadas temporariamente
-39a470 Sem código de recuperação
-76ae77 {n} conta ‖ {n} contas
 5fa719 Nos últimos {n} dias. Conta bloqueada = 10 tentativas de entrada com falha em 10 minutos.
 ed3a4f Versão
 92107a Em execução desde
@@ -600,8 +581,6 @@ d0ab45 Capas enviadas
 275a4d (guardado por 180 dias)
 a39211 Última atividade
 5264ac Criada
-5c3cb0 Sim
-81939e Não
 932d64 Senha temporária
 0803a5 Nenhuma conta corresponde.
 472ebf Ainda não há contas.
@@ -662,7 +641,6 @@ dd43ac Tentativas demais. Tente de novo em alguns minutos.
 ae6f59 Nome de usuário ou senha incorretos.
 093794 A senha atual está incorreta.
 f22dd4 A nova senha precisa ter pelo menos {n} caracteres.
-f1ae4a Nome de usuário ou código de recuperação incorretos.
 4ebcaa Senha incorreta.
 06f6b1 Tipo de dado desconhecido
 5e2900 Os dados são grandes demais (ex. uma nota de destaque longa demais).
@@ -878,3 +856,14 @@ cbe455 Todos os livros aqui podem ser lidos
 7c1d21 {n} livros desta lista podem ser lidos de graça.
 7c3f91 Mostrar todos
 23ac63 no resumo do enredo
+f879ba Abra o Bookshelf em um dispositivo que <b>ainda esteja conectado</b> à sua conta (outro celular ou notebook).
+fbc82f Clique no seu nome no canto superior direito e depois em <b>Obter código de recuperação</b>.
+54fa45 Digite abaixo seu nome de usuário, esse código e uma nova senha. O código vale por 24 horas e só pode ser usado uma vez.
+be3323 Nenhum dispositivo ainda conectado? Peça uma senha temporária ao administrador do Bookshelf.
+3b3799 Obter código de recuperação
+ce0971 Abra <b>Entrar → Esqueceu a senha?</b> no outro dispositivo e digite seu nome de usuário e este código. O código vale por 24 horas e só pode ser usado uma vez.
+3def8f Esqueceu a senha em outro dispositivo? Obtenha aqui um código de recuperação e use-o na página de senha esquecida para criar uma nova. Qualquer código anterior deixa de valer.
+ef00ec Mostrar código de recuperação
+810d90 Crie uma nova senha com um código de recuperação.
+d205cb Não encontrado
+5085f3 Nome de usuário ou código de recuperação incorreto, ou o código expirou.

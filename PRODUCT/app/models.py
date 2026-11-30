@@ -66,6 +66,7 @@ class User(SQLModel, table=True):
     nama: str                                        # nama tampilan
     sandi_hash: str                                  # scrypt$n$r$p$salt$hash
     pemulihan_hash: Optional[str] = None             # hash kode pemulihan (untuk lupa kata sandi)
+    pemulihan_sampai: Optional[float] = None         # kode pemulihan berlaku sampai (unix detik)
     avatar: Optional[str] = None                     # karakter profil (lihat KARAKTER di routers/akun.py)
     warna: Optional[str] = None                      # warna latar karakter profil
     bahasa: Optional[str] = None                     # bahasa tampilan (lihat BAHASA di config.py)
