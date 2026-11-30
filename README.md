@@ -100,7 +100,8 @@ python run.py
 
 Then open `https://127.0.0.1:8443` (Bookshelf serves HTTPS only; there is no HTTP address). The database is created and filled
 from `data/books.json` on first start. Bookshelf creates its own HTTPS certificate; to avoid the browser warning,
-run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)).
+run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)). To open it from any phone or network (mobile data, any Wi-Fi), see
+[Public access](PRODUCT/README.md#public-access-any-network-any-device).
 
 | Folder / file | Contents |
 |---|---|
@@ -195,7 +196,8 @@ python run.py
 
 Then open `https://127.0.0.1:8443` (Bookshelf serves HTTPS only; there is no HTTP address). The database is created and filled
 from `data/books.json` on first start. Bookshelf creates its own HTTPS certificate; to avoid the browser warning,
-run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)).
+run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)). To open it from any phone or network (mobile data, any Wi-Fi), see
+[Public access](PRODUCT/README.md#public-access-any-network-any-device).
 
 ## Deploying to Streamlit Community Cloud
 

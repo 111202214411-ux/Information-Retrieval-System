@@ -66,6 +66,24 @@ Without mkcert, Bookshelf signs the certificate with its own local CA (`storage/
 - Options: `--host` (default `127.0.0.1`; `0.0.0.0` for the local network), `--port` (default 8443), `--tanpa-mkcert` (always use the local CA), `--reload` (restart when the code changes, for development).
 - Browser data is kept per address, so readers who used an older version must sign in once at the new address; everything synced to the account comes back.
 
+### Public access (any network, any device)
+
+To let anyone open Bookshelf from mobile data or any Wi-Fi, publish the HTTPS port with **[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel)** (free, permanent address, no domain needed):
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh      # install Tailscale (once)
+sudo tailscale up                                     # sign in in the browser (once)
+sudo tailscale funnel --bg https+insecure://localhost:8443   # publish Bookshelf (once; survives restarts)
+tailscale funnel status                               # shows the public address
+```
+
+The address looks like `https://<computer-name>.<tailnet>.ts.net`. It stays the same, has a certificate every browser trusts, and works on any phone without installing anything. The first `tailscale funnel` command prints a link to turn on HTTPS and Funnel for your account; open it once. `https+insecure` only refers to the hop inside the laptop (Tailscale → `localhost:8443`); readers always get Tailscale's valid certificate. To stop publishing: `sudo tailscale funnel reset`.
+
+- The laptop must be on, connected to the internet, and running `python run.py`.
+- `/admin` stays reachable only on the laptop itself: requests through a tunnel arrive with a public address (`….ts.net`, `….trycloudflare.com`) and get 404.
+- A Cloudflare quick tunnel (`cloudflared tunnel --url https://localhost:8443 --origin-ca-pool "$(mkcert -CAROOT)/rootCA.pem"`) also works from any network, but its `trycloudflare.com` address changes every time it starts.
+- For a site that stays online when the laptop is off, run Bookshelf on a server (a VPS) with the same `python run.py --host 0.0.0.0` and a domain name.
+
 Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
 
 The interface language follows the browser, so an English browser shows the English interface. It can be changed with the globe button in the top bar.
