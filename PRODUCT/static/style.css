@@ -74,6 +74,9 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; padd
 .akun__av { display: inline-flex; flex: none; }
 .akun__av .avatar--kecil { width: 26px; height: 26px; margin-left: -6px; }
 .avatar { display: block; width: 100%; height: 100%; }
+/* gaya ikon tombol (.btn svg, .akun svg: stroke & fill diwariskan) tidak boleh ikut ke gambar avatar:
+   kalau ikut, setiap bentuk di avatar mendapat garis tepi warna teks (bintik hitam/putih di pinggirnya) */
+svg.avatar.avatar { fill: initial; stroke: none; stroke-width: initial; stroke-linecap: initial; stroke-linejoin: initial; }
 .akun svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .rakku svg, .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .rakku__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: var(--on-accent);
@@ -461,7 +464,7 @@ body:has(.modal[open]) { overflow: hidden; }
   .theme, .rakku, .akun { width: 44px; padding: 0; }
   /* sudah masuk: fotonya mengisi tombol bulat (tanpa lingkaran ganda), titik status di pojok kanan bawah */
   .akun:has(.avatar--kecil) { border-color: transparent; overflow: visible; }
-  .akun__av .avatar--kecil { width: 44px; height: 44px; margin: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+  .akun__av .avatar--kecil { width: 44px; height: 44px; margin: 0; }
   .akun .akun__dot { position: absolute; top: auto; right: 0; bottom: 0; width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--wall); }
   .cover__tim { font-size: 8px; letter-spacing: 0; padding: 3px 2px; }
   .rakku__n { position: absolute; top: 2px; right: -2px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 4px; font-size: 10px; }
