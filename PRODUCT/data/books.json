@@ -1,0 +1,2110 @@
+[
+  {
+    "judul": "Laskar Pelangi",
+    "pengarang": "Andrea Hirata",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Remaja"
+    ],
+    "subgenre": [
+      "Sekolah",
+      "Persahabatan",
+      "Tumbuh dewasa",
+      "Mengejar mimpi"
+    ],
+    "tahun": 2005,
+    "penerbit": "Bentang Pustaka",
+    "seri": "Tetralogi Laskar Pelangi",
+    "nomor_seri": 1,
+    "sinopsis": "Sepuluh anak dari keluarga miskin di Belitong bersekolah di SD Muhammadiyah yang hampir ditutup. Dibimbing Bu Muslimah, Ikal dan kawan-kawannya menjalani persahabatan, kenakalan, dan mimpi besar di tengah keterbatasan.",
+    "kata_kunci": [
+      "Belitong",
+      "sekolah reyot",
+      "sepuluh anak",
+      "guru",
+      "persahabatan"
+    ],
+    "suasana": [
+      "Hangat",
+      "Sedih"
+    ]
+  },
+  {
+    "judul": "Sang Pemimpi",
+    "pengarang": "Andrea Hirata",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Remaja"
+    ],
+    "subgenre": [
+      "Persahabatan",
+      "Tumbuh dewasa",
+      "Mengejar mimpi"
+    ],
+    "tahun": 2006,
+    "penerbit": "Bentang Pustaka",
+    "seri": "Tetralogi Laskar Pelangi",
+    "nomor_seri": 2,
+    "sinopsis": "Ikal, Arai, dan Jimbron bersekolah di SMA di Belitong sambil bekerja keras. Mereka bermimpi melanjutkan sekolah ke Prancis walaupun hidup serba kekurangan.",
+    "kata_kunci": [
+      "SMA",
+      "Belitong",
+      "Arai",
+      "mimpi ke Prancis"
+    ],
+    "suasana": [
+      "Hangat",
+      "Lucu"
+    ]
+  },
+  {
+    "judul": "Edensor",
+    "pengarang": "Andrea Hirata",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Perjalanan",
+      "Penjelajahan",
+      "Mengejar mimpi"
+    ],
+    "tahun": 2007,
+    "penerbit": "Bentang Pustaka",
+    "seri": "Tetralogi Laskar Pelangi",
+    "nomor_seri": 3,
+    "sinopsis": "Ikal dan Arai mendapat beasiswa kuliah di Eropa. Mereka menjelajahi berbagai negara sambil mencari jejak cinta pertama Ikal.",
+    "kata_kunci": [
+      "beasiswa",
+      "Eropa",
+      "Paris",
+      "backpacker",
+      "Arai"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Bumi",
+    "pengarang": "Tere Liye",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Sihir",
+      "Tumbuh dewasa"
+    ],
+    "tahun": 2014,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": "Serial Bumi",
+    "nomor_seri": 1,
+    "sinopsis": "Raib, gadis lima belas tahun yang bisa menghilang, bersama sahabatnya Seli dan Ali terseret ke dunia paralel bernama Klan Bulan. Mereka harus bertahan dari kejaran musuh yang mengincar kekuatan Raib.",
+    "kata_kunci": [
+      "menghilang",
+      "dunia paralel",
+      "Klan Bulan",
+      "remaja SMA",
+      "kekuatan"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Bulan",
+    "pengarang": "Tere Liye",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Sihir",
+      "Penjelajahan"
+    ],
+    "tahun": 2015,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": "Serial Bumi",
+    "nomor_seri": 2,
+    "sinopsis": "Raib, Seli, dan Ali kembali ke Klan Matahari untuk mengikuti sebuah festival berbahaya. Petualangan mereka menguji persahabatan dan kekuatan masing-masing.",
+    "kata_kunci": [
+      "Klan Matahari",
+      "festival",
+      "dunia paralel",
+      "petualangan"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Matahari",
+    "pengarang": "Tere Liye",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Sihir",
+      "Penjelajahan"
+    ],
+    "tahun": 2016,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": "Serial Bumi",
+    "nomor_seri": 3,
+    "sinopsis": "Ali menemukan jalan menuju klan lain di bawah permukaan bumi. Ia mengajak Raib dan Seli dalam perjalanan yang membuka rahasia baru tentang dunia paralel.",
+    "kata_kunci": [
+      "Klan Bintang",
+      "bawah tanah",
+      "dunia paralel"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Hujan",
+    "pengarang": "Tere Liye",
+    "jenis": "novel",
+    "genre": "Fiksi ilmiah",
+    "genre_tambahan": [
+      "Romansa"
+    ],
+    "subgenre": [
+      "Pascaapokaliptik",
+      "Cinta tragis"
+    ],
+    "tahun": 2016,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Di masa depan setelah bencana besar, Lail kehilangan keluarganya dan tumbuh bersama Esok. Ia bergulat dengan kenangan dan keinginan untuk menghapusnya dengan teknologi.",
+    "kata_kunci": [
+      "masa depan",
+      "bencana",
+      "menghapus ingatan",
+      "Lail",
+      "Esok"
+    ],
+    "suasana": [
+      "Sedih",
+      "Romantis",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Bumi Manusia",
+    "pengarang": "Pramoedya Ananta Toer",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Romansa",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Masa kolonial",
+      "Romansa sejarah",
+      "Kritik sosial"
+    ],
+    "tahun": 1980,
+    "penerbit": "Hasta Mitra",
+    "seri": "Tetralogi Buru",
+    "nomor_seri": 1,
+    "sinopsis": "Minke, pemuda pribumi yang bersekolah di HBS pada masa kolonial Belanda, jatuh cinta pada Annelies. Kisah mereka berhadapan dengan ketidakadilan hukum kolonial.",
+    "kata_kunci": [
+      "kolonial Belanda",
+      "Minke",
+      "Nyai Ontosoroh",
+      "Surabaya",
+      "HBS"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Romantis",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Diskriminasi",
+      "Kekerasan seksual"
+    ]
+  },
+  {
+    "judul": "Ronggeng Dukuh Paruk",
+    "pengarang": "Ahmad Tohari",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Sejarah",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Kritik sosial",
+      "Sastra kontemporer"
+    ],
+    "tahun": 1982,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Srintil dinobatkan menjadi ronggeng di sebuah dukuh kecil yang miskin. Rasus, sahabat masa kecilnya, menyaksikan bagaimana tradisi dan gejolak politik mengubah hidup mereka.",
+    "kata_kunci": [
+      "ronggeng",
+      "Srintil",
+      "desa",
+      "tari",
+      "1965"
+    ],
+    "suasana": [
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kekerasan seksual"
+    ]
+  },
+  {
+    "judul": "Cantik Itu Luka",
+    "pengarang": "Eka Kurniawan",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Masa kolonial",
+      "Realisme magis",
+      "Keluarga"
+    ],
+    "tahun": 2002,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Dewi Ayu bangkit dari kubur setelah dua puluh satu tahun mati. Kisah keluarganya membentang dari masa kolonial hingga masa sesudah kemerdekaan, penuh unsur magis.",
+    "kata_kunci": [
+      "bangkit dari kubur",
+      "Halimunda",
+      "realisme magis",
+      "keluarga"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kekerasan seksual",
+      "Kematian",
+      "Perang"
+    ]
+  },
+  {
+    "judul": "Perahu Kertas",
+    "pengarang": "Dee Lestari",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Romansa remaja",
+      "Musik & seni",
+      "Kehidupan kampus"
+    ],
+    "tahun": 2009,
+    "penerbit": "Bentang Pustaka",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Kugy, gadis yang suka menulis dongeng, dan Keenan, pemuda yang ingin menjadi pelukis, bertemu saat kuliah di Bandung. Perasaan mereka terhalang oleh pilihan hidup masing-masing.",
+    "kata_kunci": [
+      "perahu kertas",
+      "dongeng",
+      "pelukis",
+      "Bandung",
+      "kuliah"
+    ],
+    "suasana": [
+      "Romantis",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Negeri 5 Menara",
+    "pengarang": "Ahmad Fuadi",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Remaja",
+      "Religi & spiritual"
+    ],
+    "subgenre": [
+      "Persahabatan",
+      "Mengejar mimpi",
+      "Pesantren",
+      "Tumbuh dewasa"
+    ],
+    "tahun": 2009,
+    "penerbit": "Gramedia Pustaka Utama",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Alif dari Maninjau dikirim ke sebuah pondok pesantren di Jawa Timur. Bersama lima sahabatnya ia belajar keras dan bermimpi menjelajah dunia.",
+    "kata_kunci": [
+      "pesantren",
+      "man jadda wajada",
+      "sahabat",
+      "Maninjau",
+      "menara"
+    ],
+    "suasana": [
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Pulang",
+    "pengarang": "Leila S. Chudori",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Politik & eksil",
+      "Keluarga"
+    ],
+    "tahun": 2012,
+    "penerbit": "Kepustakaan Populer Gramedia",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Dimas Suryo, eksil politik di Paris, tidak bisa pulang ke Indonesia setelah peristiwa 1965. Putrinya, Lintang, kelak pergi ke Jakarta di tengah gejolak tahun 1998.",
+    "kata_kunci": [
+      "eksil",
+      "Paris",
+      "restoran",
+      "1965",
+      "1998"
+    ],
+    "suasana": [
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Diskriminasi"
+    ]
+  },
+  {
+    "judul": "Ayat-Ayat Cinta",
+    "pengarang": "Habiburrahman El Shirazy",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Religi & spiritual"
+    ],
+    "subgenre": [
+      "Romansa religi",
+      "Perjalanan batin"
+    ],
+    "tahun": 2004,
+    "penerbit": "Republika",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Fahri, mahasiswa Indonesia di Kairo, menjalani kuliah dan kehidupan sehari-hari di Mesir. Hidupnya berubah ketika beberapa perempuan menaruh hati padanya.",
+    "kata_kunci": [
+      "Kairo",
+      "Mesir",
+      "mahasiswa",
+      "Al-Azhar"
+    ],
+    "suasana": [
+      "Romantis"
+    ],
+    "peringatan": [
+      "Kekerasan seksual"
+    ]
+  },
+  {
+    "judul": "Danur",
+    "pengarang": "Risa Saraswati",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [],
+    "subgenre": [
+      "Hantu",
+      "Mistis Nusantara"
+    ],
+    "tahun": 2011,
+    "penerbit": "Bukune",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Risa bisa melihat hantu sejak kecil dan bersahabat dengan lima anak Belanda yang sudah meninggal. Kisah-kisahnya bercerita tentang persahabatan dengan dunia yang tak terlihat.",
+    "kata_kunci": [
+      "hantu anak Belanda",
+      "indra keenam",
+      "Peter",
+      "Bandung"
+    ],
+    "suasana": [
+      "Seram"
+    ],
+    "peringatan": [
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Student Hidjo",
+    "pengarang": "Mas Marco Kartodikromo",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Sejarah",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Masa kolonial",
+      "Sastra klasik",
+      "Kritik sosial"
+    ],
+    "tahun": 1919,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sinopsis": "Hidjo, putra saudagar kaya dari Solo, dikirim belajar ke Negeri Belanda. Di sana ia bergulat antara pergaulan Eropa dan nilai-nilai yang ia bawa dari tanah Jawa.",
+    "kata_kunci": [
+      "Solo",
+      "Belanda",
+      "pelajar",
+      "zaman pergerakan"
+    ],
+    "suasana": [
+      "Romantis",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Diskriminasi"
+    ],
+    "sampul": "demo/sampul/student-hidjo.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "tidak_lengkap": true,
+    "keterangan_isi": "Berkas ini baru memuat bab I–IV. Teksnya diambil dari Wikisumber, yang sejauh ini baru menyalin empat bab pertama novel ini (dari militanindonesia.org); bab V dan seterusnya belum tersedia sebagai teks domain publik yang bisa kami pakai. Bab berikutnya akan ditambahkan kalau teks lengkapnya sudah tersedia.",
+    "file": "domain-publik/student-hidjo.epub"
+  },
+  {
+    "judul": "Azab dan Sengsara",
+    "pengarang": "Merari Siregar",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cinta tragis",
+      "Sastra klasik",
+      "Keluarga"
+    ],
+    "tahun": 1920,
+    "penerbit": "Balai Pustaka",
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sinopsis": "Aminuddin dan Mariamin saling mencintai sejak kecil di Sipirok. Adat dan keinginan orang tua memisahkan mereka.",
+    "kata_kunci": [
+      "Sipirok",
+      "kawin paksa",
+      "adat",
+      "Mariamin"
+    ],
+    "suasana": [
+      "Sedih",
+      "Romantis"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "sampul": "demo/sampul/azab-dan-sengsara.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/azab-dan-sengsara.epub"
+  },
+  {
+    "judul": "Siti Nurbaya",
+    "pengarang": "Marah Rusli",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cinta tragis",
+      "Sastra klasik"
+    ],
+    "tahun": 1922,
+    "penerbit": "Balai Pustaka",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Siti Nurbaya terpaksa menikah dengan Datuk Meringgih untuk melunasi utang ayahnya, padahal ia mencintai Samsulbahri. Kisahnya berlatar Padang pada awal abad ke-20.",
+    "kata_kunci": [
+      "Padang",
+      "Datuk Meringgih",
+      "kawin paksa",
+      "utang"
+    ],
+    "suasana": [
+      "Sedih",
+      "Romantis"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Si Buta dari Gua Hantu",
+    "pengarang": "Ganes TH",
+    "jenis": "komik",
+    "genre": "Silat & wuxia",
+    "genre_tambahan": [
+      "Aksi & petualangan"
+    ],
+    "subgenre": [
+      "Silat Nusantara",
+      "Perjalanan"
+    ],
+    "tahun": 1967,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Barda Mandrawata membutakan matanya sendiri lalu berlatih silat di sebuah gua. Bersama monyetnya, ia mengembara sebagai pendekar untuk melawan kejahatan.",
+    "kata_kunci": [
+      "pendekar buta",
+      "silat",
+      "monyet",
+      "gua",
+      "tongkat"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Gundala Putra Petir",
+    "pengarang": "Hasmi",
+    "jenis": "komik",
+    "genre": "Superhero",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Fiksi ilmiah"
+    ],
+    "subgenre": [
+      "Pahlawan lokal"
+    ],
+    "tahun": 1969,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Sancaka, seorang ilmuwan, tersambar petir dan mendapat kekuatan super. Sebagai Gundala ia melindungi kota dari para penjahat.",
+    "kata_kunci": [
+      "superhero",
+      "petir",
+      "ilmuwan",
+      "kecepatan"
+    ],
+    "suasana": [
+      "Penuh petualangan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Panji Tengkorak",
+    "pengarang": "Hans Jaladara",
+    "jenis": "komik",
+    "genre": "Silat & wuxia",
+    "genre_tambahan": [
+      "Aksi & petualangan"
+    ],
+    "subgenre": [
+      "Silat Nusantara",
+      "Perjalanan"
+    ],
+    "tahun": 1968,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Seorang pendekar bertopeng tengkorak mengembara dengan membawa luka masa lalu. Ia terlibat pertarungan silat dan persoalan balas dendam.",
+    "kata_kunci": [
+      "topeng tengkorak",
+      "pendekar",
+      "silat",
+      "pengembara"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Attack on Titan",
+    "pengarang": "Hajime Isayama",
+    "jenis": "komik",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Fantasi",
+      "Horor"
+    ],
+    "subgenre": [
+      "Perang",
+      "Monster",
+      "Fantasi epik"
+    ],
+    "tahun": 2009,
+    "penerbit": "Kodansha",
+    "seri": "Attack on Titan",
+    "nomor_seri": 1,
+    "arah_baca": "rtl",
+    "sinopsis": "Umat manusia hidup di balik tembok raksasa untuk berlindung dari titan, makhluk raksasa pemakan manusia. Setelah tembok kotanya dijebol, Eren Yeager bergabung dengan pasukan untuk melawan para titan dan mencari tahu asal-usul mereka.",
+    "kata_kunci": [
+      "titan",
+      "tembok raksasa",
+      "pasukan pengintai",
+      "pedang ganda",
+      "Eren"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Darah & gore",
+      "Kematian",
+      "Perang"
+    ]
+  },
+  {
+    "judul": "Akira",
+    "pengarang": "Katsuhiro Otomo",
+    "jenis": "komik",
+    "genre": "Fiksi ilmiah",
+    "genre_tambahan": [
+      "Aksi & petualangan"
+    ],
+    "subgenre": [
+      "Cyberpunk",
+      "Pascaapokaliptik"
+    ],
+    "tahun": 1982,
+    "penerbit": "Kodansha",
+    "seri": null,
+    "nomor_seri": null,
+    "arah_baca": "rtl",
+    "sinopsis": "Di Neo-Tokyo, Kaneda, pemimpin geng motor, harus menghadapi sahabatnya Tetsuo yang mendapat kekuatan psikis setelah menjadi objek eksperimen militer.",
+    "kata_kunci": [
+      "motor merah",
+      "geng motor",
+      "Neo-Tokyo",
+      "kekuatan psikis",
+      "eksperimen militer"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Darah & gore",
+      "Narkoba"
+    ]
+  },
+  {
+    "judul": "Detektif Conan",
+    "pengarang": "Gosho Aoyama",
+    "jenis": "komik",
+    "genre": "Misteri",
+    "genre_tambahan": [],
+    "subgenre": [
+      "Detektif",
+      "Kriminal"
+    ],
+    "tahun": 1994,
+    "penerbit": "Shogakukan",
+    "seri": "Detektif Conan",
+    "nomor_seri": 1,
+    "arah_baca": "rtl",
+    "sinopsis": "Detektif SMA Shinichi Kudo diracun oleh organisasi misterius hingga tubuhnya mengecil menjadi anak kecil. Dengan nama Conan Edogawa ia terus memecahkan kasus sambil memburu organisasi itu.",
+    "kata_kunci": [
+      "detektif",
+      "tubuh mengecil",
+      "organisasi berbaju hitam",
+      "kasus pembunuhan",
+      "anak berkacamata"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Doraemon",
+    "pengarang": "Fujiko F. Fujio",
+    "jenis": "komik",
+    "genre": "Komedi",
+    "genre_tambahan": [
+      "Fiksi ilmiah",
+      "Anak-anak"
+    ],
+    "subgenre": [
+      "Komedi situasi",
+      "Perjalanan waktu",
+      "Robot & mecha",
+      "Petualangan anak"
+    ],
+    "tahun": 1969,
+    "penerbit": "Shogakukan",
+    "seri": null,
+    "nomor_seri": null,
+    "arah_baca": "rtl",
+    "sinopsis": "Robot kucing dari abad ke-22 datang ke masa kini untuk membantu Nobita, anak yang sering sial. Alat-alat ajaib dari kantongnya selalu membawa kejadian lucu.",
+    "kata_kunci": [
+      "robot kucing",
+      "kantong ajaib",
+      "Nobita",
+      "mesin waktu",
+      "kucing biru",
+      "pintu ke mana saja",
+      "baling-baling bambu",
+      "alat ajaib"
+    ],
+    "suasana": [
+      "Lucu",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "One Piece",
+    "pengarang": "Eiichiro Oda",
+    "jenis": "komik",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Fantasi",
+      "Komedi"
+    ],
+    "subgenre": [
+      "Bajak laut & lautan",
+      "Penjelajahan"
+    ],
+    "tahun": 1997,
+    "penerbit": "Shueisha",
+    "seri": "One Piece",
+    "nomor_seri": 1,
+    "arah_baca": "rtl",
+    "sinopsis": "Monkey D. Luffy, pemuda bertubuh karet, berlayar bersama krunya untuk mencari harta karun legendaris dan menjadi Raja Bajak Laut.",
+    "kata_kunci": [
+      "bajak laut",
+      "tubuh karet",
+      "harta karun",
+      "kapal",
+      "topi jerami"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Lucu",
+      "Hangat"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ]
+  },
+  {
+    "judul": "Naruto",
+    "pengarang": "Masashi Kishimoto",
+    "jenis": "komik",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Fantasi",
+      "Silat & wuxia"
+    ],
+    "subgenre": [
+      "Ninja & samurai"
+    ],
+    "tahun": 1999,
+    "penerbit": "Shueisha",
+    "seri": "Naruto",
+    "nomor_seri": 1,
+    "arah_baca": "rtl",
+    "sinopsis": "Naruto Uzumaki, ninja muda yang dijauhi desanya, bermimpi menjadi Hokage. Ia berlatih keras bersama timnya dan menghadapi musuh-musuh kuat.",
+    "kata_kunci": [
+      "ninja",
+      "Hokage",
+      "desa Konoha",
+      "rubah ekor sembilan",
+      "rambut kuning",
+      "pemimpin desa"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Death Note",
+    "pengarang": "Tsugumi Ohba; Takeshi Obata",
+    "jenis": "komik",
+    "genre": "Misteri",
+    "genre_tambahan": [
+      "Fantasi",
+      "Thriller"
+    ],
+    "subgenre": [
+      "Kriminal",
+      "Psikologis"
+    ],
+    "tahun": 2003,
+    "penerbit": "Shueisha",
+    "seri": null,
+    "nomor_seri": null,
+    "arah_baca": "rtl",
+    "sinopsis": "Light Yagami menemukan buku catatan milik dewa kematian yang bisa membunuh siapa pun yang namanya ditulis di dalamnya. Detektif misterius bernama L berusaha mengungkap identitasnya.",
+    "kata_kunci": [
+      "buku catatan kematian",
+      "dewa kematian",
+      "detektif L",
+      "adu kecerdikan"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Surat dari Kota Hujan",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Misteri"
+    ],
+    "subgenre": [
+      "Misteri ringan"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/surat-dari-kota-hujan.epub",
+    "sinopsis": "Cerita contoh untuk mencoba pembaca EPUB. Setiap Kamis, Laras menerima amplop biru tanpa nama pengirim. Petunjuk di dalamnya membawanya ke menara jam yang berhenti sejak banjir besar, dan ke rahasia tentang kakaknya yang lama merantau.",
+    "kata_kunci": [
+      "amplop biru",
+      "menara jam",
+      "kota hujan",
+      "kakak yang merantau",
+      "surat misterius"
+    ],
+    "sampul": "demo/sampul/surat-dari-kota-hujan.jpg",
+    "suasana": [
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Catatan dari Bukit Kapur",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Misteri",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Anak-anak"
+    ],
+    "subgenre": [
+      "Misteri ringan",
+      "Penjelajahan",
+      "Petualangan anak"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/catatan-dari-bukit-kapur.pdf",
+    "sinopsis": "Cerita contoh untuk mencoba pembaca PDF. Saat berkemah di Bukit Kapur, regu pramuka mendengar ketukan aneh dari gua setiap malam. Dimas memecahkan polanya dengan sandi Morse dan menemukan seseorang yang sedang menunggu pertolongan.",
+    "kata_kunci": [
+      "pramuka",
+      "berkemah",
+      "gua",
+      "sandi Morse",
+      "ketukan misterius"
+    ],
+    "sampul": "demo/sampul/catatan-dari-bukit-kapur.jpg",
+    "suasana": [
+      "Menegangkan",
+      "Penuh petualangan"
+    ]
+  },
+  {
+    "judul": "Penjaga Menara Angin 1",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "komik",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Anak-anak"
+    ],
+    "subgenre": [
+      "Petualangan anak",
+      "Cerita bergambar"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "seri": "Penjaga Menara Angin",
+    "nomor_seri": 1,
+    "arah_baca": "rtl",
+    "file": "demo/penjaga-menara-angin-1.cbz",
+    "sinopsis": "Komik contoh (dibaca kanan ke kiri) untuk mencoba pembaca CBZ. Raka menjaga menara baling-baling di puncak bukit. Suatu pagi angin berhenti bertiup, dan seekor burung membawa pesan bahwa angin telah dicuri.",
+    "kata_kunci": [
+      "menara angin",
+      "baling-baling",
+      "angin dicuri",
+      "burung pembawa pesan"
+    ],
+    "sampul": "demo/sampul/penjaga-menara-angin-1.jpg",
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Penjaga Menara Angin 2",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "komik",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Anak-anak"
+    ],
+    "subgenre": [
+      "Petualangan anak",
+      "Cerita bergambar"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "seri": "Penjaga Menara Angin",
+    "nomor_seri": 2,
+    "arah_baca": "rtl",
+    "file": "demo/penjaga-menara-angin-2.cbz",
+    "sinopsis": "Jilid penutup komik contoh. Raka menembus kabut Lembah Sunyi untuk merebut kembali angin dari Raja Kabut.",
+    "kata_kunci": [
+      "lembah kabut",
+      "raja kabut",
+      "angin dalam botol"
+    ],
+    "sampul": "demo/sampul/penjaga-menara-angin-2.jpg",
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Payung Kuning di Halte Sembilan",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian"
+    ],
+    "subgenre": [
+      "Irisan kehidupan"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/payung-kuning-di-halte-sembilan.epub",
+    "sinopsis": "Cerita contoh. Payung kuning Nadia terbang ke kaki Arga, mahasiswa arsitektur yang selalu lupa membawa payung. Setiap pagi mereka berbagi payung di halte bus nomor sembilan, sampai suatu hari Arga menghilang dan hanya meninggalkan sebuah gambar di tiang halte.",
+    "kata_kunci": [
+      "payung kuning",
+      "halte bus",
+      "hujan",
+      "mahasiswa arsitektur",
+      "pemain biola",
+      "buku sketsa"
+    ],
+    "sampul": "demo/sampul/payung-kuning-di-halte-sembilan.jpg",
+    "suasana": [
+      "Romantis",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Rumah Nomor Tiga Belas",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [
+      "Misteri"
+    ],
+    "subgenre": [
+      "Hantu",
+      "Misteri ringan"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/rumah-nomor-tiga-belas.epub",
+    "sinopsis": "Cerita contoh. Setiap pukul dua malam, piano yang terkunci di rumah baru keluarga Bayu berbunyi sendiri. Bayu dan adiknya menelusuri kisah guru piano pemilik rumah itu dan lagu yang tidak sempat ia selesaikan.",
+    "kata_kunci": [
+      "rumah tua",
+      "piano berbunyi sendiri",
+      "hantu guru piano",
+      "partitur",
+      "lagu yang belum selesai"
+    ],
+    "sampul": "demo/sampul/rumah-nomor-tiga-belas.jpg",
+    "suasana": [
+      "Seram",
+      "Hangat"
+    ],
+    "peringatan": [
+      "Kematian"
+    ]
+  },
+  {
+    "judul": "Sinyal dari Orbit Tujuh",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Fiksi ilmiah",
+    "genre_tambahan": [
+      "Misteri"
+    ],
+    "subgenre": [
+      "Luar angkasa",
+      "Detektif"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/sinyal-dari-orbit-tujuh.epub",
+    "sinopsis": "Cerita contoh. Tahun 2089, operator stasiun bumi di Biak menerima sinyal dari satelit cuaca yang sudah mati empat puluh tahun. Sumbernya ternyata bukan di langit, melainkan di pulau tak bernama, dan berkaitan dengan neneknya.",
+    "kata_kunci": [
+      "satelit mati",
+      "sinyal misterius",
+      "stasiun bumi",
+      "pulau tak bernama",
+      "sandi Morse",
+      "nenek insinyur"
+    ],
+    "sampul": "demo/sampul/sinyal-dari-orbit-tujuh.jpg",
+    "suasana": [
+      "Bikin mikir",
+      "Menegangkan"
+    ]
+  },
+  {
+    "judul": "Kurir Sepeda dari Kotagede",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Remaja"
+    ],
+    "subgenre": [
+      "Perang kemerdekaan",
+      "Tumbuh dewasa"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "file": "demo/kurir-sepeda-dari-kotagede.pdf",
+    "sinopsis": "Cerita contoh berformat PDF. Yogyakarta, 1949. Tono, penjual koran berumur empat belas tahun, menyelundupkan daftar obat untuk dapur umum di dalam setang sepedanya dan harus melewati pemeriksaan patroli di jembatan.",
+    "kata_kunci": [
+      "penjual koran",
+      "sepeda",
+      "surat rahasia",
+      "dapur umum",
+      "Yogyakarta 1949",
+      "pemeriksaan patroli"
+    ],
+    "sampul": "demo/sampul/kurir-sepeda-dari-kotagede.jpg",
+    "suasana": [
+      "Menegangkan",
+      "Hangat"
+    ],
+    "peringatan": [
+      "Perang"
+    ]
+  },
+  {
+    "judul": "Robo Warung",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "komik",
+    "genre": "Komedi",
+    "genre_tambahan": [
+      "Fiksi ilmiah"
+    ],
+    "subgenre": [
+      "Komedi situasi",
+      "Robot & mecha",
+      "Slapstick"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "arah_baca": "ltr",
+    "file": "demo/robo-warung.cbz",
+    "sinopsis": "Komik contoh yang dibaca kiri ke kanan. Pak Darmin membeli robot bekas untuk menjaga warung, tetapi Robo mengartikan setiap pesanan secara harfiah: gula sedikit berarti satu butir, dan dibungkus berarti membungkus pembelinya.",
+    "kata_kunci": [
+      "robot",
+      "warung",
+      "salah paham",
+      "pesanan kopi",
+      "lucu"
+    ],
+    "sampul": "demo/sampul/robo-warung.jpg",
+    "suasana": [
+      "Lucu"
+    ]
+  },
+  {
+    "judul": "Pendekar Layang-Layang",
+    "pengarang": "Tim Bookshelf",
+    "jenis": "komik",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Silat & wuxia",
+      "Drama & keseharian",
+      "Anak-anak"
+    ],
+    "subgenre": [
+      "Silat Nusantara",
+      "Petualangan anak",
+      "Olahraga"
+    ],
+    "tahun": 2026,
+    "penerbit": "Bookshelf (contoh)",
+    "hak_akses": "izin",
+    "arah_baca": "gulir",
+    "file": "demo/pendekar-layang-layang.cbz",
+    "sinopsis": "Komik contoh format gulir ke bawah. Layang-layang Seto tersangkut di puncak tebing. Saat memanjat untuk mengambilnya, ia bertemu seorang kakek yang mengajarinya silat angin menjelang lomba layang-layang desa.",
+    "kata_kunci": [
+      "layang-layang",
+      "tebing",
+      "silat",
+      "kakek guru",
+      "lomba",
+      "desa pesisir"
+    ],
+    "sampul": "demo/sampul/pendekar-layang-layang.jpg",
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat"
+    ]
+  },
+  {
+    "judul": "Memutuskan Pertalian",
+    "pengarang": "Tulis Sutan Sati",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Keluarga",
+      "Sastra klasik",
+      "Kritik sosial"
+    ],
+    "tahun": 1932,
+    "penerbit": "Balai Pustaka",
+    "sinopsis": "Guru Kasim naik pangkat dan dipindahkan dari Bukittinggi ke Pontianak, tetapi mertuanya menahan istri dan anaknya di kampung. Ketika istrinya meninggal, kaum kerabat menolak menyerahkan si kecil Syahrul kepadanya menurut adat, hingga ia memutuskan pergi seorang diri.",
+    "kata_kunci": [
+      "Minangkabau",
+      "adat",
+      "guru",
+      "mertua",
+      "ayah dan anak",
+      "merantau",
+      "Bukittinggi"
+    ],
+    "suasana": [
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sampul": "demo/sampul/memutuskan-pertalian.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/memutuskan-pertalian.epub"
+  },
+  {
+    "judul": "Tjerita Si Umbut Muda",
+    "pengarang": "Tulis Sutan Sati",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Romansa",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cerita rakyat",
+      "Cinta tragis",
+      "Sastra klasik"
+    ],
+    "tahun": null,
+    "penerbit": "Balai Pustaka",
+    "sinopsis": "Kaba Minangkabau tentang Si Umbut Muda, pemuda alim yang pinangannya ditolak dengan hina oleh Puteri Gelang Banjak. Lewat tiupan seruling bertuah, sang puteri jatuh mabuk kepayang hingga meninggal, lalu dihidupkan kembali dan dinikahi. Dituturkan dalam bahasa berirama pantun, diindonesiakan oleh Tulis Sutan Sati.",
+    "kata_kunci": [
+      "kaba",
+      "Minangkabau",
+      "pinangan ditolak",
+      "seruling bertuah",
+      "pantun"
+    ],
+    "suasana": [
+      "Romantis",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sampul": "demo/sampul/tjerita-si-umbut-muda.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/tjerita-si-umbut-muda.epub"
+  },
+  {
+    "judul": "Si Djamin dan Si Djohan",
+    "pengarang": "Merari Siregar",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Anak-anak",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Keluarga",
+      "Sastra klasik",
+      "Kritik sosial"
+    ],
+    "tahun": 1918,
+    "penerbit": "Kho Tjeng Bie & Co.",
+    "sinopsis": "Dua kakak beradik miskin di Betawi hidup di bawah kekejaman ibu tiri yang candu madat. Si Djamin terlunta-lunta di jalanan, sementara sepasang suami istri yang baik hati berusaha menolong mereka. Karangan Merari Siregar yang meniru sebuah cerita Belanda.",
+    "kata_kunci": [
+      "kakak beradik",
+      "ibu tiri",
+      "madat",
+      "candu",
+      "pemadat",
+      "anak yatim",
+      "Betawi",
+      "anak jalanan"
+    ],
+    "suasana": [
+      "Sedih",
+      "Hangat"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Narkoba",
+      "Kekerasan"
+    ],
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sampul": "demo/sampul/si-djamin-dan-si-djohan.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/si-djamin-dan-si-djohan.epub"
+  },
+  {
+    "judul": "Zonder Lentera",
+    "pengarang": "Kwee Tek Hoay",
+    "jenis": "novel",
+    "genre": "Komedi",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Satire",
+      "Komedi situasi",
+      "Sastra klasik",
+      "Kritik sosial"
+    ],
+    "tahun": 1930,
+    "penerbit": "Moestika-Panorama",
+    "sinopsis": "Dua pemuda pulang dari pertandingan sepak bola naik sepeda tanpa lampu di tengah hujan. Perkara sepele itu dibesar-besarkan oleh Tan Tjo Lat, wijkmeester yang ingin terlihat cakap di mata polisi, sampai ia menangkap orang yang salah dan menjerat dirinya sendiri.",
+    "kata_kunci": [
+      "sepeda tanpa lampu",
+      "wijkmeester",
+      "polisi",
+      "salah tangkap",
+      "Tionghoa peranakan"
+    ],
+    "suasana": [
+      "Lucu",
+      "Bikin mikir"
+    ],
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sampul": "demo/sampul/zonder-lentera.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/zonder-lentera.epub"
+  },
+  {
+    "judul": "Pembalesan Kedji",
+    "pengarang": "Hauw San Liang",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Romansa",
+      "Misteri",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Keluarga",
+      "Kriminal",
+      "Sastra klasik"
+    ],
+    "tahun": null,
+    "penerbit": null,
+    "sinopsis": "Di Betawi tempo dulu, Soan-nio, istri Kek-soen, berselingkuh dengan Ban-tjoan dan ikut bersekongkol mencelakai suaminya. Di sela kisah itu, Hoei-djin yang lurus hati menyayangi Bong-loan, gadis yang terus disiksa ibu tirinya. Bertahun-tahun kemudian, mereka yang berbuat jahat menerima balasannya.",
+    "kata_kunci": [
+      "Tionghoa peranakan",
+      "istri selingkuh",
+      "membunuh suami",
+      "ibu tiri",
+      "balas dendam",
+      "Betawi",
+      "karma"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Kekerasan"
+    ],
+    "seri": null,
+    "nomor_seri": null,
+    "hak_akses": "domain_publik",
+    "sampul": "demo/sampul/pembalesan-kedji.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/pembalesan-kedji.epub"
+  },
+  {
+    "judul": "Alice’s Adventures in Wonderland",
+    "pengarang": "Lewis Carroll",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Anak-anak",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1865,
+    "penerbit": "Macmillan",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Alice yang sedang bosan mengejar seekor kelinci putih berompi yang membawa jam saku, lalu terjatuh ke lubang yang sangat dalam. Di Negeri Ajaib ia berubah besar dan kecil, ikut pesta teh yang kacau, dan diadili di istana Ratu Hati yang gemar berteriak menyuruh memenggal kepala.",
+    "kata_kunci": [
+      "kelinci putih",
+      "lubang kelinci",
+      "Negeri Ajaib",
+      "pesta teh",
+      "Ratu Hati",
+      "kucing menyeringai",
+      "berubah besar kecil",
+      "kartu remi",
+      "ulat merokok"
+    ],
+    "suasana": [
+      "Lucu",
+      "Penuh petualangan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/alices-adventures-in-wonderland.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Amanita” (1879) karya Ivan Shishkin.",
+    "file": "domain-publik/alices-adventures-in-wonderland.epub"
+  },
+  {
+    "judul": "The Adventures of Sherlock Holmes",
+    "pengarang": "Arthur Conan Doyle",
+    "jenis": "novel",
+    "genre": "Misteri",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Detektif",
+      "Kriminal",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1892,
+    "penerbit": "George Newnes",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Dua belas kasus detektif Sherlock Holmes yang diceritakan sahabatnya, dokter Watson, dari kamar sewaan di Baker Street, London. Holmes memecahkan perkara dari petunjuk kecil yang dilewatkan orang lain, mulai dari skandal seorang raja, perkumpulan orang berambut merah, sampai pita berbintik yang mematikan.",
+    "kata_kunci": [
+      "detektif",
+      "Baker Street",
+      "London",
+      "dokter Watson",
+      "deduksi",
+      "Irene Adler",
+      "perkumpulan rambut merah",
+      "pita berbintik",
+      "kumpulan cerita pendek"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-adventures-of-sherlock-holmes.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Music” (1904) karya Thomas Eakins.",
+    "file": "domain-publik/the-adventures-of-sherlock-holmes.epub"
+  },
+  {
+    "judul": "Frankenstein",
+    "pengarang": "Mary Shelley",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [
+      "Fiksi ilmiah",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Gotik",
+      "Monster",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1818,
+    "penerbit": "Lackington, Hughes, Harding, Mavor & Jones",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Ilmuwan muda Victor Frankenstein berhasil menghidupkan makhluk yang ia rakit dari bagian-bagian mayat, lalu lari ketakutan dan meninggalkannya. Makhluk yang ditolak semua orang itu belajar berbicara dan membaca sendiri, kemudian menuntut balas kepada penciptanya sampai ke es Kutub Utara.",
+    "kata_kunci": [
+      "ilmuwan",
+      "makhluk ciptaan",
+      "menghidupkan mayat",
+      "monster",
+      "Kutub Utara",
+      "Jenewa",
+      "balas dendam",
+      "pencipta dan ciptaan",
+      "eksperimen"
+    ],
+    "suasana": [
+      "Seram",
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/frankenstein.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Portrait of Adam” (1578) karya Giuseppe Arcimboldo.",
+    "file": "domain-publik/frankenstein.epub"
+  },
+  {
+    "judul": "Dracula",
+    "pengarang": "Bram Stoker",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Gotik",
+      "Supranatural",
+      "Kisah lewat surat",
+      "Sastra dunia"
+    ],
+    "tahun": 1897,
+    "penerbit": "Archibald Constable",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Pengacara muda Jonathan Harker berkunjung ke kastel Count Dracula di Transilvania dan mendapati dirinya ditawan. Ketika sang count pindah ke Inggris dan mulai memangsa orang-orang terdekat mereka, Mina, Profesor Van Helsing, dan kawan-kawannya memburu vampir itu. Kisahnya disusun dari buku harian, surat, dan guntingan koran.",
+    "kata_kunci": [
+      "vampir",
+      "Transilvania",
+      "kastel",
+      "Van Helsing",
+      "mengisap darah",
+      "bawang putih",
+      "buku harian",
+      "kelelawar",
+      "peti mati"
+    ],
+    "suasana": [
+      "Seram",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Darah & gore",
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/dracula.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Italian Landscape of Ruins in the Moonlight” (1850) karya Joseph Magnus Stäck.",
+    "file": "domain-publik/dracula.epub"
+  },
+  {
+    "judul": "Pride and Prejudice",
+    "pengarang": "Jane Austen",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Romansa sejarah",
+      "Komedi romantis",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1813,
+    "penerbit": "Thomas Egerton",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Keluarga Bennet punya lima anak gadis dan seorang ibu yang sibuk mencarikan mereka suami kaya. Elizabeth yang cerdas dan pandai bicara langsung tidak suka pada Tuan Darcy yang angkuh, dan baru belakangan sadar bahwa penilaiannya sendiri pun penuh prasangka.",
+    "kata_kunci": [
+      "lima bersaudari",
+      "Elizabeth Bennet",
+      "Tuan Darcy",
+      "mencari jodoh",
+      "angkuh",
+      "pesta dansa",
+      "Inggris pedesaan",
+      "prasangka",
+      "lamaran ditolak"
+    ],
+    "suasana": [
+      "Romantis",
+      "Lucu",
+      "Hangat"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/pride-and-prejudice.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “A Wet Sunday Morning” (1896) karya Edmund Blair Leighton.",
+    "file": "domain-publik/pride-and-prejudice.epub"
+  },
+  {
+    "judul": "The Time Machine",
+    "pengarang": "H. G. Wells",
+    "jenis": "novel",
+    "genre": "Fiksi ilmiah",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Perjalanan waktu",
+      "Distopia",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1895,
+    "penerbit": "William Heinemann",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Seorang penjelajah waktu dari London membangun mesin dan melaju ke tahun 802.701. Di sana umat manusia sudah terbelah menjadi kaum Eloi yang lemah dan riang di permukaan tanah serta kaum Morlock yang hidup di bawah tanah dan memangsa mereka. Ketika mesinnya dicuri, ia harus merebutnya kembali.",
+    "kata_kunci": [
+      "mesin waktu",
+      "masa depan jauh",
+      "Eloi",
+      "Morlock",
+      "bawah tanah",
+      "penjelajah waktu",
+      "akhir dunia",
+      "evolusi manusia"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-time-machine.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Black Marble Clock” (sekitar 1870) karya Paul Cézanne.",
+    "file": "domain-publik/the-time-machine.epub"
+  },
+  {
+    "judul": "Around the World in Eighty Days",
+    "pengarang": "Jules Verne",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Perjalanan",
+      "Penjelajahan",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1872,
+    "penerbit": "Pierre-Jules Hetzel",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Phileas Fogg, pria Inggris yang hidupnya serba tepat waktu, bertaruh bahwa ia bisa mengelilingi dunia dalam delapan puluh hari. Bersama pelayannya, Passepartout, ia naik kapal uap, kereta api, bahkan gajah, sambil dibuntuti detektif Fix yang yakin dia perampok bank.",
+    "kata_kunci": [
+      "keliling dunia",
+      "taruhan",
+      "delapan puluh hari",
+      "Phileas Fogg",
+      "Passepartout",
+      "kereta api",
+      "kapal uap",
+      "gajah",
+      "India",
+      "detektif Fix"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Lucu",
+      "Menegangkan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/around-the-world-in-eighty-days.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Train on the Way” (sekitar 1895) karya Isaac Levitan.",
+    "file": "domain-publik/around-the-world-in-eighty-days.epub",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan George Makepeace Towle (1873). Bahasa aslinya Prancis."
+  },
+  {
+    "judul": "Crime and Punishment",
+    "pengarang": "Fyodor Dostoevsky",
+    "jenis": "novel",
+    "genre": "Sastra",
+    "genre_tambahan": [
+      "Thriller"
+    ],
+    "subgenre": [
+      "Psikologis",
+      "Kriminal",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1866,
+    "penerbit": "Russkiy Vestnik",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Raskolnikov, mahasiswa miskin di Sankt-Peterburg, meyakinkan dirinya bahwa orang luar biasa boleh melanggar hukum, lalu membunuh seorang rentenir tua dengan kapak. Sesudahnya ia dihantui rasa bersalah dan demam, sementara penyidik Porfiry pelan-pelan mendekatinya dan Sonya mengajaknya mengaku.",
+    "kata_kunci": [
+      "pembunuhan",
+      "kapak",
+      "rentenir",
+      "mahasiswa miskin",
+      "Sankt-Peterburg",
+      "rasa bersalah",
+      "Raskolnikov",
+      "Sonya",
+      "penyidik",
+      "Rusia"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Menegangkan",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/crime-and-punishment.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Self-Portrait with Burning Cigarette” (1895) karya Edvard Munch.",
+    "file": "domain-publik/crime-and-punishment.epub",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Constance Garnett (1914). Bahasa aslinya Rusia."
+  },
+  {
+    "judul": "Treasure Island",
+    "pengarang": "Robert Louis Stevenson",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Anak-anak",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Bajak laut & lautan",
+      "Penjelajahan",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1883,
+    "penerbit": "Cassell & Company",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Jim Hawkins, anak pemilik penginapan di pantai Inggris, menemukan peta harta karun di peti seorang pelaut tua. Ia ikut berlayar mencari pulau harta itu, tetapi sebagian awak kapal ternyata komplotan bekas anak buah Kapten Flint, dipimpin juru masak berkaki satu, Long John Silver.",
+    "kata_kunci": [
+      "peta harta karun",
+      "pulau harta",
+      "Long John Silver",
+      "kaki satu",
+      "burung beo",
+      "kapal layar",
+      "Kapten Flint",
+      "Jim Hawkins",
+      "pemberontakan awak kapal"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/treasure-island.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “One More Step, Mr. Hands” (1911) karya N. C. Wyeth.",
+    "file": "domain-publik/treasure-island.epub"
+  },
+  {
+    "judul": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+    "pengarang": "Robert Louis Stevenson",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [
+      "Misteri",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Gotik",
+      "Psikologis",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1886,
+    "penerbit": "Longmans, Green & Co.",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Pengacara Utterson heran mengapa sahabatnya yang terhormat, dokter Jekyll, mewariskan hartanya kepada Edward Hyde, pria kejam yang membuat jijik semua orang yang melihatnya. Penyelidikannya membuka rahasia sebuah ramuan yang memisahkan sisi baik dan sisi jahat seorang manusia.",
+    "kata_kunci": [
+      "kepribadian ganda",
+      "ramuan",
+      "dokter",
+      "sisi gelap",
+      "berubah wujud",
+      "London",
+      "pengacara",
+      "dua sisi manusia"
+    ],
+    "suasana": [
+      "Seram",
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-strange-case-of-dr-jekyll-and-mr-hyde.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Double Portrait of Marées and Lenbach” (1863) karya Hans von Marées.",
+    "file": "domain-publik/the-strange-case-of-dr-jekyll-and-mr-hyde.epub"
+  },
+  {
+    "judul": "The Jungle Book",
+    "pengarang": "Rudyard Kipling",
+    "jenis": "novel",
+    "genre": "Anak-anak",
+    "genre_tambahan": [
+      "Aksi & petualangan",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Fabel",
+      "Petualangan anak",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1894,
+    "penerbit": "Macmillan",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Mowgli, bayi manusia yang tersesat di hutan India, dibesarkan kawanan serigala dan diajari hukum rimba oleh beruang Baloo dan macan kumbang Bagheera, sambil terus diincar harimau Shere Khan. Buku ini juga memuat kisah lain, seperti luwak pemberani Rikki-Tikki-Tavi yang melawan sepasang kobra.",
+    "kata_kunci": [
+      "Mowgli",
+      "hutan India",
+      "serigala",
+      "harimau",
+      "beruang",
+      "macan kumbang",
+      "hukum rimba",
+      "luwak",
+      "kobra",
+      "anak dibesarkan hewan"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-jungle-book.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Day of Reckoning” (sekitar 1900) karya Cuthbert Edmund Swan.",
+    "file": "domain-publik/the-jungle-book.epub"
+  },
+  {
+    "judul": "Anne of Green Gables",
+    "pengarang": "L. M. Montgomery",
+    "jenis": "novel",
+    "genre": "Remaja",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Tumbuh dewasa",
+      "Keluarga",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1908,
+    "penerbit": "L. C. Page & Company",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Kakak-beradik Matthew dan Marilla Cuthbert hendak mengadopsi anak laki-laki untuk membantu di pertanian, tetapi yang datang justru Anne, gadis yatim berambut merah yang cerewet dan penuh khayalan. Di desa Avonlea, Anne tumbuh dewasa lewat persahabatan, sekolah, dan banyak salah langkah yang lucu.",
+    "kata_kunci": [
+      "anak yatim",
+      "adopsi",
+      "rambut merah",
+      "Avonlea",
+      "Pulau Prince Edward",
+      "Kanada",
+      "pertanian",
+      "sahabat karib",
+      "imajinasi"
+    ],
+    "suasana": [
+      "Hangat",
+      "Lucu",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/anne-of-green-gables.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “A Girl with Flowers on the Grass” (1878) karya Jacob Maris.",
+    "file": "domain-publik/anne-of-green-gables.epub"
+  },
+  {
+    "judul": "The Home and the World",
+    "pengarang": "Rabindranath Tagore",
+    "jenis": "novel",
+    "genre": "Sastra",
+    "genre_tambahan": [
+      "Sejarah"
+    ],
+    "subgenre": [
+      "Kritik sosial",
+      "Politik & eksil",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1916,
+    "penerbit": "Sabuj Patra (cerita bersambung)",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Bimala, istri bangsawan Bengal yang lembut hati, Nikhil, keluar dari ruang perempuan dan terpikat pada Sandip, pemimpin gerakan Swadeshi yang berapi-api. Ketika gerakan memboikot barang Inggris itu berubah keras, ia harus memilih antara rumahnya dan dunia di luar. Kisahnya dituturkan bergantian oleh ketiga tokoh.",
+    "kata_kunci": [
+      "Bengal",
+      "India",
+      "Swadeshi",
+      "boikot barang Inggris",
+      "nasionalisme",
+      "cinta segitiga",
+      "bangsawan",
+      "Bimala",
+      "Sandip"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-home-and-the-world.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Rabindranath Tagore” (sekitar 1893) karya Abanindranath Tagore.",
+    "file": "domain-publik/the-home-and-the-world.epub",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Surendranath Tagore (1919). Bahasa aslinya Bengali."
+  },
+  {
+    "judul": "Household Tales",
+    "pengarang": "Jacob Grimm; Wilhelm Grimm",
+    "jenis": "novel",
+    "genre": "Anak-anak",
+    "genre_tambahan": [
+      "Fantasi",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Dongeng",
+      "Cerita rakyat",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1857,
+    "penerbit": "Dieterich",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Lebih dari dua ratus dongeng yang dikumpulkan Grimm bersaudara dari cerita rakyat Jerman, di antaranya Hansel dan Gretel, Si Tudung Merah, Putri Salju, Rapunzel, Cinderella, dan Raja Kodok. Banyak versi aslinya lebih gelap daripada versi yang kita kenal sekarang.",
+    "kata_kunci": [
+      "dongeng",
+      "Hansel dan Gretel",
+      "Tudung Merah",
+      "Putri Salju",
+      "Rapunzel",
+      "Cinderella",
+      "penyihir",
+      "serigala",
+      "raja kodok",
+      "Jerman",
+      "rumah kue"
+    ],
+    "suasana": [
+      "Hangat",
+      "Seram"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/household-tales.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Red Riding Hood” (1864) karya John Everett Millais.",
+    "file": "domain-publik/household-tales.epub",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Margaret Hunt (1884). Bahasa aslinya Jerman."
+  },
+  {
+    "judul": "Peter and Wendy",
+    "pengarang": "J. M. Barrie",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Anak-anak",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Petualangan anak",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1911,
+    "penerbit": "Hodder & Stoughton",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Peter Pan, anak laki-laki yang tidak mau tumbuh dewasa, terbang masuk ke kamar Wendy Darling dan mengajaknya bersama kedua adiknya ke Neverland. Di sana mereka tinggal bersama Anak-Anak Hilang, ditemani peri Tinker Bell, dan berhadapan dengan Kapten Hook yang takut pada buaya yang menelan jam berdetak.",
+    "kata_kunci": [
+      "Peter Pan",
+      "Neverland",
+      "tidak mau dewasa",
+      "terbang",
+      "peri",
+      "Tinker Bell",
+      "Kapten Hook",
+      "buaya",
+      "Anak-Anak Hilang",
+      "Wendy"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat",
+      "Sedih"
+    ],
+    "peringatan": [
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/peter-and-wendy.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Landscape with the Fall of Icarus” (sekitar 1558) karya Pieter Bruegel tua.",
+    "file": "domain-publik/peter-and-wendy.epub"
+  }
+]

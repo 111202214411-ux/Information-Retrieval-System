@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--META-->
+  <meta name="theme-color" content="#2F5D50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/favicon-64.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/reader.css">
+  <script src="/static/i18n.js"></script>
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem("bookshelf-pembaca") || "{}");
+      document.documentElement.dataset.rtheme = s.tema || "terang";
+    } catch (e) { document.documentElement.dataset.rtheme = "terang"; }
+  </script>
+</head>
+<body>
+  <header class="bar bar--top" id="topBar">
+    <a class="ibtn" href="/" id="backBtn" aria-label="Kembali ke rak" data-i18n-attr="aria-label">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n>Rak</span>
+    </a>
+    <div class="bar__title">
+      <b id="bookTitle" data-i18n>Memuat…</b>
+      <span id="bookSub"></span>
+    </div>
+    <button class="ibtn" type="button" id="tocBtn" aria-haspopup="dialog" aria-controls="tocPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="tocLabel" data-i18n>Daftar isi</span>
+    </button>
+    <button class="ibtn ibtn--mark" type="button" id="markBtn" aria-pressed="false" aria-label="Tandai halaman ini" title="Tandai halaman ini (B)" data-i18n-attr="aria-label title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i18n>Tandai</span>
+    </button>
+    <button class="ibtn" type="button" id="shareBtn" aria-label="Bagikan bagian ini" data-i18n-attr="aria-label">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i18n>Bagikan</span>
+    </button>
+    <button class="ibtn ibtn--aa" type="button" id="setBtn" aria-haspopup="dialog" aria-controls="setPanel" aria-label="Pengaturan tampilan" data-i18n-attr="aria-label">Aa</button>
+  </header>
+
+  <main class="stage" id="stage" aria-live="off">
+    <div class="loading" id="loading" data-i18n>Membuka buku…</div>
+  </main>
+
+  <button class="edge edge--left" type="button" id="leftBtn" aria-label="Halaman sebelumnya" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="edge edge--right" type="button" id="rightBtn" aria-label="Halaman berikutnya" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+
+  <footer class="bar bar--bottom" id="bottomBar">
+    <span class="bar__where" id="where"></span>
+    <input type="range" id="slider" min="0" max="1000" value="0" aria-label="Posisi baca" data-i18n-attr="aria-label">
+    <span class="bar__eta" id="eta"></span>
+    <span class="bar__pct" id="pct">0%</span>
+  </footer>
+
+  <!-- daftar isi / daftar jilid -->
+  <dialog class="panel panel--side" id="tocPanel" aria-labelledby="tocTitle">
+    <div class="panel__head"><h2 id="tocTitle" data-i18n>Daftar isi</h2><button class="x" type="button" data-close aria-label="Tutup" data-i18n-attr="aria-label">×</button></div>
+    <div class="ptabs" role="tablist" id="panelTabs">
+      <button type="button" role="tab" data-tab="toc" aria-selected="true" aria-controls="tabToc" id="tabTocBtn" data-i18n>Daftar isi</button>
+      <button type="button" role="tab" data-tab="hl" aria-selected="false" aria-controls="tabHl" id="tabHlBtn"><span data-i18n>Sorotan</span> <small id="hlCount"></small></button>
+      <button type="button" role="tab" data-tab="bm" aria-selected="false" aria-controls="tabBm"><span data-i18n>Penanda</span> <small id="bmCount"></small></button>
+      <button type="button" role="tab" data-tab="cari" aria-selected="false" aria-controls="tabCari" id="tabCariBtn" data-i18n>Cari</button>
+    </div>
+    <div role="tabpanel" id="tabToc" aria-labelledby="tabTocBtn">
+      <ol class="toc" id="tocList"></ol>
+      <div class="series" id="seriesBox" hidden></div>
+    </div>
+    <div role="tabpanel" id="tabHl" hidden>
+      <div class="notes__bar"><button type="button" class="linkbtn" id="hlExport" data-i18n>Ekspor sorotan & catatan (.md)</button></div>
+      <ol class="notes" id="hlList"></ol>
+    </div>
+    <div role="tabpanel" id="tabBm" hidden><ol class="notes" id="bmList"></ol></div>
+    <div role="tabpanel" id="tabCari" hidden>
+      <form class="cari" id="cariForm" role="search">
+        <input type="search" id="cariQ" placeholder="Cari kata di buku ini…" aria-label="Cari kata di buku ini" autocomplete="off" maxlength="80" data-i18n-attr="placeholder aria-label">
+        <button type="submit" aria-label="Cari" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      </form>
+      <p class="cari__info" id="cariInfo" role="status" data-i18n>Huruf besar/kecil dan ejaan lama (oe, dj, tj, nj) ikut dicocokkan.</p>
+      <ol class="notes cari__hasil" id="cariList"></ol>
+    </div>
+  </dialog>
+
+  <!-- pengaturan -->
+  <dialog class="panel panel--pop" id="setPanel" aria-labelledby="setTitle">
+    <div class="panel__head"><h2 id="setTitle" data-i18n>Tampilan</h2><button class="x" type="button" data-close aria-label="Tutup" data-i18n-attr="aria-label">×</button></div>
+    <div class="opt">
+      <span class="opt__label" data-i18n>Tema</span>
+      <div class="seg" id="optTema">
+        <button type="button" data-v="terang" data-i18n>Terang</button>
+        <button type="button" data-v="sepia" data-i18n>Sepia</button>
+        <button type="button" data-v="gelap" data-i18n>Gelap</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Ukuran huruf</span>
+      <div class="stepper">
+        <button type="button" id="fontDown" aria-label="Perkecil huruf" data-i18n-attr="aria-label">A−</button>
+        <output id="fontVal">100%</output>
+        <button type="button" id="fontUp" aria-label="Perbesar huruf" data-i18n-attr="aria-label">A+</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Jenis huruf</span>
+      <div class="seg" id="optHuruf">
+        <button type="button" data-v="serif" class="f-serif" data-i18n>Serif</button>
+        <button type="button" data-v="sans" class="f-sans" data-i18n>Sans</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Tata letak</span>
+      <div class="seg" id="optTata">
+        <button type="button" data-v="halaman" data-i18n>Per halaman</button>
+        <button type="button" data-v="gulir" data-i18n>Gulir</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Lebar teks</span>
+      <div class="seg" id="optLebar">
+        <button type="button" data-v="sempit" data-i18n>Sempit</button>
+        <button type="button" data-v="sedang" data-i18n>Sedang</button>
+        <button type="button" data-v="lebar" data-i18n>Lebar</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Perataan</span>
+      <div class="seg" id="optRata">
+        <button type="button" data-v="kiri" data-i18n>Rata kiri</button>
+        <button type="button" data-v="penuh" data-i18n>Kiri-kanan</button>
+      </div>
+    </div>
+    <div class="opt" data-for="epub">
+      <span class="opt__label" data-i18n>Jarak baris</span>
+      <div class="seg" id="optSpasi">
+        <button type="button" data-v="1.45" data-i18n>Rapat</button>
+        <button type="button" data-v="1.7" data-i18n>Sedang</button>
+        <button type="button" data-v="2" data-i18n>Lega</button>
+      </div>
+    </div>
+    <div class="opt" data-for="cbz">
+      <span class="opt__label" data-i18n>Arah baca</span>
+      <div class="seg" id="optArah">
+        <button type="button" data-v="ltr" data-i18n>Kiri → kanan</button>
+        <button type="button" data-v="rtl" data-i18n>Kanan → kiri</button>
+        <button type="button" data-v="gulir" data-i18n>Gulir</button>
+      </div>
+      <p class="opt__hint" id="arahHint"></p>
+    </div>
+    <div class="opt" data-for="epub" id="optDengar">
+      <span class="opt__label" data-i18n>Dibacakan</span>
+      <button type="button" class="aksi" id="ttsStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span data-i18n>Bacakan mulai halaman ini</span></button>
+      <p class="opt__hint" id="dengarHint" data-i18n>Memakai suara bahasa Indonesia bawaan perangkat. Halaman ganti sendiri saat selesai dibacakan.</p>
+    </div>
+    <div class="opt">
+      <span class="opt__label" data-i18n>Bahasa tampilan</span>
+      <span class="aksi" data-bahasa="nama"></span>
+    </div>
+    <div class="opt" id="optIsiBox" hidden>
+      <span class="opt__label" data-i18n>Isi buku</span>
+      <div class="seg" id="optIsi">
+        <button type="button" data-v="asli" data-i18n>Asli</button>
+        <button type="button" data-v="terjemahan" data-i18n>Terjemahan</button>
+      </div>
+      <p class="opt__hint" id="isiHint" aria-live="polite"></p>
+    </div>
+    <div class="opt">
+      <button type="button" class="linkbtn" id="helpBtn" data-i18n>Pintasan keyboard (?)</button>
+    </div>
+    <div class="opt" data-for="cbz">
+      <span class="opt__label" data-i18n>Halaman</span>
+      <div class="seg" id="optSpread">
+        <button type="button" data-v="auto" data-i18n>Otomatis</button>
+        <button type="button" data-v="satu" data-i18n>Satu</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- kamus -->
+  <!-- teks terpilih / sorotan yang diketuk: kamus, warna sorotan, catatan -->
+  <div class="kbbi" id="kbbi" role="dialog" aria-label="Teks terpilih" hidden data-i18n-attr="aria-label">
+    <div class="kbbi__word" id="kbbiHead"><b id="kbbiWord"></b><span id="kbbiNote"></span></div>
+    <div class="kbbi__warna" id="selWarna" role="group" aria-label="Sorot dengan warna" data-i18n-attr="aria-label">
+      <button type="button" data-warna="kuning" aria-label="Sorot kuning" data-i18n-attr="aria-label"></button>
+      <button type="button" data-warna="hijau" aria-label="Sorot hijau" data-i18n-attr="aria-label"></button>
+      <button type="button" data-warna="biru" aria-label="Sorot biru" data-i18n-attr="aria-label"></button>
+      <button type="button" data-warna="merah" aria-label="Sorot merah muda" data-i18n-attr="aria-label"></button>
+    </div>
+    <div class="kbbi__actions">
+      <a id="kbbiLink" target="_blank" rel="noopener" data-i18n>Arti di KBBI ↗</a>
+      <a id="terjemahLink" target="_blank" rel="noopener" hidden data-i18n>Terjemahkan ↗</a>
+      <button type="button" id="selNote" data-i18n>Catatan</button>
+      <button type="button" id="kbbiCopy" data-i18n>Salin</button>
+      <button type="button" id="selCard" title="Buat gambar kutipan untuk dibagikan" data-i18n-attr="title" data-i18n>Kartu</button>
+      <button type="button" id="selDel" hidden data-i18n>Hapus</button>
+    </div>
+  </div>
+
+  <!-- catatan untuk sorotan -->
+  <dialog class="panel panel--pop notedlg" id="noteDlg" aria-labelledby="noteTitle">
+    <div class="panel__head"><h2 id="noteTitle" data-i18n>Catatan</h2><button class="x" type="button" data-close aria-label="Tutup" data-i18n-attr="aria-label">×</button></div>
+    <form class="notedlg__form" id="noteForm" method="dialog">
+      <blockquote class="notedlg__quote" id="noteQuote"></blockquote>
+      <label class="notedlg__label" for="noteText" data-i18n>Catatanmu</label>
+      <textarea id="noteText" rows="5" maxlength="5000" placeholder="Tulis pikiranmu tentang bagian ini…" data-i18n-attr="placeholder"></textarea>
+      <div class="notedlg__actions">
+        <button type="button" class="notedlg__del" id="noteDel" data-i18n>Hapus sorotan</button>
+        <button type="submit" class="notedlg__save" id="noteSave" data-i18n>Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- catatan kaki -->
+  <div class="kbbi fnpop" id="fnPop" role="dialog" aria-label="Catatan kaki" hidden data-i18n-attr="aria-label">
+    <div class="fnpop__head"><b data-i18n>Catatan kaki</b><button type="button" id="fnClose" aria-label="Tutup" data-i18n-attr="aria-label">×</button></div>
+    <div class="fnpop__isi" id="fnText"></div>
+  </div>
+
+  <!-- pemutar "dibacakan" -->
+  <div class="tts" id="ttsBar" role="region" aria-label="Dibacakan" hidden data-i18n-attr="aria-label">
+    <button type="button" id="ttsPause" aria-label="Jeda" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    <span class="tts__label" id="ttsLabel" data-i18n>Membacakan…</span>
+    <select id="ttsRate" aria-label="Kecepatan" data-i18n-attr="aria-label">
+      <option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option>
+    </select>
+    <button type="button" id="ttsStop" aria-label="Berhenti" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+  </div>
+
+  <!-- pintasan keyboard -->
+  <dialog class="panel panel--pop helpdlg" id="helpDlg" aria-labelledby="helpTitle">
+    <div class="panel__head"><h2 id="helpTitle" data-i18n>Pintasan keyboard</h2><button class="x" type="button" data-close aria-label="Tutup" data-i18n-attr="aria-label">×</button></div>
+    <dl class="keys">
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n>Halaman sebelumnya / berikutnya</dd>
+      <dt data-i18n-html><kbd>Spasi</kbd> / <kbd>Shift</kbd>+<kbd>Spasi</kbd></dt><dd data-i18n>Halaman berikutnya / sebelumnya</dd>
+      <dt><kbd>B</kbd></dt><dd data-i18n>Tandai / hapus penanda halaman ini</dd>
+      <dt data-i18n-html><kbd>/</kbd> atau <kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd data-i18n>Cari di dalam buku</dd>
+      <dt><kbd>T</kbd></dt><dd data-i18n>Daftar isi</dd>
+      <dt><kbd>?</kbd></dt><dd data-i18n>Pintasan ini</dd>
+      <dt><kbd>Esc</kbd></dt><dd data-i18n>Tutup menu</dd>
+    </dl>
+    <p class="opt__hint keys__hint" data-i18n>Di layar sentuh: geser ke kiri/kanan untuk ganti halaman, ketuk tengah untuk menampilkan bilah.</p>
+  </dialog>
+
+  <!-- akhir buku -->
+  <div class="endcard" id="endCard" hidden>
+    <div class="endcard__box">
+      <p class="endcard__kicker" data-i18n>Akhir buku</p>
+      <h2 id="endTitle"></h2>
+      <div class="endcard__actions" id="endActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="terjemah-status" id="terjemahStatus" role="status" hidden><span class="terjemah-status__dot" aria-hidden="true"></span><span data-i18n>Menerjemahkan…</span></div>
+  <p class="sr-only" id="srLive" aria-live="polite" aria-atomic="true"></p>
+
+  <script>I18n.terapkan();</script>
+  <script src="/static/store.js"></script>
+  <script src="/static/terjemah.js"></script>
+  <script type="module" src="/static/reader.js"></script>
+</body>
+</html>

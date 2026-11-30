@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Bookshelf</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/admin.css">
+  <script src="/static/i18n.js"></script>
+  <script>try { const t = localStorage.getItem("bookshelf-tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <a class="logo" href="/">Bookshelf</a>
+      <span class="admin-tag" data-i18n>Admin</span>
+      <span class="btn btn--ghost admin-bahasa" data-bahasa></span>
+      <button class="btn btn--ghost" type="button" id="logout" hidden data-i18n>Keluar</button>
+    </div>
+  </header>
+
+  <main class="wrap admin" id="konten">
+    <!-- masuk -->
+    <section class="card" id="login">
+      <h1 data-i18n>Masuk sebagai admin</h1>
+      <p class="muted" data-i18n-html>Token ada di variabel <code>ADMIN_TOKEN</code>, atau di berkas <code>storage/.admin-token</code> pada komputer server.</p>
+      <form id="loginForm" class="row">
+        <label class="field grow"><span data-i18n>Token admin</span><input id="token" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn--primary" type="submit" data-i18n>Masuk</button>
+      </form>
+      <p class="error" id="loginErr" role="alert" hidden></p>
+    </section>
+
+    <div id="app" hidden>
+      <nav class="atabs" role="tablist" aria-label="Bagian admin" data-i18n-attr="aria-label">
+        <button type="button" role="tab" data-tab="pantau" aria-selected="true" aria-controls="tabPantau" data-i18n>Pantau</button>
+        <button type="button" role="tab" data-tab="buku" aria-selected="false" aria-controls="tabBuku" data-i18n>Buku</button>
+        <button type="button" role="tab" data-tab="akun" aria-selected="false" aria-controls="tabAkun" data-i18n>Akun pembaca</button>
+      </nav>
+
+      <!-- ============================================================ pantau -->
+      <div role="tabpanel" id="tabPantau" class="pantau">
+        <div class="pantau__bar">
+          <div>
+            <h1 data-i18n>Pantau</h1>
+            <p class="muted" id="pDibuat" data-i18n>Memuat…</p>
+          </div>
+          <div class="pantau__kontrol">
+            <label class="field"><span data-i18n>Rentang</span>
+              <select id="pHari"><option value="7" data-i18n>7 hari</option><option value="30" selected data-i18n>30 hari</option><option value="90" data-i18n>90 hari</option></select></label>
+            <button class="btn" type="button" id="pMuat" data-i18n>Muat ulang</button>
+          </div>
+        </div>
+        <div class="tiles" id="pTiles"></div>
+        <div class="charts" id="pCharts"></div>
+        <div class="pgrid">
+          <section class="card pspan2"><h2 data-i18n>Buku paling diminati</h2><p class="muted" data-i18n>Dibuka di pembaca, ada di Rakku, dan disorot dalam rentang ini (Rakku & sorotan: semua waktu).</p><div class="scroll" id="pPopuler"></div></section>
+          <section class="card"><h2 data-i18n>Pencarian judul teratas</h2><div class="scroll" id="pKueriJudul"></div></section>
+          <section class="card"><h2 data-i18n>Cari dari cerita teratas</h2><div class="scroll" id="pKueriCerita"></div></section>
+          <section class="card pspan2"><h2 data-i18n>Pencarian tanpa hasil</h2><p class="muted" data-i18n-html>Bahan perbaikan sistem temu kembali: tambahkan kata kunci atau sinonim (<code>data/sinonim.json</code>) supaya kueri ini menemukan bukunya.</p><div class="scroll" id="pKueriNol"></div></section>
+          <section class="card pspan2"><h2 data-i18n>Sorotan populer</h2><p class="muted" data-i18n>Kutipan yang disorot oleh minimal 2 pembaca berbeda. Sorotan dan catatan pribadi tidak pernah ditampilkan.</p><div id="pSorotan"></div></section>
+          <section class="card"><h2 data-i18n>Keamanan akun</h2><div id="pAman"></div></section>
+          <section class="card"><h2 data-i18n>Sistem</h2><div id="pSistem"></div></section>
+        </div>
+      </div>
+
+      <!-- ============================================================ buku -->
+      <div role="tabpanel" id="tabBuku" hidden>
+      <!-- tambah buku -->
+      <section class="card">
+        <h1 data-i18n>Tambah buku</h1>
+        <p class="muted" data-i18n-html>Isi sinopsis dan kata kunci dengan kata-katamu sendiri: dua kolom ini dipakai untuk "cari dari cerita" dan rekomendasi.
+          Berkas buku hanya bisa dibaca pengunjung bila hak aksesnya <b>domain publik</b> atau <b>izin</b>.</p>
+        <form id="addForm" class="grid" novalidate>
+          <label class="field span2"><span data-i18n>Judul *</span><input name="judul" required maxlength="200"></label>
+          <label class="field span2"><span data-i18n>Penulis *</span><input name="pengarang" required maxlength="200" placeholder="Pisahkan dengan ; bila lebih dari satu" data-i18n-attr="placeholder"></label>
+          <label class="field"><span data-i18n>Jenis</span><select name="jenis"><option value="novel" data-i18n>Novel</option><option value="komik" data-i18n>Komik</option></select></label>
+          <label class="field"><span data-i18n>Genre utama *</span><select name="genre" id="genreSel" required></select></label>
+          <label class="field"><span data-i18n>Tahun terbit</span><input name="tahun" type="number" min="1800" max="2100"></label>
+          <label class="field"><span data-i18n>Penerbit</span><input name="penerbit" maxlength="120"></label>
+          <fieldset class="field span4"><legend data-i18n>Genre tambahan (maks. 3)</legend><div class="checks" id="genreExtra"></div></fieldset>
+          <fieldset class="field span4"><legend><span data-i18n>Subgenre</span> <small data-i18n>(mengikuti genre yang dipilih)</small></legend><div class="checks" id="subChecks"></div></fieldset>
+          <label class="field span4"><span data-i18n>Sinopsis</span><textarea name="sinopsis" rows="4" maxlength="3000"></textarea></label>
+          <label class="field span4"><span data-i18n>Kata kunci cerita</span><input name="kata_kunci" placeholder="Pisahkan dengan koma, mis. motor merah, geng motor" data-i18n-attr="placeholder"></label>
+          <fieldset class="field span2"><legend data-i18n>Suasana</legend><div class="checks" id="moodChecks"></div></fieldset>
+          <fieldset class="field span2"><legend data-i18n>Peringatan konten</legend><div class="checks" id="warnChecks"></div></fieldset>
+          <label class="field"><span data-i18n>Seri</span><input name="seri" maxlength="120"></label>
+          <label class="field"><span data-i18n>Nomor jilid</span><input name="nomor_seri" type="number" min="1"></label>
+          <label class="field"><span data-i18n>Arah baca (komik)</span><select name="arah_baca"><option value="ltr" data-i18n>Kiri → kanan</option><option value="rtl" data-i18n>Kanan → kiri</option><option value="gulir" data-i18n>Gulir</option></select></label>
+          <label class="field"><span data-i18n>Hak akses</span><select name="hak_akses"><option value="katalog" data-i18n>Katalog (tidak bisa dibaca)</option><option value="domain_publik" data-i18n>Domain publik</option><option value="izin" data-i18n>Ada izin</option></select></label>
+          <label class="field span2"><span data-i18n>Berkas buku (EPUB, PDF, CBZ)</span><input name="berkas" type="file" accept=".epub,.pdf,.cbz,.zip"></label>
+          <label class="field span2"><span data-i18n>Sampul (opsional; kalau kosong diambil dari berkas)</span><input name="sampul" type="file" accept="image/*"></label>
+          <label class="field span4"><span data-i18n>Keterangan sampul (opsional, mis. "Bukan sampul asli")</span><input name="keterangan_sampul" maxlength="300"></label>
+          <div class="span4 row"><button class="btn btn--primary" type="submit" id="addBtn" data-i18n>Simpan buku</button><span class="muted" id="addStatus" role="status"></span></div>
+        </form>
+      </section>
+
+      <!-- daftar buku -->
+      <section class="card">
+        <div class="row between"><h1 data-i18n>Semua buku</h1><input class="filter" id="filter" type="search" placeholder="Saring judul…" aria-label="Saring judul" data-i18n-attr="placeholder aria-label"></div>
+        <p class="muted" data-i18n-html>Buku dari <code>data/books.json</code> tidak bisa dihapus dari sini, tapi berkas dan sampulnya bisa dipasang atau diganti.</p>
+        <div class="table-wrap"><table class="tbl-buku">
+          <thead><tr><th data-i18n>Judul</th><th data-i18n>Jenis</th><th data-i18n>Berkas</th><th data-i18n>Hak akses</th><th data-i18n>Sumber</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+
+      </div>
+
+      <!-- ============================================================ akun -->
+      <div role="tabpanel" id="tabAkun" hidden>
+      <!-- akun pembaca -->
+      <section class="card">
+        <h1 data-i18n>Akun pembaca</h1>
+        <p class="muted" data-i18n-html>Untuk pembaca yang lupa kata sandi <b>dan</b> kehilangan kode pemulihannya. Buat kata sandi sementara, berikan langsung ke pemilik akun, lalu minta ia menggantinya di jendela akun.</p>
+        <form class="row" id="resetForm">
+          <input class="filter" name="username" id="resetUser" placeholder="nama pengguna" autocomplete="off" required aria-label="Nama pengguna" data-i18n-attr="placeholder aria-label">
+          <button class="btn btn--primary" type="submit" data-i18n>Buat sandi sementara</button>
+        </form>
+        <p class="muted" id="resetHasil" role="status"></p>
+      </section>
+      <section class="card">
+        <h1 data-i18n>Daftar akun</h1>
+        <p class="muted" data-i18n>Diurutkan dari yang terakhir aktif. Hanya jumlah data yang ditampilkan, bukan isinya.</p>
+        <input class="filter" id="akunCari" placeholder="Cari nama pengguna…" aria-label="Cari akun" data-i18n-attr="placeholder aria-label">
+        <div class="scroll" id="pAkun"></div>
+      </section>
+      </div>
+    </div>
+
+    <input type="file" id="filePick" accept=".epub,.pdf,.cbz,.zip" hidden>
+    <input type="file" id="coverPick" accept="image/*" hidden>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script>I18n.terapkan();</script>
+  <script src="/static/admin.js"></script>
+  <script src="/static/avatar.js"></script>
+  <script src="/static/admin-pantau.js"></script>
+</body>
+</html>

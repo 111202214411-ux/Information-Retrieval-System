@@ -1,0 +1,196 @@
+"""Uji tampilan menyeluruh di browser sungguhan (Playwright + Chromium).
+
+Dilewati otomatis kalau Playwright belum terpasang. Untuk menjalankannya:
+    pip install playwright && python -m playwright install chromium
+    python -m pytest -q tests/test_e2e.py
+Server dijalankan di port acak dengan database & storage sementara (sama seperti tes lain).
+"""
+import os
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+import uuid
+from pathlib import Path
+
+import pytest
+
+pw = pytest.importorskip("playwright.sync_api")
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@pytest.fixture(scope="module")
+def server():
+    port = _port()
+    env = {**os.environ}
+    proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)],
+                            cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = f"http://127.0.0.1:{port}"
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(base + "/api/health", timeout=1)
+            break
+        except OSError:
+            time.sleep(0.25)
+    else:
+        proc.kill()
+        pytest.skip("server uji tidak menyala")
+    yield base
+    proc.terminate()
+    proc.wait(timeout=10)
+
+
+@pytest.fixture(scope="module")
+def browser():
+    """Chromium; halaman dibuka dengan locale id-ID supaya tampilannya berbahasa Indonesia (bahasa mengikuti browser)."""
+    with pw.sync_playwright() as p:
+        try:
+            b = p.chromium.launch()
+        except Exception as e:                       # chromium belum diunduh
+            pytest.skip(f"Chromium tidak tersedia: {e}")
+        yield b
+        b.close()
+
+
+def daftar(page, base):
+    page.goto(base + "/masuk?daftar")
+    page.fill("input[name=username]", "e2e_" + uuid.uuid4().hex[:6])
+    page.fill("input[name=sandi]", "rahasia12345")
+    page.click("#kirim")
+    page.wait_for_selector("#kodeBox:not([hidden])")
+    kode = page.inner_text("#kodeIsi")
+    page.check("#kodeSudah")
+    page.click("#kodeLanjut")
+    page.wait_for_url(base + "/")
+    return kode
+
+
+def test_tamu_menjelajah_lalu_diminta_masuk(server, browser):
+    page = browser.new_page(locale="id-ID")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(server + "/")
+    page.wait_for_selector("#tamu:not([hidden])")
+    page.goto(server + "/?buku=17")
+    page.wait_for_selector("text=Masuk untuk membaca")
+    page.goto(server + "/baca/17")
+    assert "/masuk?lanjut=/baca/17" in page.url
+    assert "membaca buku ini" in page.inner_text("#lead")
+    assert not errors
+    page.close()
+
+
+def test_daftar_baca_sorot_cari_penanda(server, browser):
+    page = browser.new_page(locale="id-ID", viewport={"width": 1100, "height": 720})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    kode = daftar(page, server)
+    assert len(kode.replace("-", "")) == 16
+
+    page.goto(server + "/baca/17#bab-3")
+    page.wait_for_function("document.getElementById('where').textContent.includes('Bab 1')", timeout=15000)
+
+    # sorot teks lewat pilihan di dalam iframe buku
+    frame = page.frames[1]
+    frame.evaluate("""() => { const p = [...document.querySelectorAll('p')].find(p => p.textContent.startsWith('Hari yang panas'));
+        const r = document.createRange(); r.setStart(p.firstChild, 0); r.setEnd(p.firstChild, 40);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); }""")
+    page.wait_for_selector("#kbbi:not([hidden])")
+    page.click('#selWarna [data-warna="biru"]')
+    assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('bookshelf-sorotan'))).length") == 1
+
+    # penanda
+    page.keyboard.press("b")
+    assert page.get_attribute("#markBtn", "aria-pressed") == "true"
+
+    # cari di dalam buku
+    page.keyboard.press("/")
+    page.fill("#cariQ", "Mariamin")
+    page.keyboard.press("Enter")
+    page.wait_for_function("/hasil untuk/.test(document.getElementById('cariInfo').textContent)", timeout=20000)
+    page.click('#cariList [data-hasil="2"]')
+    page.wait_for_timeout(500)
+
+    # panel sorotan berisi satu sorotan
+    page.keyboard.press("t")
+    page.click('[data-tab="hl"]')
+    assert page.locator("#hlList .note").count() == 1
+    assert not errors
+    page.close()
+
+
+def test_rakku_koleksi_dan_statistik(server, browser):
+    page = browser.new_page(locale="id-ID")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    daftar(page, server)
+    page.goto(server + "/?buku=17")
+    page.click("#koleksiBtn")
+    page.fill("#koleksiCepat input", "Sastra lama")
+    page.keyboard.press("Enter")
+    page.goto(server + "/?rak=koleksi")
+    page.wait_for_selector("text=Sastra lama")
+    page.goto(server + "/?rak=statistik")
+    page.fill("#targetForm input", "10")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("text=/ 10 buku")
+    assert not errors
+    page.close()
+
+
+def test_akun_baru_tidak_mewarisi_data_browser(server, browser):
+    """Data baca yang tertinggal di browser (tanpa pemilik, atau milik akun lain) tidak boleh
+    ikut masuk ke akun yang baru dibuat; akun baru mulai kosong, di browser maupun di server."""
+    page = browser.new_page(locale="id-ID")
+    page.goto(server + "/masuk")
+    t = 1795692230593
+    page.evaluate(f"""() => {{
+        localStorage.setItem('bookshelf-rakku', JSON.stringify({{"16": {{"status": "selesai", "t": {t}}}, "31": {{"status": "sedang", "t": {t}}}}}));
+        localStorage.setItem('bookshelf-progres', JSON.stringify({{"16": {{"persen": 100, "t": {t}}}}}));
+        localStorage.removeItem('bookshelf-sinkron');
+    }}""")
+    daftar(page, server)
+    page.wait_for_function("() => window.Sinkron && window.Sinkron.status === 'tersinkron'")
+    lokal = page.evaluate("() => [localStorage.getItem('bookshelf-rakku'), localStorage.getItem('bookshelf-progres')]")
+    assert all(x in (None, "{}") for x in lokal)
+    server_data = page.evaluate("""async () => (await (await fetch('/api/sinkron', {method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sejak: 0, data: []})})).json()).data""")
+    assert server_data == []
+    page.close()
+
+
+def test_jenis_dan_ketersediaan_di_bawah_judul_daftar(server, browser):
+    """Pilihan Semua/Novel/Komik ada di bawah judul "Semua buku", disusul pilihan ketersediaan."""
+    page = browser.new_page(locale="id-ID")
+    page.goto(server + "/")
+    page.wait_for_selector("#shelf .book")
+    # urutan di halaman: judul daftar → jenis → ketersediaan → rak buku
+    urutan = page.evaluate("""() => ['shelfTitle', 'jenisGroup', 'tersediaGroup', 'shelf']
+        .map((id) => document.getElementById(id).getBoundingClientRect().top)""")
+    assert urutan == sorted(urutan)
+    assert page.locator(".filters #jenisGroup").count() == 0
+    total = page.locator("#shelf .book").count()
+    n_ya, n_tidak = int(page.inner_text("#nTersedia")), int(page.inner_text("#nTidak"))
+    assert n_ya + n_tidak == total and n_ya >= 15 and n_tidak > 0
+    # hanya yang bisa dibaca
+    page.click("#tersediaGroup [data-tersedia=ya]")
+    page.wait_for_function(f"document.querySelectorAll('#shelf .book').length === {n_ya}")
+    assert "tersedia=ya" in page.url
+    assert page.locator("#shelf .book").count() == page.locator("#shelf .book .book__badge").count()
+    # hanya katalog
+    page.click("#tersediaGroup [data-tersedia=tidak]")
+    page.wait_for_function(f"document.querySelectorAll('#shelf .book').length === {n_tidak}")
+    assert page.locator("#shelf .book .book__badge").count() == 0
+    # digabung dengan jenis: komik yang bisa dibaca
+    page.click("#tersediaGroup [data-tersedia=ya]")
+    page.click("#jenisGroup [data-jenis=komik]")
+    page.wait_for_function("location.search.includes('jenis=komik') && location.search.includes('tersedia=ya') && document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+    assert page.locator("#shelf .book").count() == page.locator("#shelf .book .cover__tag").count() > 0
+    page.close()

@@ -1,0 +1,237 @@
+{
+  "_keterangan": "Kueri uji untuk 'cari dari cerita': kalimat seperti yang diketik pembaca yang lupa judul, beserta judul yang benar. Dipakai oleh scripts/evaluasi_cerita.py dan tes.",
+  "kueri": [
+    [
+      "tentara yang melawan para raksasa",
+      "Attack on Titan"
+    ],
+    [
+      "umat manusia melawan raksasa",
+      "Attack on Titan"
+    ],
+    [
+      "motor merah",
+      "Akira"
+    ],
+    [
+      "geng motor mengalahkan kekuatan supernatural",
+      "Akira"
+    ],
+    [
+      "anak-anak miskin di sekolah yang hampir ditutup",
+      "Laskar Pelangi"
+    ],
+    [
+      "gadis yang bisa menghilang ke dunia lain",
+      "Bumi"
+    ],
+    [
+      "robot kucing dari masa depan",
+      "Doraemon"
+    ],
+    [
+      "detektif yang tubuhnya mengecil jadi anak kecil",
+      "Detektif Conan"
+    ],
+    [
+      "buku yang bisa membunuh orang",
+      "Death Note"
+    ],
+    [
+      "bajak laut bertubuh karet",
+      "One Piece"
+    ],
+    [
+      "pendekar buta dengan monyet",
+      "Si Buta dari Gua Hantu"
+    ],
+    [
+      "perempuan dipaksa menikah untuk bayar utang ayahnya",
+      "Siti Nurbaya"
+    ],
+    [
+      "bisa melihat hantu anak belanda",
+      "Danur"
+    ],
+    [
+      "santri di pondok pesantren",
+      "Negeri 5 Menara"
+    ],
+    [
+      "robot salah paham pesanan",
+      "Robo Warung"
+    ],
+    [
+      "piano berbunyi sendiri tengah malam",
+      "Rumah Nomor Tiga Belas"
+    ],
+    [
+      "sinyal dari satelit yang sudah mati",
+      "Sinyal dari Orbit Tujuh"
+    ],
+    [
+      "anak penjual koran menyelundupkan surat",
+      "Kurir Sepeda dari Kotagede"
+    ],
+    [
+      "orang tersambar petir jadi pahlawan",
+      "Gundala Putra Petir"
+    ],
+    [
+      "ninja yang ingin jadi pemimpin desa",
+      "Naruto"
+    ],
+    [
+      "eksil politik di Paris",
+      "Pulang"
+    ],
+    [
+      "angin dicuri",
+      "Penjaga Menara Angin 1"
+    ],
+    [
+      "berbagi payung di halte bus",
+      "Payung Kuning di Halte Sembilan"
+    ],
+    [
+      "mahasiswa indonesia di mesir",
+      "Ayat-Ayat Cinta"
+    ],
+    [
+      "perempuan bangkit dari kubur",
+      "Cantik Itu Luka"
+    ],
+    [
+      "dua orang jatuh cinta tapi dipisahkan adat",
+      "Azab dan Sengsara"
+    ],
+    [
+      "pemuda pribumi jatuh cinta di zaman belanda",
+      "Bumi Manusia"
+    ],
+    [
+      "arwah anak-anak belanda",
+      "Danur"
+    ],
+    [
+      "perompak mencari harta karun",
+      "One Piece"
+    ],
+    [
+      "remaja yang bisa lenyap ke alam lain",
+      "Bumi"
+    ],
+    [
+      "tersambar kilat lalu jadi superhero",
+      "Gundala Putra Petir"
+    ],
+    [
+      "penyelidik yang badannya mengecil",
+      "Detektif Conan"
+    ],
+    [
+      "kisah para perompak",
+      "One Piece"
+    ],
+    [
+      "arwah gentayangan",
+      "Danur"
+    ],
+    [
+      "prajurit dan titan",
+      "Attack on Titan"
+    ],
+    [
+      "serdadu melawan makhluk pemakan manusia",
+      "Attack on Titan"
+    ],
+    [
+      "si rambut kuning yang ingin menjadi kepala desa",
+      "Naruto"
+    ],
+    [
+      "anak berambut pirang ingin jadi pemimpin desanya",
+      "Naruto"
+    ],
+    [
+      "sepeda tanpa lampu ditangkap polisi",
+      "Zonder Lentera"
+    ],
+    [
+      "guru dipindahkan ke pontianak",
+      "Memutuskan Pertalian"
+    ],
+    [
+      "pinangan ditolak puteri",
+      "Tjerita Si Umbut Muda"
+    ],
+    [
+      "kakak beradik miskin di betawi",
+      "Si Djamin dan Si Djohan"
+    ],
+    [
+      "istri selingkuh membunuh suami",
+      "Pembalesan Kedji"
+    ],
+    [
+      "gadis yang jatuh ke lubang kelinci",
+      "Alice’s Adventures in Wonderland"
+    ],
+    [
+      "detektif di baker street",
+      "The Adventures of Sherlock Holmes"
+    ],
+    [
+      "ilmuwan menghidupkan makhluk dari mayat",
+      "Frankenstein"
+    ],
+    [
+      "vampir dari transilvania",
+      "Dracula"
+    ],
+    [
+      "lima bersaudari mencari jodoh",
+      "Pride and Prejudice"
+    ],
+    [
+      "mesin waktu ke masa depan",
+      "The Time Machine"
+    ],
+    [
+      "taruhan keliling dunia",
+      "Around the World in Eighty Days"
+    ],
+    [
+      "mahasiswa membunuh rentenir dengan kapak",
+      "Crime and Punishment"
+    ],
+    [
+      "peta harta karun dan bajak laut berkaki satu",
+      "Treasure Island"
+    ],
+    [
+      "dokter berubah menjadi orang jahat karena ramuan",
+      "The Strange Case of Dr. Jekyll and Mr. Hyde"
+    ],
+    [
+      "anak dibesarkan serigala di hutan",
+      "The Jungle Book"
+    ],
+    [
+      "gadis yatim berambut merah diadopsi",
+      "Anne of Green Gables"
+    ],
+    [
+      "istri bangsawan terpikat pemimpin gerakan swadeshi",
+      "The Home and the World"
+    ],
+    [
+      "hansel dan gretel",
+      "Household Tales"
+    ],
+    [
+      "anak yang tidak mau tumbuh dewasa",
+      "Peter and Wendy"
+    ]
+  ]
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--META-->
+  <meta name="theme-color" content="#2F5D50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/i18n.js"></script>
+  <script>
+    // pasang tema sebelum halaman digambar, supaya tidak berkedip
+    try {
+      const t = localStorage.getItem("bookshelf-tema");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#konten" data-i18n>Langsung ke konten</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <a class="logo" href="/" id="logo">Bookshelf</a>
+
+      <div class="search" id="search">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Cari judul atau nama penulis…" data-i18n-attr="placeholder aria-label"
+               role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
+               aria-label="Cari judul atau nama penulis">
+        <kbd class="search__kbd" aria-hidden="true">/</kbd>
+        <div class="suggest" id="suggest" role="listbox" aria-label="Saran" data-i18n-attr="aria-label" hidden></div>
+      </div>
+
+      <a class="btn btn--ghost rakku" href="/?rak=sedang" id="rakBtn" aria-label="Rakku: buku yang kamu simpan" data-i18n-attr="aria-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        <span data-i18n>Rakku</span><b class="rakku__n" id="rakCount" hidden></b>
+      </a>
+
+      <button class="btn btn--ghost akun" id="akunBtn" type="button" aria-haspopup="dialog">
+        <span class="akun__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+        <span id="akunLabel" data-i18n>Masuk</span><i class="akun__dot" id="akunDot" hidden></i>
+      </button>
+
+      <button class="btn btn--ghost theme" id="themeBtn" type="button" aria-label="Ganti tema" data-i18n-attr="aria-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <span id="themeLabel">Gelap</span>
+      </button>
+      <span class="btn btn--ghost" data-bahasa></span>
+    </div>
+  </header>
+
+  <div class="offline" id="offline" role="status" hidden>
+    <div class="wrap" data-i18n>Kamu sedang offline. Buku yang pernah kamu buka tetap bisa dibaca.</div>
+  </div>
+
+  <main id="konten" class="wrap">
+    <aside class="tamu" id="tamu" aria-label="Akun" data-i18n-attr="aria-label" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <p data-i18n-html><b>Baca gratis dengan akun</b> · simpan ke Rakku dan lanjutkan di perangkat lain.</p>
+      <a class="btn btn--kecil" href="/masuk" id="tamuMasuk" data-i18n>Masuk</a>
+      <a class="btn btn--kecil btn--primary" href="/masuk?daftar" id="tamuDaftar" data-i18n>Buat akun</a>
+    </aside>
+
+    <section class="story" id="storyBox" aria-labelledby="storyTitle">
+      <div class="story__intro" id="hero">
+        <h1 data-i18n>Temukan novel dan komik berikutnya.</h1>
+        <p data-i18n>Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang kamu ingat di sini.</p>
+      </div>
+      <form id="storyForm" role="search">
+        <label class="story__label" id="storyTitle" for="storyQ" data-i18n>Ingat ceritanya, lupa judulnya?</label>
+        <div class="story__row">
+          <textarea id="storyQ" rows="2" maxlength="300" placeholder="Tulis yang kamu ingat, misalnya: umat manusia melawan raksasa" data-i18n-attr="placeholder"></textarea>
+          <button class="btn btn--primary" type="submit" data-i18n>Cari dari cerita</button>
+        </div>
+        <div class="story__examples"><span data-i18n>Contoh:</span>
+          <button type="button" data-contoh="umat manusia melawan raksasa">umat manusia melawan raksasa</button>
+          <button type="button" data-contoh="motor merah">motor merah</button>
+          <button type="button" data-contoh="geng motor mengalahkan kekuatan supernatural">geng motor mengalahkan kekuatan supernatural</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="viewbar" id="viewBar" hidden></div>
+
+    <div class="filters">
+      <div class="filter-line" id="genreLine">
+        <span class="filter-line__label" data-i18n>Genre</span>
+        <nav class="chips" aria-label="Genre" id="genreChips"></nav>
+      </div>
+      <div class="filter-line" id="subLine" hidden>
+        <span class="filter-line__label" data-i18n>Subgenre</span>
+        <nav class="chips" aria-label="Subgenre" id="subChips"></nav>
+      </div>
+      <div class="filter-line" id="moods">
+        <span class="filter-line__label" data-i18n>Suasana</span>
+        <div class="chips" aria-label="Suasana cerita" data-i18n-attr="aria-label" id="moodRow"></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="layout__main">
+        <section class="shelf-section" id="reading" aria-labelledby="readingTitle" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="readingTitle" data-i18n>Lanjutkan membaca</h2>
+              <p class="section-head__note" data-i18n>Tersimpan di browser ini</p>
+            </div>
+            <a class="link-more" href="/?rak=sedang" data-rak="sedang" data-i18n>Lihat Rakku</a>
+          </div>
+          <div class="reading" id="readingRow"></div>
+        </section>
+
+        <section class="shelf-section" id="recs" aria-labelledby="recsTitle" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="recsTitle" data-i18n>Rekomendasi untukmu</h2>
+              <p class="section-head__note" data-i18n>Dihitung dari buku di Rakku-mu</p>
+            </div>
+          </div>
+          <div class="row-scroll"><div class="related related--row" id="recsRow"></div></div>
+        </section>
+
+        <section id="authors" class="authors" hidden aria-label="Penulis yang cocok" data-i18n-attr="aria-label"></section>
+
+
+        <section class="shelf-section" id="explore" aria-labelledby="exploreTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="exploreTitle" data-i18n>Jelajah genre</h2>
+              <p class="section-head__note" data-i18n>Novel dan komik dalam satu genre</p>
+            </div>
+          </div>
+          <div class="genre-grid" id="genreGrid"></div>
+        </section>
+
+        <section class="shelf-section" aria-labelledby="shelfTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="shelfTitle" data-i18n>Semua buku</h2>
+              <p class="section-head__note" id="shelfNote" aria-live="polite"></p>
+              <p class="section-head__alt" id="shelfAlt" hidden></p>
+            </div>
+            <label class="sort">
+              <span data-i18n>Urutkan</span>
+              <select id="sort">
+                <option value="relevan" data-i18n>Paling relevan</option>
+                <option value="judul" data-i18n>Judul A–Z</option>
+                <option value="tahun" data-i18n>Tahun terbaru</option>
+                <option value="baru" data-i18n>Baru ditambahkan</option>
+                <option value="seri" hidden data-i18n>Urutan jilid</option>
+              </select>
+            </label>
+          </div>
+          <!-- jenis buku & ketersediaan: tepat di bawah judul daftar, berlaku untuk daftar ini -->
+          <div class="shelf-controls" id="shelfControls">
+            <div class="shelf-controls__row">
+              <span class="shelf-controls__label" id="jenisLabel" data-i18n>Jenis</span>
+              <div class="seg" role="group" aria-labelledby="jenisLabel" id="jenisGroup">
+                <button type="button" data-jenis="" aria-pressed="true" data-i18n>Semua</button>
+                <button type="button" data-jenis="novel" aria-pressed="false" data-i18n>Novel</button>
+                <button type="button" data-jenis="komik" aria-pressed="false" data-i18n>Komik</button>
+              </div>
+            </div>
+            <div class="shelf-controls__row">
+              <span class="shelf-controls__label" id="tersediaLabel" data-i18n>Ketersediaan</span>
+              <div class="seg" role="group" aria-labelledby="tersediaLabel" id="tersediaGroup">
+                <button type="button" data-tersedia="" aria-pressed="true" data-i18n>Semua</button>
+                <button type="button" data-tersedia="ya" aria-pressed="false" title="Bisa dibaca gratis di Bookshelf" data-i18n-attr="title"><span data-i18n>Tersedia</span> <i class="seg__n" id="nTersedia"></i></button>
+                <button type="button" data-tersedia="tidak" aria-pressed="false" title="Hanya katalog: info dan sinopsis, belum bisa dibaca di sini" data-i18n-attr="title"><span data-i18n>Tidak tersedia</span> <i class="seg__n" id="nTidak"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="cabinet" id="shelf" aria-busy="true"></div>
+          <div class="empty" id="empty" hidden></div>
+        </section>
+
+
+      </div>
+
+    </div>
+  </main>
+
+  <dialog class="modal" id="detail" aria-labelledby="detailTitle">
+    <div class="modal__inner" id="detailInner"></div>
+  </dialog>
+  <dialog class="modal modal--akun" id="akunDlg" aria-labelledby="akunTitle">
+    <div class="akun__box" id="akunBox"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="wrap footer">
+    <span data-i18n-html>Bookshelf · tugas Sistem Temu Kembali Informasi · data contoh, ganti dengan <code>data/books.json</code> milikmu</span>
+    <br><span data-i18n>Katalog OPDS untuk aplikasi pembaca ebook (KOReader, Thorium, Moon+ Reader), masuk dengan akunmu:</span>
+    <button class="footer__opds" type="button" id="opdsBtn" title="Salin alamat katalog OPDS" data-i18n-attr="title"><code id="opdsUrl">/opds</code> <span data-i18n>salin</span></button>
+    <br><span class="footer__bahasa" data-bahasa="nama"></span>
+  </footer>
+
+  <script>I18n.terapkan();</script>
+  <script src="/static/store.js"></script>
+  <script src="/static/script.js" defer></script>
+  <script src="/static/avatar.js"></script>
+  <script src="/static/akun.js" defer></script>
+</body>
+</html>

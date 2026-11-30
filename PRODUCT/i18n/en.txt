@@ -1,0 +1,884 @@
+# English
+32dabb Skip to content
+0f482e My Shelf
+f2dd30 Sign in
+4a57f8 You're offline. Books you've opened before can still be read.
+b20781 <b>Read for free with an account</b> · save to My Shelf and continue on other devices.
+2ab873 Create account
+087214 Find your next novel or comic.
+150634 Search by title or author above. Forgot the title? Just describe what you remember here.
+98bd2c Remember the story but not the title?
+e04e94 Search by story
+450890 Examples:
+42c765 All
+1a9fdb Novel
+4eab0c Comic
+2aa31f Genre
+cc3801 Subgenre
+e6191d Mood
+3dfaa4 Continue reading
+07768f Saved in this browser
+85af87 View My Shelf
+279784 Recommended for you
+02a1a6 Based on the books on your shelf
+a4dabb Explore genres
+6adf53 Novels and comics in one genre
+6c81f8 All books
+9f3f4e Sort by
+35725e Most relevant
+39c6af Title A–Z
+6dd7e6 Newest year
+b53e77 Recently added
+575f7e Volume order
+1c8228 Bookshelf · an Information Retrieval course project · sample data, replace it with your own <code>data/books.json</code>
+fde16e OPDS catalog for ebook reader apps (KOReader, Thorium, Moon+ Reader), sign in with your account:
+4ddb72 copy
+4d4ddb Search by title or author…
+7c8471 Search by title or author
+1e527e Suggestions
+ce10a6 My Shelf: the books you've saved
+c6ded9 Change theme
+ffcd7f Account
+5d3349 Write what you remember, for example: umat manusia melawan raksasa
+939432 Story mood
+6e90ce Matching authors
+1d919a Copy the OPDS catalog address
+55f87f A digital bookshelf for fiction readers.
+dc5e04 Browse the open catalog: search for a title or author, or just describe what you remember.
+1b3b64 With an account: read novels and comics for free and continue on any device.
+2274d2 Highlight favorite passages, add notes, and bookmark pages.
+22212a Sign up
+7f64a3 Username
+135d3e Display name
+950992 (optional)
+14c145 Username: 3–32 characters — letters, numbers, dots, or underscores.
+e82ea2 Recovery code
+c4cb89 (at least 8 characters)
+f78db1 Show
+2fe313 Forgot your password?
+a81280 ← Back to sign in
+df9338 Keep this <b>recovery code</b> somewhere safe (a photo, a note, or a printout). It is the only way to get back in if you forget your password, and it is shown only now.
+276d05 Copy
+00de10 Download .txt
+2efdcd I've saved it
+563629 Continue
+de625c My Shelf, reading positions, highlights, and bookmarks are saved to your account and follow you to other devices.
+fd4161 ← Back to browsing the catalog
+f89332 Shelf
+4f4aea Loading…
+6cde6d Contents
+9408a7 Bookmark
+afec63 Share
+3fd958 Opening the book…
+4db284 Highlights
+fdc1ce Bookmarks
+3f2275 Search
+80b5a5 Export highlights & notes (.md)
+1deeb3 Matching ignores upper/lower case and old Indonesian spelling (oe, dj, tj, nj).
+9444ce Display
+6ae1bc Theme
+3cb303 Light
+46a14f Sepia
+5920cc Dark
+2b3aa0 Font size
+a8aab1 Typeface
+a5c78a Serif
+c1ccf8 Sans
+167110 Layout
+a45627 Paged
+009d6e Scroll
+9256c6 Text width
+8e0d18 Narrow
+ff9bb4 Medium
+613faa Wide
+33cfda Alignment
+a541d7 Left
+a773c3 Justified
+abf187 Line spacing
+5916b7 Tight
+24b3dc Relaxed
+c556c2 Reading direction
+2b3768 Left → right
+0464c5 Right → left
+da3e21 Read aloud
+96da3a Read aloud from this page
+ac2b75 Uses your device's built-in Indonesian voice. Pages turn by themselves when they've been read.
+72c927 Display language
+76320e Keyboard shortcuts (?)
+0e380b Page
+33a0b2 Automatic
+c7e821 Single
+6704cd Meaning in KBBI ↗
+0e7763 Translate ↗
+9f09ae Note
+fb884d Card
+9d053c Delete
+c8f19e Your note
+cafa6e Delete highlight
+87dd92 Save
+2b6b1d Footnote
+ca3b41 Reading aloud…
+c11fa2 Keyboard shortcuts
+3daef9 Previous / next page
+2fd2a6 <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd>
+c0b9d5 Next / previous page
+3cdba3 Add / remove a bookmark on this page
+de72a5 <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>F</kbd>
+86143f Search inside the book
+01af75 These shortcuts
+7c04e8 Close menu
+f3ea36 On touch screens: swipe left/right to turn pages, tap the middle to show the bars.
+aa9aff End of book
+177208 Back to the shelf
+791968 Bookmark this page
+b5fc90 Bookmark this page (B)
+aeacde Share this part
+a74062 Display settings
+74d76f Previous page
+648e40 Next page
+602f61 Reading position
+06cde7 Close
+01a4ae Search for a word in this book…
+8a5a5a Search for a word in this book
+7de05a Smaller text
+5d5595 Larger text
+810612 Selected text
+dfab7c Highlight with a color
+f65d8f Highlight yellow
+0757a1 Highlight green
+c0a64d Highlight blue
+3251f8 Highlight pink
+0b93a0 Make a quote image to share
+adaf2c Write your thoughts about this part…
+522793 Pause
+caf251 Speed
+337329 Stop
+4e7afe Admin
+a421ce Sign out
+66a972 Sign in as admin
+1852a8 The token is in the <code>ADMIN_TOKEN</code> variable, or in the <code>storage/.admin-token</code> file on the server computer.
+84bd20 Admin token
+b74f51 Monitor
+00fb06 Books
+c81b4d Reader accounts
+1d5fd5 Range
+7a462d 7 days
+29366a 30 days
+eab3b4 90 days
+139b85 Reload
+98d1ba Most popular books
+b9645f Opened in the reader, on someone's shelf, and highlighted in this range (shelf & highlights: all time).
+ddd8c0 Top title searches
+64fb52 Top story searches
+85098c Searches with no results
+f565ca Material for improving retrieval: add keywords or synonyms (<code>data/sinonim.json</code>) so these queries find their book.
+652e8e Popular highlights
+c2d052 Passages highlighted by at least 2 different readers. Private highlights and notes are never shown.
+c7c264 Account security
+991f31 System
+01c087 Add a book
+7e4669 Write the synopsis and keywords in your own words: these two fields power "search by story" and recommendations. Visitors can only read the book file when its access is <b>public domain</b> or <b>licensed</b>.
+cbafce Title *
+750637 Author *
+fabb2b Type
+4918f0 Main genre *
+2d1438 Year published
+291c15 Publisher
+6a727e Extra genres (max. 3)
+cbe25c (follows the selected genres)
+0a1f44 Synopsis
+cc7098 Story keywords
+cb70a0 Content warnings
+14bd12 Series
+3fd5b0 Volume number
+acdcb7 Reading direction (comics)
+a66817 Access
+7f6b72 Catalog (not readable)
+f95293 Public domain
+61ee51 Licensed
+06bf3e Book file (EPUB, PDF, CBZ)
+f0736e Cover (optional; taken from the file if empty)
+f25931 Cover note (optional, e.g. "Not the original cover")
+fd7697 Save book
+dd9f7d Books from <code>data/books.json</code> can't be deleted here, but their files and covers can be added or replaced.
+89fa19 Title
+719ee5 File
+ff648a Source
+bd48aa For readers who forgot their password <b>and</b> lost their recovery code. Create a temporary password, give it directly to the account owner, then ask them to change it in the account window.
+40b821 Create temporary password
+9dcb1f Account list
+37bc97 Sorted by most recently active. Only data counts are shown, never the contents.
+455523 Admin sections
+07aebe Separate with ; if there is more than one
+3404f3 Separate with commas, e.g. red motorbike, motorcycle gang
+bb3aab Filter titles…
+1fc159 Filter titles
+54ce14 username
+0426e0 Search usernames…
+1f6177 Search accounts
+d0beca Save to My Shelf
+9e3369 Language
+f1441f Want to read
+93990e Reading
+943885 Finished
+753da4 Yellow
+7c6d0c Green
+2b96a7 Blue
+28862d Pink
+7900d9 p. {n}
+f63e17 Highlights and notes from Bookshelf · exported {tgl}
+e5881a Something went wrong. Please try again.
+092904 Vol. {n}
+44fd61 Finished ✓
+21fe28 Bookshelf Team
+77c4b6 Read free
+fced30 {judul}, {jenis}, by {pengarang}
+186e8e matches
+df13de in the text, {bab}
+34b9f4 in the book's text
+44fc4a {n} novel ‖ {n} novels
+79c18f {n} comic ‖ {n} comics
+704a60 No books yet
+bb6213 Last changed
+654fe6 Like <i>{judul}</i>
+7dadc0 {n} book ‖ {n} books
+a55b2e Continue · {persen}%
+ededb6 Start reading
+2557d2 View details
+197712 Reading status
+910e9d Highlights & bookmarks
+eb9c8c Collections
+05fbbf Statistics
+b153f5 Saved to the @{username} account and synced to your other devices.
+4bd092 Saved to your account and synced to your other devices.
+e26f5a {n} collection of yours ‖ {n} collections of yours
+a50be0 Group books however you like, for example “Holiday reading” or “For my assignment”.
+4e42d4 Empty
+1938ff New collection
+f1d6db e.g. Holiday reading
+cb1a2b New collection name
+8df3de Create
+808746 Statistics {tahun}
+79d035 Counted from the pages you read on Bookshelf (all devices).
+1e29f6 {tahun} goal
+1e1194 Goal reached! 🎉
+2655c3 {n} more book ‖ {n} more books
+dba33d How many books do you want to read this year?
+b65409 e.g. 12
+a38a17 Number of books goal
+0d4e86 Change
+dc743a Set goal
+ec19dc Day streak
+46ebaa day ‖ days
+667549 Keep it up — read a little every day.
+e590c8 Start today: a few pages is enough.
+1dc3ae Last 7 days
+38eb3b page ‖ pages
+e3d2f9 Pages per day
+fd56cf {n} page ‖ {n} pages
+b25928 Total
+e7652c {n} reading day ‖ {n} reading days
+9482ce {n} book finished in total ‖ {n} books finished in total
+233ba9 Finished this year
+d51dd4 Mark a book “Finished” in its details, or when you're near the end.
+749d4c Keep the books you want to read, are reading, and have read.
+044fb0 Sign in to use My Shelf
+676d2d With a free account you can read the available novels and comics, save books to My Shelf, continue reading on other devices, and highlight and take notes.
+d5af40 {n} highlight ‖ {n} highlights
+f01fd9 {n} bookmark ‖ {n} bookmarks
+b36239 from {jumlah}
+cdb129 No highlights or bookmarks yet
+dbba69 While reading a novel, select text and pick a color to highlight it, or tap the bookmark icon in the top bar to bookmark a page.
+3270d1 Details of {judul}
+aca53b Download highlights & notes as Markdown
+365480 Export .md
+e0ae9d Continue vol. {n}
+3128b1 Start reading vol. {n}
+3086cc {n} volume ‖ {n} volumes
+4873c4 by {penulis}
+342f82 {selesai} of {n} volumes finished
+0a6b35 {n} volume free to read ‖ {n} volumes free to read
+9315ec This series is catalog only
+926079 Rename
+780b57 Delete collection
+5964da ← All collections
+6533ba All volumes
+19c17f In order from the first volume
+d482dc From your story: “{q}”
+b57408 {jumlah} whose story matches best · matching words are marked
+bedb5f not found in any story: {kata}
+50c381 “in the text” = found in the full text of a public-domain book
+13c34c Results for “{q}”
+7b443c No matching titles · showing books by {nama}
+1cab46 {jumlah} found
+a56925 Books by {nama}
+e448f6 sorted from earliest published
+c0a23d {suasana} mood
+6c5538 All comics
+0561d4 All novels
+69cafd Couldn't load
+3f32f1 Check your connection and try again.
+3a4d28 Try again
+f84cf2 Not a title?
+c675b4 Search “{q}” in stories
+88f9bd This collection is still empty
+89da18 Open a book's details and choose <b>Collections</b> to add it here.
+b1a95b No books in “{rak}” yet
+caf350 Open a book's details and pick its status. Books you read go to “Reading” automatically.
+3e4d01 Nothing found for that story
+4c2de9 No matching titles or authors
+0d562d If what you typed describes the story, try {tombol}. Or try a different part of a word, or browse by genre.
+3eb1d7 searching by story
+78eb9f No comics here yet
+1b2019 No novels here yet
+caa64c No books here yet
+b87500 Try another genre or type.
+83c6bd Authors
+1eed04 Published
+efc1cc vol. {n}
+4b2da8 Right to left
+83e781 Scroll down
+74e670 Left to right
+77826d Book language
+6f7c26 By the Bookshelf Team · sample
+1e3dfd Catalog only
+25018e Public domain · file not uploaded yet
+e31128 Incomplete
+5564f3 Sign in to read
+45789c Read again
+ad3bae Read now
+5a6295 Status on My Shelf
+c22ff8 Remove from My Shelf
+50d922 + Save to My Shelf
+806b8b No collections yet.
+77d975 New collection…
+59d4c9 Not the original cover
+89deb8 Story incomplete
+152eaa About the text
+831bf8 About the cover
+18888a Your highlights & bookmarks
+5e2d41 Hidden so they don't spoil the story. Open only if you need to know.
+00eefe Related books
+f11ea5 Previous book
+31dcdc Start of shelf
+b5494d {pos} of {n}
+e24b72 Next book
+dcaf52 End of shelf
+660b67 Available offline
+c1d921 Save offline
+fb7663 Saving… {persen}%
+e2ad20 Book saved for offline reading
+9f332b Couldn't save. Check your connection and try again.
+cd5eee Removed from offline storage
+610c5a {judul} by {pengarang}
+d5db43 Link copied
+f31f28 ↑ ↓ to choose · Enter to open · Esc to close
+dfbc9b Collection name:
+3aaf57 Delete the collection “{nama}”? The books themselves won't be deleted.
+5c1d0f Collection deleted
+4eca7a Collection “{nama}” created
+11f4f2 Added to “{nama}”
+354280 Goal of {n} book set ‖ Goal of {n} books set
+d90238 Goal removed
+7aee7d Removed from “{nama}”
+5b2a07 Saved to “{rak}”
+9e2b37 Removed from My Shelf
+5d972d OPDS catalog address copied
+e58dc1 just now
+ba73de {n} second ago ‖ {n} seconds ago
+f31ca6 {n} minute ago ‖ {n} minutes ago
+cf25f7 Account {nama}
+735da8 Sign in or create an account
+102ced Syncing…
+90090b Synced
+ec67d9 Sync failed
+1ce733 Keep My Shelf, reading positions, highlights, and bookmarks in your account so you can continue on other devices.
+4ad8a1 3–32 characters: letters, numbers, dots, or underscores.
+4138fa (can be left empty)
+cd8681 Password
+54f20a At least 8 characters.
+373aa7 The shelf and highlights already in this browser will be merged into your account.
+59e2b6 Synced {waktu}
+57fb2b Not synced yet. Check your connection and try again.
+ecab68 Signed in as <b>@{username}</b>
+942db8 Edit profile
+3a31bd Your account doesn't have a <b>recovery code</b> yet. Without it, the account can't be opened again if you forget your password.
+402a42 Create it now
+d71ed5 Sync now
+e92e89 Create a new recovery code
+77acd4 Create a recovery code
+4e2da1 Keep this code somewhere safe. The old code no longer works.
+bf63b1 The recovery code lets you sign in again if you forget your password. Creating a new code cancels the old one.
+2e7d02 Show the new code
+2eeb19 Download a copy of my data (JSON)
+83b0d4 Change password
+c0a6a1 Old password
+796b74 New password
+34d81e Save password
+5b7706 Other devices using this account will need to sign in again.
+700a3d Delete account
+b58dae The account and all of its data on the server (My Shelf, reading positions, highlights, bookmarks) will be permanently deleted and cannot be recovered.
+0bb388 Type your password to confirm
+5f44aa Delete account permanently
+5a9c29 After you sign out, the reading data in this browser is removed. It stays safe in your account.
+dd346c OPDS catalog (KOReader, Thorium, Moon+ Reader): {alamat}, sign in with the same username and password.
+225e9c Initial of my name
+a5df84 Character
+a558e0 Character groups
+490388 Selected:
+ab0c01 Background color
+7cde9f Save profile
+143353 Cancel
+f0a485 Field
+3d6097 {label} is required.
+d255d0 {label} must be at least {n} characters.
+e9b67e The username may only contain letters, numbers, dots, or underscores.
+30aa15 Copied ✓
+aa67a4 Sign in to read this book.
+17b063 Sign in to open My Shelf.
+74f4c9 Sign in to save books to My Shelf.
+308bec Sign in to read, save to My Shelf, and pick up where you left off.
+d85cbb Create a free account to read this book.
+b9449d Create a free account to open My Shelf.
+e1f0db Create a free account to save books to My Shelf.
+57308e Create a free account to read, save to My Shelf, and pick up where you left off.
+7383cd Forgot password
+10d619 Enter your username and the recovery code you saved when creating your account, then choose a new password.
+00459e Save new password
+3876f6 Hide
+400bbb Please enter your username.
+0eae0a The recovery code has 16 letters/numbers, for example ABCD-EFGH-JKLM-NPQR.
+7d4137 Please enter a new password.
+14dc26 Please enter your password.
+52eb25 The password must be at least {n} characters.
+5e79bb Save your recovery code
+a8b23c The @{username} account is ready.
+d3e960 Recovery code for Bookshelf account @{username}
+042096 Use this code on the sign-in page > “Forgot your password?” if you forget your password.
+522891 After you use it, you'll get a new code.
+0d5372 Can't connect to the server.
+0a9b99 Back to the book details
+941370 Can't be opened
+ec0080 {n} percent
+d110ab Almost done. Mark this book as finished?
+cacc2a Mark as finished
+c0f602 Marked as finished ✓
+a32ae4 Continue to vol. {n}
+d50adf Continue to the next volume
+23d38d View vol. {n}
+1d64b1 View the next volume
+10d5ac Already marked as finished ✓
+4207c7 View all volumes
+e7f858 End of volume
+bc3082 You've reached the end of {judul}.
+232237 Stay here
+234eeb Old spelling · looked up as “{kata}”
+c9d2b6 Open its meaning in KBBI Daring (Indonesian dictionary)
+2d39cd Highlight this text
+b4abe8 Edit note
+c9ee86 Copied
+8703cd Highlighted
+1b8cf9 Undo
+0feb5d Highlight deleted
+dae480 Quote card downloaded
+b49289 Note saved
+5a7f86 < 1 min
+c90e0b ~{n} min
+22a2d5 ~{j} h {m} min
+efa974 ~{n} h
+b53ac3 Part {n}
+b6cea5 p. {hal} of {n}
+053fc2 {waktu} left in this chapter
+beb9fa Rest of the book: {waktu}
+198e60 Chapter link copied
+e35f87 Page {hal} of {n}
+4e0609 {waktu} left
+784814 Page link copied
+5ac7b8 Cover
+911df1 Page {n}
+bd5e82 Pages {a}–{b} of {n}
+eec469 Originally read right to left.
+f04c5b Originally read by scrolling down.
+674a4d Originally read left to right.
+754692 The panel layout changes with the direction you choose.
+2013de This comic has only one panel layout, so the direction setting only changes the page order.
+cfc149 page {n}
+54895b Search in the book
+2364b3 Text highlights are available for novels (EPUB). In this book, use <b>Bookmarks</b> to mark pages.
+174c53 No highlights yet. Select text in the book (long-press on touch screens), then pick a color.
+d181d4 Add note
+59ccd6 No bookmarks yet. Tap the bookmark icon in the top bar (or press <kbd>B</kbd>) to bookmark the page you're reading.
+7c980d Type at least 2 letters.
+2fbabc Searching…
+89de42 Searching… {persen}% · {n} found
+9497f2 {jumlah} result for “{q}” ‖ {jumlah} results for “{q}”
+360731 {n} in old spelling
+8fc0f4 No “{q}” in this book.
+832716 old spelling
+f909f0 Reading aloud (default voice)…
+3e2bfe Finished reading aloud to the end of the book.
+fb6dce This browser doesn't support reading aloud yet.
+47fad1 No Indonesian voice was found on this device; using the default voice.
+4e7c0e Remove the bookmark on this page
+5e4e64 Remove bookmark (B)
+2b28c6 Bookmark removed
+7f2e18 Page bookmarked
+7bf770 View bookmarks
+788fce Catalog
+6f143f Read {judul} on Bookshelf
+622484 This book is only available as a catalog entry.
+01092e Book not found.
+c84a80 This book's format isn't supported yet.
+1465b8 The book file can't be opened. Try reloading the page.
+5dc777 Continuing from where you left off
+6ef20e Start from the beginning
+41341b This comic is read right to left
+3dc734 You're offline. Pages that have already loaded can still be read.
+9abf39 Licensed
+2c9e75 The token is wrong or no longer valid.
+45222b Failed ({kode})
+6a6630 Replace file
+e3d2ed Add file
+524b95 No matching books.
+00e5da Delete “{judul}” along with its file and cover? This can't be undone.
+97a22b “{judul}” deleted
+0630e1 This book is still catalog-only. Mark it as public domain so it can be read?
+edf324 Choose Cancel if this work is not yet free of copyright.
+823575 Uploading for “{judul}”…
+47692a Saved
+dee92f Title and author are required.
+92e248 Saving…
+0fe01e Saved:
+175169 (file present, but access is catalog-only)
+9d0926 Create a temporary password for @{username}? The old password stops working and all of their devices are signed out.
+2f32ec Temporary password for <b>@{username}</b>: {sandi} (shown only this once).
+6ba530 Failed.
+085131 {n} hour ago ‖ {n} hours ago
+4a0ea9 {n} day ago ‖ {n} days ago
+c720f7 Users
+999b6a +{baru} in {n} days
+c11c0d Active in 7 days
+388fe5 {n} active session ‖ {n} active sessions
+06a1e2 Pages read
+e0a044 last {n} day ‖ last {n} days
+99bf8e Books opened
+c30af2 {bisa} of {n} books readable
+a22fed Searches
+c4a776 {n} with no results
+c664ec {n} collection ‖ {n} collections
+fbd157 OPDS downloads
+f4271b Set a reading goal
+e2c80c users
+e10ce7 Pages read per day
+d60a3a Searches per day
+88e884 Books opened per day
+b4e593 New sign-ups per day
+c69310 New sign-ups
+47c9a9 total {total}, highest {maks}
+4c339c View as a table
+807151 Date
+374027 Opened
+797c6c Readers
+9ef482 No reading activity yet.
+e84e8b Query
+ead535 Searched
+58d21c Average results
+d7ec69 No searches yet.
+d9c814 Title/author
+dd1bb8 Every search found results. 👍
+116c79 highlighted by {n} reader ‖ highlighted by {n} readers
+9c2637 No passages have been highlighted by 2 or more readers yet.
+9b9e66 Successful sign-ins
+e36de9 Failed sign-ins
+bb1b0e Account recoveries
+af8ba3 Temporarily locked accounts
+39a470 Without a recovery code
+76ae77 {n} account ‖ {n} accounts
+5fa719 In the last {n} days. Locked account = 10 failed sign-ins within 10 minutes.
+ed3a4f Version
+92107a Running since
+61074f Database
+240458 Book files
+d0ab45 Uploaded covers
+15433e Saved page layouts
+597438 Activity log
+275a4d (kept for 180 days)
+a39211 Last active
+5264ac Created
+5c3cb0 Yes
+81939e No
+932d64 Temporary password
+0803a5 No matching accounts.
+472ebf No accounts yet.
+b8b500 Couldn't load.
+7570a3 updated {jam}
+724338 Bookshelf — novels and comics, find your next story
+d42857 Vol. {n} of the {seri} series
+53b9d0 Same series: {seri}
+1a1121 Also by the Bookshelf Team
+b18e86 Same author: {nama}
+395b10 Same genre: {genre}
+c51318 Has some {genre}
+2668ce Also a {suasana} mood
+bb2a29 Similar story: {kata}
+b15d10 Similar story
+71c9bf That catalog page doesn't exist.
+e39b8c Unknown type.
+e2a500 Unknown genre.
+7fc135 This book can't be downloaded.
+f52cd9 Book not found
+80b3e4 This book is catalog-only; its contents aren't available to read
+692cc1 Image pages are only for CBZ comics
+f6060f direction must be ltr or rtl
+7ac2b6 Page doesn't exist
+6eb0fb Series not found
+4ce671 EPUB only.
+fe177d n is out of range.
+341cb7 Not calculated yet.
+ef79fe Send the data as JSON.
+9ae961 Too large.
+0a118e Not JSON.
+a28260 Unknown location data format.
+ea8eda The admin token is wrong or missing
+97cf91 The file is larger than {n} MB
+4cc552 The cover is larger than 10 MB
+ff788d The cover must be a JPG, PNG, or WebP image
+50f88a The type must be novel or comic
+0d6122 Unknown genre
+197811 Reading direction must be ltr, rtl, or gulir
+910c5c Access must be domain_publik, izin, or katalog
+40849c Unknown access type
+b477ec This book comes from data/books.json; remove it from that file
+3c5f39 Account not found.
+38be6a Unknown subgenre
+56d464 Unknown mood
+5f5eb5 Cover not found
+e07900 Author not found
+189f81 Please sign in to your account first.
+09bcf5 Unknown character.
+dd563a Unknown color.
+b5f8f8 Unknown language.
+3cfd2e Please enter a display name.
+df1291 The display name can be at most 60 characters.
+7be4d6 Username: 3–32 characters — lowercase letters, numbers, dots, or underscores.
+cf8e8e The password must not be the same as the username.
+81976a That username is already taken.
+dd43ac Too many attempts. Try again in a few minutes.
+ae6f59 Wrong username or password.
+093794 The old password is wrong.
+f22dd4 The new password must be at least {n} characters.
+f1ae4a Wrong username or recovery code.
+4ebcaa Wrong password.
+06f6b1 Unknown data type
+5e2900 The data is too large (e.g. a highlight note is too long).
+91c13a This account already has too much data.
+ce3f5b Fantasy
+311930 Magical worlds, sorcery, mythical creatures
+e427cc Epic fantasy
+3844dc Other worlds
+952553 Magic
+410645 Mythology
+e5e473 Folk tales
+f72d8b Science fiction
+ef975f Technology, the future, outer space
+f7fbe4 Space
+03f81e Dystopia
+297e73 Post-apocalyptic
+e2878e Cyberpunk
+226b4d Steampunk
+0c3742 Robots & mecha
+20fd2b Time travel
+a8dc1e Horror
+163e06 Ghosts and frightening things
+3e9310 Ghosts
+74af2b Supernatural
+56d716 Indonesian folk mysticism
+c7f49c Gothic
+e63d88 Monsters
+26357f Zombies
+7ce74f Mystery
+a904b2 Puzzles, detectives, crime
+2443f2 Detective
+6a150f Crime
+b930ae Cozy mystery
+2628ed Legal & courtroom
+4edf2d Thriller
+26fbb7 Tension, chases, mind games
+88644f Psychological
+4509a7 Espionage
+ee7df4 Conspiracy
+8e6ddd Disaster & survival
+f7cfc6 Romance
+f9a4c3 Love stories
+6810a0 Teen romance
+3ed204 Romantic comedy
+c9eff0 Historical romance
+d00108 Religious romance
+94a0bc Tragic love
+df41e7 Action & adventure
+b8e5c0 Journeys, battles, exploration
+c72377 Exploration
+0de90d Pirates & the sea
+262590 War
+8bee5f Western
+018a0d Journeys
+c350ff Silat & wuxia
+9533b7 Warriors, martial moves, the martial world
+d99039 Indonesian silat
+e25f69 Wuxia
+3cce3e Cultivation
+471586 Ninjas & samurai
+8876e1 Superhero
+5a35c0 Superpowers, masked heroes
+b72e33 Local heroes
+3e5c3e Hero teams
+df068b Antihero
+28ba70 Comedy
+d8e305 Funny stories
+5ebc08 Situational comedy
+4c8e6d Satire
+39ed40 Parody
+24ef71 Slapstick
+cbd319 Drama & everyday life
+ccd336 Family, school, friendship
+284952 Family
+301409 School
+22ab7d Friendship
+df3b35 Slice of life
+fc9958 Food
+6ab0ba Music & art
+e8a33e Sports
+92d6b7 Workplace
+3803f8 Medical
+0d1306 Young adult
+e0204e Growing up, dreams, and identity
+81f537 Coming of age
+ae5a1c Teen lit
+cc50dd Campus life
+a300ba Chasing dreams
+0af9a7 Children
+b6daca Stories for young readers
+843f04 Fairy tales
+23eeba Fables
+9b873c Children's adventure
+7ffb23 Picture stories
+7c5ac3 Religious & spiritual
+220f72 Faith, Islamic boarding schools, inner journeys
+95257a Islamic boarding school
+23192f Inner journey
+e7718b Inspiring role models
+66fce4 Historical
+07db4d Stories set in the past
+103409 Indonesian kingdoms
+46b662 Colonial era
+f4c2de War of independence
+b5f45a World history
+f9ae25 Fictional biography
+635560 Literature
+be262a Classic literature and social criticism
+f22a3b Classic literature
+5af43d Contemporary literature
+63374c Magical realism
+55f839 Social criticism
+b60ded Politics & exile
+0618eb Epistolary
+b86a57 Heartwarming
+ee9bd7 Funny
+fc60d1 Romantic
+262ba8 Thrilling
+a8bb32 Scary
+8ec247 Sad
+68c5c8 Adventurous
+b2b96a Thought-provoking
+883a80 Violence
+d153eb Blood & gore
+3d9599 Death
+d97102 Sexual violence
+98b671 Drugs
+cfc190 Discrimination
+1fc88f Knight
+0f72bd Wizard
+c77c56 Little Dragon
+d048df Astronaut
+7cd45b Robot
+f716db Bookworm Cat
+3f8847 Owl
+7b11b1 Fox
+bc81f2 Explorer Bear
+14e5b2 Giggles
+7eb044 Ninja
+587f68 Pirate Parrot
+c04888 Unicorn
+694c14 Alien
+f2447d Little Vampire
+61601a Spooky Pumpkin
+65c91f Panda
+e1df2e Penguin
+a6b5c9 Rabbit
+0a1295 Orangutan
+140071 Komodo Dragon
+3f933e Frog
+30e1aa Diver
+e6fb3a Magician
+0d9535 Pilot Dog
+85d3da Queen Bee
+8f3752 Elephant
+42cbf5 Tiger
+74ae77 Koala
+9b7358 Deer
+5d8948 Duck
+8e889e Turtle
+9ba112 Firebird
+372b05 Magic Mushroom
+ed35cb Little Star
+c9eddc Flying Saucer
+aeda6c Mummy
+64e6f8 Bat
+43b8fc Toast
+705281 Donut
+178934 Purple
+c04679 Red
+581e5a Orange
+56e7e8 Gray
+a70c6b Teal
+deec68 Navy
+58c179 Brown
+487c70 Olive
+eb1ba8 People
+627a0e Animals
+6472f4 Spooky & silly
+8b412d Show
+
+96e7db Book content
+4d746a Original
+7f1ef2 Translation
+c53d41 Translating…
+c8079e Try other words: a character's name, a place, an object, or an event you remember. For example “{a}” or “{b}”.
+2e7fec Translated from Indonesian · see the original
+0843fa Write what you remember, for example: {contoh}
+d0415a Downloading the translation model… {persen}%
+b9214f The translation model couldn't be downloaded. Check your connection and try again.
+05453a Comics are images, so the text in them can't be translated automatically.
+1e20e8 PDF content can't be translated automatically. Select some text and tap “Translate” to see what it means.
+a2420b This browser can't translate book content yet. For now, content translation is only available in the latest desktop Chrome and Edge. You can still select text and tap “Translate”.
+d39608 Translated automatically by the browser on your device; the book is never sent to any server. Some parts may be inaccurate.
+92164e Highlights and search in the book work on the original text only.
+e9264e Choose “Translation” to download the translation model once. Translation runs on your device; the book is never sent to any server.
+e618c2 Uses your device's built-in voice for {bahasa}. Pages turn on their own when reading finishes.
+bf3375 See original
+5bb368 This book can't be translated in this browser yet, so it's shown in its original language.
+4b1fb2 Look up the meaning on Wiktionary
+c0d378 Meaning on Wiktionary ↗
+cc69a0 This browser can't translate {asal} → {bahasa} yet.
+046937 The book has been translated automatically by the browser on your device (original language: {asal}). Some parts may be inaccurate.
+25467c World literature
+df99e0 Availability
+227ffe Available
+fc2b99 Not available
+3203a7 Can be read for free on Bookshelf
+c64947 Catalog only: info and synopsis, can't be read here yet
+614f52 No books here can be read yet
+cbe455 Every book here can be read
+98e4fd {n} books in this list are catalog only (info and synopsis).
+7c1d21 {n} books in this list can be read for free.
+7c3f91 Show all
