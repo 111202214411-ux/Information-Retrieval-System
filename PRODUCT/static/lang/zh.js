@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "切换主题",
 "Gelap": "深色",
 "Genre": "类型",
+"Genre berikutnya": "下一组类型",
+"Genre sebelumnya": "上一组类型",
 "Genre tambahan (maks. 3)": "其他类型（最多 3 个）",
 "Genre tidak dikenal": "未知类型",
 "Genre tidak dikenal.": "未知类型。",

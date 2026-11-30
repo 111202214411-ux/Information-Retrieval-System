@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "테마 바꾸기",
 "Gelap": "어둡게",
 "Genre": "장르",
+"Genre berikutnya": "다음 장르",
+"Genre sebelumnya": "이전 장르",
 "Genre tambahan (maks. 3)": "추가 장르(최대 3개)",
 "Genre tidak dikenal": "알 수 없는 장르",
 "Genre tidak dikenal.": "알 수 없는 장르예요.",

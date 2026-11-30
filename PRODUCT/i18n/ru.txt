@@ -879,3 +879,5 @@ d727db Классические тексты из <a href="https://id.wikisource
 977e84 Автор: Rizqi Aditya, информатика, Universitas Dian Nuswantoro
 598f35 Наверх
 024c27 Сертификат ЦС ещё не создан; запустите python run.py
+a4112f Предыдущие жанры
+83a148 Следующие жанры

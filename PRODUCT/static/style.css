@@ -294,8 +294,22 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; padd
 .empty p { margin: 0 0 12px; color: var(--ink-soft); }
 
 /* ---------- Kartu genre (dengan ilustrasi) ---------- */
-.genre-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-@media (min-width: 901px) and (max-width: 1100px) { .genre-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .genre-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; aspect-ratio: 16 / 5; } }
+/* satu baris yang digeser ke samping (4 kartu terlihat di layar lebar, kartu berikutnya mengintip di layar kecil) */
+.genre-grid { --kolom: 4; --jarak: 16px; display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--kolom) - 1) * var(--jarak)) / var(--kolom)); gap: var(--jarak);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 4px 2px 10px; margin: -4px -2px -10px; scroll-padding-inline: 2px; }
+.genre-grid::-webkit-scrollbar { display: none; }
+.genre-grid > .genre-card { scroll-snap-align: start; }
+@media (min-width: 901px) and (max-width: 1100px) { .genre-grid { --kolom: 3; } }
+.geser { display: flex; gap: 8px; }
+.geser__btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s, opacity .15s; }
+.geser__btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.geser__btn:disabled { opacity: .35; cursor: default; }
+.geser__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.geser__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .geser__btn svg { transform: scaleX(-1); }
 .genre-card { all: unset; cursor: pointer; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 12px;
   display: flex; flex-direction: column; justify-content: flex-end; background: var(--bg); color: var(--fg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, .14); transition: transform .2s ease, box-shadow .2s ease; }
@@ -410,9 +424,7 @@ body:has(.modal[open]) { overflow: hidden; }
 
 /* ---------- HP ---------- */
 @media (max-width: 900px) and (min-width: 641px) {
-  .genre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .genre-card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 5; }
-  .genre-card:last-child:nth-child(odd) img { object-position: center 35%; }
+  .genre-grid { --kolom: 2.4; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
@@ -465,9 +477,8 @@ body:has(.modal[open]) { overflow: hidden; }
   .modal__body { padding: 4px 20px 20px; }
   .modal__synopsis { font-size: 17px; }
   .related { grid-template-columns: repeat(5, 96px); overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
-  .genre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .genre-card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 5; }
-  .genre-card:last-child:nth-child(odd) img { object-position: center 35%; }
+  .genre-grid { --kolom: 1.6; --jarak: 10px; margin: -4px -16px -10px; padding: 4px 16px 10px; scroll-padding-inline: 16px; }
+  .geser { display: none; }
   .genre-card__text { padding: 10px 12px; }
   .genre-card__name { font-size: 16px; }
   .genre-card__desc { display: none; }
