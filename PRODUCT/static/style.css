@@ -459,7 +459,10 @@ body:has(.modal[open]) { overflow: hidden; }
   .pilih__panah { grid-area: panah; }
   .theme span, .rakku span, #akunLabel { display: none; }
   .theme, .rakku, .akun { width: 44px; padding: 0; }
-  .akun .akun__dot { position: absolute; top: 6px; right: 6px; }
+  /* sudah masuk: fotonya mengisi tombol bulat (tanpa lingkaran ganda), titik status di pojok kanan bawah */
+  .akun:has(.avatar--kecil) { border-color: transparent; overflow: visible; }
+  .akun__av .avatar--kecil { width: 44px; height: 44px; margin: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+  .akun .akun__dot { position: absolute; top: auto; right: 0; bottom: 0; width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--wall); }
   .cover__tim { font-size: 8px; letter-spacing: 0; padding: 3px 2px; }
   .rakku__n { position: absolute; top: 2px; right: -2px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 4px; font-size: 10px; }
   .reading { grid-auto-columns: 78%; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
@@ -747,7 +750,7 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
 [dir="rtl"] .theme { margin-left: 0; }
 [dir="rtl"] .rakku + .theme, [dir="rtl"] .rakku + .akun, [dir="rtl"] .akun + .theme { margin-right: 0; }
 [dir="rtl"] .akun__av .avatar--kecil { margin-left: 0; margin-right: -6px; }
-[dir="rtl"] .akun .akun__dot { right: auto; left: 6px; }
+@media (max-width: 640px) { [dir="rtl"] .akun .akun__dot { right: auto; left: 0; } [dir="rtl"] .akun__av .avatar--kecil { margin: 0; } }
 [dir="rtl"] .rakku__n { right: auto; left: -2px; }
 /* isi buku (judul, sinopsis, kutipan) tetap mengikuti arah teksnya sendiri, juga di tampilan RTL */
 [dir="rtl"] :is(.modal__synopsis, .modal__title, .book__title, .book__author, .related__title, .hl__quote, .hl__note,
