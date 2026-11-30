@@ -52,7 +52,7 @@ def admin_token() -> str:
 
 
 _LOOPBACK = {"127.0.0.1", "::1", "localhost", "testclient"}       # "testclient" = TestClient (bukan alamat jaringan)
-_HEADER_PROXY = ("x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip",
+_HEADER_PROXY = ("tailscale-funnel-request", "x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip",
                  "cf-connecting-ip", "cf-ray", "true-client-ip")
 
 
@@ -61,7 +61,15 @@ def dari_komputer_server(request: Request) -> bool:
     host = request.client.host if request.client else ""
     if host not in _LOOPBACK and not host.startswith("127."):
         return False
-    return not any(h in request.headers for h in _HEADER_PROXY)
+    if any(h in request.headers for h in _HEADER_PROXY):
+        return False
+    # Tunnel yang berjalan di komputer ini (Tailscale Funnel, Cloudflare Tunnel) juga tersambung dari 127.0.0.1.
+    # Pembeda yang tidak bergantung pada header tambahan: alamat yang diketik pembaca (Host) harus alamat lokal.
+    alamat = (request.headers.get("host") or "").lower()
+    alamat = alamat[1:alamat.index("]")] if alamat.startswith("[") and "]" in alamat else alamat.rsplit(":", 1)[0]
+    if host == "testclient" and alamat == "testserver":      # TestClient bawaan Starlette (uji otomatis)
+        return True
+    return alamat in _LOOPBACK or alamat.startswith("127.")
 
 
 def hanya_dari_server(request: Request) -> None:

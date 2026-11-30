@@ -262,6 +262,14 @@ def test_admin_hanya_dari_komputer_server(monkeypatch):
             assert lokal.get("/admin", headers=h).status_code == 404
             assert lokal.get("/api/admin/pantau", headers={**tok, **h}).status_code == 404
             assert lokal.get("/api/admin/akun", headers={**tok, **h}).status_code == 404
+        # tunnel yang berjalan di komputer ini (Tailscale Funnel, Cloudflare Tunnel) tersambung dari 127.0.0.1,
+        # tapi alamat yang dibuka pembaca adalah nama domain publik: 404, juga tanpa header proxy
+        for alamat in ("laptop.contoh.ts.net", "abc.trycloudflare.com", "192.168.1.6:8443"):
+            assert lokal.get("/admin", headers={"host": alamat}).status_code == 404
+            assert lokal.get("/api/admin/pantau", headers={**tok, "host": alamat}).status_code == 404
+        assert lokal.get("/admin", headers={"Tailscale-Funnel-Request": "?1"}).status_code == 404
+        for alamat in ("127.0.0.1:8443", "localhost:8443", "[::1]:8443"):
+            assert lokal.get("/admin", headers={"host": alamat}).status_code == 200
         # dari perangkat lain di Wi-Fi: 404 juga, walau tokennya benar
         assert wifi.get("/admin").status_code == 404
         assert wifi.get("/api/admin/akun", headers=tok).status_code == 404
