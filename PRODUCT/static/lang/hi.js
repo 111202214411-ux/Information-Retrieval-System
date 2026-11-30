@@ -650,6 +650,7 @@ I18n.kamus({
 "Seri tidak ditemukan": "शृंखला नहीं मिली",
 "Seri yang sama: {seri}": "वही शृंखला: {seri}",
 "Serif": "सेरिफ़",
+"Sertifikat CA belum dibuat; jalankan python run.py": "CA प्रमाणपत्र अभी नहीं बना है; python run.py चलाएँ",
 "Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.": "साइन आउट करने पर इस ब्राउज़र का पढ़ने का डेटा हट जाता है। वह आपके खाते में सुरक्षित रहता है।",
 "Si Tawa": "हँसोड़",
 "Sihir": "जादू",

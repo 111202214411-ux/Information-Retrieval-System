@@ -1,19 +1,18 @@
 """Titik masuk aplikasi Bookshelf.
 
-Jalankan:  python run.py                      (HTTPS, lihat run.py)
-           uvicorn app.main:app --reload       (HTTP biasa, untuk pengembangan)
+Jalankan:  python run.py      (HTTPS; permintaan HTTP biasa ditolak)
 """
 import ipaddress
 import re
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi import Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi import HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import BOOKS_JSON, STATIC_DIR
-from . import gerbang
+from .config import BOOKS_JSON, STATIC_DIR, STORAGE_DIR
+from . import gerbang, tls
 from .db import engine, init_db
 from .routers import admin, akun, books, opds, pantau, reader, search
 from .services import meta
@@ -58,6 +57,22 @@ async def selalu_cek_versi_terbaru(request, call_next):
     return response
 
 
+def lewat_https(request) -> bool:
+    """HTTPS langsung (run.py), atau lewat tunnel/proxy HTTPS (Cloudflare Tunnel, Nginx) yang mengirim X-Forwarded-Proto."""
+    return (request.url.scheme in ("https", "wss")
+            or request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower() == "https")
+
+
+async def hanya_https(request, call_next):
+    """Bookshelf hanya melayani HTTPS: permintaan HTTP biasa ditolak, tidak dialihkan
+    (pengalihan pun berarti kata sandi dan cookie sempat lewat tanpa enkripsi)."""
+    if not lewat_https(request):
+        return PlainTextResponse(
+            "Bookshelf hanya bisa dibuka lewat HTTPS.\n"
+            "Jalankan:  python run.py\nlalu buka:  https://127.0.0.1:8443\n", status_code=400)
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def hsts(request, call_next):
     """Lewat HTTPS dengan nama domain (misalnya tunnel), browser diminta selalu memakai HTTPS untuk domain itu.
@@ -69,8 +84,7 @@ async def hsts(request, call_next):
         lokal = True
     except ValueError:
         lokal = host == "localhost" or host.endswith((".localhost", ".local")) or "." not in host
-    if not lokal and host and (request.url.scheme == "https" or
-                              request.headers.get("x-forwarded-proto", "").split(",")[0].strip() == "https"):
+    if not lokal and host and lewat_https(request):
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return response
 
@@ -81,12 +95,24 @@ async def wajib_masuk(request, call_next):
     return await gerbang.periksa(request, call_next)
 
 
+app.middleware("http")(hanya_https)     # didaftarkan terakhir = dijalankan paling awal
+
+
 def render_page(name: str, request: Request, **kw) -> HTMLResponse:
     """index.html / reader.html dengan tag judul & Open Graph yang sesuai halaman."""
     html = (STATIC_DIR / name).read_text(encoding="utf-8")
     base = str(request.base_url).rstrip("/")
     tags = meta.for_page(app.state.search, base, request.url.path, **kw)
     return HTMLResponse(html.replace("<!--META-->", tags, 1))
+
+
+@app.get("/ca.crt", include_in_schema=False)
+def sertifikat_ca():
+    """Sertifikat CA lokal (bagian publiknya saja), untuk dipasang di HP/perangkat lain supaya HTTPS-nya dipercaya."""
+    ca = tls.ca_aktif(STORAGE_DIR / "tls")
+    if not ca:
+        raise HTTPException(404, "Sertifikat CA belum dibuat; jalankan python run.py")
+    return FileResponse(ca, media_type="application/x-x509-ca-cert", filename="bookshelf-ca.crt")
 
 
 @app.get("/", include_in_schema=False)

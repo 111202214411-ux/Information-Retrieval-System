@@ -640,6 +640,7 @@ a39211	Terakhir aktif
 472ebf	Belum ada akun.
 b8b500	Gagal memuat.
 7570a3	diperbarui {jam}
+024c27	Sertifikat CA belum dibuat; jalankan python run.py
 724338	Bookshelf — novel dan komik, temukan cerita berikutnya
 d42857	Jilid {n} dari seri {seri}
 53b9d0	Seri yang sama: {seri}

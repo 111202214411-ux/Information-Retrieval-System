@@ -650,6 +650,7 @@ I18n.kamus({
 "Seri tidak ditemukan": "Reihe nicht gefunden",
 "Seri yang sama: {seri}": "Gleiche Reihe: {seri}",
 "Serif": "Serif",
+"Sertifikat CA belum dibuat; jalankan python run.py": "Das CA-Zertifikat wurde noch nicht erstellt; starte python run.py",
 "Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.": "Nach dem Abmelden werden die Lesedaten in diesem Browser gelöscht. In deinem Konto bleiben sie sicher.",
 "Si Tawa": "Kicherer",
 "Sihir": "Magie",

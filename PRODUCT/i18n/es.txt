@@ -878,3 +878,4 @@ ee13cf Los libros marcados con <b>Lectura gratis</b> son de dominio público (to
 d727db Textos clásicos de <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> y <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
 977e84 Hecho por Rizqi Aditya, Ingeniería Informática, Universitas Dian Nuswantoro
 598f35 Volver arriba
+024c27 El certificado de la CA aún no se ha creado; ejecuta python run.py

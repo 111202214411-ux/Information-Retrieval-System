@@ -650,6 +650,7 @@ I18n.kamus({
 "Seri tidak ditemukan": "Серия не найдена",
 "Seri yang sama: {seri}": "Та же серия: {seri}",
 "Serif": "С засечками",
+"Sertifikat CA belum dibuat; jalankan python run.py": "Сертификат ЦС ещё не создан; запустите python run.py",
 "Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.": "После выхода данные чтения в этом браузере удаляются. В аккаунте они остаются в сохранности.",
 "Si Tawa": "Хохотун",
 "Sihir": "Магия",

@@ -1,7 +1,6 @@
 """HTTPS (run.py / app/tls.py) dan pergantian nama genre Silat & wuxia -> Bela diri."""
 import ssl
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app import tls
@@ -31,32 +30,31 @@ def test_sertifikat_lokal_dibuat_sekali_dan_memuat_semua_alamat(tmp_path):
     assert info["cert"].stat().st_mtime_ns != waktu
 
 
-def _app():
-    a = FastAPI()
+def test_http_biasa_ditolak_https_dan_tunnel_https_dilayani():
+    from app.main import app
+    with TestClient(app, base_url="http://127.0.0.1:8000") as c:
+        for jalur in ("/", "/api/health", "/static/style.css", "/masuk", "/baca/1"):
+            r = c.get(jalur, follow_redirects=False)
+            assert r.status_code == 400 and "HTTPS" in r.text, jalur
+        assert "set-cookie" not in r.headers
+        # tunnel/proxy yang masih http juga ditolak
+        assert c.get("/api/health", headers={"x-forwarded-proto": "http"}).status_code == 400
+        # tunnel/proxy HTTPS (Cloudflare Tunnel meneruskan dengan X-Forwarded-Proto: https) dilayani
+        assert c.get("/api/health", headers={"x-forwarded-proto": "https"}).json()["status"] == "ok"
+    with TestClient(app, base_url="https://127.0.0.1:8443") as c:
+        assert c.get("/api/health").status_code == 200
 
-    @a.get("/x")
-    def x():
-        return {"ok": True}
-    return a
 
-
-def test_port_http_mengalihkan_ke_https(tmp_path):
-    (tmp_path / "ca.pem").write_text("-----BEGIN CERTIFICATE-----\n")
-    c = TestClient(tls.pintu_http(_app(), 8443, tmp_path / "ca.pem"), base_url="http://127.0.0.1:8000")
-    r = c.post("/baca/12?a=1&b=dua", follow_redirects=False)
-    assert r.status_code == 307 and r.headers["location"] == "https://127.0.0.1:8443/baca/12?a=1&b=dua"
-    r = c.get("/", headers={"host": "[::1]:8000"}, follow_redirects=False)
-    assert r.headers["location"] == "https://[::1]:8443/"
-    r = c.get("/", headers={"host": "bookshelf.lan"}, follow_redirects=False)
-    assert r.headers["location"] == "https://bookshelf.lan:8443/"
-    # sertifikat CA untuk dipasang di perangkat lain
-    r = c.get("/ca.crt")
-    assert r.status_code == 200 and r.headers["content-type"] == "application/x-x509-ca-cert"
-    # tunnel/proxy yang sudah HTTPS di sisi pembaca diteruskan ke aplikasi, tidak dialihkan
-    assert c.get("/x", headers={"x-forwarded-proto": "https"}).json() == {"ok": True}
-    assert c.get("/x", headers={"cf-visitor": '{"scheme":"https"}'}).json() == {"ok": True}
-    # tunnel yang masih http tetap dialihkan
-    assert c.get("/x", headers={"x-forwarded-proto": "http"}, follow_redirects=False).status_code == 307
+def test_sertifikat_ca_bisa_diunduh_lewat_https():
+    from app.config import STORAGE_DIR
+    from app.main import app
+    with TestClient(app) as c:
+        if not (STORAGE_DIR / "tls" / "info.json").exists():
+            assert c.get("/ca.crt").status_code == 404
+        tls.siapkan(STORAGE_DIR / "tls", ["localhost", "127.0.0.1"], pakai_mkcert=False)
+        r = c.get("/ca.crt")
+        assert r.status_code == 200 and r.headers["content-type"] == "application/x-x509-ca-cert"
+        assert r.text.startswith("-----BEGIN CERTIFICATE-----") and "PRIVATE" not in r.text
 
 
 def test_hsts_hanya_untuk_domain_lewat_https():

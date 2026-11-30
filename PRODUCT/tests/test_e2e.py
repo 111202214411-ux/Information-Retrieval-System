@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
+from bantu import Peramban, server_https  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -28,23 +29,10 @@ def _port():
 
 @pytest.fixture(scope="module")
 def server():
-    port = _port()
-    env = {**os.environ}
-    proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)],
-                            cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    base = f"http://127.0.0.1:{port}"
-    for _ in range(60):
-        try:
-            urllib.request.urlopen(base + "/api/health", timeout=1)
-            break
-        except OSError:
-            time.sleep(0.25)
-    else:
-        proc.kill()
-        pytest.skip("server uji tidak menyala")
-    yield base
-    proc.terminate()
-    proc.wait(timeout=10)
+    with server_https() as base:
+        if not base:
+            pytest.skip("server uji tidak menyala")
+        yield base
 
 
 @pytest.fixture(scope="module")
@@ -55,7 +43,7 @@ def browser():
             b = p.chromium.launch()
         except Exception as e:                       # chromium belum diunduh
             pytest.skip(f"Chromium tidak tersedia: {e}")
-        yield b
+        yield Peramban(b)
         b.close()
 
 

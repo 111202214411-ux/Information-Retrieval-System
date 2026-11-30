@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 
 from app.config import BAHASA
 from app.main import app
+from bantu import Peramban, server_https
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("bangun_bahasa", ROOT / "scripts" / "bangun_bahasa.py")
@@ -86,27 +87,11 @@ pw = pytest.importorskip("playwright.sync_api")
 
 @pytest.fixture(scope="module")
 def server():
-    s = socket.socket()
-    s.bind(("127.0.0.1", 0))
-    port = s.getsockname()[1]
-    s.close()
     tmp = Path(tempfile.mkdtemp())
-    env = {**os.environ, "BOOKSHELF_DB": str(tmp / "t.db"), "BOOKSHELF_STORAGE": str(tmp / "st")}
-    proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)],
-                            cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    base = f"http://127.0.0.1:{port}"
-    for _ in range(80):
-        try:
-            urllib.request.urlopen(base + "/api/health", timeout=1)
-            break
-        except OSError:
-            time.sleep(0.25)
-    else:
-        proc.kill()
-        pytest.skip("server uji tidak menyala")
-    yield base
-    proc.terminate()
-    proc.wait(timeout=10)
+    with server_https({"BOOKSHELF_DB": str(tmp / "t.db"), "BOOKSHELF_STORAGE": str(tmp / "st")}) as base:
+        if not base:
+            pytest.skip("server uji tidak menyala")
+        yield base
 
 
 @pytest.fixture(scope="module")
@@ -116,7 +101,7 @@ def browser():
             b = p.chromium.launch()
         except Exception as e:
             pytest.skip(f"Chromium tidak tersedia: {e}")
-        yield b
+        yield Peramban(b)
         b.close()
 
 

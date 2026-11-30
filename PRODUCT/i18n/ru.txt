@@ -878,3 +878,4 @@ ee13cf Книги с пометкой <b>Читать бесплатно</b> н�
 d727db Классические тексты из <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> и <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
 977e84 Автор: Rizqi Aditya, информатика, Universitas Dian Nuswantoro
 598f35 Наверх
+024c27 Сертификат ЦС ещё не создан; запустите python run.py

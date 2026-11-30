@@ -878,3 +878,4 @@ ee13cf <b>मुफ़्त पढ़ें</b> चिह्न वाली �
 d727db क्लासिक पाठ <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> और <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a> से।
 977e84 Rizqi Aditya द्वारा निर्मित, सूचना प्रौद्योगिकी इंजीनियरिंग, Universitas Dian Nuswantoro
 598f35 ऊपर जाएँ
+024c27 CA प्रमाणपत्र अभी नहीं बना है; python run.py चलाएँ
