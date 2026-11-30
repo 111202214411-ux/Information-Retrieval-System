@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 
-from ..config import GENRE_NAMES, JENIS
+from ..config import GENRE_LAMA, GENRE_NAMES, JENIS
 from ..services import pantau
 from ..services.ebook_service import MEDIA_TYPES
 
@@ -177,6 +177,7 @@ def daftar_genre(request: Request):
 
 @router.get("/opds/genre/{nama}", summary="Buku per genre")
 def per_genre(request: Request, nama: str, halaman: int = Query(1, ge=1)):
+    nama = GENRE_LAMA.get(nama, nama)
     if nama not in GENRE_NAMES:
         raise HTTPException(404, "Genre tidak dikenal.")
     return _acq(request, f"genre:{nama}", nama, _svc(request).list_books(genre=nama),

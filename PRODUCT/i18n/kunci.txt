@@ -33,6 +33,25 @@ fabb2b	Jenis
 df99e0	Ketersediaan
 227ffe	Tersedia
 fc2b99	Tidak tersedia
+d64ce6	Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang kamu ingat, lalu baca karya domain publik secara gratis.
+de8b4c	Jelajahi
+c5c025	Bisa dibaca gratis
+25467c	Sastra dunia
+93990e	Sedang dibaca
+f1441f	Ingin dibaca
+943885	Selesai
+910e9d	Sorotan & penanda
+eb9c8c	Koleksi
+05fbbf	Statistik
+f33944	Akun & bantuan
+7383cd	Lupa kata sandi
+f938ca	Kode sumber
+92ef09	Dokumentasi API
+87f02a	Tentang buku gratis
+ee13cf	Buku bertanda <b>Baca gratis</b> adalah karya domain publik (semua penciptanya wafat lebih dari 70 tahun lalu) atau diterbitkan dengan izin. Buku lainnya hanya ditampilkan sebagai katalog.
+d727db	Teks klasik dari <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> dan <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84	Dibuat oleh Rizqi Aditya, Teknik Informatika, Universitas Dian Nuswantoro
+598f35	Kembali ke atas
 4d4ddb	Cari judul atau nama penulis…
 7c8471	Cari judul atau nama penulis
 1e527e	Saran
@@ -222,9 +241,6 @@ bb3aab	Saring judul…
 1f6177	Cari akun
 d0beca	Simpan ke Rakku
 9e3369	Bahasa
-f1441f	Ingin dibaca
-93990e	Sedang dibaca
-943885	Selesai
 753da4	Kuning
 7c6d0c	Hijau
 2b96a7	Biru
@@ -252,9 +268,6 @@ a55b2e	Lanjutkan · {persen}%
 ededb6	Mulai baca
 2557d2	Lihat detail
 197712	Status baca
-910e9d	Sorotan & penanda
-eb9c8c	Koleksi
-05fbbf	Statistik
 b153f5	Tersimpan di akun @{username} dan ikut ke perangkatmu yang lain.
 4bd092	Tersimpan di akunmu dan ikut ke perangkatmu yang lain.
 e26f5a	{n} koleksi buatanmu
@@ -453,7 +466,6 @@ d85cbb	Buat akun gratis untuk membaca buku ini.
 b9449d	Buat akun gratis untuk membuka Rakku.
 e1f0db	Buat akun gratis untuk menyimpan buku ke Rakku.
 57308e	Buat akun gratis untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.
-7383cd	Lupa kata sandi
 810d90	Buat kata sandi baru dengan kode pemulihan.
 00459e	Simpan kata sandi baru
 400bbb	Nama pengguna belum diisi.
@@ -739,7 +751,7 @@ c72377	Penjelajahan
 262590	Perang
 8bee5f	Koboi
 018a0d	Perjalanan
-c350ff	Silat & wuxia
+7bc7fa	Bela diri
 9533b7	Pendekar, jurus, dunia persilatan
 d99039	Silat Nusantara
 e25f69	Wuxia
@@ -794,7 +806,6 @@ f9ae25	Biografi fiksi
 635560	Sastra
 be262a	Karya sastra klasik dan kritik sosial
 f22a3b	Sastra klasik
-25467c	Sastra dunia
 5af43d	Sastra kontemporer
 63374c	Realisme magis
 55f839	Kritik sosial

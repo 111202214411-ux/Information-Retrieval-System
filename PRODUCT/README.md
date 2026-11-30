@@ -36,16 +36,36 @@ git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
 cd Information-Retrieval-System/PRODUCT
 python -m venv .venv && source .venv/bin/activate   # optional; on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+python run.py
 ```
 
-- Home page: http://localhost:8000
-- API documentation: http://localhost:8000/docs
+- Home page: https://127.0.0.1:8443 (the old address http://127.0.0.1:8000 redirects there)
+- API documentation: https://127.0.0.1:8443/docs
 - Tests: `python -m pytest -q`
 
 If the database does not exist yet, the server fills it automatically from `data/books.json` the first time it starts.
 
-To open it from a phone or an OPDS app on the same Wi-Fi network, run `uvicorn app.main:app --host 0.0.0.0 --port 8000` and open `http://<laptop-IP>:8000` (or `…/opds` in an ebook reader app). Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
+### HTTPS
+
+Bookshelf runs over **HTTPS** (`run.py`, `app/tls.py`). On first start it creates a certificate in `storage/tls/` for `localhost`, `127.0.0.1`, the computer's name, and its Wi-Fi address, and renews it by itself when that address changes or the certificate is about to expire. Port 8443 serves HTTPS; port 8000 only redirects to it.
+
+So that the browser trusts the certificate without a warning, install [mkcert](https://github.com/FiloSottile/mkcert) once and start Bookshelf again:
+
+```bash
+sudo apt install mkcert libnss3-tools   # Linux Mint / Ubuntu; macOS: brew install mkcert nss
+mkcert -install
+python run.py
+```
+
+Without mkcert, Bookshelf signs the certificate with its own local CA (`storage/tls/ca.pem`). The site still uses HTTPS, but the browser shows a warning until that CA is imported as a trusted authority.
+
+- **Phone or tablet on the same Wi-Fi:** `python run.py --host 0.0.0.0`, then open the `https://<laptop-IP>:8443` address printed in the terminal. To remove the warning on the phone, download `http://<laptop-IP>:8000/ca.crt` there and install it as a CA certificate (Android: *Settings → Security → Encryption & credentials → Install a certificate → CA certificate*; iPhone: install the profile, then enable it in *Settings → General → About → Certificate Trust Settings*). With mkcert, the file is mkcert's root CA.
+- **Cloudflare Tunnel** (or another HTTPS proxy): keep pointing it at `http://localhost:8000`. Requests that arrive with `X-Forwarded-Proto: https` are served directly instead of redirected, so readers use the tunnel's HTTPS address; the session cookie is marked `Secure` and the domain gets an HSTS header.
+- Options: `--port` (HTTPS, default 8443), `--http-port` (default 8000; `0` turns it off), `--tanpa-mkcert` (always use the local CA).
+- Browser data is kept per address, so after moving from `http://…:8000` to `https://…:8443` sign in once; everything synced to the account comes back.
+- For development, `uvicorn app.main:app --reload` still starts a plain HTTP server on port 8000.
+
+Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
 
 The interface language follows the browser, so an English browser shows the English interface. It can be changed with the globe button in the top bar.
 
@@ -57,6 +77,7 @@ The interface language follows the browser, so an English browser shows the Engl
 - **16 genre** chips and illustrated **Explore genres** cards. Choosing a genre shows a **Subgenre** row (see *Genres and subgenres* below).
 - Under the list title (for example *All books*): two compact drop-down buttons side by side, **Type** (*All / Novel / Comic*) and **Availability** (*All / Available / Not available*), styled like the *Sort by* control. They work with the mouse, touch, and keyboard (↑ ↓ Home End Esc). *Available* means the book can be read for free on Bookshelf; *Not available* means it is in the catalog only (details and synopsis). The Availability menu shows how many books of the current list fall in each group. Both choices also apply to search results, genres, My Shelf, and collections, and are kept in the URL (`?jenis=komik&tersedia=ya`).
 - A wooden shelf with **covers facing forward**. Books without an image get a generated cover from their title and author.
+- A **footer** at the bottom of the home page: a short description of Bookshelf, link columns (*Explore*: all books, free to read, novels, comics, world literature, search by story; *My Shelf*: its tabs; *Account & help*: sign in, create account, forgot password, source code, API documentation), a note on which books are free to read and where their texts come from (Wikisource, Standard Ebooks), the copyright line, the language picker, and *Back to top*. Links inside Bookshelf switch the view without reloading the page.
 - Details panel (a bottom sheet on phones): clickable author, series, synopsis, related books, and a Share button.
 - Sort orders: most relevant, title A–Z, newest year, recently added.
 - Light/dark mode; the page address follows the filters (shareable, and the Back button works).
@@ -219,7 +240,7 @@ The catalog uses **16 main genres**, each with its own subgenres. There are 79 s
 | Thriller | Psychological, Espionage, Conspiracy, Disaster & survival |
 | Romance | Teen romance, Romantic comedy, Historical romance, Religious romance, Tragic love |
 | Action & adventure | Exploration, Pirates & the sea, War, Western, Journeys |
-| Silat & wuxia | Indonesian silat, Wuxia, Cultivation, Ninjas & samurai |
+| Martial arts | Indonesian silat, Wuxia, Cultivation, Ninjas & samurai |
 | Superhero | Local heroes, Hero teams, Antihero |
 | Comedy | Situational comedy, Satire, Parody, Slapstick |
 | Drama & everyday life | Family, School, Friendship, Slice of life, Food, Music & art, Sports, Workplace, Medical |
@@ -232,7 +253,7 @@ The catalog uses **16 main genres**, each with its own subgenres. There are 79 s
 The names are stored in Indonesian in `app/config.py` and translated in the interface; the table shows the English interface names.
 
 - Every book has one main genre, at most **three** additional genres, and several subgenres. For example, *Negeri 5 Menara* is Drama & everyday life + Young adult + Religious & spiritual, with the subgenres Islamic boarding school, Friendship, Chasing dreams, and Coming of age.
-- Seven genres were added later: Thriller, Silat & wuxia, Superhero, Young adult, Children, Religious & spiritual, and Literature. Each has its own card illustration, drawn in the same style (`static/genres/`). *Si Buta dari Gua Hantu* and *Panji Tengkorak* now have Silat & wuxia as their main genre, and *Gundala Putra Petir* has Superhero.
+- Seven genres were added later: Thriller, Martial arts (originally *Silat & wuxia*), Superhero, Young adult, Children, Religious & spiritual, and Literature. Each has its own card illustration, drawn in the same style (`static/genres/`). *Si Buta dari Gua Hantu* and *Panji Tengkorak* now have Martial arts as their main genre, and *Gundala Putra Petir* has Superhero.
 - On the home page, choosing a genre shows a **Subgenre** row (`/?genre=Sastra&sub=Sastra+klasik`). Subgenres without books are still shown, dimmed, so the list is complete. Subgenres in the book details are clickable.
 - Subgenres also count as keywords in *Search by story*. For example, *cerita silat* (*martial arts stories*) finds all three silat comics. The test queries (now 58) still give P@1 = 1.00.
 - In the admin page, the subgenre choices follow the main genre and the additional genres that are ticked.
@@ -250,7 +271,7 @@ The names are stored in Indonesian in `app/config.py` and translated in the inte
 
 ### Admin page
 
-Open **http://localhost:8000/admin** on the computer that runs the server. The admin page and every `/api/admin/*` endpoint only answer requests that come from that computer itself (`127.0.0.1`/`::1`, with no proxy headers). From another device on the Wi-Fi, or through a tunnel such as Cloudflare, they answer **404**, as if the page did not exist. To allow remote admin access on purpose (only behind HTTPS), start the server with `BOOKSHELF_ADMIN_JARAK_JAUH=1`. The admin token comes from the `ADMIN_TOKEN` variable; if it is empty, a random token is created once and stored in `storage/.admin-token` (its location is also printed when the server starts).
+Open **https://127.0.0.1:8443/admin** on the computer that runs the server. The admin page and every `/api/admin/*` endpoint only answer requests that come from that computer itself (`127.0.0.1`/`::1`, with no proxy headers). From another device on the Wi-Fi, or through a tunnel such as Cloudflare, they answer **404**, as if the page did not exist. To allow remote admin access on purpose (only behind HTTPS), start the server with `BOOKSHELF_ADMIN_JARAK_JAUH=1`. The admin token comes from the `ADMIN_TOKEN` variable; if it is empty, a random token is created once and stored in `storage/.admin-token` (its location is also printed when the server starts).
 
 - **Add a book** with synopsis, keywords, moods, warnings, series, file (EPUB/PDF/CBZ, at most `MAX_UPLOAD_MB`, 50 MB by default), and cover. If no cover is given, it is taken from the file.
 - **Attach/replace the file and cover** of any book. For catalog-only books, the page asks whether the work really is in the public domain before making it readable.
@@ -309,7 +330,7 @@ The preview changes immediately, before saving. The profile is stored in the acc
 
 ### OPDS catalog
 
-Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (KOReader, Thorium Reader, Moon+ Reader, Calibre). Add `http://<server-address>:8000/opds` as a catalog.
+Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (KOReader, Thorium Reader, Moon+ Reader, Calibre). Add `https://<server-address>:8443/opds` as a catalog (if the app rejects the local certificate, install `ca.crt` on the device as described under *HTTPS*, or use the tunnel's address).
 
 - Catalog root (feed titles are in Indonesian): *Bisa dibaca gratis* (free to read), *Semua buku* (all books), *Novel*, *Komik* (comics), *Menurut genre* (by genre).
 - Every book carries its title, author, genre, year, publisher, synopsis, and cover. Only public-domain/permitted books have a download link (`/opds/unduh/{id}`), with the correct file type (EPUB/PDF/CBZ). Catalog-only books are still listed, without a download link. One page holds 50 books (`rel="next"`).
@@ -460,7 +481,7 @@ Browser (HTML/CSS/vanilla JS, no build step)          Server (Python 3.10+, one 
  └─ sw.js                    PWA, offline books        └─ storage/          book files, covers, page divisions, index caches
 ```
 
-- **Stack:** FastAPI + Uvicorn, SQLModel on SQLite, Pillow and pypdfium2 for covers. The front end is plain HTML, CSS, and JavaScript served as static files; there is no bundler or framework. epub.js, JSZip, and PDF.js are vendored in `static/vendor/`.
+- **Stack:** FastAPI + Uvicorn (HTTPS via `run.py`), SQLModel on SQLite, Pillow and pypdfium2 for covers, `cryptography` for the local TLS certificate. The front end is plain HTML, CSS, and JavaScript served as static files; there is no bundler or framework. epub.js, JSZip, and PDF.js are vendored in `static/vendor/`.
 - **Startup** (`app/main.py`): create/upgrade the tables (`ALTER TABLE` for new columns), seed from `data/books.json` if the database is empty, re-attach files from `storage/lampiran.json`, then build every search index in memory (`SearchService.rebuild`). The indexes are rebuilt after the admin adds or changes a book.
 - **Data model** (`app/models.py`): `book`, `book_genre`, `author`, `book_author` (catalog); `user`, `sesi` (sessions), `datapembaca` (synced reader data: one row per user + kind + key, with a modification time); `peristiwa` (anonymous usage events for the monitoring page).
 - **Access levels:** every book is `katalog` (details only), `domain_publik`, or `izin` (published with permission). Only the last two have readable files; `app/gerbang.py` decides which routes need a signed-in reader.
@@ -496,7 +517,7 @@ The story results of all indexes are merged in `SearchService.story_search`: eac
 - **Recovery codes:** created only from a signed-in session, valid 24 hours, single use, stored as a hash.
 - **Admin:** token-protected (`X-Admin-Token`), and reachable only from the server computer itself (any other client gets 404) unless `BOOKSHELF_ADMIN_JARAK_JAUH=1` is set. The monitoring page shows aggregates only: no passwords, no private highlights, and usage events carry no user ids or IP addresses.
 - **Data at rest:** `data/bookshelf.db` is never served over HTTP and is listed in `.gitignore`, so user data is not pushed to GitHub. Uploaded files and the admin token in `storage/` are ignored too.
-- **In transit:** plain `http://` on a shared network can be read by others on that network. To put Bookshelf on the internet, serve it over HTTPS (for example a Cloudflare Tunnel or a reverse proxy with a certificate).
+- **In transit:** `run.py` serves Bookshelf over HTTPS only (TLS certificate from mkcert or a local CA; port 8000 redirects with 307), so passwords and session cookies are encrypted on the network. Behind an HTTPS tunnel or proxy the domain also gets `Strict-Transport-Security`.
 
 ### Interface languages
 
@@ -511,8 +532,10 @@ Indonesian source strings are the keys (`T("…")`, `data-i18n`). `scripts/bangu
 ## Structure
 
 ```text
+run.py                    # start Bookshelf with HTTPS (python run.py)
 app/
   main.py                 # FastAPI app, loads the indexes at startup
+  tls.py                  # HTTPS: local certificate (mkcert or own CA) and the HTTP → HTTPS redirect port
   config.py               # paths, genre list
   db.py, models.py        # SQLite + SQLModel (book, book_genre, author, book_author, user, sesi, datapembaca)
   ir/ir.py                # VSM engine (can be swapped for the STKI project's ir.py)
@@ -639,6 +662,7 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | PDF.js 6.5 | reading PDFs in the browser | Apache-2.0 |
 | pypdfium2 | covers from the first page of a PDF | Apache-2.0 / BSD-3 |
 | Pillow | resizing covers | MIT-CMU |
+| cryptography | creating the local HTTPS certificate (`app/tls.py`) | Apache-2.0 / BSD-3 |
 | reportlab | only for creating the sample PDFs | BSD |
 
 pypdfium2 was chosen instead of PyMuPDF because PyMuPDF is licensed under the AGPL.

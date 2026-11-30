@@ -695,7 +695,6 @@ c72377 탐험
 262590 전쟁
 8bee5f 서부극
 018a0d 여행
-c350ff 실랏·무협
 9533b7 무사, 초식, 무림
 d99039 인도네시아 실랏
 e25f69 무협
@@ -867,3 +866,15 @@ ef00ec 복구 코드 보기
 810d90 복구 코드로 새 비밀번호를 만드세요.
 d205cb 찾을 수 없음
 5085f3 사용자 이름이나 복구 코드가 틀렸거나 코드가 만료되었습니다.
+7bc7fa 무술
+d64ce6 소설 독자를 위한 디지털 책장. 제목, 작가, 기억나는 이야기의 일부로 소설과 만화를 찾고, 퍼블릭 도메인 작품을 무료로 읽어 보세요.
+de8b4c 둘러보기
+c5c025 무료로 읽기
+f33944 계정 및 도움말
+f938ca 소스 코드
+92ef09 API 문서
+87f02a 무료 책 안내
+ee13cf <b>무료로 읽기</b> 표시가 있는 책은 퍼블릭 도메인 작품(모든 창작자가 사망한 지 70년 이상)이거나 허가를 받아 공개한 작품입니다. 나머지 책은 목록에만 표시됩니다.
+d727db 고전 텍스트 출처: <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a>, <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84 제작: Rizqi Aditya, Universitas Dian Nuswantoro 정보공학과
+598f35 맨 위로

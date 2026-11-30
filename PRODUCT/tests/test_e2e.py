@@ -234,3 +234,24 @@ def test_lupa_sandi_dengan_kode_dari_perangkat_yang_masih_masuk(server, browser)
     q.wait_for_url(server + "/")
     assert q.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.masuk)")
     hp.close(); laptop.close()
+
+
+def test_kaki_halaman_berisi_tautan_dan_berpindah_tanpa_muat_ulang(server, browser):
+    page = browser.new_page(locale="id-ID")
+    page.goto(server + "/")
+    page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+    kaki = page.locator("#kaki")
+    for teks in ("Jelajahi", "Rakku", "Akun & bantuan", "Tentang buku gratis", "Kembali ke atas"):
+        assert teks.lower() in kaki.inner_text().lower()
+    assert page.locator("#kakiTahun").inner_text().isdigit()
+    assert "tugas Sistem Temu Kembali" not in kaki.inner_text() and "/opds" not in kaki.inner_text()
+    page.evaluate("window.__tetap = 1")
+    page.click("#kaki a[href='/?tersedia=ya']")
+    page.wait_for_function("location.search === '?tersedia=ya' && document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+    assert page.evaluate("window.__tetap") == 1          # tidak memuat ulang halaman
+    assert page.inner_text("#tersediaNilai") == "Tersedia" and page.evaluate("scrollY") == 0
+    page.click("#kaki a[data-kaki-cerita]")
+    page.wait_for_function("document.activeElement && document.activeElement.id === 'storyQ'")
+    page.go_back()
+    page.wait_for_function("location.search === '?tersedia=ya'")
+    page.close()

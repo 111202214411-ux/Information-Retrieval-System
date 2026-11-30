@@ -695,7 +695,6 @@ c72377 Erkundung
 262590 Krieg
 8bee5f Western
 018a0d Reisen
-c350ff Silat & Wuxia
 9533b7 Kämpfer, Kampftechniken, die Welt der Kampfkünste
 d99039 Indonesisches Silat
 e25f69 Wuxia
@@ -867,3 +866,15 @@ ef00ec Wiederherstellungscode anzeigen
 810d90 Lege mit einem Wiederherstellungscode ein neues Passwort fest.
 d205cb Nicht gefunden
 5085f3 Benutzername oder Wiederherstellungscode falsch, oder der Code ist abgelaufen.
+7bc7fa Kampfkunst
+d64ce6 Ein digitales Bücherregal für Leserinnen und Leser von Belletristik. Finde Romane und Comics über Titel, Autor oder einen Teil der Handlung, an den du dich erinnerst, und lies gemeinfreie Werke kostenlos.
+de8b4c Entdecken
+c5c025 Gratis lesen
+f33944 Konto & Hilfe
+f938ca Quellcode
+92ef09 API-Dokumentation
+87f02a Über kostenlose Bücher
+ee13cf Mit <b>Gratis lesen</b> markierte Bücher sind gemeinfrei (alle Urheber sind seit mehr als 70 Jahren tot) oder mit Erlaubnis veröffentlicht. Andere Bücher stehen nur im Katalog.
+d727db Klassische Texte von <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> und <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84 Erstellt von Rizqi Aditya, Informatik, Universitas Dian Nuswantoro
+598f35 Nach oben

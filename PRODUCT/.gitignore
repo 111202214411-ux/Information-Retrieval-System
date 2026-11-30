@@ -14,3 +14,4 @@ storage/tmp/
 storage/lokasi/
 .env
 storage/.indeks-isi-*.pkl
+storage/tls/

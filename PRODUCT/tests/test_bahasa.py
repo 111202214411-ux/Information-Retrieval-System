@@ -243,7 +243,8 @@ def test_cari_dari_cerita_dalam_bahasa_tampilan(kode):
 def test_detail_dan_cari_cerita_dalam_bahasa_jepang(server, browser):
     page, galat = _halaman(browser, "ja")
     page.goto(server + "/")
-    page.wait_for_selector(".story__examples [data-contoh]")
+    # contoh bahasa Indonesia tampil dulu, lalu diganti setelah terjemahan buku dimuat
+    page.wait_for_function("document.querySelector('.story__examples [data-contoh]')?.textContent === '人類が巨人と戦う'")
     contoh = page.locator(".story__examples [data-contoh]").all_inner_texts()
     assert contoh[0] == "人類が巨人と戦う" and len(contoh) == 3
     assert "人類が巨人と戦う" in page.get_attribute("#storyQ", "placeholder")

@@ -15,7 +15,7 @@ const GENRE_COLORS = {
   "Fantasi": BINDINGS[4], "Romansa": BINDINGS[0], "Misteri": BINDINGS[1], "Horor": BINDINGS[7],
   "Aksi & petualangan": BINDINGS[6], "Fiksi ilmiah": BINDINGS[5], "Komedi": BINDINGS[3],
   "Drama & keseharian": BINDINGS[2], "Sejarah": { bg: "#84573A", fg: "#F6E7D2" },
-  "Thriller": { bg: "#3A2328", fg: "#F3E6E2" }, "Silat & wuxia": { bg: "#3F5E57", fg: "#EEF2EA" },
+  "Thriller": { bg: "#3A2328", fg: "#F3E6E2" }, "Bela diri": { bg: "#3F5E57", fg: "#EEF2EA" },
   "Superhero": { bg: "#2E4C8F", fg: "#F6F1DE" }, "Remaja": { bg: "#B25E4A", fg: "#FFF1E6" },
   "Anak-anak": { bg: "#3F8FB0", fg: "#FFFBEA" }, "Religi & spiritual": { bg: "#2F4E5E", fg: "#F6EFD9" },
   "Sastra": { bg: "#5A4632", fg: "#F3E9D6" },
@@ -26,7 +26,7 @@ const GENRE_IMAGES = {
   "Fantasi": "fantasi", "Romansa": "romansa", "Misteri": "misteri", "Horor": "horor",
   "Aksi & petualangan": "aksi-petualangan", "Fiksi ilmiah": "fiksi-ilmiah", "Komedi": "komedi",
   "Drama & keseharian": "drama-keseharian", "Sejarah": "sejarah", "Thriller": "thriller",
-  "Silat & wuxia": "silat-wuxia", "Superhero": "superhero", "Remaja": "remaja", "Anak-anak": "anak-anak",
+  "Bela diri": "silat-wuxia", "Superhero": "superhero", "Remaja": "remaja", "Anak-anak": "anak-anak",
   "Religi & spiritual": "religi-spiritual", "Sastra": "sastra",
 };
 
@@ -35,7 +35,7 @@ const GENRE_FADE = {
   "Fantasi": "#2B1E37", "Romansa": "#792E2E", "Misteri": "#304F70", "Horor": "#2A2D35",
   "Aksi & petualangan": "#753E29", "Fiksi ilmiah": "#2D6D6C", "Komedi": "#C3973A",
   "Drama & keseharian": "#325B3C", "Sejarah": "#61412B", "Thriller": "#1E1418",
-  "Silat & wuxia": "#2F4A44", "Superhero": "#1F2F5C", "Remaja": "#6E3B3F", "Anak-anak": "#3E7A3A",
+  "Bela diri": "#2F4A44", "Superhero": "#1F2F5C", "Remaja": "#6E3B3F", "Anak-anak": "#3E7A3A",
   "Religi & spiritual": "#1F3442", "Sastra": "#3F3022",
 };
 
@@ -176,6 +176,7 @@ function readURL() {
   state.jenis = ["novel", "komik"].includes(p.get("jenis")) ? p.get("jenis") : "";
   state.tersedia = ["ya", "tidak"].includes(p.get("tersedia")) ? p.get("tersedia") : "";
   state.genre = p.get("genre") || "";
+  if (state.genre === "Silat & wuxia") state.genre = "Bela diri";   // nama lama, dari tautan yang sudah dibagikan
   state.sub = state.genre ? p.get("sub") || "" : "";
   state.penulis = p.get("penulis") || "";
   state.urut = p.get("urut") || "";
@@ -1313,6 +1314,32 @@ document.addEventListener("keydown", (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); el.q.focus(); el.q.select(); }
   });
+// ---------- kaki halaman ----------
+(() => {
+  const kaki = $("kaki");
+  if (!kaki) return;
+  $("kakiTahun").textContent = new Date().getFullYear();
+  $("keAtas").addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.q.focus({ preventScroll: true });
+  });
+  // tautan ke tampilan rak di halaman ini: pindah tanpa memuat ulang halaman
+  kaki.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-kaki], a[data-kaki-cerita]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const url = new URL(a.href);
+    history.pushState(null, "", url.pathname + url.search);
+    readURL();
+    el.q.value = state.q;
+    if (state.buku) closeBook({ push: false });
+    scrollTo({ top: 0 });
+    load().then(() => {
+      if (a.hasAttribute("data-kaki-cerita")) { $("storyQ")?.focus(); $("storyBox")?.scrollIntoView({ block: "center" }); }
+    });
+  });
+})();
 window.addEventListener("popstate", () => {
   readURL();
   el.q.value = state.q;

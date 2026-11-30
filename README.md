@@ -95,10 +95,12 @@ Its full documentation is in [`PRODUCT/README.md`](PRODUCT/README.md).
 git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
 cd Information-Retrieval-System/PRODUCT
 pip install -r requirements.txt
-uvicorn app.main:app
+python run.py
 ```
 
-Then open `http://127.0.0.1:8000`. The database is created and filled from `data/books.json` on first start.
+Then open `https://127.0.0.1:8443` (`http://127.0.0.1:8000` redirects there). The database is created and filled
+from `data/books.json` on first start. Bookshelf creates its own HTTPS certificate; to avoid the browser warning,
+run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)).
 
 | Folder / file | Contents |
 |---|---|
@@ -108,7 +110,7 @@ Then open `http://127.0.0.1:8000`. The database is created and filled from `data
 | `data/` | `books.json` catalog, public-domain EPUBs and covers, synonyms, test queries |
 | `i18n/` | Interface translations and per-language synopses/keywords |
 | `scripts/` | Data preparation, evaluation, translation build |
-| `tests/` | 113 automated tests (API, search evaluation, and real-browser tests with Playwright) |
+| `tests/` | 118 automated tests (API, search evaluation, and real-browser tests with Playwright) |
 
 **Technical overview** (details in [`PRODUCT/README.md` → Technical overview](PRODUCT/README.md#technical-overview)):
 
@@ -119,7 +121,7 @@ Then open `http://127.0.0.1:8000`. The database is created and filled from `data
 | Title search | Vector Space Model: tokenizing, stopword removal, dictionary-checked Nazief–Adriani stemming, inverted index, TF-IDF `tf × log10(N/df)`, cosine similarity |
 | Story search | TF-IDF over synopses + keywords with synonym expansion and coverage/phrase bonuses (Indonesian); BM25 `k1 = 1.2, b = 0.75` per language (11 more languages); passage index over the full text of public-domain EPUBs; optional embeddings fused with Reciprocal Rank Fusion |
 | Evaluation | P@1, P@3, MRR on 58 queries per language, plus 21 scene queries answered only by the book text |
-| Security | scrypt password hashes, hashed session tokens in `HttpOnly` cookies (`Secure` over HTTPS), JSON-only write endpoints, sign-in rate limiting, recovery codes on request (24 h, single use), admin page reachable only from the server computer |
+| Security | HTTPS only (`run.py`: certificate from mkcert or a local CA, HTTP port redirects), scrypt password hashes, hashed session tokens in `HttpOnly` cookies (`Secure` over HTTPS), JSON-only write endpoints, sign-in rate limiting, recovery codes on request (24 h, single use), admin page reachable only from the server computer |
 
 ## Weekly progress
 
@@ -188,10 +190,12 @@ For the product (FastAPI, not Streamlit):
 git clone https://github.com/111202214411-ux/Information-Retrieval-System.git
 cd Information-Retrieval-System/PRODUCT
 pip install -r requirements.txt
-uvicorn app.main:app
+python run.py
 ```
 
-Then open `http://127.0.0.1:8000`. The database is created and filled from `data/books.json` on first start.
+Then open `https://127.0.0.1:8443` (`http://127.0.0.1:8000` redirects there). The database is created and filled
+from `data/books.json` on first start. Bookshelf creates its own HTTPS certificate; to avoid the browser warning,
+run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)).
 
 ## Deploying to Streamlit Community Cloud
 

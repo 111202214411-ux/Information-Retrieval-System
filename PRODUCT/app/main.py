@@ -1,7 +1,9 @@
 """Titik masuk aplikasi Bookshelf.
 
-Jalankan:  uvicorn app.main:app --reload
+Jalankan:  python run.py                      (HTTPS, lihat run.py)
+           uvicorn app.main:app --reload       (HTTP biasa, untuk pengembangan)
 """
+import ipaddress
 import re
 from contextlib import asynccontextmanager
 
@@ -28,7 +30,7 @@ async def lifespan(app: FastAPI):
     if not admin.ADMIN_TOKEN:
         print(f"[admin] halaman /admin aktif; tokennya ada di {admin.TOKEN_FILE}")
     if not admin.ADMIN_JARAK_JAUH:
-        print("[admin] /admin hanya bisa dibuka dari komputer ini (http://127.0.0.1:<port>/admin); "
+        print("[admin] /admin hanya bisa dibuka dari komputer ini (https://127.0.0.1:<port>/admin); "
               "dari jaringan atau tunnel dijawab 404")
     yield
 
@@ -53,6 +55,23 @@ async def selalu_cek_versi_terbaru(request, call_next):
     path = request.url.path
     if path in ("/", "/masuk") or path.startswith("/baca/") or path.endswith((".html", ".js", ".mjs", ".css")):
         response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
+@app.middleware("http")
+async def hsts(request, call_next):
+    """Lewat HTTPS dengan nama domain (misalnya tunnel), browser diminta selalu memakai HTTPS untuk domain itu.
+    Tidak dikirim untuk localhost/alamat IP, supaya proyek lain di localhost tidak ikut terpaksa HTTPS."""
+    response = await call_next(request)
+    host = (request.url.hostname or "").strip("[]")
+    try:
+        ipaddress.ip_address(host)
+        lokal = True
+    except ValueError:
+        lokal = host == "localhost" or host.endswith((".localhost", ".local")) or "." not in host
+    if not lokal and host and (request.url.scheme == "https" or
+                              request.headers.get("x-forwarded-proto", "").split(",")[0].strip() == "https"):
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return response
 
 

@@ -695,7 +695,6 @@ c72377 Exploração
 262590 Guerra
 8bee5f Faroeste
 018a0d Viagens
-c350ff Silat e wuxia
 9533b7 Guerreiros, golpes, o mundo das artes marciais
 d99039 Silat indonésio
 e25f69 Wuxia
@@ -867,3 +866,15 @@ ef00ec Mostrar código de recuperação
 810d90 Crie uma nova senha com um código de recuperação.
 d205cb Não encontrado
 5085f3 Nome de usuário ou código de recuperação incorreto, ou o código expirou.
+7bc7fa Artes marciais
+d64ce6 Uma estante digital para leitores de ficção. Encontre romances e quadrinhos pelo título, autor ou um trecho da história de que você se lembra, e leia obras em domínio público de graça.
+de8b4c Explorar
+c5c025 Leitura grátis
+f33944 Conta e ajuda
+f938ca Código-fonte
+92ef09 Documentação da API
+87f02a Sobre os livros gratuitos
+ee13cf Livros marcados com <b>Leitura grátis</b> estão em domínio público (todos os criadores morreram há mais de 70 anos) ou são publicados com permissão. Os demais aparecem apenas no catálogo.
+d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> e do <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84 Feito por Rizqi Aditya, Engenharia Informática, Universitas Dian Nuswantoro
+598f35 Voltar ao topo
