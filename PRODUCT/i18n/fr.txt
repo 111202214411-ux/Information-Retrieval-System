@@ -867,3 +867,14 @@ ef00ec Afficher le code de récupération
 d205cb Introuvable
 5085f3 Nom d'utilisateur ou code de récupération incorrect, ou code expiré.
 7bc7fa Arts martiaux
+d64ce6 Une bibliothèque numérique pour les lecteurs de fiction. Trouvez romans et bandes dessinées par titre, auteur ou fragment d'histoire dont vous vous souvenez, puis lisez gratuitement des œuvres du domaine public.
+de8b4c Explorer
+c5c025 Lecture gratuite
+f33944 Compte et aide
+f938ca Code source
+92ef09 Documentation de l'API
+87f02a À propos des livres gratuits
+ee13cf Les livres marqués <b>Lecture gratuite</b> sont dans le domaine public (tous leurs créateurs sont morts depuis plus de 70 ans) ou publiés avec autorisation. Les autres figurent seulement au catalogue.
+d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> et de <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84 Réalisé par Rizqi Aditya, génie informatique, Universitas Dian Nuswantoro
+598f35 Retour en haut

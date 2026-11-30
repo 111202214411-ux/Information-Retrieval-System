@@ -1314,6 +1314,32 @@ document.addEventListener("keydown", (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); el.q.focus(); el.q.select(); }
   });
+// ---------- kaki halaman ----------
+(() => {
+  const kaki = $("kaki");
+  if (!kaki) return;
+  $("kakiTahun").textContent = new Date().getFullYear();
+  $("keAtas").addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.q.focus({ preventScroll: true });
+  });
+  // tautan ke tampilan rak di halaman ini: pindah tanpa memuat ulang halaman
+  kaki.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-kaki], a[data-kaki-cerita]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const url = new URL(a.href);
+    history.pushState(null, "", url.pathname + url.search);
+    readURL();
+    el.q.value = state.q;
+    if (state.buku) closeBook({ push: false });
+    scrollTo({ top: 0 });
+    load().then(() => {
+      if (a.hasAttribute("data-kaki-cerita")) { $("storyQ")?.focus(); $("storyBox")?.scrollIntoView({ block: "center" }); }
+    });
+  });
+})();
 window.addEventListener("popstate", () => {
   readURL();
   el.q.value = state.q;

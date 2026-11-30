@@ -867,3 +867,14 @@ ef00ec Show recovery code
 d205cb Not found
 5085f3 Wrong username or recovery code, or the code has expired.
 7bc7fa Martial arts
+d64ce6 A digital bookshelf for fiction readers. Find novels and comics by title, author, or a fragment of the story you remember, then read public-domain works for free.
+de8b4c Explore
+c5c025 Free to read
+f33944 Account & help
+f938ca Source code
+92ef09 API documentation
+87f02a About free books
+ee13cf Books marked <b>Read free</b> are in the public domain (every creator died more than 70 years ago) or published with permission. Other books are listed in the catalog only.
+d727db Classic texts from <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> and <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.
+977e84 Made by Rizqi Aditya, Informatics Engineering, Universitas Dian Nuswantoro
+598f35 Back to top

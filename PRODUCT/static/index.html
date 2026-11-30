@@ -203,8 +203,55 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <footer class="wrap footer">
-    <span class="footer__bahasa" data-bahasa="nama"></span>
+  <footer class="footer" id="kaki">
+    <div class="wrap footer__isi">
+      <div class="footer__merek">
+        <a class="logo footer__logo" href="/">Bookshelf</a>
+        <p data-i18n>Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang kamu ingat, lalu baca karya domain publik secara gratis.</p>
+        <span class="footer__bahasa" data-bahasa="nama"></span>
+      </div>
+      <nav class="footer__kolom" aria-labelledby="kakiJelajahi">
+        <h2 id="kakiJelajahi" data-i18n>Jelajahi</h2>
+        <ul>
+          <li><a href="/" data-kaki data-i18n>Semua buku</a></li>
+          <li><a href="/?tersedia=ya" data-kaki data-i18n>Bisa dibaca gratis</a></li>
+          <li><a href="/?jenis=novel" data-kaki data-i18n>Novel</a></li>
+          <li><a href="/?jenis=komik" data-kaki data-i18n>Komik</a></li>
+          <li><a href="/?genre=Sastra&amp;sub=Sastra%20dunia" data-kaki data-i18n>Sastra dunia</a></li>
+          <li><a href="/#storyQ" data-kaki-cerita data-i18n>Cari dari cerita</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__kolom" aria-labelledby="kakiRak">
+        <h2 id="kakiRak" data-i18n>Rakku</h2>
+        <ul>
+          <li><a href="/?rak=sedang" data-kaki data-i18n>Sedang dibaca</a></li>
+          <li><a href="/?rak=ingin" data-kaki data-i18n>Ingin dibaca</a></li>
+          <li><a href="/?rak=selesai" data-kaki data-i18n>Selesai</a></li>
+          <li><a href="/?rak=catatan" data-kaki data-i18n>Sorotan &amp; penanda</a></li>
+          <li><a href="/?rak=koleksi" data-kaki data-i18n>Koleksi</a></li>
+          <li><a href="/?rak=statistik" data-kaki data-i18n>Statistik</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__kolom" aria-labelledby="kakiAkun">
+        <h2 id="kakiAkun" data-i18n>Akun &amp; bantuan</h2>
+        <ul>
+          <li><a href="/masuk" data-i18n>Masuk</a></li>
+          <li><a href="/masuk?daftar" data-i18n>Buat akun</a></li>
+          <li><a href="/masuk?lupa" data-i18n>Lupa kata sandi</a></li>
+          <li><a href="https://github.com/111202214411-ux/Information-Retrieval-System/tree/main/PRODUCT" rel="noopener" data-i18n>Kode sumber</a></li>
+          <li><a href="/docs" data-i18n>Dokumentasi API</a></li>
+        </ul>
+      </nav>
+      <section class="footer__kolom footer__catatan" aria-labelledby="kakiGratis">
+        <h2 id="kakiGratis" data-i18n>Tentang buku gratis</h2>
+        <p data-i18n-html>Buku bertanda <b>Baca gratis</b> adalah karya domain publik (semua penciptanya wafat lebih dari 70 tahun lalu) atau diterbitkan dengan izin. Buku lainnya hanya ditampilkan sebagai katalog.</p>
+        <p data-i18n-html>Teks klasik dari <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> dan <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>.</p>
+      </section>
+    </div>
+    <div class="wrap footer__bawah">
+      <span>© <span id="kakiTahun">2026</span> Bookshelf · <span data-i18n>Dibuat oleh Rizqi Aditya, Teknik Informatika, Universitas Dian Nuswantoro</span></span>
+      <a href="#" class="footer__atas" id="keAtas"><span data-i18n>Kembali ke atas</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </footer>
 
   <script>I18n.terapkan();</script>

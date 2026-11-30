@@ -867,3 +867,14 @@ ef00ec 显示恢复码
 d205cb 未找到
 5085f3 用户名或恢复码错误，或恢复码已过期。
 7bc7fa 武术
+d64ce6 为小说读者打造的数字书架。按书名、作者或你记得的故事片段查找小说和漫画，并免费阅读公有领域作品。
+de8b4c 浏览
+c5c025 免费阅读
+f33944 账户与帮助
+f938ca 源代码
+92ef09 API 文档
+87f02a 关于免费图书
+ee13cf 标有<b>免费阅读</b>的图书属于公有领域（所有创作者均已去世 70 年以上）或经许可发布。其他图书仅在目录中展示。
+d727db 经典文本来自 <a href="https://id.wikisource.org/" rel="noopener">Wikisource</a> 和 <a href="https://standardebooks.org/" rel="noopener">Standard Ebooks</a>。
+977e84 由 Rizqi Aditya 制作 · 信息工程专业 · Universitas Dian Nuswantoro
+598f35 返回顶部
