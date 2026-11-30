@@ -879,3 +879,5 @@ d727db क्लासिक पाठ <a href="https://id.wikisource.org/" rel=
 977e84 Rizqi Aditya द्वारा निर्मित, सूचना प्रौद्योगिकी इंजीनियरिंग, Universitas Dian Nuswantoro
 598f35 ऊपर जाएँ
 024c27 CA प्रमाणपत्र अभी नहीं बना है; python run.py चलाएँ
+a4112f पिछली विधाएँ
+83a148 अगली विधाएँ

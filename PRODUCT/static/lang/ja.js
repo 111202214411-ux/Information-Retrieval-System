@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "テーマを切り替え",
 "Gelap": "ダーク",
 "Genre": "ジャンル",
+"Genre berikutnya": "次のジャンル",
+"Genre sebelumnya": "前のジャンル",
 "Genre tambahan (maks. 3)": "追加ジャンル（最大 3）",
 "Genre tidak dikenal": "不明なジャンル",
 "Genre tidak dikenal.": "不明なジャンルです。",

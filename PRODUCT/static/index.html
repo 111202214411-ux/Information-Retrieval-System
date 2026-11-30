@@ -137,7 +137,15 @@
               <p class="section-head__note" data-i18n>Novel dan komik dalam satu genre</p>
             </div>
           </div>
-          <div class="genre-grid" id="genreGrid"></div>
+          <div class="geser">
+            <div class="genre-grid" id="genreGrid"></div>
+            <button class="geser__btn geser__btn--kiri" type="button" id="genreKiri" aria-controls="genreGrid"
+                    aria-label="Genre sebelumnya" data-i18n-attr="aria-label" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="geser__btn geser__btn--kanan" type="button" id="genreKanan" aria-controls="genreGrid"
+                    aria-label="Genre berikutnya" data-i18n-attr="aria-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
         </section>
 
         <section class="shelf-section" aria-labelledby="shelfTitle">

@@ -61,6 +61,8 @@ ffcd7f	Akun
 5d3349	Tulis yang kamu ingat, misalnya: umat manusia melawan raksasa
 939432	Suasana cerita
 6e90ce	Penulis yang cocok
+a4112f	Genre sebelumnya
+83a148	Genre berikutnya
 3203a7	Bisa dibaca gratis di Bookshelf
 c64947	Hanya katalog: info dan sinopsis, belum bisa dibaca di sini
 55f87f	Rak buku digital untuk pembaca fiksi.

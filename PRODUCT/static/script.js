@@ -1314,6 +1314,32 @@ document.addEventListener("keydown", (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); el.q.focus(); el.q.select(); }
   });
+// ---------- deretan genre: satu baris, digeser dengan tombol panah, sentuhan, atau trackpad ----------
+(() => {
+  const grid = el.genreGrid, kiri = $("genreKiri"), kanan = $("genreKanan");
+  if (!grid || !kiri) return;
+  const rtl = () => getComputedStyle(grid).direction === "rtl";
+  const perbarui = () => {
+    const maks = grid.scrollWidth - grid.clientWidth;
+    const pos = Math.abs(grid.scrollLeft);                 // di RTL scrollLeft bernilai negatif
+    kiri.disabled = pos <= 2;
+    kanan.disabled = pos >= maks - 2;
+  };
+  const geser = (arah) => {
+    const kartu = grid.querySelector(".genre-card");
+    const langkah = kartu ? (kartu.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap || 16)) : grid.clientWidth;
+    const jumlah = Math.max(1, Math.round(grid.clientWidth / langkah));
+    grid.scrollBy({ left: arah * (rtl() ? -1 : 1) * langkah * jumlah,
+                    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  kiri.addEventListener("click", () => geser(-1));
+  kanan.addEventListener("click", () => geser(1));
+  grid.addEventListener("scroll", perbarui, { passive: true });
+  addEventListener("resize", perbarui);
+  new MutationObserver(perbarui).observe(grid, { childList: true });
+  perbarui();
+})();
+
 // ---------- kaki halaman ----------
 (() => {
   const kaki = $("kaki");

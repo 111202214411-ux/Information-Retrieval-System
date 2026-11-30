@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "تغيير السمة",
 "Gelap": "داكن",
 "Genre": "النوع",
+"Genre berikutnya": "الأنواع التالية",
+"Genre sebelumnya": "الأنواع السابقة",
 "Genre tambahan (maks. 3)": "أنواع إضافية (3 كحد أقصى)",
 "Genre tidak dikenal": "نوع أدبي غير معروف",
 "Genre tidak dikenal.": "نوع أدبي غير معروف.",

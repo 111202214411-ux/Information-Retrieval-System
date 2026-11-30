@@ -243,3 +243,19 @@ def test_kaki_halaman_berisi_tautan_dan_berpindah_tanpa_muat_ulang(server, brows
     page.go_back()
     page.wait_for_function("location.search === '?tersedia=ya'")
     page.close()
+
+
+def test_jelajah_genre_satu_baris_yang_digeser(server, browser):
+    page = browser.new_page(locale="id-ID", viewport={"width": 1280, "height": 900})
+    page.goto(server + "/")
+    page.wait_for_selector(".genre-card")
+    tinggi = page.evaluate("[...document.querySelectorAll('.genre-card')].map(k => Math.round(k.getBoundingClientRect().top))")
+    assert len(set(tinggi)) == 1 and len(tinggi) > 4              # semua kartu di satu baris
+    assert page.is_disabled("#genreKiri") and not page.is_disabled("#genreKanan")
+    page.click("#genreKanan")
+    # satu klik menggeser satu layar penuh (4 kartu); tunggu animasi gesernya selesai
+    page.wait_for_function("!genreKiri.disabled && Math.abs(genreGrid.scrollLeft / "
+                           "(genreGrid.querySelector('.genre-card').offsetWidth + 16) - 4) < 0.05")
+    page.click("#genreKiri")
+    page.wait_for_function("genreGrid.scrollLeft < 1 && genreKiri.disabled")
+    page.close()

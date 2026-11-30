@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "थीम बदलें",
 "Gelap": "गहरी",
 "Genre": "शैली",
+"Genre berikutnya": "अगली विधाएँ",
+"Genre sebelumnya": "पिछली विधाएँ",
 "Genre tambahan (maks. 3)": "अतिरिक्त शैलियाँ (अधिकतम 3)",
 "Genre tidak dikenal": "अज्ञात शैली",
 "Genre tidak dikenal.": "अज्ञात शैली।",

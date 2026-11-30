@@ -879,3 +879,5 @@ d727db Classic texts from <a href="https://id.wikisource.org/" rel="noopener">Wi
 977e84 Made by Rizqi Aditya, Informatics Engineering, Universitas Dian Nuswantoro
 598f35 Back to top
 024c27 The CA certificate has not been created yet; run python run.py
+a4112f Previous genres
+83a148 Next genres

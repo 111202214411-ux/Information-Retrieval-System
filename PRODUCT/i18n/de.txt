@@ -879,3 +879,5 @@ d727db Klassische Texte von <a href="https://id.wikisource.org/" rel="noopener">
 977e84 Erstellt von Rizqi Aditya, Informatik, Universitas Dian Nuswantoro
 598f35 Nach oben
 024c27 Das CA-Zertifikat wurde noch nicht erstellt; starte python run.py
+a4112f Vorherige Genres
+83a148 Nächste Genres

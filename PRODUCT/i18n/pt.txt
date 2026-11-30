@@ -879,3 +879,5 @@ d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">
 977e84 Feito por Rizqi Aditya, Engenharia Informática, Universitas Dian Nuswantoro
 598f35 Voltar ao topo
 024c27 O certificado da CA ainda não foi criado; execute python run.py
+a4112f Gêneros anteriores
+83a148 Próximos gêneros

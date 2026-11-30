@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "Change theme",
 "Gelap": "Dark",
 "Genre": "Genre",
+"Genre berikutnya": "Next genres",
+"Genre sebelumnya": "Previous genres",
 "Genre tambahan (maks. 3)": "Extra genres (max. 3)",
 "Genre tidak dikenal": "Unknown genre",
 "Genre tidak dikenal.": "Unknown genre.",

@@ -879,3 +879,5 @@ d727db 고전 텍스트 출처: <a href="https://id.wikisource.org/" rel="noopen
 977e84 제작: Rizqi Aditya, Universitas Dian Nuswantoro 정보공학과
 598f35 맨 위로
 024c27 CA 인증서가 아직 만들어지지 않았습니다. python run.py를 실행하세요
+a4112f 이전 장르
+83a148 다음 장르

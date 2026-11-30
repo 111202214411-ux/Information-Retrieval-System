@@ -245,6 +245,8 @@ I18n.kamus({
 "Ganti tema": "Сменить тему",
 "Gelap": "Тёмная",
 "Genre": "Жанр",
+"Genre berikutnya": "Следующие жанры",
+"Genre sebelumnya": "Предыдущие жанры",
 "Genre tambahan (maks. 3)": "Доп. жанры (не более 3)",
 "Genre tidak dikenal": "Неизвестный жанр",
 "Genre tidak dikenal.": "Неизвестный жанр.",

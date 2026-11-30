@@ -879,3 +879,5 @@ d727db نصوص كلاسيكية من <a href="https://id.wikisource.org/" rel="
 977e84 من إعداد Rizqi Aditya، هندسة المعلوماتية، Universitas Dian Nuswantoro
 598f35 العودة إلى الأعلى
 024c27 لم تُنشأ شهادة المرجع المصدّق بعد؛ شغّل python run.py
+a4112f الأنواع السابقة
+83a148 الأنواع التالية

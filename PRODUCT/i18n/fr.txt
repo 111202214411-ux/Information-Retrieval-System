@@ -879,3 +879,5 @@ d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noop
 977e84 Réalisé par Rizqi Aditya, génie informatique, Universitas Dian Nuswantoro
 598f35 Retour en haut
 024c27 Le certificat de l'autorité n'a pas encore été créé ; lancez python run.py
+a4112f Genres précédents
+83a148 Genres suivants
