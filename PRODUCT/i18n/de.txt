@@ -695,7 +695,6 @@ c72377 Erkundung
 262590 Krieg
 8bee5f Western
 018a0d Reisen
-c350ff Silat & Wuxia
 9533b7 Kämpfer, Kampftechniken, die Welt der Kampfkünste
 d99039 Indonesisches Silat
 e25f69 Wuxia
@@ -867,3 +866,4 @@ ef00ec Wiederherstellungscode anzeigen
 810d90 Lege mit einem Wiederherstellungscode ein neues Passwort fest.
 d205cb Nicht gefunden
 5085f3 Benutzername oder Wiederherstellungscode falsch, oder der Code ist abgelaufen.
+7bc7fa Kampfkunst

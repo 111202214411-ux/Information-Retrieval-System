@@ -695,7 +695,6 @@ c72377 Exploración
 262590 Guerra
 8bee5f Wéstern
 018a0d Viajes
-c350ff Silat y wuxia
 9533b7 Guerreros, técnicas, el mundo de las artes marciales
 d99039 Silat indonesio
 e25f69 Wuxia
@@ -867,3 +866,4 @@ ef00ec Mostrar código de recuperación
 810d90 Crea una contraseña nueva con un código de recuperación.
 d205cb No encontrado
 5085f3 Nombre de usuario o código de recuperación incorrectos, o el código ha caducado.
+7bc7fa Artes marciales

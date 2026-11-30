@@ -13,7 +13,7 @@ from pathlib import Path
 
 from sqlmodel import Session, SQLModel, delete, select
 
-from ..config import (BAHASA_BUKU, COVER_DIR, DATA_DIR, GENRE_NAMES, HAK_AKSES, MAKS_GENRE_TAMBAHAN, PERINGATAN, STORAGE_DIR,
+from ..config import (BAHASA_BUKU, GENRE_LAMA, COVER_DIR, DATA_DIR, GENRE_NAMES, HAK_AKSES, MAKS_GENRE_TAMBAHAN, PERINGATAN, STORAGE_DIR,
                       SUASANA, SUBGENRE_INDUK, SUBGENRES)
 from ..models import Author, Book, BookAuthor, BookGenre
 from .author_index import normalize_name, slugify
@@ -24,7 +24,7 @@ _GENRE_HINTS = [
     ("roman", "Romansa"),
     ("misteri", "Misteri"), ("detektif", "Misteri"),
     ("horor", "Horor"), ("horror", "Horor"),
-    ("thriller", "Thriller"), ("silat", "Silat & wuxia"), ("wuxia", "Silat & wuxia"), ("pendekar", "Silat & wuxia"),
+    ("thriller", "Thriller"), ("silat", "Bela diri"), ("wuxia", "Bela diri"), ("pendekar", "Bela diri"), ("bela diri", "Bela diri"), ("martial", "Bela diri"),
     ("superhero", "Superhero"), ("pahlawan super", "Superhero"),
     ("remaja", "Remaja"), ("teen", "Remaja"), ("young adult", "Remaja"),
     ("anak", "Anak-anak"), ("children", "Anak-anak"), ("dongeng", "Anak-anak"),
@@ -41,6 +41,8 @@ _GENRE_HINTS = [
 def guess_genre(text: str | None) -> str:
     if text in GENRE_NAMES:
         return text
+    if text in GENRE_LAMA:
+        return GENRE_LAMA[text]
     low = (text or "").lower()
     for hint, genre in _GENRE_HINTS:
         if hint in low:

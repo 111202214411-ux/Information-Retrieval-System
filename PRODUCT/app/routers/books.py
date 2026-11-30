@@ -3,7 +3,7 @@ from typing import Literal, Optional
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 
-from ..config import COVER_DIR, GENRE_NAMES, SUASANA, SUBGENRE_INDUK
+from ..config import COVER_DIR, GENRE_LAMA, GENRE_NAMES, SUASANA, SUBGENRE_INDUK
 
 router = APIRouter(prefix="/api", tags=["buku"])
 
@@ -20,6 +20,7 @@ def list_books(request: Request, genre: Optional[str] = None, jenis: Jenis = Non
                penulis: Optional[str] = None, urut: Urut = "judul", suasana: Optional[str] = None,
                subgenre: Optional[str] = None):
     """Semua buku, bisa disaring genre, subgenre, jenis (novel/komik), penulis, atau suasana cerita."""
+    genre = GENRE_LAMA.get(genre, genre)
     if genre and genre not in GENRE_NAMES:
         raise HTTPException(422, f"Genre tidak dikenal: {genre}")
     if subgenre and subgenre not in SUBGENRE_INDUK:

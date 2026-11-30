@@ -4,6 +4,7 @@ sqlmodel>=0.0.22
 python-multipart>=0.0.9
 pypdfium2>=4.30       # sampul PDF
 Pillow>=10           # sampul
+cryptography>=42     # sertifikat HTTPS lokal (run.py)
 reportlab>=4         # hanya untuk scripts/make_demo_files.py
 # untuk pengujian
 httpx>=0.27

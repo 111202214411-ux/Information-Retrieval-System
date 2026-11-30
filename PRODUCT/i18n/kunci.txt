@@ -739,7 +739,7 @@ c72377	Penjelajahan
 262590	Perang
 8bee5f	Koboi
 018a0d	Perjalanan
-c350ff	Silat & wuxia
+7bc7fa	Bela diri
 9533b7	Pendekar, jurus, dunia persilatan
 d99039	Silat Nusantara
 e25f69	Wuxia

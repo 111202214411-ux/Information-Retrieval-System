@@ -695,7 +695,6 @@ c72377 Exploration
 262590 War
 8bee5f Western
 018a0d Journeys
-c350ff Silat & wuxia
 9533b7 Warriors, martial moves, the martial world
 d99039 Indonesian silat
 e25f69 Wuxia
@@ -867,3 +866,4 @@ ef00ec Show recovery code
 810d90 Set a new password with a recovery code.
 d205cb Not found
 5085f3 Wrong username or recovery code, or the code has expired.
+7bc7fa Martial arts

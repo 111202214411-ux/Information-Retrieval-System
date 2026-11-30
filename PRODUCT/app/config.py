@@ -35,7 +35,7 @@ GENRE_TREE = [
      ["Romansa remaja", "Komedi romantis", "Romansa sejarah", "Romansa religi", "Cinta tragis"]),
     ("Aksi & petualangan", "Perjalanan, pertarungan, penjelajahan",
      ["Penjelajahan", "Bajak laut & lautan", "Perang", "Koboi", "Perjalanan"]),
-    ("Silat & wuxia", "Pendekar, jurus, dunia persilatan",
+    ("Bela diri", "Pendekar, jurus, dunia persilatan",
      ["Silat Nusantara", "Wuxia", "Kultivasi", "Ninja & samurai"]),
     ("Superhero", "Kekuatan super, pahlawan bertopeng",
      ["Pahlawan lokal", "Tim pahlawan", "Antihero"]),
@@ -60,6 +60,8 @@ SUBGENRE_INDUK = {sub: g for g, _, subs in GENRE_TREE for sub in subs}
 SUBGENRES = list(SUBGENRE_INDUK)
 MAKS_GENRE_TAMBAHAN = 3
 GENRE_NAMES = [g for g, _ in GENRES]
+# nama genre lama -> nama sekarang (tautan lama dan database lama tetap jalan)
+GENRE_LAMA = {"Silat & wuxia": "Bela diri"}
 JENIS = ("novel", "komik")
 
 # Buku karya tim sendiri (contoh yang bisa dibaca) selalu ditaruh paling depan di rak.

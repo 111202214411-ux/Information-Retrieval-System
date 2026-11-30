@@ -33,6 +33,13 @@ def migrate(eng) -> list[str]:
                 if have and name not in have:
                     conn.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {name} {decl}")
                     added.append(f"{table}.{name}")
+        # genre yang berganti nama
+        from .config import GENRE_LAMA
+        tabel = {row[0] for row in conn.exec_driver_sql("SELECT name FROM sqlite_master WHERE type='table'")}
+        for lama, baru in GENRE_LAMA.items():
+            for t in ("book", "book_genre"):
+                if t in tabel:
+                    conn.exec_driver_sql(f"UPDATE {t} SET genre = ? WHERE genre = ?", (baru, lama))
     return added
 
 
