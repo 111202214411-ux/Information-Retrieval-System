@@ -30,9 +30,6 @@ a4dabb 浏览类型
 6dd7e6 年份最新
 b53e77 最近添加
 575f7e 卷序
-1c8228 Bookshelf · 信息检索课程项目 · 示例数据，可替换为你自己的 <code>data/books.json</code>
-fde16e 供电子书阅读应用（KOReader、Thorium、Moon+ Reader）使用的 OPDS 目录，用你的账号登录：
-4ddb72 复制
 4d4ddb 搜索书名或作者…
 7c8471 搜索书名或作者
 1e527e 建议
@@ -42,7 +39,6 @@ ffcd7f 账号
 5d3349 写下你记得的内容，例如：umat manusia melawan raksasa
 939432 故事氛围
 6e90ce 匹配的作者
-1d919a 复制 OPDS 目录地址
 55f87f 为小说读者打造的数字书架。
 dc5e04 自由浏览目录：搜索书名或作者，或者直接描述你记得的内容。
 1b3b64 有账号即可免费阅读小说和漫画，并在任意设备上继续。
@@ -383,7 +379,6 @@ d90238 目标已删除
 7aee7d 已从“{nama}”移除
 5b2a07 已保存到“{rak}”
 9e2b37 已从我的书架移除
-5d972d OPDS 目录地址已复制
 e58dc1 刚刚
 ba73de {n} 秒前
 f31ca6 {n} 分钟前

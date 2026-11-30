@@ -56,9 +56,9 @@ Each weekly folder follows the same layout:
 📚 **[`PRODUCT/`](PRODUCT/)** · runs locally (FastAPI), see [Running a project locally](#running-a-project-locally)
 
 An ebook web app for Indonesian and world literature, novels and comics, built around three kinds of retrieval.
-Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/README.md).
+Its full documentation is in [`PRODUCT/README.md`](PRODUCT/README.md).
 
-![Bookshelf home page](PRODUCT/docs/beranda.png)
+![Bookshelf home page](PRODUCT/docs/home.png)
 
 - **Title & author search as you type**: Vector Space Model (TF-IDF + cosine similarity) with partial-word
   matching, Indonesian stemming, and typo-tolerant author lookup.
@@ -79,11 +79,11 @@ Its full documentation (in Indonesian) is in [`PRODUCT/README.md`](PRODUCT/READM
 
 | Story search | World literature shelf |
 |---|---|
-| ![Story search](PRODUCT/docs/cari-dari-cerita.png) | ![World literature](PRODUCT/docs/sastra-dunia.png) |
+| ![Story search](PRODUCT/docs/story-search.png) | ![World literature](PRODUCT/docs/world-literature.png) |
 | **Book details** | **Reader** |
-| ![Book details](PRODUCT/docs/detail-buku.png) | ![Reader](PRODUCT/docs/pembaca.png) |
+| ![Book details](PRODUCT/docs/book-details.png) | ![Reader](PRODUCT/docs/reader.png) |
 
-![Bookshelf in Japanese](PRODUCT/docs/bahasa-jepang.png)
+![Bookshelf in Japanese](PRODUCT/docs/japanese.png)
 
 *The whole interface is available in 12 languages; above: Japanese.*
 

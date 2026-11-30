@@ -1270,17 +1270,6 @@ window.addEventListener("sinkron:data", () => {
   paintRakCount();
   if (!el.detail.open) { if (state.rak || state.seri) load(); else renderReading(); }
 });
-// alamat katalog OPDS di kaki halaman
-(() => {
-  const btn = $("opdsBtn"), code = $("opdsUrl");
-  if (!btn) return;
-  const url = `${location.origin}/opds`;
-  code.textContent = url;
-  btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(url); toast(T("Alamat katalog OPDS disalin")); }
-    catch (e) { toast(url); }
-  });
-})();
 // kembali dari pembaca lewat tombol Back: halaman bisa dipulihkan dari cache, jadi segarkan progres
 window.addEventListener("pageshow", (e) => { if (e.persisted) { paintRakCount(); load(); } });
 

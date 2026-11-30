@@ -30,9 +30,6 @@ a4dabb Explorar gêneros
 6dd7e6 Ano mais recente
 b53e77 Adicionados recentemente
 575f7e Ordem dos volumes
-1c8228 Bookshelf · projeto da disciplina de Recuperação da Informação · dados de exemplo, substitua pelo seu próprio <code>data/books.json</code>
-fde16e Catálogo OPDS para apps de leitura (KOReader, Thorium, Moon+ Reader); entre com sua conta:
-4ddb72 copiar
 4d4ddb Buscar por título ou autor…
 7c8471 Buscar por título ou autor
 1e527e Sugestões
@@ -42,7 +39,6 @@ ffcd7f Conta
 5d3349 Escreva o que você lembra, por exemplo: umat manusia melawan raksasa
 939432 Clima da história
 6e90ce Autores correspondentes
-1d919a Copiar o endereço do catálogo OPDS
 55f87f Uma estante digital para leitores de ficção.
 dc5e04 Explore o catálogo livremente: busque um título ou autor, ou simplesmente conte o que você lembra.
 1b3b64 Com uma conta: leia romances e quadrinhos de graça e continue em qualquer dispositivo.
@@ -383,7 +379,6 @@ d90238 Meta removida
 7aee7d Removido de “{nama}”
 5b2a07 Salvo em “{rak}”
 9e2b37 Removido da Minha estante
-5d972d Endereço do catálogo OPDS copiado
 e58dc1 agora mesmo
 ba73de há {n} segundo ‖ há {n} segundos
 f31ca6 há {n} minuto ‖ há {n} minutos

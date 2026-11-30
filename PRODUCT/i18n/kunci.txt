@@ -33,9 +33,6 @@ fabb2b	Jenis
 df99e0	Ketersediaan
 227ffe	Tersedia
 fc2b99	Tidak tersedia
-1c8228	Bookshelf · tugas Sistem Temu Kembali Informasi · data contoh, ganti dengan <code>data/books.json</code> milikmu
-fde16e	Katalog OPDS untuk aplikasi pembaca ebook (KOReader, Thorium, Moon+ Reader), masuk dengan akunmu:
-4ddb72	salin
 4d4ddb	Cari judul atau nama penulis…
 7c8471	Cari judul atau nama penulis
 1e527e	Saran
@@ -47,7 +44,6 @@ ffcd7f	Akun
 6e90ce	Penulis yang cocok
 3203a7	Bisa dibaca gratis di Bookshelf
 c64947	Hanya katalog: info dan sinopsis, belum bisa dibaca di sini
-1d919a	Salin alamat katalog OPDS
 55f87f	Rak buku digital untuk pembaca fiksi.
 dc5e04	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang kamu ingat.
 1b3b64	Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.
@@ -401,7 +397,6 @@ d90238	Target dihapus
 7aee7d	Dikeluarkan dari “{nama}”
 5b2a07	Disimpan ke “{rak}”
 9e2b37	Dihapus dari Rakku
-5d972d	Alamat katalog OPDS disalin
 e58dc1	baru saja
 ba73de	{n} detik lalu
 f31ca6	{n} menit lalu
