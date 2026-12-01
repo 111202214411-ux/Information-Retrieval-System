@@ -885,3 +885,7 @@ e9659e Nicht gefunden
 8c884f Diese Autorin oder dieser Autor ist nicht im Katalog
 747b28 Der Link enthält vielleicht einen Tippfehler oder gilt nicht mehr.
 0231b5 Alle Bücher ansehen
+0763ed „{judul}“ aus Weiterlesen entfernen
+b2094c Aus Weiterlesen entfernen
+d7fb4a „{judul}“ aus Weiterlesen entfernt
+c8f999 Aus Weiterlesen entfernt

@@ -90,12 +90,22 @@ async function getAll(force = false) {
   return allBooks;
 }
 
-function toast(msg) {
+/** Pesan singkat di bawah layar. `aksi` (opsional) menambah tombol, mis. { label: "Urungkan", jalan: fn }. */
+function toast(msg, aksi) {
   (el.detail.open ? el.detail : document.body).appendChild(el.toast); // tetap terlihat di atas modal
   el.toast.textContent = msg;
+  el.toast.classList.toggle("toast--aksi", Boolean(aksi));
+  if (aksi) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "toast__aksi";
+    b.textContent = aksi.label;
+    b.onclick = () => { clearTimeout(toast.t); el.toast.hidden = true; aksi.jalan(); };
+    el.toast.append(" ", b);
+  }
   el.toast.hidden = false;
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => { el.toast.hidden = true; }, 2400);
+  toast.t = setTimeout(() => { el.toast.hidden = true; }, aksi ? 6000 : 2400);
 }
 
 /** Tandai kata judul yang cocok: kata utuh (VSM) atau potongan (awal/di dalam kata). */
@@ -309,13 +319,43 @@ async function renderReading() {
     const p = prog[b.id]?.persen || 0;
     const href = b.bisa_dibaca ? `/baca/${b.id}` : `/?buku=${b.id}`;
     const go = b.bisa_dibaca ? (p > 0 ? T("Lanjutkan · {persen}%", { persen: Math.round(p * 100) }) : T("Mulai baca")) : T("Lihat detail");
-    return `<a class="reading__card" href="${href}" ${b.bisa_dibaca ? "" : `data-open="${b.id}"`}>
+    return `<div class="reading__item" data-baca="${b.id}"><a class="reading__card" href="${href}" ${b.bisa_dibaca ? "" : `data-open="${b.id}"`}>
       ${coverHTML(b)}
       <span class="reading__info"><b>${esc(b.judul)}</b><small>${esc(b.pengarang)}${b.nomor_seri ? ` · ${T("Jilid {n}", { n: b.nomor_seri })}` : ""}</small>
         <span class="bar" aria-hidden="true"><i style="width:${Math.round(p * 100)}%"></i></span>
-        <span class="reading__go">${go}</span></span></a>`;
+        <span class="reading__go">${go}</span></span></a>
+      <button type="button" class="reading__hapus" data-hapus-baca="${b.id}" aria-label="${T("Hapus “{judul}” dari Lanjutkan membaca", { judul: esc(b.judul) })}" title="${T("Hapus dari Lanjutkan membaca")}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
   }).join("");
   el.reading.hidden = false;
+}
+
+/** Hapus buku dari "Lanjutkan membaca": keluar dari Rak Saya dan posisi bacanya dilupakan
+    (juga di perangkat lain lewat sinkron). Sorotan, catatan, dan penanda tetap disimpan. Bisa diurungkan. */
+async function hapusBacaan(id, kartu) {
+  const b = cache.get(id);
+  const status = Rak.status(id), prog = Rak.progress(id);
+  // fokus pindah ke kartu sebelah (atau tautan Rak Saya) supaya pengguna papan ketik tidak kehilangan posisi
+  const sebelah = (kartu?.nextElementSibling || kartu?.previousElementSibling)?.dataset.baca;
+  const fokusLagi = document.activeElement?.closest?.(".reading__item") === kartu;
+  if (kartu?.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    await kartu.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.96)" }],
+      { duration: 180, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
+  }
+  Rak.setStatus(id, null);
+  Rak.clearProgress(id);
+  await renderReading();
+  if (fokusLagi) {
+    const tujuan = !el.reading.hidden && (el.readingRow.querySelector(`[data-baca="${sebelah}"] .reading__card`) || el.reading.querySelector(".link-more"));
+    (tujuan || el.q).focus();
+  }
+  toast(b ? T("“{judul}” dihapus dari Lanjutkan membaca", { judul: b.judul }) : T("Dihapus dari Lanjutkan membaca"), {
+    label: T("Urungkan"),
+    jalan: () => {
+      if (status) Rak.setStatus(id, status);
+      if (prog) Rak.saveProgress(id, prog.pos, prog.persen);
+    },
+  });
 }
 
 function rakViewBar() {
@@ -1213,6 +1253,8 @@ document.addEventListener("click", (e) => {
   if (rakLink) { e.preventDefault(); el.q.value = ""; goTo({ rak: rakLink.dataset.rak, q: "", genre: "", penulis: "" }); window.scrollTo({ top: 0 }); return; }
   const seri = e.target.closest("[data-seri]");
   if (seri) { el.q.value = ""; goTo({ seri: seri.dataset.seri, q: "", genre: "", penulis: "" }); window.scrollTo({ top: 0 }); return; }
+  const hapusBaca = e.target.closest("[data-hapus-baca]");
+  if (hapusBaca) { hapusBacaan(Number(hapusBaca.dataset.hapusBaca), hapusBaca.closest(".reading__item")); return; }
   const openLink = e.target.closest("[data-open]");
   if (openLink) { e.preventDefault(); openBook(Number(openLink.dataset.open)); return; }
   const penulis = e.target.closest("[data-penulis]");

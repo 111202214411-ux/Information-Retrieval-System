@@ -685,7 +685,13 @@ async function epubEngine(start) {
   const m = location.hash.match(/^#bab-(\d+)$/);
   await book.ready;
   if (m) target = book.spine.get(Number(m[1]) - 1)?.href;
-  await rendition.display(target || undefined);
+  try {
+    await rendition.display(target || undefined);
+  } catch (e) {
+    // posisi tersimpan tidak cocok lagi dengan berkasnya (mis. berkas buku diganti edisi lain): mulai dari awal
+    if (!target) throw e;
+    await rendition.display();
+  }
   paintHighlights();
 
   // lokasi untuk persentase dihitung di belakang layar
@@ -1423,11 +1429,13 @@ async function fillSeries() {
 
 /** Ganti halaman dengan geser-pudar: halaman baru datang dari arah tombol/usapan (kanan atau kiri). */
 function halusHalaman(e) {
+  const lompat = new Set(["goto", "bukaHasil", "restart"]);
   const maju = () => (e.mode === "rtl" ? "kiri" : "kanan");
   const mundur = () => (maju() === "kanan" ? "kiri" : "kanan");
   const bungkus = (nama, arah) => {
     const asli = e[nama];
-    if (typeof asli === "function") e[nama] = (...a) => Halus.halaman(() => asli(...a), arah());
+    // mode gulir: halaman bergeser sendiri karena digulir, jadi tidak perlu dipudarkan
+    if (typeof asli === "function") e[nama] = (...a) => (e.mode === "gulir" && !lompat.has(nama) ? asli(...a) : Halus.halaman(() => asli(...a), arah()));
   };
   bungkus("next", maju); bungkus("prev", mundur);
   bungkus("left", () => "kiri"); bungkus("right", () => "kanan");
