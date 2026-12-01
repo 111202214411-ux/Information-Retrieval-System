@@ -1,6 +1,6 @@
 /* Bahasa tampilan Bookshelf.
    - Teks sumber ditulis dalam bahasa Indonesia dan dipakai langsung sebagai kunci terjemahan:
-     T("Simpan ke Rakku") -> "Save to My Shelf" bila bahasanya English.
+     T("Simpan ke Rak Saya") -> "Save to My Shelf" bila bahasanya English.
    - Kamus tiap bahasa ada di /static/lang/<kode>.js (dibuat oleh scripts/bangun_bahasa.py dari i18n/<kode>.txt)
      dan dimuat sinkron di <head>, jadi T() sudah siap sebelum skrip lain berjalan.
    - Variabel ditulis {nama}; bentuk jamak ditulis sebagai larik sesuai urutan JAMAK di bawah.

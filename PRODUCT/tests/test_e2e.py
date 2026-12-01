@@ -229,7 +229,7 @@ def test_kaki_halaman_berisi_tautan_dan_berpindah_tanpa_muat_ulang(server, brows
     page.goto(server + "/")
     page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
     kaki = page.locator("#kaki")
-    for teks in ("Jelajahi", "Rakku", "Akun & bantuan", "Tentang buku gratis", "Kembali ke atas"):
+    for teks in ("Jelajahi", "Rak Saya", "Akun & bantuan", "Tentang buku gratis", "Kembali ke atas"):
         assert teks.lower() in kaki.inner_text().lower()
     assert page.locator("#kakiTahun").inner_text().isdigit()
     assert "tugas Sistem Temu Kembali" not in kaki.inner_text() and "/opds" not in kaki.inner_text()

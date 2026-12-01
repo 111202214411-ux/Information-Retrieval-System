@@ -5,7 +5,7 @@ detail buku, sampul, dan katalog OPDS (menelusuri saja).
 
 Wajib masuk:
 - membaca: halaman /baca/{id}, berkas buku, manifest, halaman komik;
-- rekomendasi dari Rakku, sinkronisasi (Rakku, posisi baca, sorotan, penanda), data akun;
+- rekomendasi dari Rak Saya, sinkronisasi (Rak Saya, posisi baca, sorotan, penanda), data akun;
 - mengunduh dari aplikasi OPDS (/opds/unduh/{id}).
 
 Cara masuk yang diterima:
@@ -80,6 +80,6 @@ async def periksa(request: Request, call_next):
                         headers={"WWW-Authenticate": 'Basic realm="Bookshelf", charset="UTF-8"'},
                         media_type="text/plain; charset=utf-8")
     if path.startswith("/api/"):
-        return JSONResponse({"detail": "Masuk dulu ke akunmu."}, status_code=401)
+        return JSONResponse({"detail": "Masuk dulu ke akun Anda."}, status_code=401)
     lanjut = path + (f"?{request.url.query}" if request.url.query else "")
     return RedirectResponse(f"/masuk?lanjut={quote(lanjut, safe='/')}", status_code=303)

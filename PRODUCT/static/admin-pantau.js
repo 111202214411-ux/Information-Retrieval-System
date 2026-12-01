@@ -155,7 +155,7 @@
     const q = ($("akunCari").value || "").trim().toLowerCase();
     const rows = data.akun.filter((a) => !q || a.username.includes(q) || a.nama.toLowerCase().includes(q));
     $("pAkun").innerHTML = tabel(
-      [{ t: T("Akun") }, { t: T("Terakhir aktif") }, { t: T("Dibuat") }, { t: T("Rakku"), num: 1 }, { t: T("Sorotan"), num: 1 }, { t: T("Penanda"), num: 1 }, { t: T("Koleksi"), num: 1 }, { t: "" }],
+      [{ t: T("Akun") }, { t: T("Terakhir aktif") }, { t: T("Dibuat") }, { t: T("Rak Saya"), num: 1 }, { t: T("Sorotan"), num: 1 }, { t: T("Penanda"), num: 1 }, { t: T("Koleksi"), num: 1 }, { t: "" }],
       rows.map((a) => `<tr><td><div class="akun-sel">${window.Avatar ? Avatar.svg(a.avatar, a.warna, a.nama, "avatar") : ""}<div><span class="t">${esc(a.nama)}</span><small>@${esc(a.username)}</small></div></div></td><td>${kapan(a.aktif)}</td><td>${kapan(a.dibuat)}</td>
         <td class="num">${angka(a.rak)}</td><td class="num">${angka(a.sorotan)}</td><td class="num">${angka(a.penanda)}</td><td class="num">${angka(a.koleksi)}</td>
         <td><button class="btn btn--small" type="button" data-reset="${esc(a.username)}">${T("Sandi sementara")}</button></td></tr>`),

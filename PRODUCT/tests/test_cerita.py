@@ -80,7 +80,7 @@ def test_rekomendasi_dan_buku_mirip():
         assert all(m["alasan"] for m in mirip)
         r = c.get("/api/rekomendasi", params={"selesai": f"{ids['Doraemon']}", "ingin": f"{ids['Bumi']}"}).json()
         judul = [b["judul"] for b in r["results"]]
-        assert "Doraemon" not in judul and "Bumi" not in judul        # yang sudah di Rakku tidak disarankan
+        assert "Doraemon" not in judul and "Bumi" not in judul        # yang sudah di Rak Saya tidak disarankan
         assert "Robo Warung" in judul[:5] and "Bulan" in judul[:5]
         assert all(b["karena"]["judul"] in ("Doraemon", "Bumi") for b in r["results"])
         assert c.get("/api/rekomendasi").json()["total"] == 0

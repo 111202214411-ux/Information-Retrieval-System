@@ -428,7 +428,8 @@ P@1 = 1.00 and MRR = 1.00 for en, es, fr, de, pt, ru, ar, hi, zh, ja, ko; Indone
 
 How the interface translation works:
 
-- Source texts are written in Indonesian and used directly as keys: `T("Simpan ke Rakku")` in JavaScript,
+- The Indonesian interface addresses readers formally with *Anda* (not *kamu*), and My Shelf is called *Rak Saya*.
+- Source texts are written in Indonesian and used directly as keys: `T("Simpan ke Rak Saya")` in JavaScript,
   and the `data-i18n` / `data-i18n-html` / `data-i18n-attr` attributes in HTML (`static/i18n.js`).
 - Translations are written in `i18n/<code>.txt`, one line per text: `<id> <translation>`. `<id>` is the first 6 characters of the source text's sha1
   (listed in `i18n/kunci.txt`). Plural forms are separated by ` ‖ `.

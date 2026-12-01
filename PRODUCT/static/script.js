@@ -258,10 +258,10 @@ function syncControls() {
   if (state.rak && !state.urut) el.sort.value = "baru";
 }
 
-// ---------- Rakku: jumlah di bilah atas & "Lanjutkan membaca" ----------
+// ---------- Rak Saya: jumlah di bilah atas & "Lanjutkan membaca" ----------
 function paintRakCount() {
   const c = Rak.count();
-  const n = masuk() ? c.ingin + c.sedang + c.selesai : 0;     // tamu: Rakku belum bisa dipakai
+  const n = masuk() ? c.ingin + c.sedang + c.selesai : 0;     // tamu: Rak Saya belum bisa dipakai
   el.rakCount.textContent = n;
   el.rakCount.hidden = !n;
 }
@@ -320,7 +320,7 @@ async function renderReading() {
 
 function rakViewBar() {
   const c = Rak.count();
-  el.viewBar.innerHTML = `<div class="viewbar__head"><h1>${T("Rakku")}</h1>
+  el.viewBar.innerHTML = `<div class="viewbar__head"><h1>${T("Rak Saya")}</h1>
       <p></p></div>
     <div class="tabs" role="tablist" aria-label="${T("Status baca")}">${RAK_TABS.map((k) =>
       `<button type="button" role="tab" data-rak="${k}" aria-selected="${state.rak === k}">${Rak.STATUS[k]}<small>${c[k]}</small></button>`).join("")}
@@ -337,11 +337,11 @@ function rakViewBar() {
   }
   const p = el.viewBar.querySelector(".viewbar__head p");
   p.textContent = Sinkron.user
-    ? T("Tersimpan di akun @{username} dan ikut ke perangkatmu yang lain.", { username: Sinkron.user.username })
-    : T("Tersimpan di akunmu dan ikut ke perangkatmu yang lain.");
+    ? T("Tersimpan di akun @{username} dan ikut ke perangkat Anda yang lain.", { username: Sinkron.user.username })
+    : T("Tersimpan di akun Anda dan ikut ke perangkat Anda yang lain.");
 }
 
-/* ---------- Rakku: koleksi buatan sendiri ---------- */
+/* ---------- Rak Saya: koleksi buatan sendiri ---------- */
 async function renderCollectionsView(seq) {
   const all = await getAll();
   if (seq !== loadSeq) return;
@@ -349,7 +349,7 @@ async function renderCollectionsView(seq) {
   const ks = Rak.collections();
   rakViewBar();
   el.shelfTitle.textContent = T("Koleksi");
-  el.shelfNote.textContent = ks.length ? T("{n} koleksi buatanmu", { n: ks.length }) : T("Kelompokkan buku sesukamu, misalnya “Bacaan liburan” atau “Bahan tugas”.");
+  el.shelfNote.textContent = ks.length ? T("{n} koleksi buatan Anda", { n: ks.length }) : T("Kelompokkan buku sesuka Anda, misalnya “Bacaan liburan” atau “Bahan tugas”.");
   el.shelfAlt.hidden = true;
   renderAuthors([]);
   el.empty.hidden = true;
@@ -370,7 +370,7 @@ async function renderCollectionsView(seq) {
   renderReading();
 }
 
-/* ---------- Rakku: target & statistik baca ---------- */
+/* ---------- Rak Saya: target & statistik baca ---------- */
 async function renderStatsView(seq) {
   const all = await getAll();
   if (seq !== loadSeq) return;
@@ -392,7 +392,7 @@ async function renderStatsView(seq) {
   const persen = target ? Math.min(100, Math.round((selesai.length / target.buku) * 100)) : 0;
   rakViewBar();
   el.shelfTitle.textContent = T("Statistik {tahun}", { tahun });
-  el.shelfNote.textContent = T("Dihitung dari halaman yang kamu baca di Bookshelf (semua perangkat).");
+  el.shelfNote.textContent = T("Dihitung dari halaman yang Anda baca di Bookshelf (semua perangkat).");
   el.shelfAlt.hidden = true;
   renderAuthors([]);
   el.empty.hidden = true;
@@ -427,7 +427,7 @@ async function renderStatsView(seq) {
 
 /* ---------- tamu: ajakan masuk ---------- */
 function renderRakTamu() {
-  el.viewBar.innerHTML = `<div class="viewbar__head"><h1>${T("Rakku")}</h1><p>${T("Simpan buku yang ingin, sedang, dan sudah kamu baca.")}</p></div>`;
+  el.viewBar.innerHTML = `<div class="viewbar__head"><h1>${T("Rak Saya")}</h1><p>${T("Simpan buku yang ingin, sedang, dan sudah Anda baca.")}</p></div>`;
   el.shelf.classList.remove("is-notes");
   el.sort.closest("label").hidden = true;
   el.shelfTitle.textContent = "";
@@ -437,8 +437,8 @@ function renderRakTamu() {
   el.shelf.hidden = true;
   el.shelf.setAttribute("aria-busy", "false");
   el.empty.hidden = false;
-  el.empty.innerHTML = `<h3>${T("Masuk untuk memakai Rakku")}</h3>
-    <p>${T("Dengan akun gratis kamu bisa membaca novel dan komik yang tersedia, menyimpan buku ke Rakku, melanjutkan bacaan di perangkat lain, serta menyorot dan memberi catatan.")}</p>
+  el.empty.innerHTML = `<h3>${T("Masuk untuk memakai Rak Saya")}</h3>
+    <p>${T("Dengan akun gratis Anda bisa membaca novel dan komik yang tersedia, menyimpan buku ke Rak Saya, melanjutkan bacaan di perangkat lain, serta menyorot dan memberi catatan.")}</p>
     <p class="empty__aksi"><a class="btn btn--primary" href="${urlMasuk()}">${T("Masuk")}</a> <a class="btn" href="/masuk?daftar&lanjut=${encodeURIComponent(location.pathname + location.search)}">${T("Buat akun")}</a></p>`;
   el.reading.hidden = true;
   el.recs.hidden = true;
@@ -455,7 +455,7 @@ function paintTamu() {
   $("tamuDaftar").href = `/masuk?daftar&lanjut=${lanjut}`;
 }
 
-/* ---------- Rakku: sorotan, catatan, dan penanda dari semua buku ---------- */
+/* ---------- Rak Saya: sorotan, catatan, dan penanda dari semua buku ---------- */
 function notesHTML(b, hls, bms, { compact = false } = {}) {
   const hal = (x) => (x.halaman ? T("hal. {n}", { n: x.halaman }) : "");
   const items = [
@@ -603,7 +603,7 @@ async function load() {
       const r = await api(`/api/cari-cerita?q=${encodeURIComponent(state.cerita)}${jenis}&limit=12&bahasa=${I18n.kode}`);
       const hasil = r.results.filter(cocokTersedia);
       list = urut === "relevan" ? hasil : sortLocal(hasil, urut);
-      title = T("Dari ceritamu: “{q}”", { q: state.cerita });
+      title = T("Dari cerita Anda: “{q}”", { q: state.cerita });
       note = list.length ? T("{jumlah} yang ceritanya paling cocok · kata yang cocok ditandai", { jumlah: jumlahJenis(list.length) }) : "";
       // kata dari ingatan pembaca yang tidak dikenali di cerita mana pun: beri tahu, jangan diam-diam diabaikan
       if (list.length && r.tak_cocok?.length) note += ` · ${T("tidak ditemukan di cerita mana pun: {kata}", { kata: r.tak_cocok.map((w) => `“${w}”`).join(", ") })}`;
@@ -674,11 +674,11 @@ async function load() {
       : state.rak === "koleksi"
       ? `<h3>${T("Koleksi ini masih kosong")}</h3><p>${T("Buka detail buku, lalu pilih <b>Koleksi</b> untuk menambahkannya ke sini.")}</p>`
       : state.rak
-      ? `<h3>${T("Belum ada buku di “{rak}”", { rak: Rak.STATUS[state.rak] })}</h3><p>${T("Buka detail buku, lalu pilih statusnya. Buku yang kamu baca otomatis masuk “Sedang dibaca”.")}</p>`
+      ? `<h3>${T("Belum ada buku di “{rak}”", { rak: Rak.STATUS[state.rak] })}</h3><p>${T("Buka detail buku, lalu pilih statusnya. Buku yang Anda baca otomatis masuk “Sedang dibaca”.")}</p>`
       : state.cerita
-      ? `<h3>${T("Belum ketemu dari cerita itu")}</h3><p>${T("Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang kamu ingat. Misalnya “{a}” atau “{b}”.", { a: terj?.contoh?.[3] || "bajak laut tubuh karet", b: terj?.contoh?.[4] || "sekolah di Belitong" })}</p>`
+      ? `<h3>${T("Belum ditemukan dari cerita itu")}</h3><p>${T("Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang Anda ingat. Misalnya “{a}” atau “{b}”.", { a: terj?.contoh?.[3] || "bajak laut tubuh karet", b: terj?.contoh?.[4] || "sekolah di Belitong" })}</p>`
       : state.q
-      ? `<h3>${T("Tidak ada judul atau penulis yang cocok")}</h3><p>${T("Kalau yang kamu ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.", { tombol: `<button class="linklike" type="button" data-cerita="${esc(state.q)}">${T("cari dari cerita")}</button>` })}</p>${genreButtons()}`
+      ? `<h3>${T("Tidak ada judul atau penulis yang cocok")}</h3><p>${T("Kalau yang Anda ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.", { tombol: `<button class="linklike" type="button" data-cerita="${esc(state.q)}">${T("cari dari cerita")}</button>` })}</p>${genreButtons()}`
       : `<h3>${state.jenis === "komik" ? T("Belum ada komik di sini") : state.jenis === "novel" ? T("Belum ada novel di sini") : T("Belum ada buku di sini")}</h3><p>${T("Coba genre atau jenis lain.")}</p>${genreButtons()}`;
   } else {
     el.empty.hidden = true;
@@ -765,7 +765,7 @@ function pasangContoh() {
     btn.type = "button"; btn.dataset.contoh = q; btn.textContent = q; btn.lang = I18n.kode;
     box.append(btn);
   }
-  el.storyQ.placeholder = T("Tulis yang kamu ingat, misalnya: {contoh}", { contoh: c[0] });
+  el.storyQ.placeholder = T("Tulis yang Anda ingat, misalnya: {contoh}", { contoh: c[0] });
 }
 
 async function openBook(id, { push = true } = {}) {
@@ -821,10 +821,10 @@ function renderDetail(b) {
       ? `<a class="btn btn--primary btn--lg" href="/baca/${b.id}">${T("Lanjutkan · {persen}%", { persen: Math.round(prog.persen * 100) })}</a>`
       : `<a class="btn btn--primary btn--lg" href="/baca/${b.id}">${st === "selesai" ? T("Baca lagi") : T("Baca sekarang")}</a>`;
   const status = !masuk()
-    ? `<a class="btn" href="${urlMasuk(`/?buku=${b.id}`)}">${KUNCI}${T("Simpan ke Rakku")}</a>`
-    : `<label class="status"><span class="sr-only">${T("Status di Rakku")}</span>
+    ? `<a class="btn" href="${urlMasuk(`/?buku=${b.id}`)}">${KUNCI}${T("Simpan ke Rak Saya")}</a>`
+    : `<label class="status"><span class="sr-only">${T("Status di Rak Saya")}</span>
     <select id="statusSel" class="${st ? "is-set" : ""}">
-      <option value="" ${st ? "" : "selected"}>${st ? T("Hapus dari Rakku") : T("+ Simpan ke Rakku")}</option>
+      <option value="" ${st ? "" : "selected"}>${st ? T("Hapus dari Rak Saya") : T("+ Simpan ke Rak Saya")}</option>
       ${RAK_TABS.map((k) => `<option value="${k}" ${st === k ? "selected" : ""}>${Rak.STATUS[k]}</option>`).join("")}
     </select></label>`;
   const ks = masuk() ? Rak.collections() : [];
@@ -864,11 +864,11 @@ function renderDetail(b) {
       ${(() => {
         const hls = Rak.highlights(b.id), bms = Rak.bookmarks(b.id);
         if (!hls.length && !bms.length) return "";
-        return `<section class="modal__notes"><h3 class="modal__label">${T("Sorotan & penandamu")} · ${hls.length + bms.length}</h3>${notesHTML(b, hls, bms, { compact: true })}</section>`;
+        return `<section class="modal__notes"><h3 class="modal__label">${T("Sorotan & penanda Anda")} · ${hls.length + bms.length}</h3>${notesHTML(b, hls, bms, { compact: true })}</section>`;
       })()}
       ${b.peringatan?.length ? `<details class="cw"><summary data-buka="${T("Tampilkan")}" data-tutup="${T("Sembunyikan")}">${T("Peringatan konten")} · ${b.peringatan.length}</summary>
         <p>${b.peringatan.map((x) => esc(T(x))).join(" · ")}</p>
-        <p class="muted">${T("Disembunyikan supaya tidak membocorkan cerita. Dibuka hanya kalau kamu perlu tahu.")}</p></details>` : ""}
+        <p class="muted">${T("Disembunyikan supaya tidak membocorkan cerita. Dibuka hanya kalau Anda perlu tahu.")}</p></details>` : ""}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.html ?? esc(v)}</dd></div>`).join("")}</dl>
       <section id="relatedBox" hidden><h3 class="modal__label">${T("Buku yang berkaitan")}</h3><div class="related" id="related"></div></section>
     </div>
@@ -1030,7 +1030,7 @@ function pickSuggestion(i) {
 
 // ---------- navigasi ----------
 function goTo(patch, { push = true } = {}) {
-  // pindah ke tampilan lain (cari, genre, penulis) meninggalkan Rakku / halaman seri
+  // pindah ke tampilan lain (cari, genre, penulis) meninggalkan Rak Saya / halaman seri
   const keepView = Object.keys(patch).every((k) => ["jenis", "tersedia", "buku", "urut"].includes(k));
   if (!keepView) {
     if (!("rak" in patch)) patch.rak = "";
@@ -1215,7 +1215,7 @@ $("rakBtn").addEventListener("click", (e) => {
   goTo({ rak: state.rak || "sedang", q: "", genre: "", penulis: "" }); window.scrollTo({ top: 0 });
 });
 
-// ekspor sorotan satu buku (Rakku > Sorotan & penanda)
+// ekspor sorotan satu buku (Rak Saya > Sorotan & penanda)
 document.addEventListener("click", async (e) => {
   const x = e.target.closest("[data-ekspor]");
   if (!x) return;
@@ -1295,12 +1295,12 @@ el.detail.addEventListener("change", (e) => {
   if (e.target.id !== "statusSel") return;
   const b = cache.get(state.buku);
   Rak.setStatus(b.id, e.target.value);
-  toast(e.target.value ? T("Disimpan ke “{rak}”", { rak: Rak.STATUS[e.target.value] }) : T("Dihapus dari Rakku"));
+  toast(e.target.value ? T("Disimpan ke “{rak}”", { rak: Rak.STATUS[e.target.value] }) : T("Dihapus dari Rak Saya"));
   renderDetail(b);
   loadRelated(b);
   $("statusSel")?.focus();
 });
-// perubahan Rakku (di tab ini atau tab pembaca) memperbarui tampilan
+// perubahan Rak Saya (di tab ini atau tab pembaca) memperbarui tampilan
 window.addEventListener("rak:berubah", () => {
   paintRakCount();
   if (state.rak || state.seri) load(); else renderReading();

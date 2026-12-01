@@ -9,10 +9,10 @@
   // kalimat ajakan sesuai tujuan (kalimat utuh supaya mudah diterjemahkan)
   const tujuanKe = lanjut.startsWith("/baca/") ? "baca" : /[?&]rak=/.test(lanjut) ? "rak" : /[?&]buku=/.test(lanjut) ? "simpan" : "umum";
   const LEAD = {
-    masuk: { baca: T("Masuk untuk membaca buku ini."), rak: T("Masuk untuk membuka Rakku."), simpan: T("Masuk untuk menyimpan buku ke Rakku."),
-             umum: T("Masuk untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.") },
-    daftar: { baca: T("Buat akun gratis untuk membaca buku ini."), rak: T("Buat akun gratis untuk membuka Rakku."), simpan: T("Buat akun gratis untuk menyimpan buku ke Rakku."),
-              umum: T("Buat akun gratis untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.") },
+    masuk: { baca: T("Masuk untuk membaca buku ini."), rak: T("Masuk untuk membuka Rak Saya."), simpan: T("Masuk untuk menyimpan buku ke Rak Saya."),
+             umum: T("Masuk untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.") },
+    daftar: { baca: T("Buat akun gratis untuk membaca buku ini."), rak: T("Buat akun gratis untuk membuka Rak Saya."), simpan: T("Buat akun gratis untuk menyimpan buku ke Rak Saya."),
+              umum: T("Buat akun gratis untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.") },
   };
   // tombol kembali: ke halaman katalog yang tadi dibuka (bukan ke halaman pembaca yang butuh akun)
   if (lanjut && !lanjut.startsWith("/baca/") && lanjut.startsWith("/") && !lanjut.startsWith("//")) $("kembali").href = lanjut;

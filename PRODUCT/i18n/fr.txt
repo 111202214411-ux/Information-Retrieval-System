@@ -1,11 +1,11 @@
 # Français
 32dabb Aller au contenu
-0f482e Mon étagère
+081490 Mon étagère
 f2dd30 Se connecter
-4a57f8 Vous êtes hors ligne. Les livres déjà ouverts restent lisibles.
-b20781 <b>Lisez gratuitement avec un compte</b> · enregistrez dans Mon étagère et reprenez sur d’autres appareils.
+7725e9 Vous êtes hors ligne. Les livres déjà ouverts restent lisibles.
+006131 <b>Lisez gratuitement avec un compte</b> · enregistrez dans Mon étagère et reprenez sur d’autres appareils.
 2ab873 Créer un compte
-150634 Cherchez un titre ou un auteur ci-dessus. Titre oublié ? Racontez simplement ici ce dont vous vous souvenez.
+040925 Cherchez un titre ou un auteur ci-dessus. Titre oublié ? Racontez simplement ici ce dont vous vous souvenez.
 98bd2c Vous vous souvenez de l’histoire, pas du titre ?
 e04e94 Chercher par histoire
 450890 Exemples :
@@ -17,9 +17,9 @@ cc3801 Sous-genre
 e6191d Ambiance
 3dfaa4 Reprendre la lecture
 07768f Enregistré dans ce navigateur
-85af87 Voir Mon étagère
-279784 Recommandé pour vous
-02a1a6 D’après les livres de votre étagère
+324616 Voir Mon étagère
+03a203 Recommandé pour vous
+139fd3 D’après les livres de votre étagère
 a4dabb Explorer les genres
 6adf53 Romans et BD d’un même genre
 6c81f8 Tous les livres
@@ -32,14 +32,14 @@ b53e77 Ajouts récents
 4d4ddb Chercher un titre ou un auteur…
 7c8471 Chercher un titre ou un auteur
 1e527e Suggestions
-ce10a6 Mon étagère : les livres enregistrés
+9cd016 Mon étagère : les livres enregistrés
 c6ded9 Changer de thème
 ffcd7f Compte
-5d3349 Écrivez ce dont vous vous souvenez, par exemple : umat manusia melawan raksasa
+28068a Écrivez ce dont vous vous souvenez, par exemple : umat manusia melawan raksasa
 939432 Ambiance de l’histoire
 6e90ce Auteurs correspondants
 55f87f Une étagère numérique pour les lecteurs de fiction.
-dc5e04 Parcourez le catalogue librement : cherchez un titre, un auteur, ou racontez ce dont vous vous souvenez.
+c9c379 Parcourez le catalogue librement : cherchez un titre, un auteur, ou racontez ce dont vous vous souvenez.
 1b3b64 Avec un compte : lisez romans et BD gratuitement et reprenez sur n’importe quel appareil.
 2274d2 Surlignez vos passages préférés, ajoutez des notes et marquez des pages.
 22212a S’inscrire
@@ -53,7 +53,7 @@ f78db1 Afficher
 2fe313 Mot de passe oublié ?
 a81280 ← Retour à la connexion
 276d05 Copier
-de625c Mon étagère, la position de lecture, les surlignages et les signets sont enregistrés dans votre compte et vous suivent sur vos autres appareils.
+dd7e5b Mon étagère, la position de lecture, les surlignages et les signets sont enregistrés dans votre compte et vous suivent sur vos autres appareils.
 fd4161 ← Retour au catalogue
 f89332 Étagère
 4f4aea Chargement…
@@ -104,7 +104,7 @@ c7e821 Simple
 9f09ae Note
 fb884d Carte
 9d053c Supprimer
-c8f19e Votre note
+a35dc3 Votre note
 cafa6e Supprimer le surlignage
 87dd92 Enregistrer
 2b6b1d Note de bas de page
@@ -140,7 +140,7 @@ f65d8f Surligner en jaune
 c0a64d Surligner en bleu
 3251f8 Surligner en rose
 0b93a0 Créer une image de citation à partager
-adaf2c Écrivez ce que vous pensez de ce passage…
+c4522e Écrivez ce que vous pensez de ce passage…
 522793 Pause
 caf251 Vitesse
 337329 Arrêter
@@ -158,7 +158,7 @@ c81b4d Comptes lecteurs
 eab3b4 90 jours
 139b85 Actualiser
 98d1ba Livres les plus populaires
-b9645f Ouverts dans la liseuse, présents sur une étagère et surlignés pendant cette période (étagère et surlignages : depuis toujours).
+b2beec Ouverts dans la liseuse, présents sur une étagère et surlignés pendant cette période (étagère et surlignages : depuis toujours).
 ddd8c0 Recherches de titres les plus fréquentes
 64fb52 Recherches par histoire les plus fréquentes
 85098c Recherches sans résultat
@@ -168,7 +168,7 @@ c2d052 Citations surlignées par au moins 2 lecteurs différents. Les surlignage
 c7c264 Sécurité des comptes
 991f31 Système
 01c087 Ajouter un livre
-7e4669 Rédigez le résumé et les mots-clés avec vos propres mots : ces deux champs servent à la « recherche par histoire » et aux recommandations. Les visiteurs ne peuvent lire le fichier que si l’accès est <b>domaine public</b> ou <b>autorisé</b>.
+17fe0b Rédigez le résumé et les mots-clés avec vos propres mots : ces deux champs servent à la « recherche par histoire » et aux recommandations. Les visiteurs ne peuvent lire le fichier que si l’accès est <b>domaine public</b> ou <b>autorisé</b>.
 cbafce Titre *
 750637 Auteur *
 fabb2b Type
@@ -207,7 +207,7 @@ bb3aab Filtrer les titres…
 54ce14 nom d’utilisateur
 0426e0 Chercher un nom d’utilisateur…
 1f6177 Chercher des comptes
-d0beca Ajouter à Mon étagère
+724c11 Ajouter à Mon étagère
 9e3369 Langue
 f1441f À lire
 93990e En cours
@@ -240,17 +240,17 @@ ededb6 Commencer la lecture
 910e9d Surlignages et signets
 eb9c8c Collections
 05fbbf Statistiques
-b153f5 Enregistré dans le compte @{username} et synchronisé avec vos autres appareils.
-4bd092 Enregistré dans votre compte et synchronisé avec vos autres appareils.
-e26f5a {n} collection créée ‖ {n} collections créées
-a50be0 Regroupez vos livres comme vous voulez, par exemple « Lectures de vacances » ou « Pour mon devoir ».
+bac46e Enregistré dans le compte @{username} et synchronisé avec vos autres appareils.
+146178 Enregistré dans votre compte et synchronisé avec vos autres appareils.
+5eb996 {n} collection créée ‖ {n} collections créées
+36da89 Regroupez vos livres comme vous voulez, par exemple « Lectures de vacances » ou « Pour mon devoir ».
 4e42d4 Vide
 1938ff Nouvelle collection
 f1d6db ex. Lectures de vacances
 cb1a2b Nom de la nouvelle collection
 8df3de Créer
 808746 Statistiques {tahun}
-79d035 Calculé à partir des pages lues sur Bookshelf (tous appareils).
+553453 Calculé à partir des pages lues sur Bookshelf (tous appareils).
 1e29f6 Objectif {tahun}
 1e1194 Objectif atteint ! 🎉
 2655c3 Encore {n} livre ‖ Encore {n} livres
@@ -272,9 +272,9 @@ e7652c {n} jour de lecture ‖ {n} jours de lecture
 9482ce {n} livre terminé au total ‖ {n} livres terminés au total
 233ba9 Terminés cette année
 d51dd4 Marquez un livre « Terminé » dans ses détails ou quand vous arrivez à la fin.
-749d4c Gardez les livres que vous voulez lire, que vous lisez et que vous avez lus.
-044fb0 Connectez-vous pour utiliser Mon étagère
-676d2d Avec un compte gratuit, vous pouvez lire les romans et BD disponibles, enregistrer des livres dans Mon étagère, reprendre sur d’autres appareils, surligner et prendre des notes.
+b1a51f Gardez les livres que vous voulez lire, que vous lisez et que vous avez lus.
+989fcf Connectez-vous pour utiliser Mon étagère
+c9c80b Avec un compte gratuit, vous pouvez lire les romans et BD disponibles, enregistrer des livres dans Mon étagère, reprendre sur d’autres appareils, surligner et prendre des notes.
 d5af40 {n} surlignage ‖ {n} surlignages
 f01fd9 {n} signet ‖ {n} signets
 b36239 sur {jumlah}
@@ -295,7 +295,7 @@ e0ae9d Reprendre le tome {n}
 5964da ← Toutes les collections
 6533ba Tous les tomes
 19c17f Dans l’ordre depuis le premier tome
-d482dc D’après votre histoire : « {q} »
+17fe57 D’après votre histoire : « {q} »
 b57408 {jumlah} dont l’histoire correspond le mieux · les mots correspondants sont marqués
 bedb5f introuvable dans les histoires : {kata}
 50c381 « dans le texte » = trouvé dans le texte intégral d’un livre du domaine public
@@ -315,10 +315,10 @@ c675b4 Chercher « {q} » dans les histoires
 88f9bd Cette collection est encore vide
 89da18 Ouvrez les détails d’un livre et choisissez <b>Collections</b> pour l’ajouter ici.
 b1a95b Aucun livre dans « {rak} » pour l’instant
-caf350 Ouvrez les détails d’un livre et choisissez son statut. Les livres que vous lisez passent automatiquement dans « En cours ».
-3e4d01 Rien trouvé pour cette histoire
+ae775b Ouvrez les détails d’un livre et choisissez son statut. Les livres que vous lisez passent automatiquement dans « En cours ».
+b55efd Rien trouvé pour cette histoire
 4c2de9 Aucun titre ni auteur ne correspond
-0d562d Si vous avez décrit l’histoire, essayez de {tombol}. Ou essayez un autre morceau de mot, ou parcourez par genre.
+f839d6 Si vous avez décrit l’histoire, essayez de {tombol}. Ou essayez un autre morceau de mot, ou parcourez par genre.
 3eb1d7 chercher par histoire
 78eb9f Pas encore de BD ici
 1b2019 Pas encore de romans ici
@@ -338,17 +338,17 @@ e31128 Incomplet
 5564f3 Se connecter pour lire
 45789c Relire
 ad3bae Lire maintenant
-5a6295 Statut dans Mon étagère
-c22ff8 Retirer de Mon étagère
-50d922 + Ajouter à Mon étagère
+030a3f Statut dans Mon étagère
+1a92f4 Retirer de Mon étagère
+733b77 + Ajouter à Mon étagère
 806b8b Pas encore de collections.
 77d975 Nouvelle collection…
 59d4c9 Pas la couverture d’origine
 89deb8 Histoire incomplète
 152eaa À propos du texte
 831bf8 À propos de la couverture
-18888a Vos surlignages et signets
-5e2d41 Masqués pour ne pas révéler l’histoire. Ouvrez-les seulement si nécessaire.
+d7849f Vos surlignages et signets
+5e7bfa Masqués pour ne pas révéler l’histoire. Ouvrez-les seulement si nécessaire.
 00eefe Livres similaires
 f11ea5 Livre précédent
 31dcdc Début de l’étagère
@@ -373,7 +373,7 @@ dfbc9b Nom de la collection :
 d90238 Objectif supprimé
 7aee7d Retiré de « {nama} »
 5b2a07 Enregistré dans « {rak} »
-9e2b37 Retiré de Mon étagère
+54251b Retiré de Mon étagère
 e58dc1 à l’instant
 ba73de il y a {n} seconde ‖ il y a {n} secondes
 f31ca6 il y a {n} minute ‖ il y a {n} minutes
@@ -382,28 +382,28 @@ cf25f7 Compte {nama}
 102ced Synchronisation…
 90090b Synchronisé
 ec67d9 Échec de la synchronisation
-1ce733 Gardez Mon étagère, la position de lecture, les surlignages et les signets dans votre compte pour reprendre sur d’autres appareils.
+8df010 Gardez Mon étagère, la position de lecture, les surlignages et les signets dans votre compte pour reprendre sur d’autres appareils.
 4ad8a1 3 à 32 caractères : lettres, chiffres, points ou tirets bas.
 4138fa (peut rester vide)
 cd8681 Mot de passe
 54f20a 8 caractères minimum.
-373aa7 L’étagère et les surlignages déjà présents dans ce navigateur seront fusionnés avec votre compte.
+3596bc L’étagère et les surlignages déjà présents dans ce navigateur seront fusionnés avec votre compte.
 59e2b6 Synchronisé {waktu}
 57fb2b Pas encore synchronisé. Vérifiez votre connexion et réessayez.
 ecab68 Connecté en tant que <b>@{username}</b>
 942db8 Modifier le profil
 d71ed5 Synchroniser maintenant
-2eeb19 Télécharger une copie de mes données (JSON)
+8c0b81 Télécharger une copie de mes données (JSON)
 83b0d4 Changer le mot de passe
 c0a6a1 Ancien mot de passe
 796b74 Nouveau mot de passe
 34d81e Enregistrer le mot de passe
 5b7706 Les autres appareils utilisant ce compte devront se reconnecter.
 700a3d Supprimer le compte
-b58dae Le compte et toutes ses données sur le serveur (Mon étagère, positions de lecture, surlignages, signets) seront supprimés définitivement et ne pourront pas être récupérés.
+eff9b8 Le compte et toutes ses données sur le serveur (Mon étagère, positions de lecture, surlignages, signets) seront supprimés définitivement et ne pourront pas être récupérés.
 0bb388 Saisissez votre mot de passe pour confirmer
 5f44aa Supprimer définitivement le compte
-5a9c29 Après la déconnexion, les données de lecture de ce navigateur sont effacées. Elles restent en sécurité dans votre compte.
+957238 Après la déconnexion, les données de lecture de ce navigateur sont effacées. Elles restent en sécurité dans votre compte.
 dd346c Catalogue OPDS (KOReader, Thorium, Moon+ Reader) : {alamat}, connectez-vous avec le même nom d’utilisateur et mot de passe.
 225e9c Initiale de mon nom
 a5df84 Personnage
@@ -418,13 +418,13 @@ d255d0 {label} doit contenir au moins {n} caractères.
 e9b67e Le nom d’utilisateur ne peut contenir que des lettres, chiffres, points ou tirets bas.
 30aa15 Copié ✓
 aa67a4 Connectez-vous pour lire ce livre.
-17b063 Connectez-vous pour ouvrir Mon étagère.
-74f4c9 Connectez-vous pour enregistrer des livres dans Mon étagère.
-308bec Connectez-vous pour lire, enregistrer dans Mon étagère et reprendre là où vous en étiez.
+fb04fc Connectez-vous pour ouvrir Mon étagère.
+8820eb Connectez-vous pour enregistrer des livres dans Mon étagère.
+3f96be Connectez-vous pour lire, enregistrer dans Mon étagère et reprendre là où vous en étiez.
 d85cbb Créez un compte gratuit pour lire ce livre.
-b9449d Créez un compte gratuit pour ouvrir Mon étagère.
-e1f0db Créez un compte gratuit pour enregistrer des livres dans Mon étagère.
-57308e Créez un compte gratuit pour lire, enregistrer dans Mon étagère et reprendre là où vous en étiez.
+173e88 Créez un compte gratuit pour ouvrir Mon étagère.
+80fb0f Créez un compte gratuit pour enregistrer des livres dans Mon étagère.
+e0cffc Créez un compte gratuit pour lire, enregistrer dans Mon étagère et reprendre là où vous en étiez.
 7383cd Mot de passe oublié
 00459e Enregistrer le nouveau mot de passe
 3876f6 Masquer
@@ -447,7 +447,7 @@ d50adf Passer au tome suivant
 10d5ac Déjà marqué comme terminé ✓
 4207c7 Voir tous les tomes
 e7f858 Fin du tome
-bc3082 Vous êtes arrivé à la fin de {judul}.
+b1eadb Vous êtes arrivé à la fin de {judul}.
 232237 Rester ici
 234eeb Ancienne orthographe · recherché comme « {kata} »
 c9d2b6 Voir sa définition dans le KBBI Daring (dictionnaire indonésien)
@@ -510,7 +510,7 @@ c84a80 Le format de ce livre n’est pas encore pris en charge.
 5dc777 Reprise là où vous en étiez
 6ef20e Recommencer depuis le début
 41341b Cette BD se lit de droite à gauche
-3dc734 Vous êtes hors ligne. Les pages déjà chargées restent lisibles.
+ef2a11 Vous êtes hors ligne. Les pages déjà chargées restent lisibles.
 9abf39 Autorisé
 2c9e75 Le jeton est incorrect ou n’est plus valide.
 45222b Échec ({kode})
@@ -627,7 +627,7 @@ b477ec Ce livre provient de data/books.json ; retirez-le de ce fichier
 56d464 Ambiance inconnue
 5f5eb5 Couverture introuvable
 e07900 Auteur introuvable
-189f81 Connectez-vous d’abord à votre compte.
+ef29e8 Connectez-vous d’abord à votre compte.
 09bcf5 Personnage inconnu.
 dd563a Couleur inconnue.
 b5f8f8 Langue inconnue.
@@ -824,24 +824,24 @@ eb1ba8 Personnages
 4d746a Original
 7f1ef2 Traduction
 c53d41 Traduction en cours…
-c8079e Essayez d'autres mots : le nom d'un personnage, un lieu, un objet ou un événement dont vous vous souvenez. Par exemple « {a} » ou « {b} ».
+325d81 Essayez d'autres mots : le nom d'un personnage, un lieu, un objet ou un événement dont vous vous souvenez. Par exemple « {a} » ou « {b} ».
 2e7fec Traduit de l'indonésien · voir l'original
-0843fa Écrivez ce dont vous vous souvenez, par exemple : {contoh}
+e018dd Écrivez ce dont vous vous souvenez, par exemple : {contoh}
 d0415a Téléchargement du modèle de traduction… {persen} %
 b9214f Impossible de télécharger le modèle de traduction. Vérifiez votre connexion et réessayez.
 05453a Les bandes dessinées sont des images : leur texte ne peut pas être traduit automatiquement.
 1e20e8 Le contenu des PDF ne peut pas être traduit automatiquement. Sélectionnez un passage et touchez « Traduire » pour en voir le sens.
-a2420b Ce navigateur ne peut pas encore traduire le contenu des livres. Pour l'instant, c'est possible uniquement dans les dernières versions de Chrome et d'Edge pour ordinateur. Vous pouvez toujours sélectionner du texte et toucher « Traduire ».
-d39608 Traduit automatiquement par le navigateur sur votre appareil ; le livre n'est envoyé à aucun serveur. Certaines parties peuvent être imprécises.
+d29ba1 Ce navigateur ne peut pas encore traduire le contenu des livres. Pour l'instant, c'est possible uniquement dans les dernières versions de Chrome et d'Edge pour ordinateur. Vous pouvez toujours sélectionner du texte et toucher « Traduire ».
+12b554 Traduit automatiquement par le navigateur sur votre appareil ; le livre n'est envoyé à aucun serveur. Certaines parties peuvent être imprécises.
 92164e Les surlignages et la recherche dans le livre ne fonctionnent que sur le texte original.
-e9264e Choisissez « Traduction » pour télécharger une seule fois le modèle de traduction. La traduction se fait sur votre appareil ; le livre n'est envoyé à aucun serveur.
+5d6ed0 Choisissez « Traduction » pour télécharger une seule fois le modèle de traduction. La traduction se fait sur votre appareil ; le livre n'est envoyé à aucun serveur.
 e618c2 Utilise la voix intégrée de l'appareil pour {bahasa}. Les pages tournent toutes seules à la fin de la lecture.
 bf3375 Voir l'original
 5bb368 Ce livre ne peut pas encore être traduit dans ce navigateur : il s'affiche donc dans sa langue d'origine.
 4b1fb2 Voir le sens sur Wiktionnaire
 c0d378 Sens sur Wiktionnaire ↗
 cc69a0 Ce navigateur ne traduit pas encore {asal} → {bahasa}.
-046937 Le livre a été traduit automatiquement par le navigateur de votre appareil (langue d'origine : {asal}). Certaines parties peuvent être imprécises.
+5bbe7a Le livre a été traduit automatiquement par le navigateur de votre appareil (langue d'origine : {asal}). Certaines parties peuvent être imprécises.
 25467c Littérature mondiale
 df99e0 Disponibilité
 227ffe Disponible
@@ -854,8 +854,8 @@ cbe455 Tous les livres ici sont lisibles
 7c1d21 {n} livres de cette liste sont lisibles gratuitement.
 7c3f91 Tout afficher
 23ac63 dans le résumé de l'intrigue
-f879ba Ouvrez Bookshelf sur un appareil <b>encore connecté</b> à votre compte (un autre téléphone ou ordinateur).
-fbc82f Cliquez sur votre nom en haut à droite, puis sur <b>Obtenir un code de récupération</b>.
+625525 Ouvrez Bookshelf sur un appareil <b>encore connecté</b> à votre compte (un autre téléphone ou ordinateur).
+acfc25 Cliquez sur votre nom en haut à droite, puis sur <b>Obtenir un code de récupération</b>.
 54fa45 Saisissez ci-dessous votre nom d'utilisateur, ce code et un nouveau mot de passe. Le code est valable 24 heures et ne sert qu'une fois.
 be3323 Aucun appareil encore connecté ? Demandez un mot de passe temporaire à l'administrateur de Bookshelf.
 3b3799 Obtenir un code de récupération
@@ -866,7 +866,7 @@ ef00ec Afficher le code de récupération
 d205cb Introuvable
 5085f3 Nom d'utilisateur ou code de récupération incorrect, ou code expiré.
 7bc7fa Arts martiaux
-d64ce6 Une bibliothèque numérique pour les lecteurs de fiction. Trouvez romans et bandes dessinées par titre, auteur ou fragment d'histoire dont vous vous souvenez, puis lisez gratuitement des œuvres du domaine public.
+44b667 Une bibliothèque numérique pour les lecteurs de fiction. Trouvez romans et bandes dessinées par titre, auteur ou fragment d'histoire dont vous vous souvenez, puis lisez gratuitement des œuvres du domaine public.
 de8b4c Explorer
 c5c025 Lecture gratuite
 f33944 Compte et aide
@@ -880,4 +880,4 @@ d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noop
 024c27 Le certificat de l'autorité n'a pas encore été créé ; lancez python run.py
 a4112f Genres précédents
 83a148 Genres suivants
-596d11 Trouvez un roman ou une BD que vous aimeriez lire.
+6e74df Trouvez un roman ou une BD que vous aimeriez lire.
