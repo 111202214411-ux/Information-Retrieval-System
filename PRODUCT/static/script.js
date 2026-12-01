@@ -1348,6 +1348,27 @@ document.addEventListener("keydown", (e) => {
   perbarui();
 })();
 
+// ---------- kolom cari cerita: tinggi mengikuti isinya, jarak atas = jarak bawah, jadi tulisan selalu di tengah ----------
+(() => {
+  const ta = el.storyQ;
+  if (!ta) return;
+  const asli = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+  const atur = () => {
+    const kosong = !asli.get.call(ta);
+    if (kosong) asli.set.call(ta, ta.placeholder);          // ukur tinggi contoh tulisannya (bisa 1–3 baris)
+    ta.style.height = "auto";
+    const tinggi = ta.scrollHeight + 2;                     // + garis tepi atas & bawah
+    if (kosong) asli.set.call(ta, "");
+    ta.style.height = Math.min(180, Math.max(matchMedia("(max-width: 640px)").matches ? 0 : 72, tinggi)) + "px";
+  };
+  ta.addEventListener("input", atur);
+  addEventListener("resize", atur);
+  new MutationObserver(atur).observe(ta, { attributes: true, attributeFilter: ["placeholder"] });
+  // isi yang diganti dari kode (contoh yang diklik, tombol kembali) juga ikut diatur
+  Object.defineProperty(ta, "value", { get() { return asli.get.call(this); }, set(v) { asli.set.call(this, v); requestAnimationFrame(atur); } });
+  atur();
+})();
+
 // ---------- kaki halaman ----------
 (() => {
   const kaki = $("kaki");
