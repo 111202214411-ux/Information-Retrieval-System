@@ -1357,9 +1357,11 @@ document.addEventListener("keydown", (e) => {
     const kosong = !asli.get.call(ta);
     if (kosong) asli.set.call(ta, ta.placeholder);          // ukur tinggi contoh tulisannya (bisa 1–3 baris)
     ta.style.height = "auto";
-    const tinggi = ta.scrollHeight + 2;                     // + garis tepi atas & bawah
+    const tinggi = Math.ceil(ta.scrollHeight + ta.offsetHeight - ta.clientHeight) + 1;   // + garis tepi, dibulatkan ke atas
     if (kosong) asli.set.call(ta, "");
     ta.style.height = Math.min(180, Math.max(matchMedia("(max-width: 640px)").matches ? 0 : 72, tinggi)) + "px";
+    // batang gulir hanya muncul kalau tulisannya memang lebih panjang dari tinggi maksimal
+    ta.style.overflowY = tinggi > 180 ? "auto" : "hidden";
   };
   ta.addEventListener("input", atur);
   addEventListener("resize", atur);
