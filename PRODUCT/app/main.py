@@ -116,8 +116,10 @@ def sertifikat_ca():
 
 
 @app.get("/", include_in_schema=False)
-def home(request: Request, buku: int | None = None, seri: str | None = None):
-    return render_page("index.html", request, buku=buku, seri=seri)
+def home(request: Request, buku: str | None = None, seri: str | None = None):
+    # ?buku= yang bukan angka (tautan rusak) tetap membuka beranda, bukan pesan galat JSON
+    nomor = int(buku) if buku and re.fullmatch(r"-?\d{1,9}", buku) else None
+    return render_page("index.html", request, buku=nomor, seri=seri)
 
 
 @app.get("/masuk", include_in_schema=False)

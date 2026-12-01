@@ -81,6 +81,9 @@ class Peramban:
 
     def new_context(self, **kw):
         kw.setdefault("ignore_https_errors", True)
+        # uji fungsi berjalan tanpa animasi (seperti pengguna dengan "kurangi gerakan"), supaya pengecekan
+        # "sudah tertutup" tidak perlu menunggu animasi keluar. Animasinya sendiri diuji di test_halus.py.
+        kw.setdefault("reduced_motion", "reduce")
         return self._indonesia(self._b.new_context(**kw), kw.get("locale"))
 
     def __getattr__(self, nama):

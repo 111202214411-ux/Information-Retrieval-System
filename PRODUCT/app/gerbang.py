@@ -62,7 +62,11 @@ def pengguna(request: Request):
 def tujuan_aman(lanjut: str | None) -> str:
     """Hanya alamat di situs ini (bukan //situs-lain atau http://...)."""
     lanjut = lanjut or "/"
-    return lanjut if lanjut.startswith("/") and not lanjut.startswith("//") and "\\" not in lanjut else "/"
+    # browser membuang tab/baris baru dari alamat, jadi "/\t/situs-lain" menjadi "//situs-lain": tolak
+    # semua karakter kendali dan garis miring terbalik
+    if re.search(r"[\x00-\x1f\x7f\\]", lanjut):
+        return "/"
+    return lanjut if lanjut.startswith("/") and not lanjut.startswith("//") else "/"
 
 
 async def periksa(request: Request, call_next):

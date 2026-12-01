@@ -15,7 +15,10 @@
               umum: T("Buat akun gratis untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.") },
   };
   // tombol kembali: ke halaman katalog yang tadi dibuka (bukan ke halaman pembaca yang butuh akun)
-  if (lanjut && !lanjut.startsWith("/baca/") && lanjut.startsWith("/") && !lanjut.startsWith("//")) $("kembali").href = lanjut;
+  // alamat tujuan hanya di situs ini. Browser membuang tab/baris baru dari alamat ("/\t/situs-lain" -> "//situs-lain"),
+  // jadi karakter kendali dan garis miring terbalik ditolak.
+  const aman = (l) => l.startsWith("/") && !l.startsWith("//") && !/[\u0000-\u001f\u007f\\]/.test(l);
+  if (lanjut && !lanjut.startsWith("/baca/") && aman(lanjut)) $("kembali").href = lanjut;
   let mode = "masuk";
 
   const TEKS = {
@@ -85,7 +88,7 @@
 
   function tujuan() {
     const l = lanjut || "/";
-    return l.startsWith("/") && !l.startsWith("//") && !l.includes("\\") ? l : "/";
+    return aman(l) ? l : "/";
   }
   function selesai() { location.replace(tujuan()); }
 

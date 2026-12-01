@@ -146,6 +146,7 @@
 
   window.I18n = {
     kode, lokal: info.lokal, rtl: Boolean(info.rtl), daftar: DAFTAR, nama: info.nama, namaBahasa,
+    dipilih: DAFTAR.some((b) => b.kode === awal),        // pembaca sendiri yang memilih (bukan bahasa bawaan)
     T, tPesan, terapkan, ganti, dariAkun, pasangPemilih,
     kamus(data) { kamus = data || {}; },
     adaKamus: () => kode === "id" || Object.keys(kamus).length > 0,

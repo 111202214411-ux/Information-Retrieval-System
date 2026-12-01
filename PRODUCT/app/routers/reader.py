@@ -33,8 +33,11 @@ def _readable(request: Request, book_id: int):
 
 
 @router.get("/baca/{book_id}", include_in_schema=False)
-def reader_page(request: Request, book_id: int):
+def reader_page(request: Request, book_id: str):
     """Halaman pembaca. Buku yang tidak bisa dibaca dialihkan ke detailnya di rak."""
+    if not book_id.isdigit() or len(book_id) > 9:          # /baca/abc: alamat rusak -> beranda
+        return RedirectResponse("/", status_code=303)
+    book_id = int(book_id)
     if not _svc(request).file_path(book_id):
         return RedirectResponse(f"/?buku={book_id}", status_code=303)
     from ..main import render_page
@@ -129,7 +132,8 @@ def _lokasi_path(request: Request, book_id: int, n: int):
 def get_lokasi(request: Request, book_id: int, n: int = 1500):
     p = _lokasi_path(request, book_id, n)
     if not p.is_file():
-        raise HTTPException(404, "Belum dihitung.")
+        # belum dihitung: bukan galat (browser lalu menghitung dan mengirimkannya), jadi 204, bukan 404
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
     return FileResponse(p, media_type="application/json", headers={"Cache-Control": "private, max-age=86400"})
 
 

@@ -124,10 +124,15 @@ body[data-lebar="lebar"] #epubView { left: max(52px, calc(50% - 540px)); right: 
 .seg button { flex: 1; min-height: 38px; border: 0; border-radius: 7px; background: transparent; font-size: 14px; padding: 0 6px; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
-#optTema button[data-v="terang"] { background: #FBF8F1; color: #2B2620; }
-#optTema button[data-v="sepia"] { background: #F2E6CF; color: #4A3B2A; }
-#optTema button[data-v="gelap"] { background: #151816; color: #DCDFD8; }
-#optTema button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+/* tema: tombolnya sama seperti pilihan lain (yang terpilih berwarna aksen); warna tiap tema ditunjukkan
+   oleh contoh kecil "Aa" di depan namanya, supaya tombol Gelap tidak terlihat seperti sedang terpilih */
+#optTema button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#optTema button::before { content: "Aa"; display: grid; place-items: center; width: 24px; height: 24px; flex: none;
+  border-radius: 50%; border: 1px solid rgba(0, 0, 0, .18); font: 700 10px/1 var(--serif); }
+#optTema button[data-v="terang"]::before { background: #FBF8F1; color: #2B2620; }
+#optTema button[data-v="sepia"]::before { background: #F2E6CF; color: #4A3B2A; }
+#optTema button[data-v="gelap"]::before { background: #151816; color: #DCDFD8; border-color: rgba(255, 255, 255, .25); }
+#optTema button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--on-accent); }
 .f-serif { font-family: var(--serif) !important; } .f-sans { font-family: var(--sans) !important; }
 .stepper { display: flex; align-items: center; gap: 8px; }
 .stepper button { width: 64px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font: 700 15px var(--serif); }
@@ -273,3 +278,42 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .terjemah-status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: tsdenyut 1s ease-in-out infinite; }
 @keyframes tsdenyut { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .terjemah-status__dot { animation: none; } }
+
+/* =========================================================
+   Transisi halus (bekerja bersama static/halus.js)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+html.vt-diam *, html.vt-diam *::before, html.vt-diam *::after { transition: none !important; }
+
+/* tombol & tautan */
+:where(button, a, input, select, textarea, .btn, .ibtn) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+html.halus .scroll img { opacity: 0; transition: opacity .3s ease; }
+html.halus .scroll img.dimuat { opacity: 1; }
+
+/* toast, kotak teks terpilih, kartu akhir buku */
+.toast { transition: opacity .22s ease, transform .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete; }
+.toast[hidden] { opacity: 0; transform: translate(-50%, 10px); }
+@starting-style { .toast:not([hidden]) { opacity: 0; transform: translate(-50%, 10px); } }
+.kbbi { transition: opacity .16s ease, transform .2s cubic-bezier(.2, .8, .2, 1), display .2s allow-discrete; }
+.kbbi[hidden] { opacity: 0; transform: translateY(4px) scale(.98); }
+@starting-style { .kbbi:not([hidden]) { opacity: 0; transform: translateY(4px) scale(.98); } }
+.endcard { transition: opacity .28s ease, display .28s allow-discrete; }
+.endcard[hidden] { opacity: 0; }
+@starting-style { .endcard:not([hidden]) { opacity: 0; } }
+
+/* panel: daftar isi masuk dari samping, panel tampilan muncul dari pojok kanan atas */
+@supports (overlay: auto) {
+  .panel { transition: opacity .2s ease, transform .28s cubic-bezier(.2, .8, .2, 1), overlay .28s allow-discrete, display .28s allow-discrete; }
+  .panel--side:not([open]) { transform: translateX(-100%); }
+  @starting-style { .panel--side[open] { transform: translateX(-100%); } }
+  .panel--pop { transform-origin: top right; }
+  .panel--pop:not([open]) { opacity: 0; transform: translateY(-6px) scale(.97); }
+  @starting-style { .panel--pop[open] { opacity: 0; transform: translateY(-6px) scale(.97); } }
+  .panel::backdrop { opacity: 0; transition: opacity .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .panel[open]::backdrop { opacity: 1; }
+  @starting-style { .panel[open]::backdrop { opacity: 0; } }
+}

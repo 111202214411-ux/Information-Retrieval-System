@@ -6,12 +6,12 @@
    - data API                      : jaringan dulu, cadangan dari cache
    - sampul, halaman komik, berkas : cache dulu (alamatnya berversi ?v=, jadi aman disimpan lama)
    - /api/admin, /api/akun, /opds  : tidak pernah disimpan (data pribadi / katalog untuk aplikasi lain) */
-const VERSI = "v17";
+const VERSI = "v18";
 const SHELL = `bookshelf-shell-${VERSI}`;
 const DATA = `bookshelf-data-${VERSI}`;
 const MEDIA = `bookshelf-media-${VERSI}`;
 const SHELL_FILES = [
-  "/", "/static/style.css", "/static/script.js", "/static/store.js", "/static/akun.js", "/static/avatar.js", "/static/i18n.js",
+  "/", "/static/style.css", "/static/script.js", "/static/store.js", "/static/akun.js", "/static/avatar.js", "/static/i18n.js", "/static/halus.js",
   "/static/reader.html", "/static/reader.css", "/static/reader.js", "/static/terjemah.js",
   "/static/vendor/epub.min.js", "/static/vendor/jszip.min.js",
   "/static/vendor/pdfjs/pdf.min.mjs", "/static/vendor/pdfjs/pdf.worker.min.mjs",

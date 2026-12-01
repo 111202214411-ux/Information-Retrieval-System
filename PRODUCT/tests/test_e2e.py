@@ -289,3 +289,45 @@ def test_tampilan_hp_rapi_tanpa_geser_ke_samping(server, browser):
         page.mouse.wheel(0, -200)
         page.wait_for_function("!document.querySelector('.topbar').classList.contains('topbar--sembunyi')")
         ctx.close()
+
+
+def test_tema_pembaca_tidak_terbawa_tema_sebelumnya(server, browser):
+    """Tema yang pernah dipakai lalu dipilih lagi harus benar-benar dipakai (Gelap -> Sepia -> Gelap -> Terang)."""
+    page = browser.new_page(locale="en-US")
+    daftar(page, server)
+    page.goto(server + "/baca/53")
+    page.wait_for_function("document.querySelector('#stage iframe')?.contentDocument?.body?.textContent.length > 50", timeout=20000)
+    WARNA = {"terang": "rgb(251, 248, 241)", "sepia": "rgb(242, 230, 207)", "gelap": "rgb(21, 24, 22)"}
+    for tema in ("gelap", "sepia", "gelap", "terang", "sepia", "terang"):
+        page.evaluate(f"document.querySelector('#optTema [data-v={tema}]').click()")
+        page.wait_for_function(
+            "([w]) => [...document.querySelectorAll('iframe')].every(f => f.contentDocument && "
+            "getComputedStyle(f.contentDocument.body).backgroundColor === w)", arg=[WARNA[tema]], timeout=5000)
+        assert page.get_attribute(f"#optTema [data-v={tema}]", "aria-pressed") == "true"
+        assert page.evaluate("document.querySelectorAll('#optTema [aria-pressed=true]').length") == 1
+    page.close()
+
+
+def test_alamat_tidak_dikenal_tidak_membuat_rak_gagal(server, browser):
+    page = browser.new_page(locale="en-US")
+    for jalur, judul in (("/?seri=tidak-ada", "Not found"), ("/?penulis=tidak-ada", "Not found"),
+                         ("/?genre=Ngawur", "All books"), ("/?urut=ngawur", "All books"), ("/?suasana=Ngawur", "All books")):
+        page.goto(server + jalur)
+        page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+        assert page.inner_text("#shelfTitle") == judul, jalur
+        assert "Check your connection" not in page.inner_text("#empty"), jalur
+    page.goto(server + "/?seri=tidak-ada")
+    page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
+    page.click("#empty [data-semua]")
+    page.wait_for_function("location.search === '' && document.querySelectorAll('#shelf .book').length > 10")
+    page.close()
+
+
+def test_bahasa_bawaan_tidak_disimpan_ke_akun(server, browser):
+    """Bahasa bawaan (tidak pernah dipilih) tidak menimpa pilihan pembaca di perangkat lain."""
+    ctx = browser._b.new_context(ignore_https_errors=True)
+    page = ctx.new_page()
+    daftar(page, server)
+    page.wait_for_timeout(1500)
+    assert page.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.bahasa)") in (None, "")
+    ctx.close()

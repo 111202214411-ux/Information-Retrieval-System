@@ -337,6 +337,11 @@ e448f6	diurutkan dari terbit paling lama
 c0a23d	Suasana {suasana}
 6c5538	Semua komik
 0561d4	Semua novel
+e9659e	Tidak ditemukan
+504780	Seri ini tidak ada di katalog
+8c884f	Penulis ini tidak ada di katalog
+747b28	Tautannya mungkin salah ketik atau sudah tidak berlaku.
+0231b5	Lihat semua buku
 69cafd	Gagal memuat
 3f32f1	Periksa koneksi lalu coba lagi.
 3a4d28	Coba lagi
@@ -666,7 +671,6 @@ f6060f	arah harus ltr atau rtl
 6eb0fb	Seri tidak ditemukan
 4ce671	Hanya untuk EPUB.
 fe177d	n tidak wajar.
-341cb7	Belum dihitung.
 ef79fe	Kirim data sebagai JSON.
 9ae961	Terlalu besar.
 0a118e	Bukan JSON.
