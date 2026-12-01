@@ -739,7 +739,7 @@ I18n.kamus({
 "Teks klasik dari <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> dan <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a>.": "Textos clássicos do <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> e do <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a>.",
 "Teks terpilih": "Texto selecionado",
 "Tema": "Tema",
-"Temukan novel dan komik berikutnya.": "Encontre seu próximo romance ou quadrinho.",
+"Temukan novel atau komik yang ingin kamu baca.": "Encontre um romance ou quadrinho que você queira ler.",
 "Tentang buku gratis": "Sobre os livros gratuitos",
 "Tentang isi": "Sobre o texto",
 "Tentang sampul": "Sobre a capa",

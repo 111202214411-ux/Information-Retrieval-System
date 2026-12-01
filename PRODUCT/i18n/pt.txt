@@ -5,7 +5,6 @@ f2dd30 Entrar
 4a57f8 Você está offline. Os livros que você já abriu continuam disponíveis para leitura.
 b20781 <b>Leia grátis com uma conta</b> · salve na Minha estante e continue em outros dispositivos.
 2ab873 Criar conta
-087214 Encontre seu próximo romance ou quadrinho.
 150634 Busque por título ou autor acima. Esqueceu o título? Conte aqui o que você lembra.
 98bd2c Lembra da história, mas não do título?
 e04e94 Buscar pela história
@@ -881,3 +880,4 @@ d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">
 024c27 O certificado da CA ainda não foi criado; execute python run.py
 a4112f Gêneros anteriores
 83a148 Próximos gêneros
+596d11 Encontre um romance ou quadrinho que você queira ler.

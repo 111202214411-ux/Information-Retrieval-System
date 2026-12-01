@@ -739,7 +739,7 @@ I18n.kamus({
 "Teks klasik dari <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> dan <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a>.": "क्लासिक पाठ <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> और <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a> से।",
 "Teks terpilih": "चुना गया टेक्स्ट",
 "Tema": "थीम",
-"Temukan novel dan komik berikutnya.": "अपना अगला उपन्यास या कॉमिक खोजें।",
+"Temukan novel atau komik yang ingin kamu baca.": "वह उपन्यास या कॉमिक खोजें जिसे आप पढ़ना चाहते हैं।",
 "Tentang buku gratis": "मुफ़्त किताबों के बारे में",
 "Tentang isi": "पाठ के बारे में",
 "Tentang sampul": "कवर के बारे में",

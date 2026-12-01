@@ -5,7 +5,6 @@ f2dd30 Se connecter
 4a57f8 Vous êtes hors ligne. Les livres déjà ouverts restent lisibles.
 b20781 <b>Lisez gratuitement avec un compte</b> · enregistrez dans Mon étagère et reprenez sur d’autres appareils.
 2ab873 Créer un compte
-087214 Trouvez votre prochain roman ou BD.
 150634 Cherchez un titre ou un auteur ci-dessus. Titre oublié ? Racontez simplement ici ce dont vous vous souvenez.
 98bd2c Vous vous souvenez de l’histoire, pas du titre ?
 e04e94 Chercher par histoire
@@ -881,3 +880,4 @@ d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noop
 024c27 Le certificat de l'autorité n'a pas encore été créé ; lancez python run.py
 a4112f Genres précédents
 83a148 Genres suivants
+596d11 Trouvez un roman ou une BD que vous aimeriez lire.

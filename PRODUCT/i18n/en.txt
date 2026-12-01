@@ -5,7 +5,6 @@ f2dd30 Sign in
 4a57f8 You're offline. Books you've opened before can still be read.
 b20781 <b>Read for free with an account</b> · save to My Shelf and continue on other devices.
 2ab873 Create account
-087214 Find your next novel or comic.
 150634 Search by title or author above. Forgot the title? Just describe what you remember here.
 98bd2c Remember the story but not the title?
 e04e94 Search by story
@@ -881,3 +880,4 @@ d727db Classic texts from <a href="https://id.wikisource.org/" rel="noopener">Wi
 024c27 The CA certificate has not been created yet; run python run.py
 a4112f Previous genres
 83a148 Next genres
+596d11 Find a novel or comic you’d like to read.

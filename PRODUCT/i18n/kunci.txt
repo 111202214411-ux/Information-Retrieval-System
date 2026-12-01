@@ -4,7 +4,7 @@ f2dd30	Masuk
 4a57f8	Kamu sedang offline. Buku yang pernah kamu buka tetap bisa dibaca.
 b20781	<b>Baca gratis dengan akun</b> · simpan ke Rakku dan lanjutkan di perangkat lain.
 2ab873	Buat akun
-087214	Temukan novel dan komik berikutnya.
+596d11	Temukan novel atau komik yang ingin kamu baca.
 150634	Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang kamu ingat di sini.
 98bd2c	Ingat ceritanya, lupa judulnya?
 e04e94	Cari dari cerita

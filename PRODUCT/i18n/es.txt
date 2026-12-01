@@ -5,7 +5,6 @@ f2dd30 Iniciar sesión
 4a57f8 Estás sin conexión. Los libros que ya abriste se pueden seguir leyendo.
 b20781 <b>Lee gratis con una cuenta</b> · guarda en Mi estante y continúa en otros dispositivos.
 2ab873 Crear cuenta
-087214 Encuentra tu próxima novela o cómic.
 150634 Busca por título o autor arriba. ¿Olvidaste el título? Cuéntanos aquí lo que recuerdes.
 98bd2c ¿Recuerdas la historia pero no el título?
 e04e94 Buscar por historia
@@ -881,3 +880,4 @@ d727db Textos clásicos de <a href="https://id.wikisource.org/" rel="noopener">W
 024c27 El certificado de la CA aún no se ha creado; ejecuta python run.py
 a4112f Géneros anteriores
 83a148 Géneros siguientes
+596d11 Encuentra una novela o un cómic que quieras leer.

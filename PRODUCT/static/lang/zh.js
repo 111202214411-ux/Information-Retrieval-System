@@ -736,7 +736,7 @@ I18n.kamus({
 "Teks klasik dari <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> dan <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a>.": "经典文本来自 <a href=\"https://id.wikisource.org/\" rel=\"noopener\">Wikisource</a> 和 <a href=\"https://standardebooks.org/\" rel=\"noopener\">Standard Ebooks</a>。",
 "Teks terpilih": "选中的文本",
 "Tema": "主题",
-"Temukan novel dan komik berikutnya.": "找到你的下一本小说或漫画。",
+"Temukan novel atau komik yang ingin kamu baca.": "找到你想读的小说或漫画。",
 "Tentang buku gratis": "关于免费图书",
 "Tentang isi": "关于正文",
 "Tentang sampul": "关于封面",
