@@ -830,7 +830,7 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
 
 /* ---------- baris paling bawah kaki halaman ---------- */
 .footer__hak { margin: 0; line-height: 1.5; }
-.footer__hak b { font-weight: 600; color: var(--ink); }
+.footer__hak b { font-weight: 400; color: inherit; }
 .footer__pembuat::before { content: "·"; margin: 0 8px; }
 @media (max-width: 640px) {
   .footer__bawah { align-items: stretch; gap: 16px; padding-top: 20px;
