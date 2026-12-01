@@ -1520,8 +1520,10 @@ $("backBtn").href = `/?buku=${bookId}`;
     if (!engine.highlight) $("tabHlBtn").hidden = true;
     if (!engine.cari) $("tabCariBtn").hidden = true;
     document.body.dataset.lebar = settings.lebar;
+    // suara yang dipakai mengikuti bahasa isi yang tampil (bahasa buku, atau bahasa terjemahannya)
+    $("dengarHint").textContent = T("Memakai suara bawaan perangkat untuk {bahasa}. Halaman ganti sendiri saat selesai dibacakan.",
+      { bahasa: I18n.namaBahasa(engine.terjemahan ? I18n.kode : bahasaBuku()) });
     if (engine.terjemahan) {
-      $("dengarHint").textContent = T("Memakai suara bawaan perangkat untuk {bahasa}. Halaman ganti sendiri saat selesai dibacakan.", { bahasa: I18n.namaBahasa(I18n.kode) });
       toast(T("Isi buku diterjemahkan otomatis oleh browser di perangkatmu (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.", { asal: I18n.namaBahasa(bahasaBuku()) }),
         { label: T("Lihat asli"), onClick: () => pilihIsi("asli") }, 7000);
     } else if (I18n.kode !== bahasaBuku() && settings.isi === "terjemahan" && man.format === "epub") {

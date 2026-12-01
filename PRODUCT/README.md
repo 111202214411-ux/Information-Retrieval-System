@@ -98,6 +98,7 @@ The interface language follows the browser, so an English browser shows the Engl
 - A wooden shelf with **covers facing forward**. Books without an image get a generated cover from their title and author.
 - A **footer** at the bottom of the home page: a short description of Bookshelf, link columns (*Explore*: all books, free to read, novels, comics, world literature, search by story; *My Shelf*: its tabs; *Account & help*: sign in, create account, forgot password, source code, API documentation), a note on which books are free to read and where their texts come from (Wikisource, Standard Ebooks), the copyright line, the language picker, and *Back to top*. Links inside Bookshelf switch the view without reloading the page.
 - Details panel (a bottom sheet on phones): clickable author, series, synopsis, related books, and a Share button.
+- **On phones** (tested at 320 and 360 px wide, light and dark, left-to-right and right-to-left): the logo and the four round buttons (My Shelf, account, theme, language) share one row above the search box; the header slides away while scrolling down and comes back when scrolling up; the details sheet stacks its buttons (*Read now* + Share, *Save to My Shelf*, *Collections* + *Save offline*); My Shelf tabs scroll sideways with the active tab kept in view; nothing is wider than the screen.
 - Sort orders: most relevant, title A–Z, newest year, recently added.
 - Light/dark mode; the page address follows the filters (shareable, and the Back button works).
 
