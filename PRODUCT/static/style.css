@@ -821,7 +821,7 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
 }
 
 /* ---------- kolom cari cerita: tulisan di tengah atas-bawah (tingginya diatur script.js) ---------- */
-.story textarea { padding-block: 23px; resize: none; overflow-y: auto; }
+.story textarea { padding-block: 23px; resize: none; overflow-y: hidden; scrollbar-width: thin; }
 .story .btn--primary { min-height: 72px; }
 @media (max-width: 640px) {
   .story textarea { padding-block: 16px; min-height: 0; flex: none; }
