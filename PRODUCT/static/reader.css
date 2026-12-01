@@ -278,3 +278,42 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .terjemah-status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: tsdenyut 1s ease-in-out infinite; }
 @keyframes tsdenyut { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .terjemah-status__dot { animation: none; } }
+
+/* =========================================================
+   Transisi halus (bekerja bersama static/halus.js)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+html.vt-diam *, html.vt-diam *::before, html.vt-diam *::after { transition: none !important; }
+
+/* tombol & tautan */
+:where(button, a, input, select, textarea, .btn, .ibtn) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+html.halus .scroll img { opacity: 0; transition: opacity .3s ease; }
+html.halus .scroll img.dimuat { opacity: 1; }
+
+/* toast, kotak teks terpilih, kartu akhir buku */
+.toast { transition: opacity .22s ease, transform .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete; }
+.toast[hidden] { opacity: 0; transform: translate(-50%, 10px); }
+@starting-style { .toast:not([hidden]) { opacity: 0; transform: translate(-50%, 10px); } }
+.kbbi { transition: opacity .16s ease, transform .2s cubic-bezier(.2, .8, .2, 1), display .2s allow-discrete; }
+.kbbi[hidden] { opacity: 0; transform: translateY(4px) scale(.98); }
+@starting-style { .kbbi:not([hidden]) { opacity: 0; transform: translateY(4px) scale(.98); } }
+.endcard { transition: opacity .28s ease, display .28s allow-discrete; }
+.endcard[hidden] { opacity: 0; }
+@starting-style { .endcard:not([hidden]) { opacity: 0; } }
+
+/* panel: daftar isi masuk dari samping, panel tampilan muncul dari pojok kanan atas */
+@supports (overlay: auto) {
+  .panel { transition: opacity .2s ease, transform .28s cubic-bezier(.2, .8, .2, 1), overlay .28s allow-discrete, display .28s allow-discrete; }
+  .panel--side:not([open]) { transform: translateX(-100%); }
+  @starting-style { .panel--side[open] { transform: translateX(-100%); } }
+  .panel--pop { transform-origin: top right; }
+  .panel--pop:not([open]) { opacity: 0; transform: translateY(-6px) scale(.97); }
+  @starting-style { .panel--pop[open] { opacity: 0; transform: translateY(-6px) scale(.97); } }
+  .panel::backdrop { opacity: 0; transition: opacity .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .panel[open]::backdrop { opacity: 1; }
+  @starting-style { .panel[open]::backdrop { opacity: 0; } }
+}

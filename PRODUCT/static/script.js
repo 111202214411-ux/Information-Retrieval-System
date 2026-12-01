@@ -366,6 +366,7 @@ async function renderCollectionsView(seq) {
       <input name="nama" maxlength="60" placeholder="${T("mis. Bacaan liburan")}" aria-label="${T("Nama koleksi baru")}" required>
       <button class="btn btn--primary" type="submit">${T("Buat")}</button>
     </form></div>`;
+  pudarMasuk(el.shelf);
   el.shelf.setAttribute("aria-busy", "false");
   renderReading();
 }
@@ -421,6 +422,7 @@ async function renderStatsView(seq) {
         `<button type="button" class="notes-book__cover" data-id="${b.id}" title="${esc(b.judul)}">${coverHTML(b)}</button>`).join("")}</div>`
       : `<p class="stat__ket">${T("Tandai buku “Selesai” di detail buku atau saat hampir tamat membaca.")}</p>`}</section>
   </div>`;
+  pudarMasuk(el.shelf);
   el.shelf.setAttribute("aria-busy", "false");
   renderReading();
 }
@@ -491,6 +493,7 @@ async function renderNotesView(seq) {
   if (!books.length) {
     el.shelf.hidden = true;
     el.empty.hidden = false;
+    pudarMasuk(el.empty);
     el.empty.innerHTML = `<h3>${T("Belum ada sorotan atau penanda")}</h3><p>${T("Saat membaca novel, pilih teks lalu pilih warna untuk menyorot, atau ketuk ikon penanda di bilah atas untuk menandai halaman.")}</p>`;
   } else {
     el.empty.hidden = true;
@@ -507,6 +510,7 @@ async function renderNotesView(seq) {
       </section>`;
     }).join("")}</div>`;
   }
+  pudarMasuk(el.shelf);
   el.shelf.setAttribute("aria-busy", "false");
   renderReading();
 }
@@ -528,6 +532,24 @@ function seriesViewBar(s) {
 }
 
 // ---------- memuat rak ----------
+/** Ganti isi rak. Buku yang baru masuk muncul bergiliran; buku yang sudah tampil sebelumnya tetap diam. */
+function isiRak(html) {
+  const lama = new Set([...el.shelf.querySelectorAll(".book[data-id]")].map((b) => b.dataset.id));
+  el.shelf.innerHTML = html;
+  let i = 0;
+  for (const b of el.shelf.querySelectorAll(".book[data-id]")) {
+    if (lama.has(b.dataset.id)) continue;
+    b.classList.add("muncul");
+    b.style.setProperty("--i", Math.min(i++, 14));
+  }
+}
+/** Mainkan ulang animasi masuk pada sebuah wadah (pergantian tampilan Rak Saya, keadaan kosong). */
+function pudarMasuk(node) {
+  if (!node) return;
+  node.classList.remove("pudar-masuk");
+  void node.offsetWidth;
+  node.classList.add("pudar-masuk");
+}
 function skeleton(n = 6) {
   el.shelf.innerHTML = Array.from({ length: n }, () =>
     '<div class="book skeleton"><div class="book__btn"><div class="cover"></div></div><div class="book__title"></div><div class="book__author"></div></div>').join("");
@@ -657,6 +679,7 @@ async function load() {
     if (seq !== loadSeq) return;
     el.shelf.hidden = true;
     el.empty.hidden = false;
+    pudarMasuk(el.empty);
     if (err.status === 404) {
       // seri atau penulis dari tautan yang tidak ada (lagi) di katalog
       el.shelfTitle.textContent = T("Tidak ditemukan");
@@ -688,6 +711,7 @@ async function load() {
   if (!list.length) {
     el.shelf.hidden = true;
     el.empty.hidden = false;
+    pudarMasuk(el.empty);
     el.empty.innerHTML = tersaring
       // ada bukunya, hanya saja tersaring oleh pilihan ketersediaan
       ? `<h3>${state.tersedia === "ya" ? T("Belum ada buku yang bisa dibaca di sini") : T("Semua buku di sini bisa dibaca")}</h3><p>${state.tersedia === "ya" ? T("{n} buku di daftar ini hanya ada di katalog (info dan sinopsis).", { n: tersaring }) : T("{n} buku di daftar ini bisa dibaca gratis.", { n: tersaring })}</p><button class="btn" type="button" data-tersedia-set="">${T("Tampilkan semua")}</button>`
@@ -703,9 +727,9 @@ async function load() {
   } else {
     el.empty.hidden = true;
     el.shelf.hidden = false;
-    el.shelf.innerHTML = list.map((b) => bookHTML(b, {
+    isiRak(list.map((b) => bookHTML(b, {
       query: state.q, vol: Boolean(state.seri), story: Boolean(state.cerita), why: state.cerita ? storyWhy(b) : "",
-    })).join("");
+    })).join(""));
   }
   el.shelf.setAttribute("aria-busy", "false");
   renderReading();
@@ -1455,9 +1479,11 @@ function currentTheme() {
 function paintThemeBtn() { el.themeLabel.textContent = currentTheme() === "dark" ? T("Terang") : T("Gelap"); }
 el.themeBtn.addEventListener("click", () => {
   const next = currentTheme() === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
+  Halus.ganti(() => {
+    document.documentElement.dataset.theme = next;
+    paintThemeBtn();
+  });
   try { localStorage.setItem("bookshelf-tema", next); } catch { /* mode privat */ }
-  paintThemeBtn();
 });
 
 // ---------- mulai ----------

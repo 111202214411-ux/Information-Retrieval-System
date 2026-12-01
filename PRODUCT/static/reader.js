@@ -448,12 +448,18 @@ async function epubEngine(start) {
       "p[style*='center'], .bs-judul p, .bs-bab, h1, h2, h3": { "text-align": "center" },
       // kotak dengan warna latar bawaan buku (mis. kotak lisensi Wikisumber) ikut tema
       "[style*='background']": { "background-color": "transparent !important", color: "inherit !important" },
+      // gambar tinta hitam di atas latar transparan (judul, logo penerbit) dibalik jadi terang di tema gelap
+      ".bs-tinta": { filter: name === "gelap" ? "invert(.86)" : "none" },
     });
   }
   // perataan & catatan kaki di setiap bab yang dimuat
   rendition.hooks.content.register((contents) => {
     pasangRata(contents);
     const doc = contents.document;
+    for (const img of doc.querySelectorAll("img, svg image")) {
+      const jenis = img.getAttribute("epub:type") || img.getAttributeNS("http://www.idpf.org/2007/ops", "type") || "";
+      if (/black-on-transparent/.test(jenis)) img.classList.add("bs-tinta");
+    }
     doc.addEventListener("click", (e) => {
       const a = e.target.closest?.("a[href]");
       if (!a) return;
@@ -761,7 +767,7 @@ async function epubEngine(start) {
   function bukaHasil(h) {
     if (cariTanda) { try { rendition.annotations.remove(cariTanda, "underline"); } catch (e) { /* abaikan */ } }
     cariTanda = h.cfi;
-    rendition.display(h.cfi).then(() => {
+    return rendition.display(h.cfi).then(() => {
       try {
         rendition.annotations.underline(h.cfi, {}, null, "bs-cari", { stroke: "#D9822B", "stroke-width": "3", "stroke-opacity": "0.9" });
       } catch (e) { /* abaikan */ }
@@ -791,7 +797,7 @@ async function epubEngine(start) {
       if (locReady) rendition.display(book.locations.cfiFromPercentage(p));
       else rendition.display(book.spine.get(Math.min(book.spine.length - 1, Math.floor(p * book.spine.length)))?.href);
     },
-    restart() { rendition.display(book.spine.get(0).href); },
+    restart() { return rendition.display(book.spine.get(0).href); },
     hash() { return cur ? `#bab-${cur.start.index + 1}` : ""; },
     here() {
       if (!cur) return null;
@@ -806,7 +812,7 @@ async function epubEngine(start) {
         return C.compare(pos, cur.start.cfi) >= 0 && C.compare(pos, cur.end.cfi) <= 0;
       } catch (e) { return pos === cur.start.cfi; }
     },
-    goto(pos) { rendition.display(pos); },
+    goto(pos) { return rendition.display(pos); },
     pageOf(pos) { try { return locReady ? pageOfCfi(pos) : null; } catch (e) { return null; } },
     highlight: terjemah ? undefined : {
       add(cfi, teks, warna) {
@@ -1170,7 +1176,7 @@ function fillToc() {
   $("tocList").onclick = (e) => {
     const b = e.target.closest("button[data-i]");
     if (!b) return;
-    items[Number(b.dataset.i)].go();
+    Halus.halaman(() => items[Number(b.dataset.i)].go(), "pudar");
     $("tocPanel").close();
   };
   $("tocList").querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" });
@@ -1415,6 +1421,21 @@ async function fillSeries() {
   } catch (e) { box.hidden = true; }
 }
 
+/** Ganti halaman dengan geser-pudar: halaman baru datang dari arah tombol/usapan (kanan atau kiri). */
+function halusHalaman(e) {
+  const maju = () => (e.mode === "rtl" ? "kiri" : "kanan");
+  const mundur = () => (maju() === "kanan" ? "kiri" : "kanan");
+  const bungkus = (nama, arah) => {
+    const asli = e[nama];
+    if (typeof asli === "function") e[nama] = (...a) => Halus.halaman(() => asli(...a), arah());
+  };
+  bungkus("next", maju); bungkus("prev", mundur);
+  bungkus("left", () => "kiri"); bungkus("right", () => "kanan");
+  // lompat dari daftar isi, sorotan, penanda, atau hasil pencarian: pudar tanpa geser
+  bungkus("goto", () => "pudar"); bungkus("bukaHasil", () => "pudar"); bungkus("restart", () => "pudar");
+  return e;
+}
+
 function pressed(groupId, value) {
   $(groupId).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(value))));
 }
@@ -1435,9 +1456,12 @@ function syncSettings() {
 function setSetting(key, value) {
   settings[key] = value;
   R.saveSettings(settings);
-  if (key === "tema") document.documentElement.dataset.rtheme = value;
-  engine?.apply();
-  syncSettings();
+  // seluruh layar (bilah, panel, dan isi buku di iframe) berganti bersamaan dengan pudar-silang
+  Halus.ganti(() => {
+    if (key === "tema") document.documentElement.dataset.rtheme = value;
+    engine?.apply();
+    syncSettings();
+  });
 }
 $("optTema").onclick = (e) => { const b = e.target.closest("button"); if (b) setSetting("tema", b.dataset.v); };
 $("optHuruf").onclick = (e) => { const b = e.target.closest("button"); if (b) setSetting("huruf", b.dataset.v); };
@@ -1523,7 +1547,7 @@ $("backBtn").href = `/?buku=${bookId}`;
   try {
     const make = { epub: epubEngine, pdf: pdfEngine, cbz: comicEngine }[man.format];
     if (!make) return fail(T("Format buku ini belum didukung."));
-    engine = await make(jumpPos ?? (resume ? saved.pos : null));
+    engine = halusHalaman(await make(jumpPos ?? (resume ? saved.pos : null)));
     paintMark();
     if (!engine.highlight) $("tabHlBtn").hidden = true;
     if (!engine.cari) $("tabCariBtn").hidden = true;

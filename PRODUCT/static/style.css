@@ -843,3 +843,57 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
     border-radius: 20px; background: var(--paper); color: var(--ink); }
   .footer__atas:hover { text-decoration: none; }
 }
+
+/* =========================================================
+   Transisi halus (bekerja bersama static/halus.js)
+   ========================================================= */
+/* pindah halaman (rak ↔ pembaca ↔ masuk) dipudar-silang, bukan berkedip putih */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { pointer-events: none; }           /* ketukan tetap sampai ke halaman selama transisi */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+/* saat tema berganti, transisi warna per elemen dimatikan dulu supaya layar baru langsung lengkap */
+html.vt-diam *, html.vt-diam *::before, html.vt-diam *::after { transition: none !important; }
+
+/* sentuhan: warna tombol, tautan, dan kolom berubah lembut saat disorot atau difokus */
+:where(button, a, input, select, textarea, summary, label, .btn, .chip) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+/* sampul dan gambar muncul perlahan setelah selesai dimuat */
+html.halus :is(.cover img, .related img) { opacity: 0; transition: opacity .35s ease; }
+html.halus .genre-card img { opacity: 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s ease; }
+html.halus :is(.cover img, .related img, .genre-card img).dimuat { opacity: 1; }
+
+/* buku yang baru masuk rak muncul bergiliran; buku yang tetap ada tidak berkedip */
+.book.muncul { animation: muncul .38s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+.pudar-masuk { animation: muncul .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } }
+
+/* toast, menu pilihan, dan saran pencarian: masuk dan keluar dengan pudar, bukan muncul/hilang mendadak */
+.toast { transition: opacity .22s ease, transform .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete; }
+.toast[hidden] { opacity: 0; transform: translate(-50%, 10px); }
+@starting-style { .toast:not([hidden]) { opacity: 0; transform: translate(-50%, 10px); } }
+:is(.pilih__menu, .suggest) { transition: opacity .16s ease, transform .2s cubic-bezier(.2, .8, .2, 1), display .2s allow-discrete; }
+:is(.pilih__menu, .suggest)[hidden] { opacity: 0; transform: translateY(-4px); }
+@starting-style { :is(.pilih__menu, .suggest):not([hidden]) { opacity: 0; transform: translateY(-4px); } }
+
+/* jendela detail & akun: membuka dan menutup sama halusnya (peramban yang mendukung) */
+@supports (overlay: auto) {
+  .modal[open], .modal[open]::backdrop { animation: none; }
+  .modal { transition: opacity .22s ease, transform .28s cubic-bezier(.2, .8, .2, 1), overlay .28s allow-discrete, display .28s allow-discrete; }
+  .modal:not([open]) { opacity: 0; transform: translateY(12px) scale(.98); }
+  @starting-style { .modal[open] { opacity: 0; transform: translateY(12px) scale(.98); } }
+  .modal::backdrop { opacity: 0; transition: opacity .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .modal[open]::backdrop { opacity: 1; }
+  @starting-style { .modal[open]::backdrop { opacity: 0; } }
+  @media (max-width: 640px) {
+    .modal[open] { animation: none; }
+    .modal:not([open]) { opacity: 1; transform: translateY(100%); }
+    @starting-style { .modal[open] { opacity: 1; transform: translateY(100%); } }
+    .modal { transition-duration: .2s, .34s, .34s, .34s; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book.muncul, .pudar-masuk { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
+}

@@ -383,6 +383,15 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 - **The "magic door" story search**: the word *ajaib* (magic) is no longer in the same synonym group as *psikis/magis* (Akira and Cantik Itu Luka used to show up), Doraemon got distinctive keywords (*pintu ke mana saja* "anywhere door", *baling-baling bambu* "bamboo-copter", *alat ajaib* "gadget"), and query words that are not found in any story are reported (`tak_cocok` in `/api/cari-cerita`).
 - **Browser tests** in a real browser: `tests/test_e2e.py` (Playwright; skipped automatically if it is not installed — `pip install playwright && python -m playwright install chromium`).
 
+**Smooth transitions** (`static/halus.js`)
+- **Theme changes** on the shelf and in the reader cross-fade the whole screen at once (View Transitions API), including the book text inside the reader's iframe, so nothing switches color piece by piece.
+- **Page turns** slide and fade the book area in the reading direction; jumps from the contents, highlights, bookmarks, or search fade without sliding. Holding an arrow key still turns pages at full speed.
+- **Moving between pages** (shelf ↔ reader ↔ sign-in) cross-fades instead of flashing.
+- **Windows and panels** (book details, account, contents, display settings) open *and close* with an animation; toasts, menus, search suggestions, and the selected-text box fade in and out; buttons and links change color gently on hover.
+- **Book covers** fade in once loaded, and books that newly enter the shelf appear one after another while books already shown stay still.
+- In dark mode, black-on-transparent title and logo images inside EPUBs are inverted so they stay readable.
+- With the system's *reduce motion* setting on, sliding and moving animations are turned off.
+
 ## Interface languages (12)
 
 The whole interface (home page, book details, My Shelf, sign in/sign up, account window, reader, and admin) is available in
@@ -526,6 +535,7 @@ The story results of all indexes are merged in `SearchService.story_search`: eac
 
 - EPUBs are paginated by epub.js; the page division is computed once and shared through `PUT /api/books/{id}/lokasi`, so every reader sees the same page numbers. Highlights are stored as EPUB CFIs.
 - Comics (CBZ) are served page by page (`/api/books/{id}/pages/{n}`), so a large volume does not have to be downloaded before the first page appears.
+- `static/halus.js` runs the smooth transitions: theme changes go through `document.startViewTransition`, but page turns animate the book area in two steps (fade out, turn, fade in) because epub.js lays pages out in `requestAnimationFrame`, which pauses while a view transition waits for its update.
 - `static/store.js` keeps My Shelf, positions, highlights, bookmarks, collections, and statistics in `localStorage` and syncs them with `POST /api/sinkron` (last write wins per item, deletions as tombstones).
 - The service worker caches the app shell and the books a reader opened, so they can be read offline.
 
