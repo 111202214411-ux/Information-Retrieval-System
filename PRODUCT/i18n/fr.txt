@@ -879,7 +879,7 @@ d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noop
 a4112f Genres précédents
 83a148 Genres suivants
 6e74df Trouvez un roman ou une BD que vous aimeriez lire.
-027331 Bookshelf — trouvez un roman ou une BD que vous aimeriez lire
+45c1a8 Bookshelf : trouvez un roman ou une BD que vous aimeriez lire
 e9659e Introuvable
 504780 Cette série n’est pas dans le catalogue
 8c884f Cet auteur n’est pas dans le catalogue

@@ -104,7 +104,7 @@ I18n.kamus({
 "Biru tua": "Navy",
 "Bisa dibaca gratis": "Free to read",
 "Bisa dibaca gratis di Bookshelf": "Can be read for free on Bookshelf",
-"Bookshelf — temukan novel atau komik yang ingin Anda baca": "Bookshelf — find a novel or comic you’d like to read",
+"Bookshelf: temukan novel atau komik yang ingin Anda baca": "Bookshelf: find a novel or comic you’d like to read",
 "Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.": "This browser can't translate book content yet. For now, content translation is only available in the latest desktop Chrome and Edge. You can still select text and tap “Translate”.",
 "Browser ini belum mendukung fitur dibacakan.": "This browser doesn't support reading aloud yet.",
 "Browser ini belum punya terjemahan {asal} → {bahasa}.": "This browser can't translate {asal} → {bahasa} yet.",

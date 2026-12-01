@@ -879,7 +879,7 @@ d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">
 a4112f Gêneros anteriores
 83a148 Próximos gêneros
 6e74df Encontre um romance ou quadrinho que você queira ler.
-027331 Bookshelf — encontre um romance ou quadrinho que você queira ler
+45c1a8 Bookshelf: encontre um romance ou quadrinho que você queira ler
 e9659e Não encontrado
 504780 Esta série não está no catálogo
 8c884f Este autor não está no catálogo

@@ -879,7 +879,7 @@ d727db Textos clásicos de <a href="https://id.wikisource.org/" rel="noopener">W
 a4112f Géneros anteriores
 83a148 Géneros siguientes
 6e74df Encuentra una novela o un cómic que quieras leer.
-027331 Bookshelf — encuentra una novela o un cómic que quieras leer
+45c1a8 Bookshelf: encuentra una novela o un cómic que quieras leer
 e9659e No encontrado
 504780 Esta serie no está en el catálogo
 8c884f Este autor no está en el catálogo

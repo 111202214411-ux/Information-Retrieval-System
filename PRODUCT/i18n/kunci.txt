@@ -652,7 +652,7 @@ a39211	Terakhir aktif
 b8b500	Gagal memuat.
 7570a3	diperbarui {jam}
 024c27	Sertifikat CA belum dibuat; jalankan python run.py
-027331	Bookshelf — temukan novel atau komik yang ingin Anda baca
+45c1a8	Bookshelf: temukan novel atau komik yang ingin Anda baca
 d42857	Jilid {n} dari seri {seri}
 53b9d0	Seri yang sama: {seri}
 1a1121	Sama-sama karya Tim Bookshelf

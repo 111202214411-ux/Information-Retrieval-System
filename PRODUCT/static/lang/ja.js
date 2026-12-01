@@ -104,7 +104,7 @@ I18n.kamus({
 "Biru tua": "ネイビー",
 "Bisa dibaca gratis": "無料で読める",
 "Bisa dibaca gratis di Bookshelf": "Bookshelf で無料で読めます",
-"Bookshelf — temukan novel atau komik yang ingin Anda baca": "Bookshelf — 読みたい小説やマンガを見つけよう",
+"Bookshelf: temukan novel atau komik yang ingin Anda baca": "Bookshelf：読みたい小説やマンガを見つけよう",
 "Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.": "このブラウザはまだ本の内容を翻訳できません。現在、本文の翻訳はデスクトップ版の最新の Chrome と Edge でのみ利用できます。テキストを選んで「翻訳」をタップすることはできます。",
 "Browser ini belum mendukung fitur dibacakan.": "このブラウザはまだ読み上げに対応していません。",
 "Browser ini belum punya terjemahan {asal} → {bahasa}.": "このブラウザはまだ {asal} → {bahasa} の翻訳に対応していません。",

@@ -125,7 +125,7 @@ def test_bahasa_awal_inggris_lalu_bisa_dipilih(server, browser):
         p.wait_for_selector(".genre-card")
         assert p.evaluate("document.documentElement.lang") == "en", locale
         assert p.inner_text("#rakBtn").strip().startswith("My Shelf")
-        assert p.title() == "Bookshelf — find a novel or comic you’d like to read"
+        assert p.title() == "Bookshelf: find a novel or comic you’d like to read"
         ctx.close()
     # pilihan pembaca tetap dipakai
     page, galat = _halaman(browser, "fr", locale="fr-FR")
