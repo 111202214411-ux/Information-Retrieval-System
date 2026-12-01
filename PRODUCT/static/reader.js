@@ -100,7 +100,7 @@ function showEnd() {
   askedFinish = true;
   $("toast").hidden = true;
   document.querySelector(".endcard__kicker").textContent = man.nomor_seri ? T("Akhir jilid") : T("Akhir buku");
-  $("endTitle").textContent = T("Kamu sudah sampai akhir {judul}.", { judul: man.judul });
+  $("endTitle").textContent = T("Anda sudah sampai akhir {judul}.", { judul: man.judul });
   $("endActions").innerHTML = endActionsHTML() + `<button class="btn" type="button" data-act="tutup">${T("Tetap di sini")}</button>`;
   wireEndActions($("endActions"));
   $("endActions").querySelector('[data-act="tutup"]').onclick = hideEnd;
@@ -1133,12 +1133,12 @@ async function syncIsi() {
   btn.disabled = st === "tidak" || st === "unavailable";
   seg.querySelector('[data-v="asli"]').disabled = false;
   hint.textContent = st === "tidak"
-    ? T("Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Kamu tetap bisa memilih teks lalu ketuk “Terjemahkan”.")
+    ? T("Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.")
     : st === "unavailable"
       ? T("Browser ini belum punya terjemahan {asal} → {bahasa}.", { asal: I18n.namaBahasa(bahasaBuku()), bahasa: I18n.namaBahasa(I18n.kode) })
       : st === "available"
-        ? `${T("Diterjemahkan otomatis oleh browser di perangkatmu; isi buku tidak dikirim ke server mana pun. Bisa ada yang kurang tepat.")}${engine?.terjemahan ? " " + T("Sorotan dan cari di buku hanya untuk teks asli.") : ""}`
-        : T("Pilih “Terjemahan” untuk mengunduh model terjemahan sekali saja. Terjemahan berjalan di perangkatmu; isi buku tidak dikirim ke server mana pun.");
+        ? `${T("Diterjemahkan otomatis oleh browser di perangkat Anda; isi buku tidak dikirim ke server mana pun. Bisa ada yang kurang tepat.")}${engine?.terjemahan ? " " + T("Sorotan dan cari di buku hanya untuk teks asli.") : ""}`
+        : T("Pilih “Terjemahan” untuk mengunduh model terjemahan sekali saja. Terjemahan berjalan di perangkat Anda; isi buku tidak dikirim ke server mana pun.");
 }
 $("optIsi").onclick = (e) => { const b = e.target.closest("button"); if (b && !b.disabled) pilihIsi(b.dataset.v); };
 
@@ -1524,7 +1524,7 @@ $("backBtn").href = `/?buku=${bookId}`;
     $("dengarHint").textContent = T("Memakai suara bawaan perangkat untuk {bahasa}. Halaman ganti sendiri saat selesai dibacakan.",
       { bahasa: I18n.namaBahasa(engine.terjemahan ? I18n.kode : bahasaBuku()) });
     if (engine.terjemahan) {
-      toast(T("Isi buku diterjemahkan otomatis oleh browser di perangkatmu (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.", { asal: I18n.namaBahasa(bahasaBuku()) }),
+      toast(T("Isi buku diterjemahkan otomatis oleh browser di perangkat Anda (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.", { asal: I18n.namaBahasa(bahasaBuku()) }),
         { label: T("Lihat asli"), onClick: () => pilihIsi("asli") }, 7000);
     } else if (I18n.kode !== bahasaBuku() && settings.isi === "terjemahan" && man.format === "epub") {
       toast(T("Isi buku belum bisa diterjemahkan di browser ini, jadi ditampilkan dalam bahasa aslinya."), null, 6000);
@@ -1550,4 +1550,4 @@ $("backBtn").href = `/?buku=${bookId}`;
 })();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-window.addEventListener("offline", () => toast(T("Kamu sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.")));
+window.addEventListener("offline", () => toast(T("Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.")));

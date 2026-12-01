@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,9 +38,9 @@
         <div class="suggest" id="suggest" role="listbox" aria-label="Saran" data-i18n-attr="aria-label" hidden></div>
       </div>
 
-      <a class="btn btn--ghost rakku" href="/?rak=sedang" id="rakBtn" aria-label="Rakku: buku yang kamu simpan" data-i18n-attr="aria-label">
+      <a class="btn btn--ghost rakku" href="/?rak=sedang" id="rakBtn" aria-label="Rak Saya: buku yang Anda simpan" data-i18n-attr="aria-label">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
-        <span data-i18n>Rakku</span><b class="rakku__n" id="rakCount" hidden></b>
+        <span data-i18n>Rak Saya</span><b class="rakku__n" id="rakCount" hidden></b>
       </a>
 
       <button class="btn btn--ghost akun" id="akunBtn" type="button" aria-haspopup="dialog">
@@ -57,26 +57,26 @@
   </header>
 
   <div class="offline" id="offline" role="status" hidden>
-    <div class="wrap" data-i18n>Kamu sedang offline. Buku yang pernah kamu buka tetap bisa dibaca.</div>
+    <div class="wrap" data-i18n>Anda sedang offline. Buku yang pernah Anda buka tetap bisa dibaca.</div>
   </div>
 
   <main id="konten" class="wrap">
     <aside class="tamu" id="tamu" aria-label="Akun" data-i18n-attr="aria-label" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <p data-i18n-html><b>Baca gratis dengan akun</b> · simpan ke Rakku dan lanjutkan di perangkat lain.</p>
+      <p data-i18n-html><b>Baca gratis dengan akun</b> · simpan ke Rak Saya dan lanjutkan di perangkat lain.</p>
       <a class="btn btn--kecil" href="/masuk" id="tamuMasuk" data-i18n>Masuk</a>
       <a class="btn btn--kecil btn--primary" href="/masuk?daftar" id="tamuDaftar" data-i18n>Buat akun</a>
     </aside>
 
     <section class="story" id="storyBox" aria-labelledby="storyTitle">
       <div class="story__intro" id="hero">
-        <h1 data-i18n>Temukan novel dan komik berikutnya.</h1>
-        <p data-i18n>Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang kamu ingat di sini.</p>
+        <h1 data-i18n>Temukan novel atau komik yang ingin Anda baca.</h1>
+        <p data-i18n>Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang Anda ingat di sini.</p>
       </div>
       <form id="storyForm" role="search">
         <label class="story__label" id="storyTitle" for="storyQ" data-i18n>Ingat ceritanya, lupa judulnya?</label>
         <div class="story__row">
-          <textarea id="storyQ" rows="1" maxlength="300" placeholder="Tulis yang kamu ingat, misalnya: umat manusia melawan raksasa" data-i18n-attr="placeholder"></textarea>
+          <textarea id="storyQ" rows="1" maxlength="300" placeholder="Tulis yang Anda ingat, misalnya: umat manusia melawan raksasa" data-i18n-attr="placeholder"></textarea>
           <button class="btn btn--primary" type="submit" data-i18n>Cari dari cerita</button>
         </div>
         <div class="story__examples"><span data-i18n>Contoh:</span>
@@ -112,7 +112,7 @@
               <h2 id="readingTitle" data-i18n>Lanjutkan membaca</h2>
               <p class="section-head__note" data-i18n>Tersimpan di browser ini</p>
             </div>
-            <a class="link-more" href="/?rak=sedang" data-rak="sedang" data-i18n>Lihat Rakku</a>
+            <a class="link-more" href="/?rak=sedang" data-rak="sedang" data-i18n>Lihat Rak Saya</a>
           </div>
           <div class="reading" id="readingRow"></div>
         </section>
@@ -120,8 +120,8 @@
         <section class="shelf-section" id="recs" aria-labelledby="recsTitle" hidden>
           <div class="section-head">
             <div>
-              <h2 id="recsTitle" data-i18n>Rekomendasi untukmu</h2>
-              <p class="section-head__note" data-i18n>Dihitung dari buku di Rakku-mu</p>
+              <h2 id="recsTitle" data-i18n>Rekomendasi untuk Anda</h2>
+              <p class="section-head__note" data-i18n>Dihitung dari buku di Rak Saya</p>
             </div>
           </div>
           <div class="row-scroll"><div class="related related--row" id="recsRow"></div></div>
@@ -215,7 +215,7 @@
     <div class="wrap footer__isi">
       <div class="footer__merek">
         <a class="logo footer__logo" href="/">Bookshelf</a>
-        <p data-i18n>Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang kamu ingat, lalu baca karya domain publik secara gratis.</p>
+        <p data-i18n>Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang Anda ingat, lalu baca karya domain publik secara gratis.</p>
         <span class="footer__bahasa" data-bahasa="nama"></span>
       </div>
       <nav class="footer__kolom" aria-labelledby="kakiJelajahi">
@@ -230,7 +230,7 @@
         </ul>
       </nav>
       <nav class="footer__kolom" aria-labelledby="kakiRak">
-        <h2 id="kakiRak" data-i18n>Rakku</h2>
+        <h2 id="kakiRak" data-i18n>Rak Saya</h2>
         <ul>
           <li><a href="/?rak=sedang" data-kaki data-i18n>Sedang dibaca</a></li>
           <li><a href="/?rak=ingin" data-kaki data-i18n>Ingin dibaca</a></li>

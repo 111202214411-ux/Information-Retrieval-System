@@ -1,12 +1,11 @@
 # Português (Brasil)
 32dabb Pular para o conteúdo
-0f482e Minha estante
+081490 Minha estante
 f2dd30 Entrar
-4a57f8 Você está offline. Os livros que você já abriu continuam disponíveis para leitura.
-b20781 <b>Leia grátis com uma conta</b> · salve na Minha estante e continue em outros dispositivos.
+7725e9 Você está offline. Os livros que você já abriu continuam disponíveis para leitura.
+006131 <b>Leia grátis com uma conta</b> · salve na Minha estante e continue em outros dispositivos.
 2ab873 Criar conta
-087214 Encontre seu próximo romance ou quadrinho.
-150634 Busque por título ou autor acima. Esqueceu o título? Conte aqui o que você lembra.
+040925 Busque por título ou autor acima. Esqueceu o título? Conte aqui o que você lembra.
 98bd2c Lembra da história, mas não do título?
 e04e94 Buscar pela história
 450890 Exemplos:
@@ -18,9 +17,9 @@ cc3801 Subgênero
 e6191d Clima
 3dfaa4 Continuar lendo
 07768f Salvo neste navegador
-85af87 Ver Minha estante
-279784 Recomendados para você
-02a1a6 Com base nos livros da sua estante
+324616 Ver Minha estante
+03a203 Recomendados para você
+139fd3 Com base nos livros da sua estante
 a4dabb Explorar gêneros
 6adf53 Romances e quadrinhos de um mesmo gênero
 6c81f8 Todos os livros
@@ -33,14 +32,14 @@ b53e77 Adicionados recentemente
 4d4ddb Buscar por título ou autor…
 7c8471 Buscar por título ou autor
 1e527e Sugestões
-ce10a6 Minha estante: os livros que você salvou
+9cd016 Minha estante: os livros que você salvou
 c6ded9 Mudar tema
 ffcd7f Conta
-5d3349 Escreva o que você lembra, por exemplo: umat manusia melawan raksasa
+28068a Escreva o que você lembra, por exemplo: umat manusia melawan raksasa
 939432 Clima da história
 6e90ce Autores correspondentes
 55f87f Uma estante digital para leitores de ficção.
-dc5e04 Explore o catálogo livremente: busque um título ou autor, ou simplesmente conte o que você lembra.
+c9c379 Explore o catálogo livremente: busque um título ou autor, ou simplesmente conte o que você lembra.
 1b3b64 Com uma conta: leia romances e quadrinhos de graça e continue em qualquer dispositivo.
 2274d2 Destaque frases favoritas, faça anotações e marque páginas.
 22212a Cadastrar
@@ -54,7 +53,7 @@ f78db1 Mostrar
 2fe313 Esqueceu a senha?
 a81280 ← Voltar para entrar
 276d05 Copiar
-de625c Minha estante, posição de leitura, destaques e marcadores ficam salvos na sua conta e acompanham você em outros dispositivos.
+dd7e5b Minha estante, posição de leitura, destaques e marcadores ficam salvos na sua conta e acompanham você em outros dispositivos.
 fd4161 ← Voltar a explorar o catálogo
 f89332 Estante
 4f4aea Carregando…
@@ -105,7 +104,7 @@ c7e821 Única
 9f09ae Nota
 fb884d Cartão
 9d053c Excluir
-c8f19e Sua nota
+a35dc3 Sua nota
 cafa6e Excluir destaque
 87dd92 Salvar
 2b6b1d Nota de rodapé
@@ -141,7 +140,7 @@ f65d8f Destacar em amarelo
 c0a64d Destacar em azul
 3251f8 Destacar em rosa
 0b93a0 Criar uma imagem da citação para compartilhar
-adaf2c Escreva o que você pensa sobre este trecho…
+c4522e Escreva o que você pensa sobre este trecho…
 522793 Pausar
 caf251 Velocidade
 337329 Parar
@@ -159,7 +158,7 @@ c81b4d Contas de leitores
 eab3b4 90 dias
 139b85 Recarregar
 98d1ba Livros mais procurados
-b9645f Abertos no leitor, em estantes e destacados neste período (estante e destaques: todo o período).
+b2beec Abertos no leitor, em estantes e destacados neste período (estante e destaques: todo o período).
 ddd8c0 Buscas por título mais frequentes
 64fb52 Buscas por história mais frequentes
 85098c Buscas sem resultado
@@ -169,7 +168,7 @@ c2d052 Citações destacadas por pelo menos 2 leitores diferentes. Destaques e n
 c7c264 Segurança das contas
 991f31 Sistema
 01c087 Adicionar livro
-7e4669 Escreva a sinopse e as palavras-chave com suas próprias palavras: esses dois campos alimentam a "busca pela história" e as recomendações. Os visitantes só podem ler o arquivo se o acesso for <b>domínio público</b> ou <b>com permissão</b>.
+17fe0b Escreva a sinopse e as palavras-chave com suas próprias palavras: esses dois campos alimentam a "busca pela história" e as recomendações. Os visitantes só podem ler o arquivo se o acesso for <b>domínio público</b> ou <b>com permissão</b>.
 cbafce Título *
 750637 Autor *
 fabb2b Tipo
@@ -208,7 +207,7 @@ bb3aab Filtrar títulos…
 54ce14 nome de usuário
 0426e0 Buscar nomes de usuário…
 1f6177 Buscar contas
-d0beca Salvar na Minha estante
+724c11 Salvar na Minha estante
 9e3369 Idioma
 f1441f Quero ler
 93990e Lendo
@@ -241,17 +240,17 @@ ededb6 Começar a ler
 910e9d Destaques e marcadores
 eb9c8c Coleções
 05fbbf Estatísticas
-b153f5 Salvo na conta @{username} e sincronizado com seus outros dispositivos.
-4bd092 Salvo na sua conta e sincronizado com seus outros dispositivos.
-e26f5a {n} coleção sua ‖ {n} coleções suas
-a50be0 Agrupe livros como quiser, por exemplo “Leituras de férias” ou “Para o trabalho da faculdade”.
+bac46e Salvo na conta @{username} e sincronizado com seus outros dispositivos.
+146178 Salvo na sua conta e sincronizado com seus outros dispositivos.
+5eb996 {n} coleção sua ‖ {n} coleções suas
+36da89 Agrupe livros como quiser, por exemplo “Leituras de férias” ou “Para o trabalho da faculdade”.
 4e42d4 Vazia
 1938ff Nova coleção
 f1d6db ex. Leituras de férias
 cb1a2b Nome da nova coleção
 8df3de Criar
 808746 Estatísticas {tahun}
-79d035 Calculado a partir das páginas que você lê no Bookshelf (todos os dispositivos).
+553453 Calculado a partir das páginas que você lê no Bookshelf (todos os dispositivos).
 1e29f6 Meta {tahun}
 1e1194 Meta alcançada! 🎉
 2655c3 Falta {n} livro ‖ Faltam {n} livros
@@ -273,9 +272,9 @@ e7652c {n} dia de leitura ‖ {n} dias de leitura
 9482ce {n} livro lido no total ‖ {n} livros lidos no total
 233ba9 Lidos este ano
 d51dd4 Marque um livro como “Lido” nos detalhes ou quando estiver quase no fim.
-749d4c Guarde os livros que você quer ler, está lendo e já leu.
-044fb0 Entre para usar a Minha estante
-676d2d Com uma conta grátis você pode ler os romances e quadrinhos disponíveis, salvar livros na Minha estante, continuar em outros dispositivos, destacar e fazer anotações.
+b1a51f Guarde os livros que você quer ler, está lendo e já leu.
+989fcf Entre para usar a Minha estante
+c9c80b Com uma conta grátis você pode ler os romances e quadrinhos disponíveis, salvar livros na Minha estante, continuar em outros dispositivos, destacar e fazer anotações.
 d5af40 {n} destaque ‖ {n} destaques
 f01fd9 {n} marcador ‖ {n} marcadores
 b36239 de {jumlah}
@@ -296,7 +295,7 @@ e0ae9d Continuar vol. {n}
 5964da ← Todas as coleções
 6533ba Todos os volumes
 19c17f Em ordem a partir do primeiro volume
-d482dc Da sua história: “{q}”
+17fe57 Da sua história: “{q}”
 b57408 {jumlah} cuja história combina melhor · palavras correspondentes destacadas
 bedb5f não encontrado em nenhuma história: {kata}
 50c381 “no texto” = encontrado no texto completo de um livro de domínio público
@@ -316,10 +315,10 @@ c675b4 Buscar “{q}” nas histórias
 88f9bd Esta coleção ainda está vazia
 89da18 Abra os detalhes de um livro e escolha <b>Coleções</b> para adicioná-lo aqui.
 b1a95b Ainda não há livros em “{rak}”
-caf350 Abra os detalhes de um livro e escolha o status. Os livros que você lê entram automaticamente em “Lendo”.
-3e4d01 Nada encontrado para essa história
+ae775b Abra os detalhes de um livro e escolha o status. Os livros que você lê entram automaticamente em “Lendo”.
+b55efd Nada encontrado para essa história
 4c2de9 Nenhum título ou autor corresponde
-0d562d Se você descreveu a história, tente {tombol}. Ou tente outra parte da palavra, ou explore por gênero.
+f839d6 Se você descreveu a história, tente {tombol}. Ou tente outra parte da palavra, ou explore por gênero.
 3eb1d7 buscar pela história
 78eb9f Ainda não há quadrinhos aqui
 1b2019 Ainda não há romances aqui
@@ -339,17 +338,17 @@ e31128 Incompleto
 5564f3 Entre para ler
 45789c Ler de novo
 ad3bae Ler agora
-5a6295 Status na Minha estante
-c22ff8 Remover da Minha estante
-50d922 + Salvar na Minha estante
+030a3f Status na Minha estante
+1a92f4 Remover da Minha estante
+733b77 + Salvar na Minha estante
 806b8b Ainda não há coleções.
 77d975 Nova coleção…
 59d4c9 Não é a capa original
 89deb8 História incompleta
 152eaa Sobre o texto
 831bf8 Sobre a capa
-18888a Seus destaques e marcadores
-5e2d41 Ocultos para não dar spoiler. Abra só se precisar saber.
+d7849f Seus destaques e marcadores
+5e7bfa Ocultos para não dar spoiler. Abra só se precisar saber.
 00eefe Livros relacionados
 f11ea5 Livro anterior
 31dcdc Início da estante
@@ -374,7 +373,7 @@ dfbc9b Nome da coleção:
 d90238 Meta removida
 7aee7d Removido de “{nama}”
 5b2a07 Salvo em “{rak}”
-9e2b37 Removido da Minha estante
+54251b Removido da Minha estante
 e58dc1 agora mesmo
 ba73de há {n} segundo ‖ há {n} segundos
 f31ca6 há {n} minuto ‖ há {n} minutos
@@ -383,28 +382,28 @@ cf25f7 Conta {nama}
 102ced Sincronizando…
 90090b Sincronizado
 ec67d9 Falha ao sincronizar
-1ce733 Guarde a Minha estante, posição de leitura, destaques e marcadores na sua conta para continuar em outros dispositivos.
+8df010 Guarde a Minha estante, posição de leitura, destaques e marcadores na sua conta para continuar em outros dispositivos.
 4ad8a1 3–32 caracteres: letras, números, pontos ou sublinhados.
 4138fa (pode ficar em branco)
 cd8681 Senha
 54f20a Mínimo de 8 caracteres.
-373aa7 A estante e os destaques que já estão neste navegador serão unidos à sua conta.
+3596bc A estante e os destaques que já estão neste navegador serão unidos à sua conta.
 59e2b6 Sincronizado {waktu}
 57fb2b Ainda não sincronizado. Verifique sua conexão e tente novamente.
 ecab68 Conectado como <b>@{username}</b>
 942db8 Editar perfil
 d71ed5 Sincronizar agora
-2eeb19 Baixar uma cópia dos meus dados (JSON)
+8c0b81 Baixar uma cópia dos meus dados (JSON)
 83b0d4 Alterar senha
 c0a6a1 Senha atual
 796b74 Nova senha
 34d81e Salvar senha
 5b7706 Outros dispositivos com esta conta precisarão entrar de novo.
 700a3d Excluir conta
-b58dae A conta e todos os seus dados no servidor (Minha estante, posições de leitura, destaques, marcadores) serão excluídos para sempre e não poderão ser recuperados.
+eff9b8 A conta e todos os seus dados no servidor (Minha estante, posições de leitura, destaques, marcadores) serão excluídos para sempre e não poderão ser recuperados.
 0bb388 Digite sua senha para confirmar
 5f44aa Excluir conta para sempre
-5a9c29 Ao sair, os dados de leitura deste navegador são apagados. Eles continuam seguros na sua conta.
+957238 Ao sair, os dados de leitura deste navegador são apagados. Eles continuam seguros na sua conta.
 dd346c Catálogo OPDS (KOReader, Thorium, Moon+ Reader): {alamat}; entre com o mesmo nome de usuário e senha.
 225e9c Inicial do meu nome
 a5df84 Personagem
@@ -419,13 +418,13 @@ d255d0 {label} precisa ter pelo menos {n} caracteres.
 e9b67e O nome de usuário só pode ter letras, números, pontos ou sublinhados.
 30aa15 Copiado ✓
 aa67a4 Entre para ler este livro.
-17b063 Entre para abrir a Minha estante.
-74f4c9 Entre para salvar livros na Minha estante.
-308bec Entre para ler, salvar na Minha estante e continuar de onde parou.
+fb04fc Entre para abrir a Minha estante.
+8820eb Entre para salvar livros na Minha estante.
+3f96be Entre para ler, salvar na Minha estante e continuar de onde parou.
 d85cbb Crie uma conta grátis para ler este livro.
-b9449d Crie uma conta grátis para abrir a Minha estante.
-e1f0db Crie uma conta grátis para salvar livros na Minha estante.
-57308e Crie uma conta grátis para ler, salvar na Minha estante e continuar de onde parou.
+173e88 Crie uma conta grátis para abrir a Minha estante.
+80fb0f Crie uma conta grátis para salvar livros na Minha estante.
+e0cffc Crie uma conta grátis para ler, salvar na Minha estante e continuar de onde parou.
 7383cd Esqueci a senha
 00459e Salvar nova senha
 3876f6 Ocultar
@@ -448,7 +447,7 @@ d50adf Seguir para o próximo volume
 10d5ac Já marcado como lido ✓
 4207c7 Ver todos os volumes
 e7f858 Fim do volume
-bc3082 Você chegou ao fim de {judul}.
+b1eadb Você chegou ao fim de {judul}.
 232237 Ficar aqui
 234eeb Grafia antiga · buscado como “{kata}”
 c9d2b6 Ver o significado no KBBI Daring (dicionário indonésio)
@@ -511,7 +510,7 @@ c84a80 O formato deste livro ainda não é suportado.
 5dc777 Continuando de onde você parou
 6ef20e Começar do início
 41341b Este quadrinho é lido da direita para a esquerda
-3dc734 Você está offline. As páginas já carregadas continuam disponíveis.
+ef2a11 Você está offline. As páginas já carregadas continuam disponíveis.
 9abf39 Com permissão
 2c9e75 O token está errado ou não é mais válido.
 45222b Falhou ({kode})
@@ -586,7 +585,6 @@ a39211 Última atividade
 472ebf Ainda não há contas.
 b8b500 Não foi possível carregar.
 7570a3 atualizado às {jam}
-724338 Bookshelf — romances e quadrinhos, encontre sua próxima história
 d42857 Vol. {n} da série {seri}
 53b9d0 Mesma série: {seri}
 1a1121 Também da Equipe Bookshelf
@@ -628,7 +626,7 @@ b477ec Este livro vem de data/books.json; remova-o desse arquivo
 56d464 Clima desconhecido
 5f5eb5 Capa não encontrada
 e07900 Autor não encontrado
-189f81 Entre na sua conta primeiro.
+ef29e8 Entre na sua conta primeiro.
 09bcf5 Personagem desconhecido.
 dd563a Cor desconhecida.
 b5f8f8 Idioma desconhecido.
@@ -825,24 +823,24 @@ eb1ba8 Personagens
 4d746a Original
 7f1ef2 Tradução
 c53d41 Traduzindo…
-c8079e Tente outras palavras: o nome de um personagem, um lugar, um objeto ou um acontecimento de que você se lembra. Por exemplo, “{a}” ou “{b}”.
+325d81 Tente outras palavras: o nome de um personagem, um lugar, um objeto ou um acontecimento de que você se lembra. Por exemplo, “{a}” ou “{b}”.
 2e7fec Traduzido do indonésio · ver o original
-0843fa Escreva o que você lembra, por exemplo: {contoh}
+e018dd Escreva o que você lembra, por exemplo: {contoh}
 d0415a Baixando o modelo de tradução… {persen}%
 b9214f Não foi possível baixar o modelo de tradução. Verifique a conexão e tente de novo.
 05453a Quadrinhos são imagens, então o texto deles não pode ser traduzido automaticamente.
 1e20e8 O conteúdo de PDFs não pode ser traduzido automaticamente. Selecione um trecho e toque em “Traduzir” para ver o significado.
-a2420b Este navegador ainda não consegue traduzir o conteúdo dos livros. Por enquanto, isso só funciona nas versões mais recentes do Chrome e do Edge para computador. Você ainda pode selecionar texto e tocar em “Traduzir”.
-d39608 Traduzido automaticamente pelo navegador no seu dispositivo; o livro não é enviado a nenhum servidor. Pode haver imprecisões.
+d29ba1 Este navegador ainda não consegue traduzir o conteúdo dos livros. Por enquanto, isso só funciona nas versões mais recentes do Chrome e do Edge para computador. Você ainda pode selecionar texto e tocar em “Traduzir”.
+12b554 Traduzido automaticamente pelo navegador no seu dispositivo; o livro não é enviado a nenhum servidor. Pode haver imprecisões.
 92164e Os destaques e a busca no livro funcionam só com o texto original.
-e9264e Escolha “Tradução” para baixar o modelo de tradução uma única vez. A tradução acontece no seu dispositivo; o livro não é enviado a nenhum servidor.
+5d6ed0 Escolha “Tradução” para baixar o modelo de tradução uma única vez. A tradução acontece no seu dispositivo; o livro não é enviado a nenhum servidor.
 e618c2 Usa a voz do próprio dispositivo para {bahasa}. As páginas viram sozinhas quando a leitura termina.
 bf3375 Ver original
 5bb368 Este livro ainda não pode ser traduzido neste navegador, então aparece no idioma original.
 4b1fb2 Ver o significado no Wikcionário
 c0d378 Significado no Wikcionário ↗
 cc69a0 Este navegador ainda não traduz {asal} → {bahasa}.
-046937 O livro foi traduzido automaticamente pelo navegador do seu dispositivo (idioma original: {asal}). Pode haver imprecisões.
+5bbe7a O livro foi traduzido automaticamente pelo navegador do seu dispositivo (idioma original: {asal}). Pode haver imprecisões.
 25467c Literatura mundial
 df99e0 Disponibilidade
 227ffe Disponível
@@ -855,8 +853,8 @@ cbe455 Todos os livros aqui podem ser lidos
 7c1d21 {n} livros desta lista podem ser lidos de graça.
 7c3f91 Mostrar todos
 23ac63 no resumo do enredo
-f879ba Abra o Bookshelf em um dispositivo que <b>ainda esteja conectado</b> à sua conta (outro celular ou notebook).
-fbc82f Clique no seu nome no canto superior direito e depois em <b>Obter código de recuperação</b>.
+625525 Abra o Bookshelf em um dispositivo que <b>ainda esteja conectado</b> à sua conta (outro celular ou notebook).
+acfc25 Clique no seu nome no canto superior direito e depois em <b>Obter código de recuperação</b>.
 54fa45 Digite abaixo seu nome de usuário, esse código e uma nova senha. O código vale por 24 horas e só pode ser usado uma vez.
 be3323 Nenhum dispositivo ainda conectado? Peça uma senha temporária ao administrador do Bookshelf.
 3b3799 Obter código de recuperação
@@ -867,7 +865,7 @@ ef00ec Mostrar código de recuperação
 d205cb Não encontrado
 5085f3 Nome de usuário ou código de recuperação incorreto, ou o código expirou.
 7bc7fa Artes marciais
-d64ce6 Uma estante digital para leitores de ficção. Encontre romances e quadrinhos pelo título, autor ou um trecho da história de que você se lembra, e leia obras em domínio público de graça.
+44b667 Uma estante digital para leitores de ficção. Encontre romances e quadrinhos pelo título, autor ou um trecho da história de que você se lembra, e leia obras em domínio público de graça.
 de8b4c Explorar
 c5c025 Leitura grátis
 f33944 Conta e ajuda
@@ -881,3 +879,5 @@ d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">
 024c27 O certificado da CA ainda não foi criado; execute python run.py
 a4112f Gêneros anteriores
 83a148 Próximos gêneros
+6e74df Encontre um romance ou quadrinho que você queira ler.
+027331 Bookshelf — encontre um romance ou quadrinho que você queira ler

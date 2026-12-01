@@ -42,7 +42,7 @@
       const daftar = mode === "daftar";
       box.innerHTML = `${X}
         <h2 id="akunTitle" class="akun__judul">${daftar ? T("Buat akun") : T("Masuk")}</h2>
-        <p class="akun__lead">${T("Simpan Rakku, posisi baca, sorotan, dan penanda halaman di akunmu, supaya bisa dilanjutkan di perangkat lain.")}</p>
+        <p class="akun__lead">${T("Simpan Rak Saya, posisi baca, sorotan, dan penanda halaman di akun Anda, supaya bisa dilanjutkan di perangkat lain.")}</p>
         <div class="akun__tabs" role="tablist">
           <button type="button" role="tab" data-mode="masuk" aria-selected="${!daftar}">${T("Masuk")}</button>
           <button type="button" role="tab" data-mode="daftar" aria-selected="${daftar}">${T("Daftar")}</button>
@@ -58,7 +58,7 @@
           ${daftar ? `<small class="akun__hint">${T("Minimal 8 karakter.")}</small>` : ""}
           <p class="akun__pesan" role="alert">${esc(pesan)}</p>
           <button class="btn btn--primary akun__kirim" type="submit">${daftar ? T("Buat akun") : T("Masuk")}</button>
-          <p class="akun__catatan">${T("Isi Rakku dan sorotan yang sudah ada di browser ini akan digabung ke akunmu.")}</p>
+          <p class="akun__catatan">${T("Isi Rak Saya dan sorotan yang sudah ada di browser ini akan digabung ke akun Anda.")}</p>
         </form>`;
       return;
     }
@@ -89,7 +89,7 @@
               <p class="akun__pesan" role="alert">${esc(pesan)}</p>
               <button class="btn btn--primary" type="submit">${T("Tampilkan kode pemulihan")}</button></form>`) : ""}</li>
         <li><span class="akun__link akun__bahasa"><span>${T("Bahasa tampilan")}</span><span class="btn btn--ghost btn--kecil" data-bahasa="nama"></span></span></li>
-        <li><a class="akun__link" href="/api/akun/ekspor" download>${T("Unduh salinan dataku (JSON)")}</a></li>
+        <li><a class="akun__link" href="/api/akun/ekspor" download>${T("Unduh salinan data saya (JSON)")}</a></li>
         <li><button class="akun__link" type="button" data-panel="sandi" aria-expanded="${panel === "sandi"}">${T("Ganti kata sandi")}</button>
           ${panel === "sandi" ? `<form class="akun__form akun__form--sub" id="sandiForm" novalidate>
             <label class="akun__field"><span>${T("Kata sandi lama")}</span><input name="lama" type="password" autocomplete="current-password" required></label>
@@ -99,13 +99,13 @@
             <p class="akun__catatan">${T("Perangkat lain yang memakai akun ini perlu masuk lagi.")}</p></form>` : ""}</li>
         <li><button class="akun__link akun__link--bahaya" type="button" data-panel="hapus" aria-expanded="${panel === "hapus"}">${T("Hapus akun")}</button>
           ${panel === "hapus" ? `<form class="akun__form akun__form--sub" id="hapusForm" novalidate>
-            <p class="akun__catatan">${T("Akun dan semua datanya di server (Rakku, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.")}</p>
+            <p class="akun__catatan">${T("Akun dan semua datanya di server (Rak Saya, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.")}</p>
             <label class="akun__field"><span>${T("Ketik kata sandi untuk konfirmasi")}</span><input name="sandi" type="password" autocomplete="current-password" required></label>
             <p class="akun__pesan" role="alert">${esc(pesan)}</p>
             <button class="btn akun__hapus" type="submit">${T("Hapus akun permanen")}</button></form>` : ""}</li>
       </ul>
       <button class="btn btn--ghost akun__keluar" type="button" data-aksi="keluar">${T("Keluar")}</button>
-      <p class="akun__catatan">${T("Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.")}</p>
+      <p class="akun__catatan">${T("Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akun Anda.")}</p>
       <p class="akun__catatan">${T("Katalog OPDS (KOReader, Thorium, Moon+ Reader): {alamat}, masuk dengan nama pengguna dan kata sandi yang sama.", { alamat: `<code>${esc(location.origin)}/opds</code>` })}</p>`;
     I18n.pasangPemilih(box);
   }

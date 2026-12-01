@@ -1,6 +1,6 @@
 /* Bahasa tampilan Bookshelf.
    - Teks sumber ditulis dalam bahasa Indonesia dan dipakai langsung sebagai kunci terjemahan:
-     T("Simpan ke Rakku") -> "Save to My Shelf" bila bahasanya English.
+     T("Simpan ke Rak Saya") -> "Save to My Shelf" bila bahasanya English.
    - Kamus tiap bahasa ada di /static/lang/<kode>.js (dibuat oleh scripts/bangun_bahasa.py dari i18n/<kode>.txt)
      dan dimuat sinkron di <head>, jadi T() sudah siap sebelum skrip lain berjalan.
    - Variabel ditulis {nama}; bentuk jamak ditulis sebagai larik sesuai urutan JAMAK di bawah.
@@ -28,16 +28,10 @@
   const VERSI = "1";
 
   function simpanan() { try { return localStorage.getItem(KUNCI_SIMPAN) || ""; } catch (e) { return ""; } }
-  function dariBrowser() {
-    for (const l of navigator.languages || [navigator.language || ""]) {
-      const k = String(l).toLowerCase().split(/[-_]/)[0];
-      if (k === "ms") return "id";                 // bahasa Melayu paling dekat dengan bahasa Indonesia
-      if (DAFTAR.some((b) => b.kode === k)) return k;
-    }
-    return "id";
-  }
+  // Bahasa awal: bahasa Inggris. Pilihan pembaca (tombol bola dunia) disimpan di browser ini dan di akunnya.
+  const BAWAAN = "en";
   const awal = simpanan();
-  const kode = DAFTAR.some((b) => b.kode === awal) ? awal : dariBrowser();
+  const kode = DAFTAR.some((b) => b.kode === awal) ? awal : BAWAAN;
   const info = DAFTAR.find((b) => b.kode === kode);
   let kamus = {};
 

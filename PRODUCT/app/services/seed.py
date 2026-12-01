@@ -107,7 +107,7 @@ def seed(session: Session, path: Path) -> int:
 
     Hanya buku yang berasal dari JSON yang diganti. Buku yang diunggah lewat halaman admin
     (sumber="admin") tetap ada. Buku JSON selalu mendapat id 1, 2, 3, ... sesuai urutan di
-    berkas, sehingga tautan /?buku=12 dan data Rakku di browser tidak bergeser.
+    berkas, sehingga tautan /?buku=12 dan data Rak Saya di browser tidak bergeser.
     """
     items = json.loads(Path(path).read_text(encoding="utf-8"))
     old_ids = list(session.exec(select(Book.id).where(Book.sumber != "admin")).all())

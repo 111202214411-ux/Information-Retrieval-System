@@ -9,7 +9,7 @@
    t = waktu perubahan (ms). Data yang dihapus disimpan sebagai { _hapus: true, t } supaya
    penghapusannya ikut tersinkron ke perangkat lain.
 
-   Menjelajah katalog boleh tanpa akun; membaca, Rakku, sorotan, dan penanda wajib masuk
+   Menjelajah katalog boleh tanpa akun; membaca, Rak Saya, sorotan, dan penanda wajib masuk
    (lihat app/gerbang.py). Perubahan disimpan di browser dulu (supaya tetap jalan saat offline),
    lalu dikirim ke /api/sinkron (yang lebih baru menang), dan perubahan dari perangkat lain ikut diterima.
    Setiap akses localStorage dibungkus try/catch karena bisa diblokir (mode privat). */

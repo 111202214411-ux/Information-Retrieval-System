@@ -86,7 +86,7 @@ The address looks like `https://<computer-name>.<tailnet>.ts.net`. It stays the 
 
 Accounts need no configuration; their data lives in the same database (`data/bookshelf.db`).
 
-The interface language follows the browser, so an English browser shows the English interface. It can be changed with the globe button in the top bar.
+The interface is in **English by default**. Readers can switch to any of the 12 languages with the globe button in the top bar; the choice is remembered in the browser and, once signed in, in the account.
 
 ## Home page features (stage 1)
 
@@ -388,7 +388,7 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 The whole interface (home page, book details, My Shelf, sign in/sign up, account window, reader, and admin) is available in
 **Bahasa Indonesia, English, Español, Français, Deutsch, Português, Русский, العربية, हिन्दी, 中文, 日本語, 한국어**.
 
-- The starting language follows the browser language (Malay uses Indonesian); otherwise Indonesian.
+- The starting language is English for every visitor. A language chosen with the globe button is kept in the browser and saved to the account, so it follows the reader to other devices. Link previews (Open Graph) are in English too.
 - Change it with the globe button in the top bar, on the Sign in page, in the account window, in the reader's *Aa* menu, or on the admin page.
 - The choice is stored in the browser **and** in the account (`POST /api/akun/profil` with `{"bahasa": "ja"}`), so it follows the reader to other devices.
 - Arabic uses a **right-to-left** layout; book content, synopses, and the reading-position slider keep the book's direction.
@@ -428,7 +428,8 @@ P@1 = 1.00 and MRR = 1.00 for en, es, fr, de, pt, ru, ar, hi, zh, ja, ko; Indone
 
 How the interface translation works:
 
-- Source texts are written in Indonesian and used directly as keys: `T("Simpan ke Rakku")` in JavaScript,
+- The Indonesian interface addresses readers formally with *Anda* (not *kamu*), and My Shelf is called *Rak Saya*.
+- Source texts are written in Indonesian and used directly as keys: `T("Simpan ke Rak Saya")` in JavaScript,
   and the `data-i18n` / `data-i18n-html` / `data-i18n-attr` attributes in HTML (`static/i18n.js`).
 - Translations are written in `i18n/<code>.txt`, one line per text: `<id> <translation>`. `<id>` is the first 6 characters of the source text's sha1
   (listed in `i18n/kunci.txt`). Plural forms are separated by ` ‖ `.

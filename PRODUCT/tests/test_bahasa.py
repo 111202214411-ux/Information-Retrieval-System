@@ -44,7 +44,7 @@ def test_kamus_lengkap_dan_sesuai_teks_sumber():
 def test_teks_antarmuka_lewat_T():
     """Teks yang tampil di beranda dan pembaca dibungkus T() / data-i18n, termasuk nama genre & subgenre."""
     kunci = set(bb.kumpulkan())
-    for x in ("Simpan ke Rakku", "Cari dari cerita", "Daftar isi", "Bahasa tampilan", "Fantasi", "Irisan kehidupan",
+    for x in ("Simpan ke Rak Saya", "Cari dari cerita", "Daftar isi", "Bahasa tampilan", "Fantasi", "Irisan kehidupan",
               "Kata sandi salah.", "Genre yang sama: {genre}", "{n} buku"):
         assert x in kunci, x
 
@@ -106,7 +106,8 @@ def browser():
 
 
 def _halaman(browser, kode=None, locale="id-ID"):
-    ctx = browser.new_context(locale=locale)
+    # dengan kode: bahasa itu yang dipilih (bukan bahasa Indonesia yang dipilihkan untuk locale id-ID)
+    ctx = browser._b.new_context(locale=locale, ignore_https_errors=True) if kode else browser.new_context(locale=locale)
     if kode:
         ctx.add_init_script(f"try {{ if (!localStorage.getItem('bookshelf-bahasa')) localStorage.setItem('bookshelf-bahasa', '{kode}') }} catch (e) {{}}")
     page = ctx.new_page()
@@ -115,8 +116,19 @@ def _halaman(browser, kode=None, locale="id-ID"):
     return page, galat
 
 
-def test_browser_mengikuti_bahasa_perangkat(server, browser):
-    page, galat = _halaman(browser, locale="fr-FR")
+def test_bahasa_awal_inggris_lalu_bisa_dipilih(server, browser):
+    # kunjungan pertama: bahasa Inggris, apa pun bahasa perangkatnya
+    for locale in ("id-ID", "fr-FR", "ja-JP"):
+        ctx = browser._b.new_context(locale=locale, ignore_https_errors=True)
+        p = ctx.new_page()
+        p.goto(server + "/")
+        p.wait_for_selector(".genre-card")
+        assert p.evaluate("document.documentElement.lang") == "en", locale
+        assert p.inner_text("#rakBtn").strip().startswith("My Shelf")
+        assert p.title() == "Bookshelf — find a novel or comic you’d like to read"
+        ctx.close()
+    # pilihan pembaca tetap dipakai
+    page, galat = _halaman(browser, "fr", locale="fr-FR")
     page.goto(server + "/")
     page.wait_for_selector(".genre-card")
     assert page.evaluate("document.documentElement.lang") == "fr"

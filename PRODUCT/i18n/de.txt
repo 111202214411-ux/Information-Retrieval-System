@@ -1,12 +1,11 @@
 # Deutsch
 32dabb Zum Inhalt springen
-0f482e Mein Regal
+081490 Mein Regal
 f2dd30 Anmelden
-4a57f8 Du bist offline. Bereits geöffnete Bücher kannst du weiterlesen.
-b20781 <b>Mit Konto kostenlos lesen</b> · in Mein Regal speichern und auf anderen Geräten weiterlesen.
+7725e9 Du bist offline. Bereits geöffnete Bücher kannst du weiterlesen.
+006131 <b>Mit Konto kostenlos lesen</b> · in Mein Regal speichern und auf anderen Geräten weiterlesen.
 2ab873 Konto erstellen
-087214 Finde deinen nächsten Roman oder Comic.
-150634 Suche oben nach Titel oder Autor. Titel vergessen? Beschreib hier einfach, woran du dich erinnerst.
+040925 Suche oben nach Titel oder Autor. Titel vergessen? Beschreib hier einfach, woran du dich erinnerst.
 98bd2c Geschichte noch im Kopf, Titel vergessen?
 e04e94 Nach Handlung suchen
 450890 Beispiele:
@@ -18,9 +17,9 @@ cc3801 Subgenre
 e6191d Stimmung
 3dfaa4 Weiterlesen
 07768f In diesem Browser gespeichert
-85af87 Mein Regal ansehen
-279784 Empfehlungen für dich
-02a1a6 Berechnet aus den Büchern in deinem Regal
+324616 Mein Regal ansehen
+03a203 Empfehlungen für dich
+139fd3 Berechnet aus den Büchern in deinem Regal
 a4dabb Genres entdecken
 6adf53 Romane und Comics eines Genres
 6c81f8 Alle Bücher
@@ -33,14 +32,14 @@ b53e77 Zuletzt hinzugefügt
 4d4ddb Titel oder Autor suchen…
 7c8471 Titel oder Autor suchen
 1e527e Vorschläge
-ce10a6 Mein Regal: deine gespeicherten Bücher
+9cd016 Mein Regal: deine gespeicherten Bücher
 c6ded9 Design wechseln
 ffcd7f Konto
-5d3349 Schreib, woran du dich erinnerst, zum Beispiel: umat manusia melawan raksasa
+28068a Schreib, woran du dich erinnerst, zum Beispiel: umat manusia melawan raksasa
 939432 Stimmung der Geschichte
 6e90ce Passende Autoren
 55f87f Ein digitales Bücherregal für Fiction-Leser.
-dc5e04 Stöbere frei im Katalog: suche nach Titel oder Autor oder beschreib einfach, woran du dich erinnerst.
+c9c379 Stöbere frei im Katalog: suche nach Titel oder Autor oder beschreib einfach, woran du dich erinnerst.
 1b3b64 Mit Konto: Romane und Comics kostenlos lesen und auf jedem Gerät weiterlesen.
 2274d2 Lieblingssätze markieren, Notizen schreiben und Seiten mit Lesezeichen versehen.
 22212a Registrieren
@@ -54,7 +53,7 @@ f78db1 Anzeigen
 2fe313 Passwort vergessen?
 a81280 ← Zurück zur Anmeldung
 276d05 Kopieren
-de625c Mein Regal, Leseposition, Markierungen und Lesezeichen werden in deinem Konto gespeichert und begleiten dich auf andere Geräte.
+dd7e5b Mein Regal, Leseposition, Markierungen und Lesezeichen werden in deinem Konto gespeichert und begleiten dich auf andere Geräte.
 fd4161 ← Zurück zum Katalog
 f89332 Regal
 4f4aea Wird geladen…
@@ -105,7 +104,7 @@ c7e821 Einzeln
 9f09ae Notiz
 fb884d Karte
 9d053c Löschen
-c8f19e Deine Notiz
+a35dc3 Deine Notiz
 cafa6e Markierung löschen
 87dd92 Speichern
 2b6b1d Fußnote
@@ -141,7 +140,7 @@ f65d8f Gelb markieren
 c0a64d Blau markieren
 3251f8 Rosa markieren
 0b93a0 Zitatbild zum Teilen erstellen
-adaf2c Schreib deine Gedanken zu dieser Stelle…
+c4522e Schreib deine Gedanken zu dieser Stelle…
 522793 Pause
 caf251 Geschwindigkeit
 337329 Stopp
@@ -159,7 +158,7 @@ c81b4d Leserkonten
 eab3b4 90 Tage
 139b85 Neu laden
 98d1ba Beliebteste Bücher
-b9645f Im Reader geöffnet, im Regal und markiert in diesem Zeitraum (Regal & Markierungen: gesamter Zeitraum).
+b2beec Im Reader geöffnet, im Regal und markiert in diesem Zeitraum (Regal & Markierungen: gesamter Zeitraum).
 ddd8c0 Häufigste Titelsuchen
 64fb52 Häufigste Handlungssuchen
 85098c Suchen ohne Treffer
@@ -169,7 +168,7 @@ c2d052 Zitate, die mindestens 2 verschiedene Leser markiert haben. Private Marki
 c7c264 Kontosicherheit
 991f31 System
 01c087 Buch hinzufügen
-7e4669 Schreib Inhaltsangabe und Schlüsselwörter in eigenen Worten: diese beiden Felder speisen die „Suche nach Handlung“ und die Empfehlungen. Besucher können die Datei nur lesen, wenn der Zugang <b>gemeinfrei</b> oder <b>genehmigt</b> ist.
+17fe0b Schreib Inhaltsangabe und Schlüsselwörter in eigenen Worten: diese beiden Felder speisen die „Suche nach Handlung“ und die Empfehlungen. Besucher können die Datei nur lesen, wenn der Zugang <b>gemeinfrei</b> oder <b>genehmigt</b> ist.
 cbafce Titel *
 750637 Autor *
 fabb2b Art
@@ -208,7 +207,7 @@ bb3aab Titel filtern…
 54ce14 Benutzername
 0426e0 Benutzernamen suchen…
 1f6177 Konten suchen
-d0beca In Mein Regal speichern
+724c11 In Mein Regal speichern
 9e3369 Sprache
 f1441f Will ich lesen
 93990e Lese ich gerade
@@ -241,17 +240,17 @@ ededb6 Lesen beginnen
 910e9d Markierungen & Lesezeichen
 eb9c8c Sammlungen
 05fbbf Statistik
-b153f5 Im Konto @{username} gespeichert und mit deinen anderen Geräten synchronisiert.
-4bd092 In deinem Konto gespeichert und mit deinen anderen Geräten synchronisiert.
-e26f5a {n} eigene Sammlung ‖ {n} eigene Sammlungen
-a50be0 Gruppiere Bücher nach Lust und Laune, zum Beispiel „Urlaubslektüre“ oder „Für die Hausarbeit“.
+bac46e Im Konto @{username} gespeichert und mit deinen anderen Geräten synchronisiert.
+146178 In deinem Konto gespeichert und mit deinen anderen Geräten synchronisiert.
+5eb996 {n} eigene Sammlung ‖ {n} eigene Sammlungen
+36da89 Gruppiere Bücher nach Lust und Laune, zum Beispiel „Urlaubslektüre“ oder „Für die Hausarbeit“.
 4e42d4 Leer
 1938ff Neue Sammlung
 f1d6db z. B. Urlaubslektüre
 cb1a2b Name der neuen Sammlung
 8df3de Erstellen
 808746 Statistik {tahun}
-79d035 Berechnet aus den Seiten, die du auf Bookshelf liest (alle Geräte).
+553453 Berechnet aus den Seiten, die du auf Bookshelf liest (alle Geräte).
 1e29f6 Ziel {tahun}
 1e1194 Ziel erreicht! 🎉
 2655c3 Noch {n} Buch ‖ Noch {n} Bücher
@@ -273,9 +272,9 @@ e7652c {n} Lesetag ‖ {n} Lesetage
 9482ce {n} Buch insgesamt gelesen ‖ {n} Bücher insgesamt gelesen
 233ba9 Dieses Jahr gelesen
 d51dd4 Markiere ein Buch in den Details als „Gelesen“ oder wenn du fast am Ende bist.
-749d4c Bewahre Bücher auf, die du lesen willst, gerade liest und schon gelesen hast.
-044fb0 Melde dich an, um Mein Regal zu nutzen
-676d2d Mit einem kostenlosen Konto kannst du die verfügbaren Romane und Comics lesen, Bücher in Mein Regal speichern, auf anderen Geräten weiterlesen sowie markieren und Notizen machen.
+b1a51f Bewahre Bücher auf, die du lesen willst, gerade liest und schon gelesen hast.
+989fcf Melde dich an, um Mein Regal zu nutzen
+c9c80b Mit einem kostenlosen Konto kannst du die verfügbaren Romane und Comics lesen, Bücher in Mein Regal speichern, auf anderen Geräten weiterlesen sowie markieren und Notizen machen.
 d5af40 {n} Markierung ‖ {n} Markierungen
 f01fd9 {n} Lesezeichen ‖ {n} Lesezeichen
 b36239 aus {jumlah}
@@ -296,7 +295,7 @@ e0ae9d Band {n} weiterlesen
 5964da ← Alle Sammlungen
 6533ba Alle Bände
 19c17f Ab dem ersten Band sortiert
-d482dc Aus deiner Geschichte: „{q}“
+17fe57 Aus deiner Geschichte: „{q}“
 b57408 {jumlah}, deren Handlung am besten passt · passende Wörter sind markiert
 bedb5f in keiner Geschichte gefunden: {kata}
 50c381 „im Text“ = im Volltext eines gemeinfreien Buches gefunden
@@ -316,10 +315,10 @@ c675b4 „{q}“ in Handlungen suchen
 88f9bd Diese Sammlung ist noch leer
 89da18 Öffne die Details eines Buches und wähle <b>Sammlungen</b>, um es hier hinzuzufügen.
 b1a95b Noch keine Bücher in „{rak}“
-caf350 Öffne die Details eines Buches und wähle den Status. Bücher, die du liest, landen automatisch unter „Lese ich gerade“.
-3e4d01 Zu dieser Geschichte nichts gefunden
+ae775b Öffne die Details eines Buches und wähle den Status. Bücher, die du liest, landen automatisch unter „Lese ich gerade“.
+b55efd Zu dieser Geschichte nichts gefunden
 4c2de9 Kein passender Titel oder Autor
-0d562d Wenn du die Handlung beschrieben hast, versuch die {tombol}. Oder probier einen anderen Wortteil oder stöbere nach Genre.
+f839d6 Wenn du die Handlung beschrieben hast, versuch die {tombol}. Oder probier einen anderen Wortteil oder stöbere nach Genre.
 3eb1d7 Suche nach Handlung
 78eb9f Hier gibt es noch keine Comics
 1b2019 Hier gibt es noch keine Romane
@@ -339,17 +338,17 @@ e31128 Unvollständig
 5564f3 Zum Lesen anmelden
 45789c Noch einmal lesen
 ad3bae Jetzt lesen
-5a6295 Status in Mein Regal
-c22ff8 Aus Mein Regal entfernen
-50d922 + In Mein Regal speichern
+030a3f Status in Mein Regal
+1a92f4 Aus Mein Regal entfernen
+733b77 + In Mein Regal speichern
 806b8b Noch keine Sammlungen.
 77d975 Neue Sammlung…
 59d4c9 Nicht das Originalcover
 89deb8 Geschichte unvollständig
 152eaa Zum Text
 831bf8 Zum Cover
-18888a Deine Markierungen & Lesezeichen
-5e2d41 Verborgen, um nichts zu verraten. Nur öffnen, wenn du es wissen musst.
+d7849f Deine Markierungen & Lesezeichen
+5e7bfa Verborgen, um nichts zu verraten. Nur öffnen, wenn du es wissen musst.
 00eefe Ähnliche Bücher
 f11ea5 Vorheriges Buch
 31dcdc Anfang des Regals
@@ -374,7 +373,7 @@ dfbc9b Name der Sammlung:
 d90238 Ziel entfernt
 7aee7d Aus „{nama}“ entfernt
 5b2a07 Unter „{rak}“ gespeichert
-9e2b37 Aus Mein Regal entfernt
+54251b Aus Mein Regal entfernt
 e58dc1 gerade eben
 ba73de vor {n} Sekunde ‖ vor {n} Sekunden
 f31ca6 vor {n} Minute ‖ vor {n} Minuten
@@ -383,28 +382,28 @@ cf25f7 Konto {nama}
 102ced Wird synchronisiert…
 90090b Synchronisiert
 ec67d9 Synchronisierung fehlgeschlagen
-1ce733 Speichere Mein Regal, Leseposition, Markierungen und Lesezeichen in deinem Konto, um auf anderen Geräten weiterzulesen.
+8df010 Speichere Mein Regal, Leseposition, Markierungen und Lesezeichen in deinem Konto, um auf anderen Geräten weiterzulesen.
 4ad8a1 3–32 Zeichen: Buchstaben, Ziffern, Punkte oder Unterstriche.
 4138fa (darf leer bleiben)
 cd8681 Passwort
 54f20a Mindestens 8 Zeichen.
-373aa7 Regal und Markierungen, die schon in diesem Browser sind, werden mit deinem Konto zusammengeführt.
+3596bc Regal und Markierungen, die schon in diesem Browser sind, werden mit deinem Konto zusammengeführt.
 59e2b6 Synchronisiert {waktu}
 57fb2b Noch nicht synchronisiert. Prüfe deine Verbindung und versuch es noch einmal.
 ecab68 Angemeldet als <b>@{username}</b>
 942db8 Profil bearbeiten
 d71ed5 Jetzt synchronisieren
-2eeb19 Kopie meiner Daten herunterladen (JSON)
+8c0b81 Kopie meiner Daten herunterladen (JSON)
 83b0d4 Passwort ändern
 c0a6a1 Altes Passwort
 796b74 Neues Passwort
 34d81e Passwort speichern
 5b7706 Andere Geräte mit diesem Konto müssen sich neu anmelden.
 700a3d Konto löschen
-b58dae Das Konto und alle Daten auf dem Server (Mein Regal, Lesepositionen, Markierungen, Lesezeichen) werden dauerhaft gelöscht und können nicht wiederhergestellt werden.
+eff9b8 Das Konto und alle Daten auf dem Server (Mein Regal, Lesepositionen, Markierungen, Lesezeichen) werden dauerhaft gelöscht und können nicht wiederhergestellt werden.
 0bb388 Zur Bestätigung Passwort eingeben
 5f44aa Konto endgültig löschen
-5a9c29 Nach dem Abmelden werden die Lesedaten in diesem Browser gelöscht. In deinem Konto bleiben sie sicher.
+957238 Nach dem Abmelden werden die Lesedaten in diesem Browser gelöscht. In deinem Konto bleiben sie sicher.
 dd346c OPDS-Katalog (KOReader, Thorium, Moon+ Reader): {alamat}, Anmeldung mit demselben Benutzernamen und Passwort.
 225e9c Anfangsbuchstabe meines Namens
 a5df84 Figur
@@ -419,13 +418,13 @@ d255d0 {label} braucht mindestens {n} Zeichen.
 e9b67e Der Benutzername darf nur Buchstaben, Ziffern, Punkte oder Unterstriche enthalten.
 30aa15 Kopiert ✓
 aa67a4 Melde dich an, um dieses Buch zu lesen.
-17b063 Melde dich an, um Mein Regal zu öffnen.
-74f4c9 Melde dich an, um Bücher in Mein Regal zu speichern.
-308bec Melde dich an, um zu lesen, in Mein Regal zu speichern und dort weiterzulesen, wo du aufgehört hast.
+fb04fc Melde dich an, um Mein Regal zu öffnen.
+8820eb Melde dich an, um Bücher in Mein Regal zu speichern.
+3f96be Melde dich an, um zu lesen, in Mein Regal zu speichern und dort weiterzulesen, wo du aufgehört hast.
 d85cbb Erstelle ein kostenloses Konto, um dieses Buch zu lesen.
-b9449d Erstelle ein kostenloses Konto, um Mein Regal zu öffnen.
-e1f0db Erstelle ein kostenloses Konto, um Bücher in Mein Regal zu speichern.
-57308e Erstelle ein kostenloses Konto, um zu lesen, in Mein Regal zu speichern und dort weiterzulesen, wo du aufgehört hast.
+173e88 Erstelle ein kostenloses Konto, um Mein Regal zu öffnen.
+80fb0f Erstelle ein kostenloses Konto, um Bücher in Mein Regal zu speichern.
+e0cffc Erstelle ein kostenloses Konto, um zu lesen, in Mein Regal zu speichern und dort weiterzulesen, wo du aufgehört hast.
 7383cd Passwort vergessen
 00459e Neues Passwort speichern
 3876f6 Verbergen
@@ -448,7 +447,7 @@ d50adf Weiter zum nächsten Band
 10d5ac Bereits als gelesen markiert ✓
 4207c7 Alle Bände ansehen
 e7f858 Ende des Bandes
-bc3082 Du bist am Ende von {judul} angekommen.
+b1eadb Du bist am Ende von {judul} angekommen.
 232237 Hierbleiben
 234eeb Alte Schreibweise · gesucht als „{kata}“
 c9d2b6 Bedeutung im KBBI Daring öffnen (indonesisches Wörterbuch)
@@ -511,7 +510,7 @@ c84a80 Das Format dieses Buches wird noch nicht unterstützt.
 5dc777 Weiter an der letzten Stelle
 6ef20e Von vorn beginnen
 41341b Dieser Comic wird von rechts nach links gelesen
-3dc734 Du bist offline. Bereits geladene Seiten kannst du weiterlesen.
+ef2a11 Du bist offline. Bereits geladene Seiten kannst du weiterlesen.
 9abf39 Genehmigt
 2c9e75 Der Token ist falsch oder nicht mehr gültig.
 45222b Fehlgeschlagen ({kode})
@@ -586,7 +585,6 @@ a39211 Zuletzt aktiv
 472ebf Noch keine Konten.
 b8b500 Laden fehlgeschlagen.
 7570a3 aktualisiert {jam}
-724338 Bookshelf — Romane und Comics, finde deine nächste Geschichte
 d42857 Band {n} der Reihe {seri}
 53b9d0 Gleiche Reihe: {seri}
 1a1121 Ebenfalls vom Bookshelf-Team
@@ -628,7 +626,7 @@ b477ec Dieses Buch stammt aus data/books.json; entferne es aus dieser Datei
 56d464 Unbekannte Stimmung
 5f5eb5 Cover nicht gefunden
 e07900 Autor nicht gefunden
-189f81 Melde dich zuerst bei deinem Konto an.
+ef29e8 Melde dich zuerst bei deinem Konto an.
 09bcf5 Unbekannte Figur.
 dd563a Unbekannte Farbe.
 b5f8f8 Unbekannte Sprache.
@@ -825,24 +823,24 @@ eb1ba8 Figuren
 4d746a Original
 7f1ef2 Übersetzung
 c53d41 Wird übersetzt…
-c8079e Versuch es mit anderen Wörtern: dem Namen einer Figur, einem Ort, einem Gegenstand oder einem Ereignis, an das du dich erinnerst. Zum Beispiel „{a}“ oder „{b}“.
+325d81 Versuch es mit anderen Wörtern: dem Namen einer Figur, einem Ort, einem Gegenstand oder einem Ereignis, an das du dich erinnerst. Zum Beispiel „{a}“ oder „{b}“.
 2e7fec Aus dem Indonesischen übersetzt · Original ansehen
-0843fa Schreib, woran du dich erinnerst, zum Beispiel: {contoh}
+e018dd Schreib, woran du dich erinnerst, zum Beispiel: {contoh}
 d0415a Übersetzungsmodell wird heruntergeladen… {persen} %
 b9214f Das Übersetzungsmodell konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuch es noch einmal.
 05453a Comics bestehen aus Bildern, deshalb kann ihr Text nicht automatisch übersetzt werden.
 1e20e8 PDF-Inhalte können nicht automatisch übersetzt werden. Markiere Text und tippe auf „Übersetzen“, um die Bedeutung zu sehen.
-a2420b Dieser Browser kann Buchinhalte noch nicht übersetzen. Derzeit geht das nur in den neuesten Desktop-Versionen von Chrome und Edge. Du kannst trotzdem Text markieren und auf „Übersetzen“ tippen.
-d39608 Automatisch vom Browser auf deinem Gerät übersetzt; das Buch wird an keinen Server gesendet. Manches kann ungenau sein.
+d29ba1 Dieser Browser kann Buchinhalte noch nicht übersetzen. Derzeit geht das nur in den neuesten Desktop-Versionen von Chrome und Edge. Du kannst trotzdem Text markieren und auf „Übersetzen“ tippen.
+12b554 Automatisch vom Browser auf deinem Gerät übersetzt; das Buch wird an keinen Server gesendet. Manches kann ungenau sein.
 92164e Markierungen und die Suche im Buch funktionieren nur mit dem Originaltext.
-e9264e Wähle „Übersetzung“, um das Übersetzungsmodell einmalig herunterzuladen. Die Übersetzung läuft auf deinem Gerät; das Buch wird an keinen Server gesendet.
+5d6ed0 Wähle „Übersetzung“, um das Übersetzungsmodell einmalig herunterzuladen. Die Übersetzung läuft auf deinem Gerät; das Buch wird an keinen Server gesendet.
 e618c2 Verwendet die integrierte Stimme des Geräts für {bahasa}. Die Seiten blättern von selbst um, wenn das Vorlesen fertig ist.
 bf3375 Original ansehen
 5bb368 Dieses Buch kann in diesem Browser noch nicht übersetzt werden und wird deshalb in der Originalsprache angezeigt.
 4b1fb2 Bedeutung im Wiktionary nachschlagen
 c0d378 Bedeutung im Wiktionary ↗
 cc69a0 Dieser Browser kann {asal} → {bahasa} noch nicht übersetzen.
-046937 Das Buch wurde vom Browser auf deinem Gerät automatisch übersetzt (Originalsprache: {asal}). Manches kann ungenau sein.
+5bbe7a Das Buch wurde vom Browser auf deinem Gerät automatisch übersetzt (Originalsprache: {asal}). Manches kann ungenau sein.
 25467c Weltliteratur
 df99e0 Verfügbarkeit
 227ffe Verfügbar
@@ -855,8 +853,8 @@ cbe455 Alle Bücher hier sind lesbar
 7c1d21 {n} Bücher in dieser Liste sind kostenlos lesbar.
 7c3f91 Alle anzeigen
 23ac63 in der Handlungsübersicht
-f879ba Öffne Bookshelf auf einem Gerät, auf dem du <b>noch angemeldet</b> bist (anderes Handy oder anderer Laptop).
-fbc82f Klicke oben rechts auf deinen Namen und dann auf <b>Wiederherstellungscode anfordern</b>.
+625525 Öffne Bookshelf auf einem Gerät, auf dem du <b>noch angemeldet</b> bist (anderes Handy oder anderer Laptop).
+acfc25 Klicke oben rechts auf deinen Namen und dann auf <b>Wiederherstellungscode anfordern</b>.
 54fa45 Gib unten deinen Benutzernamen, diesen Code und ein neues Passwort ein. Der Code gilt 24 Stunden und nur einmal.
 be3323 Kein Gerät mehr angemeldet? Bitte die Bookshelf-Verwaltung um ein vorläufiges Passwort.
 3b3799 Wiederherstellungscode anfordern
@@ -867,7 +865,7 @@ ef00ec Wiederherstellungscode anzeigen
 d205cb Nicht gefunden
 5085f3 Benutzername oder Wiederherstellungscode falsch, oder der Code ist abgelaufen.
 7bc7fa Kampfkunst
-d64ce6 Ein digitales Bücherregal für Leserinnen und Leser von Belletristik. Finde Romane und Comics über Titel, Autor oder einen Teil der Handlung, an den du dich erinnerst, und lies gemeinfreie Werke kostenlos.
+44b667 Ein digitales Bücherregal für Leserinnen und Leser von Belletristik. Finde Romane und Comics über Titel, Autor oder einen Teil der Handlung, an den du dich erinnerst, und lies gemeinfreie Werke kostenlos.
 de8b4c Entdecken
 c5c025 Gratis lesen
 f33944 Konto & Hilfe
@@ -881,3 +879,5 @@ d727db Klassische Texte von <a href="https://id.wikisource.org/" rel="noopener">
 024c27 Das CA-Zertifikat wurde noch nicht erstellt; starte python run.py
 a4112f Vorherige Genres
 83a148 Nächste Genres
+6e74df Finde einen Roman oder Comic, den du lesen möchtest.
+027331 Bookshelf — finde einen Roman oder Comic, den du lesen möchtest

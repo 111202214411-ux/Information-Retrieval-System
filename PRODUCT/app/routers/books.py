@@ -70,8 +70,8 @@ def _ids(text: Optional[str]) -> list[int]:
 @router.get("/rekomendasi")
 def recommend(request: Request, selesai: Optional[str] = None, sedang: Optional[str] = None,
               ingin: Optional[str] = None, jenis: Jenis = None, suasana: Optional[str] = None, limit: int = 12):
-    """Rekomendasi dari Rakku pembaca (daftar id dipisah koma). Rakku disimpan di browser,
-    jadi browser mengirimkannya di sini. Buku yang sudah ada di Rakku tidak disarankan lagi."""
+    """Rekomendasi dari Rak Saya pembaca (daftar id dipisah koma). Rak Saya disimpan di browser,
+    jadi browser mengirimkannya di sini. Buku yang sudah ada di Rak Saya tidak disarankan lagi."""
     suka: dict[int, float] = {}
     for ids, w in ((ingin, 0.5), (sedang, 0.8), (selesai, 1.0)):
         for i in _ids(ids):

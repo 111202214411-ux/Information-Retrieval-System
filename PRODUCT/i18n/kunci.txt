@@ -1,11 +1,11 @@
 32dabb	Langsung ke konten
-0f482e	Rakku
+081490	Rak Saya
 f2dd30	Masuk
-4a57f8	Kamu sedang offline. Buku yang pernah kamu buka tetap bisa dibaca.
-b20781	<b>Baca gratis dengan akun</b> · simpan ke Rakku dan lanjutkan di perangkat lain.
+7725e9	Anda sedang offline. Buku yang pernah Anda buka tetap bisa dibaca.
+006131	<b>Baca gratis dengan akun</b> · simpan ke Rak Saya dan lanjutkan di perangkat lain.
 2ab873	Buat akun
-087214	Temukan novel dan komik berikutnya.
-150634	Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang kamu ingat di sini.
+6e74df	Temukan novel atau komik yang ingin Anda baca.
+040925	Cari judul atau penulis di kolom atas. Lupa judulnya? Ceritakan saja yang Anda ingat di sini.
 98bd2c	Ingat ceritanya, lupa judulnya?
 e04e94	Cari dari cerita
 450890	Contoh:
@@ -14,9 +14,9 @@ cc3801	Subgenre
 e6191d	Suasana
 3dfaa4	Lanjutkan membaca
 07768f	Tersimpan di browser ini
-85af87	Lihat Rakku
-279784	Rekomendasi untukmu
-02a1a6	Dihitung dari buku di Rakku-mu
+324616	Lihat Rak Saya
+03a203	Rekomendasi untuk Anda
+139fd3	Dihitung dari buku di Rak Saya
 a4dabb	Jelajah genre
 6adf53	Novel dan komik dalam satu genre
 6c81f8	Semua buku
@@ -33,7 +33,7 @@ fabb2b	Jenis
 df99e0	Ketersediaan
 227ffe	Tersedia
 fc2b99	Tidak tersedia
-d64ce6	Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang kamu ingat, lalu baca karya domain publik secara gratis.
+44b667	Rak buku digital untuk pembaca fiksi. Temukan novel dan komik dari judul, nama penulis, atau potongan cerita yang Anda ingat, lalu baca karya domain publik secara gratis.
 de8b4c	Jelajahi
 c5c025	Bisa dibaca gratis
 25467c	Sastra dunia
@@ -56,9 +56,9 @@ d727db	Teks klasik dari <a href="https://id.wikisource.org/" rel="noopener">Wiki
 4d4ddb	Cari judul atau nama penulis…
 7c8471	Cari judul atau nama penulis
 1e527e	Saran
-ce10a6	Rakku: buku yang kamu simpan
+9cd016	Rak Saya: buku yang Anda simpan
 c6ded9	Ganti tema
-5d3349	Tulis yang kamu ingat, misalnya: umat manusia melawan raksasa
+28068a	Tulis yang Anda ingat, misalnya: umat manusia melawan raksasa
 939432	Suasana cerita
 6e90ce	Penulis yang cocok
 a4112f	Genre sebelumnya
@@ -66,12 +66,12 @@ a4112f	Genre sebelumnya
 3203a7	Bisa dibaca gratis di Bookshelf
 c64947	Hanya katalog: info dan sinopsis, belum bisa dibaca di sini
 55f87f	Rak buku digital untuk pembaca fiksi.
-dc5e04	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang kamu ingat.
+c9c379	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang Anda ingat.
 1b3b64	Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.
 2274d2	Sorot kalimat favorit, beri catatan, dan tandai halaman.
 22212a	Daftar
-f879ba	Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akunmu (HP atau laptop lain).
-fbc82f	Klik namamu di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.
+625525	Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akun Anda (HP atau laptop lain).
+acfc25	Klik nama Anda di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.
 54fa45	Masukkan nama pengguna, kode itu, dan kata sandi baru di bawah ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
 be3323	Tidak ada perangkat yang masih masuk? Minta pengelola Bookshelf membuatkan kata sandi sementara.
 7f64a3	Nama pengguna
@@ -83,7 +83,7 @@ c4cb89	(minimal 8 karakter)
 f78db1	Lihat
 2fe313	Lupa kata sandi?
 a81280	← Kembali ke Masuk
-de625c	Rakku, posisi baca, sorotan, dan penanda tersimpan di akunmu dan ikut ke perangkat lain.
+dd7e5b	Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.
 fd4161	← Kembali menjelajah katalog
 f89332	Rak
 4f4aea	Memuat…
@@ -138,7 +138,7 @@ c7e821	Satu
 276d05	Salin
 fb884d	Kartu
 9d053c	Hapus
-c8f19e	Catatanmu
+a35dc3	Catatan Anda
 cafa6e	Hapus sorotan
 87dd92	Simpan
 2b6b1d	Catatan kaki
@@ -175,7 +175,7 @@ f65d8f	Sorot kuning
 c0a64d	Sorot biru
 3251f8	Sorot merah muda
 0b93a0	Buat gambar kutipan untuk dibagikan
-adaf2c	Tulis pikiranmu tentang bagian ini…
+c4522e	Tulis pikiran Anda tentang bagian ini…
 522793	Jeda
 caf251	Kecepatan
 337329	Berhenti
@@ -193,7 +193,7 @@ c81b4d	Akun pembaca
 eab3b4	90 hari
 139b85	Muat ulang
 98d1ba	Buku paling diminati
-b9645f	Dibuka di pembaca, ada di Rakku, dan disorot dalam rentang ini (Rakku & sorotan: semua waktu).
+b2beec	Dibuka di pembaca, ada di Rak Saya, dan disorot dalam rentang ini (Rak Saya & sorotan: semua waktu).
 ddd8c0	Pencarian judul teratas
 64fb52	Cari dari cerita teratas
 85098c	Pencarian tanpa hasil
@@ -203,7 +203,7 @@ c2d052	Kutipan yang disorot oleh minimal 2 pembaca berbeda. Sorotan dan catatan 
 c7c264	Keamanan akun
 991f31	Sistem
 01c087	Tambah buku
-7e4669	Isi sinopsis dan kata kunci dengan kata-katamu sendiri: dua kolom ini dipakai untuk "cari dari cerita" dan rekomendasi. Berkas buku hanya bisa dibaca pengunjung bila hak aksesnya <b>domain publik</b> atau <b>izin</b>.
+17fe0b	Isi sinopsis dan kata kunci dengan kata-kata Anda sendiri: dua kolom ini dipakai untuk "cari dari cerita" dan rekomendasi. Berkas buku hanya bisa dibaca pengunjung bila hak aksesnya <b>domain publik</b> atau <b>izin</b>.
 cbafce	Judul *
 750637	Penulis *
 4918f0	Genre utama *
@@ -241,7 +241,7 @@ bb3aab	Saring judul…
 54ce14	nama pengguna
 0426e0	Cari nama pengguna…
 1f6177	Cari akun
-d0beca	Simpan ke Rakku
+724c11	Simpan ke Rak Saya
 9e3369	Bahasa
 753da4	Kuning
 7c6d0c	Hijau
@@ -270,17 +270,17 @@ a55b2e	Lanjutkan · {persen}%
 ededb6	Mulai baca
 2557d2	Lihat detail
 197712	Status baca
-b153f5	Tersimpan di akun @{username} dan ikut ke perangkatmu yang lain.
-4bd092	Tersimpan di akunmu dan ikut ke perangkatmu yang lain.
-e26f5a	{n} koleksi buatanmu
-a50be0	Kelompokkan buku sesukamu, misalnya “Bacaan liburan” atau “Bahan tugas”.
+bac46e	Tersimpan di akun @{username} dan ikut ke perangkat Anda yang lain.
+146178	Tersimpan di akun Anda dan ikut ke perangkat Anda yang lain.
+5eb996	{n} koleksi buatan Anda
+36da89	Kelompokkan buku sesuka Anda, misalnya “Bacaan liburan” atau “Bahan tugas”.
 4e42d4	Kosong
 1938ff	Koleksi baru
 f1d6db	mis. Bacaan liburan
 cb1a2b	Nama koleksi baru
 8df3de	Buat
 808746	Statistik {tahun}
-79d035	Dihitung dari halaman yang kamu baca di Bookshelf (semua perangkat).
+553453	Dihitung dari halaman yang Anda baca di Bookshelf (semua perangkat).
 1e29f6	Target {tahun}
 1e1194	Target tercapai! 🎉
 2655c3	{n} buku lagi
@@ -302,9 +302,9 @@ e7652c	{n} hari membaca
 9482ce	{n} buku selesai sepanjang waktu
 233ba9	Selesai dibaca tahun ini
 d51dd4	Tandai buku “Selesai” di detail buku atau saat hampir tamat membaca.
-749d4c	Simpan buku yang ingin, sedang, dan sudah kamu baca.
-044fb0	Masuk untuk memakai Rakku
-676d2d	Dengan akun gratis kamu bisa membaca novel dan komik yang tersedia, menyimpan buku ke Rakku, melanjutkan bacaan di perangkat lain, serta menyorot dan memberi catatan.
+b1a51f	Simpan buku yang ingin, sedang, dan sudah Anda baca.
+989fcf	Masuk untuk memakai Rak Saya
+c9c80b	Dengan akun gratis Anda bisa membaca novel dan komik yang tersedia, menyimpan buku ke Rak Saya, melanjutkan bacaan di perangkat lain, serta menyorot dan memberi catatan.
 d5af40	{n} sorotan
 f01fd9	{n} penanda
 b36239	dari {jumlah}
@@ -325,7 +325,7 @@ e0ae9d	Lanjutkan jilid {n}
 5964da	← Semua koleksi
 6533ba	Semua jilid
 19c17f	Urut dari jilid pertama
-d482dc	Dari ceritamu: “{q}”
+17fe57	Dari cerita Anda: “{q}”
 b57408	{jumlah} yang ceritanya paling cocok · kata yang cocok ditandai
 bedb5f	tidak ditemukan di cerita mana pun: {kata}
 50c381	“di isi” = ditemukan di teks lengkap buku domain publik
@@ -350,11 +350,11 @@ cbe455	Semua buku di sini bisa dibaca
 88f9bd	Koleksi ini masih kosong
 89da18	Buka detail buku, lalu pilih <b>Koleksi</b> untuk menambahkannya ke sini.
 b1a95b	Belum ada buku di “{rak}”
-caf350	Buka detail buku, lalu pilih statusnya. Buku yang kamu baca otomatis masuk “Sedang dibaca”.
-3e4d01	Belum ketemu dari cerita itu
-c8079e	Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang kamu ingat. Misalnya “{a}” atau “{b}”.
+ae775b	Buka detail buku, lalu pilih statusnya. Buku yang Anda baca otomatis masuk “Sedang dibaca”.
+b55efd	Belum ditemukan dari cerita itu
+325d81	Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang Anda ingat. Misalnya “{a}” atau “{b}”.
 4c2de9	Tidak ada judul atau penulis yang cocok
-0d562d	Kalau yang kamu ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.
+f839d6	Kalau yang Anda ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.
 3eb1d7	cari dari cerita
 78eb9f	Belum ada komik di sini
 1b2019	Belum ada novel di sini
@@ -362,7 +362,7 @@ caa64c	Belum ada buku di sini
 b87500	Coba genre atau jenis lain.
 83c6bd	Penulis
 2e7fec	Diterjemahkan dari bahasa Indonesia · lihat aslinya
-0843fa	Tulis yang kamu ingat, misalnya: {contoh}
+e018dd	Tulis yang Anda ingat, misalnya: {contoh}
 1eed04	Terbit
 efc1cc	jilid {n}
 4b2da8	Kanan ke kiri
@@ -375,19 +375,19 @@ e31128	Tidak lengkap
 5564f3	Masuk untuk membaca
 45789c	Baca lagi
 ad3bae	Baca sekarang
-5a6295	Status di Rakku
-c22ff8	Hapus dari Rakku
-50d922	+ Simpan ke Rakku
+030a3f	Status di Rak Saya
+1a92f4	Hapus dari Rak Saya
+733b77	+ Simpan ke Rak Saya
 806b8b	Belum ada koleksi.
 77d975	Koleksi baru…
 59d4c9	Bukan sampul asli
 89deb8	Cerita belum lengkap
 152eaa	Tentang isi
 831bf8	Tentang sampul
-18888a	Sorotan & penandamu
+d7849f	Sorotan & penanda Anda
 8b412d	Tampilkan
 3876f6	Sembunyikan
-5e2d41	Disembunyikan supaya tidak membocorkan cerita. Dibuka hanya kalau kamu perlu tahu.
+5e7bfa	Disembunyikan supaya tidak membocorkan cerita. Dibuka hanya kalau Anda perlu tahu.
 00eefe	Buku yang berkaitan
 f11ea5	Buku sebelumnya
 31dcdc	Awal rak
@@ -412,7 +412,7 @@ dfbc9b	Nama koleksi:
 d90238	Target dihapus
 7aee7d	Dikeluarkan dari “{nama}”
 5b2a07	Disimpan ke “{rak}”
-9e2b37	Dihapus dari Rakku
+54251b	Dihapus dari Rak Saya
 e58dc1	baru saja
 ba73de	{n} detik lalu
 f31ca6	{n} menit lalu
@@ -421,12 +421,12 @@ cf25f7	Akun {nama}
 102ced	Menyinkronkan…
 90090b	Tersinkron
 ec67d9	Gagal menyinkronkan
-1ce733	Simpan Rakku, posisi baca, sorotan, dan penanda halaman di akunmu, supaya bisa dilanjutkan di perangkat lain.
+8df010	Simpan Rak Saya, posisi baca, sorotan, dan penanda halaman di akun Anda, supaya bisa dilanjutkan di perangkat lain.
 4ad8a1	3–32 karakter: huruf, angka, titik, atau garis bawah.
 4138fa	(boleh dikosongkan)
 cd8681	Kata sandi
 54f20a	Minimal 8 karakter.
-373aa7	Isi Rakku dan sorotan yang sudah ada di browser ini akan digabung ke akunmu.
+3596bc	Isi Rak Saya dan sorotan yang sudah ada di browser ini akan digabung ke akun Anda.
 59e2b6	Tersinkron {waktu}
 57fb2b	Belum tersinkron. Periksa koneksi lalu coba lagi.
 ecab68	Masuk sebagai <b>@{username}</b>
@@ -436,17 +436,17 @@ d71ed5	Sinkronkan sekarang
 ce0971	Buka laman <b>Masuk → Lupa kata sandi?</b> di perangkat lain, lalu masukkan nama pengguna dan kode ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
 3def8f	Lupa kata sandi di perangkat lain? Minta kode pemulihan di sini, lalu pakai kode itu di laman Lupa kata sandi untuk membuat kata sandi baru. Kode lama tidak berlaku lagi.
 ef00ec	Tampilkan kode pemulihan
-2eeb19	Unduh salinan dataku (JSON)
+8c0b81	Unduh salinan data saya (JSON)
 83b0d4	Ganti kata sandi
 c0a6a1	Kata sandi lama
 796b74	Kata sandi baru
 34d81e	Simpan kata sandi
 5b7706	Perangkat lain yang memakai akun ini perlu masuk lagi.
 700a3d	Hapus akun
-b58dae	Akun dan semua datanya di server (Rakku, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.
+eff9b8	Akun dan semua datanya di server (Rak Saya, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.
 0bb388	Ketik kata sandi untuk konfirmasi
 5f44aa	Hapus akun permanen
-5a9c29	Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akunmu.
+957238	Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akun Anda.
 dd346c	Katalog OPDS (KOReader, Thorium, Moon+ Reader): {alamat}, masuk dengan nama pengguna dan kata sandi yang sama.
 225e9c	Huruf awal nama
 a5df84	Karakter
@@ -461,13 +461,13 @@ d255d0	{label} minimal {n} karakter.
 e9b67e	Nama pengguna hanya boleh berisi huruf, angka, titik, atau garis bawah.
 30aa15	Tersalin ✓
 aa67a4	Masuk untuk membaca buku ini.
-17b063	Masuk untuk membuka Rakku.
-74f4c9	Masuk untuk menyimpan buku ke Rakku.
-308bec	Masuk untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.
+fb04fc	Masuk untuk membuka Rak Saya.
+8820eb	Masuk untuk menyimpan buku ke Rak Saya.
+3f96be	Masuk untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.
 d85cbb	Buat akun gratis untuk membaca buku ini.
-b9449d	Buat akun gratis untuk membuka Rakku.
-e1f0db	Buat akun gratis untuk menyimpan buku ke Rakku.
-57308e	Buat akun gratis untuk membaca, menyimpan ke Rakku, dan melanjutkan bacaanmu.
+173e88	Buat akun gratis untuk membuka Rak Saya.
+80fb0f	Buat akun gratis untuk menyimpan buku ke Rak Saya.
+e0cffc	Buat akun gratis untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.
 810d90	Buat kata sandi baru dengan kode pemulihan.
 00459e	Simpan kata sandi baru
 400bbb	Nama pengguna belum diisi.
@@ -489,7 +489,7 @@ d50adf	Lanjut ke jilid berikutnya
 10d5ac	Sudah ditandai selesai ✓
 4207c7	Lihat semua jilid
 e7f858	Akhir jilid
-bc3082	Kamu sudah sampai akhir {judul}.
+b1eadb	Anda sudah sampai akhir {judul}.
 232237	Tetap di sini
 4b1fb2	Buka artinya di Wiktionary
 234eeb	Ejaan lama · dicari sebagai “{kata}”
@@ -527,11 +527,11 @@ d0415a	Mengunduh model terjemahan… {persen}%
 b9214f	Model terjemahan gagal diunduh. Periksa koneksi lalu coba lagi.
 05453a	Komik berupa gambar, jadi teks di dalamnya tidak bisa diterjemahkan otomatis.
 1e20e8	Isi PDF tidak bisa diterjemahkan otomatis. Pilih teks lalu ketuk “Terjemahkan” untuk melihat artinya.
-a2420b	Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Kamu tetap bisa memilih teks lalu ketuk “Terjemahkan”.
+d29ba1	Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.
 cc69a0	Browser ini belum punya terjemahan {asal} → {bahasa}.
-d39608	Diterjemahkan otomatis oleh browser di perangkatmu; isi buku tidak dikirim ke server mana pun. Bisa ada yang kurang tepat.
+12b554	Diterjemahkan otomatis oleh browser di perangkat Anda; isi buku tidak dikirim ke server mana pun. Bisa ada yang kurang tepat.
 92164e	Sorotan dan cari di buku hanya untuk teks asli.
-e9264e	Pilih “Terjemahan” untuk mengunduh model terjemahan sekali saja. Terjemahan berjalan di perangkatmu; isi buku tidak dikirim ke server mana pun.
+5d6ed0	Pilih “Terjemahan” untuk mengunduh model terjemahan sekali saja. Terjemahan berjalan di perangkat Anda; isi buku tidak dikirim ke server mana pun.
 cfc149	halaman {n}
 54895b	Cari di buku
 2364b3	Sorotan teks tersedia untuk novel (EPUB). Di buku ini, pakai <b>Penanda</b> untuk menandai halaman.
@@ -560,14 +560,14 @@ fb6dce	Browser ini belum mendukung fitur dibacakan.
 01092e	Buku tidak ditemukan.
 c84a80	Format buku ini belum didukung.
 e618c2	Memakai suara bawaan perangkat untuk {bahasa}. Halaman ganti sendiri saat selesai dibacakan.
-046937	Isi buku diterjemahkan otomatis oleh browser di perangkatmu (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.
+5bbe7a	Isi buku diterjemahkan otomatis oleh browser di perangkat Anda (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.
 bf3375	Lihat asli
 5bb368	Isi buku belum bisa diterjemahkan di browser ini, jadi ditampilkan dalam bahasa aslinya.
 1465b8	Berkas buku tidak bisa dibuka. Coba muat ulang halaman.
 5dc777	Lanjut dari posisi terakhir
 6ef20e	Mulai dari awal
 41341b	Komik ini dibaca dari kanan ke kiri
-3dc734	Kamu sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.
+ef2a11	Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.
 9abf39	Izin
 2c9e75	Token salah atau sudah tidak berlaku.
 45222b	Gagal ({kode})
@@ -643,7 +643,7 @@ a39211	Terakhir aktif
 b8b500	Gagal memuat.
 7570a3	diperbarui {jam}
 024c27	Sertifikat CA belum dibuat; jalankan python run.py
-724338	Bookshelf — novel dan komik, temukan cerita berikutnya
+027331	Bookshelf — temukan novel atau komik yang ingin Anda baca
 d42857	Jilid {n} dari seri {seri}
 53b9d0	Seri yang sama: {seri}
 1a1121	Sama-sama karya Tim Bookshelf
@@ -687,7 +687,7 @@ b477ec	Buku ini berasal dari data/books.json; hapus dari berkas itu
 56d464	Suasana tidak dikenal
 5f5eb5	Sampul tidak ada
 e07900	Penulis tidak ditemukan
-189f81	Masuk dulu ke akunmu.
+ef29e8	Masuk dulu ke akun Anda.
 09bcf5	Karakter tidak dikenal.
 dd563a	Warna tidak dikenal.
 3cfd2e	Nama tampilan belum diisi.

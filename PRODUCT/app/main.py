@@ -91,7 +91,7 @@ async def hsts(request, call_next):
 
 @app.middleware("http")
 async def wajib_masuk(request, call_next):
-    """Katalog terbuka untuk tamu; membaca, Rakku, dan sinkron wajib masuk (lihat app/gerbang.py)."""
+    """Katalog terbuka untuk tamu; membaca, Rak Saya, dan sinkron wajib masuk (lihat app/gerbang.py)."""
     return await gerbang.periksa(request, call_next)
 
 

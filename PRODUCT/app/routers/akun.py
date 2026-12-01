@@ -1,6 +1,6 @@
 """Akun pembaca dan sinkronisasi data (tahap 4).
 
-Menjelajah katalog boleh tanpa akun; membaca, Rakku, sorotan, penanda, dan sinkronisasi wajib masuk
+Menjelajah katalog boleh tanpa akun; membaca, Rak Saya, sorotan, penanda, dan sinkronisasi wajib masuk
 (lihat app/gerbang.py). Data baca disinkronkan lewat /api/sinkron sehingga ikut ke perangkat lain.
 
 Keamanan:
@@ -73,7 +73,7 @@ def pengguna(request: Request, s: Session) -> User | None:
 def wajib_masuk(request: Request, s: Session) -> User:
     u = pengguna(request, s)
     if not u:
-        raise HTTPException(401, "Masuk dulu ke akunmu.")
+        raise HTTPException(401, "Masuk dulu ke akun Anda.")
     return u
 
 
