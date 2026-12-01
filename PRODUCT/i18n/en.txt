@@ -879,7 +879,7 @@ d727db Classic texts from <a href="https://id.wikisource.org/" rel="noopener">Wi
 a4112f Previous genres
 83a148 Next genres
 6e74df Find a novel or comic you’d like to read.
-027331 Bookshelf — find a novel or comic you’d like to read
+45c1a8 Bookshelf: find a novel or comic you’d like to read
 e9659e Not found
 504780 This series is not in the catalog
 8c884f This author is not in the catalog

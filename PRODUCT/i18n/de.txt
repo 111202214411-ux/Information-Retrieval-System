@@ -879,7 +879,7 @@ d727db Klassische Texte von <a href="https://id.wikisource.org/" rel="noopener">
 a4112f Vorherige Genres
 83a148 Nächste Genres
 6e74df Finde einen Roman oder Comic, den du lesen möchtest.
-027331 Bookshelf — finde einen Roman oder Comic, den du lesen möchtest
+45c1a8 Bookshelf: finde einen Roman oder Comic, den du lesen möchtest
 e9659e Nicht gefunden
 504780 Diese Reihe ist nicht im Katalog
 8c884f Diese Autorin oder dieser Autor ist nicht im Katalog

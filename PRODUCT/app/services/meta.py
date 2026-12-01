@@ -9,9 +9,9 @@ from html import escape
 
 SITE = "Bookshelf"
 # <title> beranda: teks sumber berbahasa Indonesia, diterjemahkan browser ke bahasa tampilan (bawaan: Inggris)
-DEFAULT_TITLE = "Bookshelf — temukan novel atau komik yang ingin Anda baca"
+DEFAULT_TITLE = "Bookshelf: temukan novel atau komik yang ingin Anda baca"
 # pratinjau tautan (tanpa JavaScript) memakai bahasa bawaan tampilan, yaitu bahasa Inggris
-OG_TITLE = "Bookshelf — find a novel or comic you’d like to read"
+OG_TITLE = "Bookshelf: find a novel or comic you’d like to read"
 DEFAULT_DESC = ("A digital bookshelf for fiction readers: browse novels and comics by genre, "
                 "search even if you only remember the story, and read the free books.")
 
