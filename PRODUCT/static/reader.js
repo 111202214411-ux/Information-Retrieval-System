@@ -478,6 +478,14 @@ async function epubEngine(start) {
   });
 
   const apply = () => {
+    // epub.js menambah lembar gaya per tema dan tidak membuang yang lama. Kalau tema yang pernah dipakai
+    // dipilih lagi, lembarnya yang lama (posisinya lebih awal) kalah oleh tema sesudahnya, jadi tema
+    // sebelumnya "terbawa" (mis. Gelap -> Sepia -> Gelap tetap sepia). Buang dulu lembar tema lain.
+    for (const c of rendition.getContents()) {
+      for (const nama of Object.keys(COLORS)) {
+        if (nama !== settings.tema) c.document?.getElementById(`epubjs-inserted-css-${nama}`)?.remove();
+      }
+    }
     rendition.themes.select(settings.tema);
     rendition.themes.fontSize(`${settings.ukuran}%`);
     rendition.themes.override("font-family", settings.huruf === "sans"

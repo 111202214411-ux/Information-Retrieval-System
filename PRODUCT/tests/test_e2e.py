@@ -289,3 +289,20 @@ def test_tampilan_hp_rapi_tanpa_geser_ke_samping(server, browser):
         page.mouse.wheel(0, -200)
         page.wait_for_function("!document.querySelector('.topbar').classList.contains('topbar--sembunyi')")
         ctx.close()
+
+
+def test_tema_pembaca_tidak_terbawa_tema_sebelumnya(server, browser):
+    """Tema yang pernah dipakai lalu dipilih lagi harus benar-benar dipakai (Gelap -> Sepia -> Gelap -> Terang)."""
+    page = browser.new_page(locale="en-US")
+    daftar(page, server)
+    page.goto(server + "/baca/53")
+    page.wait_for_function("document.querySelector('#stage iframe')?.contentDocument?.body?.textContent.length > 50", timeout=20000)
+    WARNA = {"terang": "rgb(251, 248, 241)", "sepia": "rgb(242, 230, 207)", "gelap": "rgb(21, 24, 22)"}
+    for tema in ("gelap", "sepia", "gelap", "terang", "sepia", "terang"):
+        page.evaluate(f"document.querySelector('#optTema [data-v={tema}]').click()")
+        page.wait_for_function(
+            "([w]) => [...document.querySelectorAll('iframe')].every(f => f.contentDocument && "
+            "getComputedStyle(f.contentDocument.body).backgroundColor === w)", arg=[WARNA[tema]], timeout=5000)
+        assert page.get_attribute(f"#optTema [data-v={tema}]", "aria-pressed") == "true"
+        assert page.evaluate("document.querySelectorAll('#optTema [aria-pressed=true]').length") == 1
+    page.close()

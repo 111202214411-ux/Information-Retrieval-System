@@ -124,10 +124,15 @@ body[data-lebar="lebar"] #epubView { left: max(52px, calc(50% - 540px)); right: 
 .seg button { flex: 1; min-height: 38px; border: 0; border-radius: 7px; background: transparent; font-size: 14px; padding: 0 6px; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
-#optTema button[data-v="terang"] { background: #FBF8F1; color: #2B2620; }
-#optTema button[data-v="sepia"] { background: #F2E6CF; color: #4A3B2A; }
-#optTema button[data-v="gelap"] { background: #151816; color: #DCDFD8; }
-#optTema button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+/* tema: tombolnya sama seperti pilihan lain (yang terpilih berwarna aksen); warna tiap tema ditunjukkan
+   oleh contoh kecil "Aa" di depan namanya, supaya tombol Gelap tidak terlihat seperti sedang terpilih */
+#optTema button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#optTema button::before { content: "Aa"; display: grid; place-items: center; width: 24px; height: 24px; flex: none;
+  border-radius: 50%; border: 1px solid rgba(0, 0, 0, .18); font: 700 10px/1 var(--serif); }
+#optTema button[data-v="terang"]::before { background: #FBF8F1; color: #2B2620; }
+#optTema button[data-v="sepia"]::before { background: #F2E6CF; color: #4A3B2A; }
+#optTema button[data-v="gelap"]::before { background: #151816; color: #DCDFD8; border-color: rgba(255, 255, 255, .25); }
+#optTema button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--on-accent); }
 .f-serif { font-family: var(--serif) !important; } .f-sans { font-family: var(--sans) !important; }
 .stepper { display: flex; align-items: center; gap: 8px; }
 .stepper button { width: 64px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font: 700 15px var(--serif); }
