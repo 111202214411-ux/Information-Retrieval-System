@@ -585,7 +585,6 @@ a39211 Last active
 472ebf No accounts yet.
 b8b500 Couldn't load.
 7570a3 updated {jam}
-724338 Bookshelf — novels and comics, find your next story
 d42857 Vol. {n} of the {seri} series
 53b9d0 Same series: {seri}
 1a1121 Also by the Bookshelf Team
@@ -881,3 +880,4 @@ d727db Classic texts from <a href="https://id.wikisource.org/" rel="noopener">Wi
 a4112f Previous genres
 83a148 Next genres
 6e74df Find a novel or comic you’d like to read.
+027331 Bookshelf — find a novel or comic you’d like to read

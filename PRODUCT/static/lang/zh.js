@@ -105,7 +105,7 @@ I18n.kamus({
 "Biru tua": "深蓝色",
 "Bisa dibaca gratis": "免费阅读",
 "Bisa dibaca gratis di Bookshelf": "可在 Bookshelf 免费阅读",
-"Bookshelf — novel dan komik, temukan cerita berikutnya": "Bookshelf — 小说与漫画，找到你的下一个故事",
+"Bookshelf — temukan novel atau komik yang ingin Anda baca": "Bookshelf — 找到你想读的小说或漫画",
 "Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.": "此浏览器暂时无法翻译图书内容。目前只有最新版桌面 Chrome 和 Edge 支持。你仍然可以选中文字并点按“翻译”。",
 "Browser ini belum mendukung fitur dibacakan.": "此浏览器暂不支持朗读。",
 "Browser ini belum punya terjemahan {asal} → {bahasa}.": "此浏览器暂不支持 {asal} → {bahasa} 翻译。",

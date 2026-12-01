@@ -57,18 +57,31 @@ def server_https(env=None):
 
 
 class Peramban:
-    """Browser Playwright yang menerima sertifikat CA lokal uji (konteks dibuat dengan ignore_https_errors)."""
+    """Browser Playwright yang menerima sertifikat CA lokal uji (konteks dibuat dengan ignore_https_errors).
+
+    Bahasa tampilan awal Bookshelf adalah bahasa Inggris. Uji yang dibuka dengan locale="id-ID" memang
+    ditulis untuk tampilan berbahasa Indonesia, jadi bahasa itu dipilihkan dulu (seperti pembaca yang
+    memilihnya lewat tombol bola dunia), kecuali halaman itu sendiri sudah menyimpan pilihan lain."""
 
     def __init__(self, b):
         self._b = b
 
+    @staticmethod
+    def _indonesia(ctx, locale):
+        if locale == "id-ID":
+            ctx.add_init_script("try { if (!localStorage.getItem('bookshelf-bahasa')) "
+                                "localStorage.setItem('bookshelf-bahasa', 'id') } catch (e) {}")
+        return ctx
+
     def new_page(self, **kw):
-        kw.setdefault("ignore_https_errors", True)
-        return self._b.new_page(**kw)
+        ctx = self.new_context(**{k: v for k, v in kw.items()})
+        page = ctx.new_page()
+        page.on("close", lambda _: ctx.close())
+        return page
 
     def new_context(self, **kw):
         kw.setdefault("ignore_https_errors", True)
-        return self._b.new_context(**kw)
+        return self._indonesia(self._b.new_context(**kw), kw.get("locale"))
 
     def __getattr__(self, nama):
         return getattr(self._b, nama)

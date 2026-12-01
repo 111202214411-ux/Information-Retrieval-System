@@ -585,7 +585,6 @@ a39211 Zuletzt aktiv
 472ebf Noch keine Konten.
 b8b500 Laden fehlgeschlagen.
 7570a3 aktualisiert {jam}
-724338 Bookshelf — Romane und Comics, finde deine nächste Geschichte
 d42857 Band {n} der Reihe {seri}
 53b9d0 Gleiche Reihe: {seri}
 1a1121 Ebenfalls vom Bookshelf-Team
@@ -881,3 +880,4 @@ d727db Klassische Texte von <a href="https://id.wikisource.org/" rel="noopener">
 a4112f Vorherige Genres
 83a148 Nächste Genres
 6e74df Finde einen Roman oder Comic, den du lesen möchtest.
+027331 Bookshelf — finde einen Roman oder Comic, den du lesen möchtest

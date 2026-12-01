@@ -28,16 +28,10 @@
   const VERSI = "1";
 
   function simpanan() { try { return localStorage.getItem(KUNCI_SIMPAN) || ""; } catch (e) { return ""; } }
-  function dariBrowser() {
-    for (const l of navigator.languages || [navigator.language || ""]) {
-      const k = String(l).toLowerCase().split(/[-_]/)[0];
-      if (k === "ms") return "id";                 // bahasa Melayu paling dekat dengan bahasa Indonesia
-      if (DAFTAR.some((b) => b.kode === k)) return k;
-    }
-    return "id";
-  }
+  // Bahasa awal: bahasa Inggris. Pilihan pembaca (tombol bola dunia) disimpan di browser ini dan di akunnya.
+  const BAWAAN = "en";
   const awal = simpanan();
-  const kode = DAFTAR.some((b) => b.kode === awal) ? awal : dariBrowser();
+  const kode = DAFTAR.some((b) => b.kode === awal) ? awal : BAWAAN;
   const info = DAFTAR.find((b) => b.kode === kode);
   let kamus = {};
 

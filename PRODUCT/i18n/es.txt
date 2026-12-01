@@ -585,7 +585,6 @@ a39211 Última actividad
 472ebf Aún no hay cuentas.
 b8b500 No se pudo cargar.
 7570a3 actualizado a las {jam}
-724338 Bookshelf — novelas y cómics, encuentra tu próxima historia
 d42857 Tomo {n} de la serie {seri}
 53b9d0 Misma serie: {seri}
 1a1121 También del Equipo Bookshelf
@@ -881,3 +880,4 @@ d727db Textos clásicos de <a href="https://id.wikisource.org/" rel="noopener">W
 a4112f Géneros anteriores
 83a148 Géneros siguientes
 6e74df Encuentra una novela o un cómic que quieras leer.
+027331 Bookshelf — encuentra una novela o un cómic que quieras leer

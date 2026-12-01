@@ -105,7 +105,7 @@ I18n.kamus({
 "Biru tua": "Marineblau",
 "Bisa dibaca gratis": "Gratis lesen",
 "Bisa dibaca gratis di Bookshelf": "Kostenlos auf Bookshelf lesbar",
-"Bookshelf — novel dan komik, temukan cerita berikutnya": "Bookshelf — Romane und Comics, finde deine nächste Geschichte",
+"Bookshelf — temukan novel atau komik yang ingin Anda baca": "Bookshelf — finde einen Roman oder Comic, den du lesen möchtest",
 "Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.": "Dieser Browser kann Buchinhalte noch nicht übersetzen. Derzeit geht das nur in den neuesten Desktop-Versionen von Chrome und Edge. Du kannst trotzdem Text markieren und auf „Übersetzen“ tippen.",
 "Browser ini belum mendukung fitur dibacakan.": "Dieser Browser unterstützt das Vorlesen noch nicht.",
 "Browser ini belum punya terjemahan {asal} → {bahasa}.": "Dieser Browser kann {asal} → {bahasa} noch nicht übersetzen.",

@@ -585,7 +585,6 @@ a39211 Dernière activité
 472ebf Pas encore de comptes.
 b8b500 Chargement impossible.
 7570a3 mis à jour à {jam}
-724338 Bookshelf — romans et BD, trouvez votre prochaine histoire
 d42857 Tome {n} de la série {seri}
 53b9d0 Même série : {seri}
 1a1121 Aussi par l’Équipe Bookshelf
@@ -881,3 +880,4 @@ d727db Textes classiques issus de <a href="https://id.wikisource.org/" rel="noop
 a4112f Genres précédents
 83a148 Genres suivants
 6e74df Trouvez un roman ou une BD que vous aimeriez lire.
+027331 Bookshelf — trouvez un roman ou une BD que vous aimeriez lire

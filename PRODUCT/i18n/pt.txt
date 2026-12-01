@@ -585,7 +585,6 @@ a39211 Última atividade
 472ebf Ainda não há contas.
 b8b500 Não foi possível carregar.
 7570a3 atualizado às {jam}
-724338 Bookshelf — romances e quadrinhos, encontre sua próxima história
 d42857 Vol. {n} da série {seri}
 53b9d0 Mesma série: {seri}
 1a1121 Também da Equipe Bookshelf
@@ -881,3 +880,4 @@ d727db Textos clássicos do <a href="https://id.wikisource.org/" rel="noopener">
 a4112f Gêneros anteriores
 83a148 Próximos gêneros
 6e74df Encontre um romance ou quadrinho que você queira ler.
+027331 Bookshelf — encontre um romance ou quadrinho que você queira ler
