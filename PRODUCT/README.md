@@ -99,6 +99,7 @@ The interface is in **English by default**. Readers can switch to any of the 12 
 - A **footer** at the bottom of the home page: a short description of Bookshelf, link columns (*Explore*: all books, free to read, novels, comics, world literature, search by story; *My Shelf*: its tabs; *Account & help*: sign in, create account, forgot password, source code, API documentation), a note on which books are free to read and where their texts come from (Wikisource, Standard Ebooks), the copyright line, the language picker, and *Back to top*. Links inside Bookshelf switch the view without reloading the page.
 - Details panel (a bottom sheet on phones): clickable author, series, synopsis, related books, and a Share button.
 - **On phones** (tested at 320 and 360 px wide, light and dark, left-to-right and right-to-left): the logo and the four round buttons (My Shelf, account, theme, language) share one row above the search box; the header slides away while scrolling down and comes back when scrolling up; the details sheet stacks its buttons (*Read now* + Share, *Save to My Shelf*, *Collections* + *Save offline*); My Shelf tabs scroll sideways with the active tab kept in view; nothing is wider than the screen.
+- **On tablets and narrow windows** (641–1100 px): the header buttons become the same round icons next to the search box, so the header never pushes the page wider than the screen.
 - Sort orders: most relevant, title A–Z, newest year, recently added.
 - Light/dark mode; the page address follows the filters (shareable, and the Back button works).
 
@@ -366,6 +367,7 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 - **Swipe** left/right to turn pages on touch screens (novels, PDFs, comics; right→left comics are reversed automatically).
 - **Scroll mode** for novels, **text width** (narrow/medium/wide), and **alignment** (left / justified) in the *Aa* menu.
 - **Estimated reading time** in the bottom bar (`~4 min left in this chapter`, the rest of the book in the tooltip), learned from the reader's own pace.
+- A saved position that no longer fits the book file (for example after the file is replaced by another edition) opens the book from the beginning instead of failing.
 - **Footnotes** open as a pop-up in place instead of jumping to the end of the chapter.
 - **Read aloud** (*Aa* menu): the device's built-in voice for the book's language (Web Speech API), turning pages by itself; it can be paused and its speed adjusted.
 - **Quote cards**: from selected text or a highlight → a 1080×1350 image (quote, title, author, cover) to share.
@@ -697,6 +699,8 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | Pillow | resizing covers | MIT-CMU |
 | cryptography | creating the local HTTPS certificate (`app/tls.py`) | Apache-2.0 / BSD-3 |
 | reportlab | only for creating the sample PDFs | BSD |
+
+One local change to `static/vendor/epub.min.js`: its two `window.addEventListener("unload", …)` calls are removed. Chrome no longer runs `unload` handlers and logged a *Permissions policy violation* error for each book opened; the handlers only destroyed the rendition while the page was closing anyway.
 
 pypdfium2 was chosen instead of PyMuPDF because PyMuPDF is licensed under the AGPL.
 

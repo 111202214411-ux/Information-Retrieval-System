@@ -915,3 +915,20 @@ html.halus :is(.cover img, .related img, .genre-card img).dimuat { opacity: 1; }
 .toast__aksi { padding: 6px 10px; border: 0; border-radius: 14px; background: transparent; color: inherit; font: inherit; font-weight: 700;
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .toast__aksi:hover, .toast__aksi:focus-visible { background: color-mix(in srgb, currentColor 16%, transparent); }
+
+/* ---------- layar sedang (tablet, jendela sempit): tombol kepala halaman jadi ikon bulat ----------
+   Tanpa ini, label "Rak Saya", nama akun, "Gelap", dan bahasa mendorong kepala halaman melebar
+   keluar layar (halaman bisa digeser ke samping) pada lebar 641–1100 px. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .topbar__row { gap: 12px; }
+  .topbar .search { min-width: 0; flex: 1 1 240px; }
+  .topbar .theme span, .topbar .rakku > span, .topbar #akunLabel, .topbar .bahasa .bahasa__teks { display: none; }
+  .topbar .rakku, .topbar .akun, .topbar .theme, .topbar .bahasa { width: 44px; min-height: 44px; height: 44px; padding: 0; flex: none; justify-content: center; }
+  .topbar .rakku + .akun, .topbar .akun + .theme { margin-inline-start: 0; }
+  .topbar .akun:has(.avatar--kecil) { border-color: transparent; overflow: visible; }
+  .topbar .akun__av .avatar--kecil { width: 44px; height: 44px; margin: 0; }
+  .topbar .akun .akun__dot { position: absolute; top: auto; right: 0; bottom: 0; width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--wall); }
+  [dir="rtl"] .topbar .akun .akun__dot { right: auto; left: 0; }
+  .topbar .rakku__n { position: absolute; top: 2px; right: -2px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 4px; font-size: 10px; }
+  [dir="rtl"] .topbar .rakku__n { right: auto; left: -2px; }
+}

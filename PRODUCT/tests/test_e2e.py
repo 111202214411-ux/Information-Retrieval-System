@@ -356,3 +356,26 @@ def test_hapus_dari_lanjutkan_membaca_dan_urungkan(server, browser):
     page.locator('#readingRow [data-baca="1"] .reading__hapus').click()
     page.wait_for_selector("#reading", state="hidden")
     page.close()
+
+
+def test_kepala_halaman_tidak_melebar_di_layar_sedang(server, browser):
+    page = browser.new_page(locale="en-US", viewport={"width": 768, "height": 800})
+    daftar(page, server)
+    page.evaluate("Rak.setStatus(1, 'sedang'); Rak.setStatus(2, 'ingin')")
+    for lebar in (700, 768, 900, 1024, 1100):
+        page.set_viewport_size({"width": lebar, "height": 800})
+        page.goto(server + "/")
+        page.wait_for_selector("#shelf .book")
+        assert page.evaluate("document.scrollingElement.scrollWidth - innerWidth") <= 1, lebar
+    page.close()
+
+
+def test_posisi_tersimpan_rusak_tidak_mengunci_buku(server, browser):
+    page = browser.new_page(locale="en-US")
+    daftar(page, server)
+    for pos in ("x", "epubcfi(/6/999!/4/2)"):
+        page.evaluate(f"Rak.saveProgress(53, {pos!r}, 0.3)")
+        page.goto(server + "/baca/53")
+        # buku tetap terbuka (dari awal), bukan "berkas buku tidak dapat dibuka"
+        page.wait_for_function("document.querySelector('#stage iframe')?.contentDocument?.body?.textContent.length > 50", timeout=20000)
+    page.close()
