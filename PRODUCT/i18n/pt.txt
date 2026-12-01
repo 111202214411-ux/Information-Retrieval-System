@@ -606,7 +606,6 @@ f6060f a direção deve ser ltr ou rtl
 6eb0fb Série não encontrada
 4ce671 Somente EPUB.
 fe177d n fora do intervalo.
-341cb7 Ainda não calculado.
 ef79fe Envie os dados como JSON.
 9ae961 Grande demais.
 0a118e Não é JSON.
@@ -881,3 +880,8 @@ a4112f Gêneros anteriores
 83a148 Próximos gêneros
 6e74df Encontre um romance ou quadrinho que você queira ler.
 027331 Bookshelf — encontre um romance ou quadrinho que você queira ler
+e9659e Não encontrado
+504780 Esta série não está no catálogo
+8c884f Este autor não está no catálogo
+747b28 O link pode ter um erro de digitação ou não valer mais.
+0231b5 Ver todos os livros

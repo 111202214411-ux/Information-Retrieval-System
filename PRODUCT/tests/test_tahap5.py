@@ -90,7 +90,7 @@ def test_lokasi_halaman_dibagi_antarpembaca():
         assert tamu.get("/api/books/17/lokasi").status_code == 401           # wajib masuk
     with KlienMasuk(app) as c:
         n = 1000 + int(uuid.uuid4().int % 500)                               # kunci baru tiap uji
-        assert c.get(f"/api/books/17/lokasi?n={n}").status_code == 404
+        assert c.get(f"/api/books/17/lokasi?n={n}").status_code == 204          # belum dihitung
         assert c.put(f"/api/books/17/lokasi?n={n}", content="[1,2]", headers={"Content-Type": "application/json"}).status_code == 422
         assert c.put(f"/api/books/17/lokasi?n={n}", content="x", headers={"Content-Type": "text/plain"}).status_code == 415
         r = c.put(f"/api/books/17/lokasi?n={n}", json=lok)

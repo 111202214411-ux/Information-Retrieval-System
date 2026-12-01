@@ -77,7 +77,7 @@ function debounce(fn, ms) {
 
 async function api(path) {
   const res = await fetch(path, { headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  if (!res.ok) throw Object.assign(new Error(`${res.status} ${path}`), { status: res.status });
   return res.json();
 }
 
@@ -170,8 +170,8 @@ function storyWhy(b) {
 // ---------- URL <-> state ----------
 function readURL() {
   const p = new URLSearchParams(location.search);
-  state.q = p.get("q") || "";
-  state.cerita = p.get("cerita") || "";
+  state.q = (p.get("q") || "").slice(0, 200);          // batas panjang kueri di server
+  state.cerita = (p.get("cerita") || "").slice(0, 300);
   state.suasana = p.get("suasana") || "";
   state.jenis = ["novel", "komik"].includes(p.get("jenis")) ? p.get("jenis") : "";
   state.tersedia = ["ya", "tidak"].includes(p.get("tersedia")) ? p.get("tersedia") : "";
@@ -556,8 +556,20 @@ function cocokTersedia(b) {
   return ok;
 }
 
+// nilai di alamat yang tidak dikenal (tautan lama/salah ketik) dibuang, jangan sampai rak gagal dimuat
+function rapikanState() {
+  const awal = JSON.stringify(state);
+  if (state.genre && genres.length && !genres.some((g) => g.nama === state.genre)) { state.genre = ""; state.sub = ""; }
+  const g = genres.find((x) => x.nama === state.genre);
+  if (state.sub && g && !(g.subgenre || []).some((x) => x.nama === state.sub)) state.sub = "";
+  if (state.suasana && moods.length && !moods.some((m) => m.nama === state.suasana)) state.suasana = "";
+  if (state.urut && ![...el.sort.options].some((o) => o.value === state.urut)) state.urut = "";
+  if (JSON.stringify(state) !== awal) writeURL(false);
+}
+
 async function load() {
   const seq = ++loadSeq;
+  rapikanState();
   tersaring = 0;
   syncControls();
   el.shelf.setAttribute("aria-busy", "true");
@@ -645,8 +657,16 @@ async function load() {
     if (seq !== loadSeq) return;
     el.shelf.hidden = true;
     el.empty.hidden = false;
-    el.empty.innerHTML = `<h3>${T("Gagal memuat")}</h3><p>${T("Periksa koneksi lalu coba lagi.")}</p><button class="btn" type="button" id="retry">${T("Coba lagi")}</button>`;
-    $("retry").onclick = load;
+    if (err.status === 404) {
+      // seri atau penulis dari tautan yang tidak ada (lagi) di katalog
+      el.shelfTitle.textContent = T("Tidak ditemukan");
+      el.shelfNote.textContent = "";
+      el.empty.innerHTML = `<h3>${state.seri ? T("Seri ini tidak ada di katalog") : state.penulis ? T("Penulis ini tidak ada di katalog") : T("Tidak ditemukan")}</h3><p>${T("Tautannya mungkin salah ketik atau sudah tidak berlaku.")}</p><button class="btn" type="button" data-semua>${T("Lihat semua buku")}</button>`;
+      el.empty.querySelector("[data-semua]").onclick = () => goTo({ seri: "", penulis: "", q: "", cerita: "", genre: "", sub: "", suasana: "" });
+    } else {
+      el.empty.innerHTML = `<h3>${T("Gagal memuat")}</h3><p>${T("Periksa koneksi lalu coba lagi.")}</p><button class="btn" type="button" id="retry">${T("Coba lagi")}</button>`;
+      $("retry").onclick = load;
+    }
     el.shelf.setAttribute("aria-busy", "false");
     return;
   }
@@ -971,7 +991,7 @@ function closeSuggest() {
 const fetchSuggest = debounce(async (q) => {
   if (!q.trim()) { closeSuggest(); return; }
   let r;
-  try { r = await api(`/api/suggest?q=${encodeURIComponent(q)}`); } catch { return; }
+  try { r = await api(`/api/suggest?q=${encodeURIComponent(q.slice(0, 100))}`); } catch { return; }
   if (el.q.value !== q || document.activeElement !== el.q) return;
   suggestItems = [
     ...r.judul.map((b) => ({ type: "buku", id: b.id, b })),

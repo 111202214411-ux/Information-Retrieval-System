@@ -606,7 +606,6 @@ f6060f Richtung muss ltr oder rtl sein
 6eb0fb Reihe nicht gefunden
 4ce671 Nur für EPUB.
 fe177d n ist ungültig.
-341cb7 Noch nicht berechnet.
 ef79fe Sende die Daten als JSON.
 9ae961 Zu groß.
 0a118e Kein JSON.
@@ -881,3 +880,8 @@ a4112f Vorherige Genres
 83a148 Nächste Genres
 6e74df Finde einen Roman oder Comic, den du lesen möchtest.
 027331 Bookshelf — finde einen Roman oder Comic, den du lesen möchtest
+e9659e Nicht gefunden
+504780 Diese Reihe ist nicht im Katalog
+8c884f Diese Autorin oder dieser Autor ist nicht im Katalog
+747b28 Der Link enthält vielleicht einen Tippfehler oder gilt nicht mehr.
+0231b5 Alle Bücher ansehen

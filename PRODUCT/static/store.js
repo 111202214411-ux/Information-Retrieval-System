@@ -207,10 +207,11 @@
         this.user = me.masuk ? { username: me.username, nama: me.nama, punya_kode: me.punya_kode, avatar: me.avatar, warna: me.warna, bahasa: me.bahasa } : null;
       } catch (e) { this.user = null; }            // offline / server mati: anggap tamu
       // bahasa tampilan ikut akun: pilihan dari perangkat lain dipakai di sini; akun yang belum punya pilihan
-      // menyimpan bahasa yang sedang dipakai di browser ini
+      // menyimpan bahasa yang dipilih pembaca di browser ini (bahasa bawaan yang tidak pernah dipilih tidak
+      // disimpan, supaya tidak menimpa pilihan pembaca di perangkat lain)
       if (this.user && window.I18n) {
         if (this.user.bahasa) I18n.dariAkun(this.user.bahasa);
-        else this.ubahBahasa(I18n.kode).catch(() => {});
+        else if (I18n.dipilih) this.ubahBahasa(I18n.kode).catch(() => {});
       }
       this.diketahui = true;
       this._akunSiap?.();

@@ -689,7 +689,7 @@ async function epubEngine(start) {
     if (!saved) {             // pembaca lain mungkin sudah menghitungnya
       try {
         const r = await fetch(`/api/books/${bookId}/lokasi?n=${HURUF_PER_HALAMAN}`);
-        if (r.ok) saved = await r.text();
+        if (r.status === 200) saved = await r.text();
       } catch (e) { /* offline */ }
     }
     if (saved) { try { book.locations.load(saved); } catch (e) { saved = null; } }

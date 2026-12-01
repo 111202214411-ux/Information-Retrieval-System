@@ -111,7 +111,7 @@ run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)). To open it fr
 | `data/` | `books.json` catalog, public-domain EPUBs and covers, synonyms, test queries |
 | `i18n/` | Interface translations and per-language synopses/keywords |
 | `scripts/` | Data preparation, evaluation, translation build |
-| `tests/` | 122 automated tests (API, search evaluation, and real-browser tests with Playwright) |
+| `tests/` | 127 automated tests (API, search evaluation, and real-browser tests with Playwright) |
 
 **Technical overview** (details in [`PRODUCT/README.md` → Technical overview](PRODUCT/README.md#technical-overview)):
 

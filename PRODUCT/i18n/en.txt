@@ -606,7 +606,6 @@ f6060f direction must be ltr or rtl
 6eb0fb Series not found
 4ce671 EPUB only.
 fe177d n is out of range.
-341cb7 Not calculated yet.
 ef79fe Send the data as JSON.
 9ae961 Too large.
 0a118e Not JSON.
@@ -881,3 +880,8 @@ a4112f Previous genres
 83a148 Next genres
 6e74df Find a novel or comic you’d like to read.
 027331 Bookshelf — find a novel or comic you’d like to read
+e9659e Not found
+504780 This series is not in the catalog
+8c884f This author is not in the catalog
+747b28 The link may have a typo or no longer work.
+0231b5 See all books

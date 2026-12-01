@@ -606,7 +606,6 @@ f6060f le sens doit être ltr ou rtl
 6eb0fb Série introuvable
 4ce671 EPUB uniquement.
 fe177d n hors limites.
-341cb7 Pas encore calculé.
 ef79fe Envoyez les données en JSON.
 9ae961 Trop volumineux.
 0a118e Ce n’est pas du JSON.
@@ -881,3 +880,8 @@ a4112f Genres précédents
 83a148 Genres suivants
 6e74df Trouvez un roman ou une BD que vous aimeriez lire.
 027331 Bookshelf — trouvez un roman ou une BD que vous aimeriez lire
+e9659e Introuvable
+504780 Cette série n’est pas dans le catalogue
+8c884f Cet auteur n’est pas dans le catalogue
+747b28 Le lien contient peut-être une faute ou n’est plus valide.
+0231b5 Voir tous les livres
