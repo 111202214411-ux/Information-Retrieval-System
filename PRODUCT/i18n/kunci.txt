@@ -45,6 +45,7 @@ eb9c8c	Koleksi
 05fbbf	Statistik
 f33944	Akun & bantuan
 7383cd	Lupa kata sandi
+ffcd7f	Akun
 f938ca	Kode sumber
 92ef09	Dokumentasi API
 87f02a	Tentang buku gratis
@@ -57,7 +58,6 @@ d727db	Teks klasik dari <a href="https://id.wikisource.org/" rel="noopener">Wiki
 1e527e	Saran
 ce10a6	Rakku: buku yang kamu simpan
 c6ded9	Ganti tema
-ffcd7f	Akun
 5d3349	Tulis yang kamu ingat, misalnya: umat manusia melawan raksasa
 939432	Suasana cerita
 6e90ce	Penulis yang cocok

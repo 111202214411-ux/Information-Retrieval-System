@@ -327,6 +327,14 @@ function rakViewBar() {
       <button type="button" role="tab" data-rak="catatan" aria-selected="${state.rak === "catatan"}">${T("Sorotan & penanda")}<small>${Rak.highlights().length + Rak.bookmarks().length}</small></button>
       <button type="button" role="tab" data-rak="koleksi" aria-selected="${state.rak === "koleksi"}">${T("Koleksi")}<small>${Rak.collections().length}</small></button>
       <button type="button" role="tab" data-rak="statistik" aria-selected="${state.rak === "statistik"}">${T("Statistik")}</button></div>`;
+  // tab yang aktif (mis. Statistik) digeser ke tengah deretan, supaya terlihat di layar sempit
+  const aktif = el.viewBar.querySelector('.tabs [aria-selected="true"]'), tabs = el.viewBar.querySelector(".tabs");
+  if (aktif && tabs.scrollWidth > tabs.clientWidth) {
+    requestAnimationFrame(() => {
+      const kiri = aktif.offsetLeft - (tabs.clientWidth - aktif.offsetWidth) / 2;
+      tabs.scrollLeft = getComputedStyle(tabs).direction === "rtl" ? kiri - (tabs.scrollWidth - tabs.clientWidth) : kiri;
+    });
+  }
   const p = el.viewBar.querySelector(".viewbar__head p");
   p.textContent = Sinkron.user
     ? T("Tersimpan di akun @{username} dan ikut ke perangkatmu yang lain.", { username: Sinkron.user.username })
@@ -1350,6 +1358,15 @@ document.addEventListener("keydown", (e) => {
     scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el.q.focus({ preventScroll: true });
   });
+  // sudah masuk: tautan Masuk/Buat akun/Lupa kata sandi diganti tautan ke jendela akun
+  const aturAkun = () => {
+    const ya = masuk();
+    kaki.querySelectorAll("[data-tamu]").forEach((x) => { x.hidden = ya; });
+    kaki.querySelectorAll("[data-anggota]").forEach((x) => { x.hidden = !ya; });
+  };
+  aturAkun();
+  addEventListener("sinkron:status", aturAkun);
+  kaki.querySelector("[data-buka-akun]")?.addEventListener("click", () => $("akunBtn").click());
   // tautan ke tampilan rak di halaman ini: pindah tanpa memuat ulang halaman
   kaki.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-kaki], a[data-kaki-cerita]");
@@ -1371,7 +1388,22 @@ window.addEventListener("popstate", () => {
   el.q.value = state.q;
   load().then(() => (state.buku ? openBook(state.buku, { push: false }) : closeBook({ push: false })));
 });
-window.addEventListener("scroll", () => document.querySelector(".topbar").classList.toggle("is-stuck", scrollY > 4), { passive: true });
+// kepala halaman: garis bawah saat menempel; di HP menyingkir saat bergulir ke bawah dan muncul lagi saat ke atas
+(() => {
+  const bar = document.querySelector(".topbar");
+  const hp = matchMedia("(max-width: 640px)");
+  let akhir = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    bar.classList.toggle("is-stuck", y > 4);
+    const turun = y > akhir + 4, naik = y < akhir - 4;
+    if (!hp.matches || y < 120 || bar.contains(document.activeElement) || !$("suggest")?.hidden) bar.classList.remove("topbar--sembunyi");
+    else if (turun) bar.classList.add("topbar--sembunyi");
+    else if (naik) bar.classList.remove("topbar--sembunyi");
+    if (turun || naik) akhir = y;
+  }, { passive: true });
+  bar.addEventListener("focusin", () => bar.classList.remove("topbar--sembunyi"));
+})();
 
 // ---------- tema ----------
 function currentTheme() {

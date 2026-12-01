@@ -410,7 +410,9 @@ body:has(.modal[open]) { overflow: hidden; }
 .footer__merek p { margin: 12px 0 16px; line-height: 1.6; max-width: 34ch; }
 .footer h2 { margin: 4px 0 12px; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer__kolom a, .footer__bawah a { color: var(--ink-soft); text-decoration: none; }
+.footer__kolom a, .footer__bawah a, .footer__tautan { color: var(--ink-soft); text-decoration: none; }
+.footer__tautan { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.footer__tautan:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .footer__kolom a:hover, .footer__bawah a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .footer__catatan p { margin: 0 0 10px; line-height: 1.6; }
 .footer__catatan b { color: var(--ink); font-weight: 600; }
@@ -485,8 +487,7 @@ body:has(.modal[open]) { overflow: hidden; }
   .modal__cover .cover__title { font-size: 13px; }
   .modal__cover .cover__author { font-size: 8px; }
   .modal__info { padding-right: 0; }
-  .modal__actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; }
-  .modal__actions > :first-child:not(.status) { grid-column: 1 / -1; }
+  .modal__actions { grid-column: 1 / -1; }
   .modal__body { padding: 4px 20px 20px; }
   .modal__synopsis { font-size: 17px; }
   .related { grid-template-columns: repeat(5, 96px); overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
@@ -767,3 +768,54 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
 .asli[open] summary::before { content: "▾ "; }
 [dir=rtl] .asli summary::before { content: "◂ "; }
 .asli .modal__synopsis { margin-top: 6px; color: var(--ink-soft); }
+
+/* ---------- HP: kepala halaman satu baris, lembar detail, kaki halaman ---------- */
+.topbar { transition: transform .25s ease; }
+@media (max-width: 640px) {
+  /* logo + 4 tombol bulat dalam satu baris, kolom pencarian di bawahnya */
+  .topbar__row { flex-wrap: wrap; gap: 10px 6px; padding-top: 10px; padding-bottom: 10px; }
+  .topbar .logo { font-size: 24px; margin-inline-end: auto; }
+  .topbar .rakku, .topbar .akun, .topbar .theme, .topbar .bahasa { width: 40px; min-height: 40px; height: 40px; margin: 0; flex: none; }
+  .topbar .akun__av .avatar--kecil { width: 40px; height: 40px; }
+  .topbar .search { order: 3; flex-basis: 100%; min-width: 0; min-height: 44px; }
+  /* bergulir ke bawah: kepala halaman menyingkir; bergulir ke atas: muncul lagi */
+  .topbar.topbar--sembunyi { transform: translateY(-100%); }
+
+  /* lembar detail buku: tombol tidak lagi keluar layar */
+  .modal__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 48px; gap: 10px;
+    grid-template-areas: "baca baca bagi" "rak rak rak" "kol off off"; }
+  .modal__actions:not(:has(.btn--primary)) { grid-template-areas: "rak rak bagi" "kol off off"; }
+  .modal__actions > * { min-width: 0; margin: 0; }
+  .modal__actions > .btn--primary { grid-area: baca; }
+  .modal__actions > #shareBtn { grid-area: bagi; width: 48px; min-height: 48px; padding: 0; }
+  .modal__actions > .status, .modal__actions > a.btn:not(.btn--primary) { grid-area: rak; width: 100%; }
+  .modal__actions > .status select { width: 100%; }
+  .modal__actions > .koleksi-pilih { grid-area: kol; }
+  .modal__actions > .offline-slot { grid-area: off; justify-content: flex-start; flex-wrap: wrap; }
+  .modal__actions:has(.offline-slot:empty) > .koleksi-pilih { grid-column: 1 / -1; }
+  .modal__actions:not(:has(.koleksi-pilih)) > .offline-slot { grid-column: 1 / -1; }
+  .koleksi-pilih > .btn, .offline-slot > .btn { width: 100%; min-height: 48px; }
+  .koleksi-menu { left: 0; right: auto; width: min(300px, calc(100vw - 40px)); }
+
+  /* kaki halaman: jarak dari garis kayu, logo lebih kecil */
+  .wrap.footer__isi { padding-top: 28px; padding-bottom: 24px; }
+  .footer__logo { font-size: 22px; }
+  .footer__merek p { margin: 8px 0 14px; }
+}
+@media (max-width: 360px) {
+  .topbar .logo { font-size: 21px; }
+  .topbar__row { gap: 8px 4px; }
+  .topbar .rakku, .topbar .akun, .topbar .theme, .topbar .bahasa { width: 38px; min-height: 38px; height: 38px; }
+  .topbar .akun__av .avatar--kecil { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
+@media (max-width: 640px) {
+  /* Rakku: deretan tab selebar layar (jelas bisa digeser), jarak ke isi lebih rapat */
+  .viewbar { margin: 4px 0 0; gap: 10px; }
+  .viewbar .tabs { margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px; }
+  .viewbar .tabs button { padding: 0 12px; }
+  .layout__main { gap: 24px; }
+}
+@media (max-width: 640px) {
+  .story textarea { min-height: 96px; }
+}

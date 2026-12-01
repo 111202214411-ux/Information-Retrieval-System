@@ -259,3 +259,33 @@ def test_jelajah_genre_satu_baris_yang_digeser(server, browser):
     page.click("#genreKiri")
     page.wait_for_function("genreGrid.scrollLeft < 1 && genreKiri.disabled")
     page.close()
+
+
+def test_tampilan_hp_rapi_tanpa_geser_ke_samping(server, browser):
+    """Di layar HP (320 & 360 px): tidak ada yang keluar layar, kepala halaman satu baris,
+    dan kepala halaman menyingkir saat bergulir ke bawah lalu muncul lagi saat bergulir ke atas."""
+    LUBER = """() => { const W = document.documentElement.clientWidth;
+      return [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect();
+        if (!r.width || r.right <= W + 1 || getComputedStyle(e).position === 'fixed') return false;
+        for (let p = e.parentElement; p && p !== document.body; p = p.parentElement)
+          if (getComputedStyle(p).overflowX !== 'visible' && p.getBoundingClientRect().right <= W + 1) return false;
+        return true; }).map(e => e.id || e.className || e.tagName).slice(0, 5); }"""
+    for lebar in (320, 360):
+        ctx = browser.new_context(locale="en-US", viewport={"width": lebar, "height": 740}, is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        daftar(page, server)
+        for jalur in ("/", "/?buku=1", "/?rak=statistik", "/?cerita=" + "humanity fighting giants"):
+            page.goto(server + jalur)
+            page.wait_for_timeout(1200)
+            assert page.evaluate(LUBER) == [], (lebar, jalur)
+            assert page.evaluate("document.documentElement.scrollWidth") <= lebar, (lebar, jalur)
+        page.goto(server + "/")
+        page.wait_for_selector("#shelf .book")
+        atas = page.evaluate("[...document.querySelectorAll('.topbar .logo, #rakBtn, #akunBtn, #themeBtn, .topbar [data-bahasa]')]"
+                             ".map(e => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2))")
+        assert max(atas) - min(atas) <= 2, atas                      # logo dan 4 tombol sebaris
+        page.mouse.wheel(0, 900)
+        page.wait_for_function("document.querySelector('.topbar').classList.contains('topbar--sembunyi')")
+        page.mouse.wheel(0, -200)
+        page.wait_for_function("!document.querySelector('.topbar').classList.contains('topbar--sembunyi')")
+        ctx.close()
