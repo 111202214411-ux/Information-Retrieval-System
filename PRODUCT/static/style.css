@@ -827,3 +827,19 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
   .story textarea { padding-block: 16px; min-height: 0; flex: none; }
   .story .btn--primary { min-height: 48px; }
 }
+
+/* ---------- baris paling bawah kaki halaman ---------- */
+.footer__hak { margin: 0; line-height: 1.5; }
+.footer__hak b { font-weight: 600; color: var(--ink); }
+.footer__pembuat::before { content: "·"; margin: 0 8px; }
+@media (max-width: 640px) {
+  .footer__bawah { align-items: stretch; gap: 16px; padding-top: 20px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .footer__hak { display: flex; flex-direction: column; gap: 4px; }
+  .footer__hak b { font-size: 14px; }
+  .footer__pembuat { font-size: 12.5px; line-height: 1.5; }
+  .footer__pembuat::before { content: none; }
+  .footer__atas { align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid var(--line);
+    border-radius: 20px; background: var(--paper); color: var(--ink); }
+  .footer__atas:hover { text-decoration: none; }
+}
