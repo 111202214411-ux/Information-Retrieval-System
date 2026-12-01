@@ -885,3 +885,7 @@ e9659e Introuvable
 8c884f Cet auteur n’est pas dans le catalogue
 747b28 Le lien contient peut-être une faute ou n’est plus valide.
 0231b5 Voir tous les livres
+0763ed Retirer « {judul} » de Reprendre la lecture
+b2094c Retirer de Reprendre la lecture
+d7fb4a « {judul} » retiré de Reprendre la lecture
+c8f999 Retiré de Reprendre la lecture

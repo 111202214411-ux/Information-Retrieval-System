@@ -269,6 +269,11 @@ bb6213	Terakhir diubah
 a55b2e	Lanjutkan · {persen}%
 ededb6	Mulai baca
 2557d2	Lihat detail
+0763ed	Hapus “{judul}” dari Lanjutkan membaca
+b2094c	Hapus dari Lanjutkan membaca
+d7fb4a	“{judul}” dihapus dari Lanjutkan membaca
+c8f999	Dihapus dari Lanjutkan membaca
+1b8cf9	Urungkan
 197712	Status baca
 bac46e	Tersimpan di akun @{username} dan ikut ke perangkat Anda yang lain.
 146178	Tersimpan di akun Anda dan ikut ke perangkat Anda yang lain.
@@ -504,7 +509,6 @@ c0d378	Arti di Wiktionary ↗
 b4abe8	Ubah catatan
 c9ee86	Tersalin
 8703cd	Disorot
-1b8cf9	Urungkan
 0feb5d	Sorotan dihapus
 dae480	Kartu kutipan diunduh
 b49289	Catatan disimpan

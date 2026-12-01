@@ -331,3 +331,28 @@ def test_bahasa_bawaan_tidak_disimpan_ke_akun(server, browser):
     page.wait_for_timeout(1500)
     assert page.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.bahasa)") in (None, "")
     ctx.close()
+
+
+def test_hapus_dari_lanjutkan_membaca_dan_urungkan(server, browser):
+    page = browser.new_page(locale="id-ID")
+    daftar(page, server)
+    page.evaluate("Rak.setStatus(53, 'sedang'); Rak.saveProgress(53, 'epubcfi(/6/8)', 0.4); Rak.setStatus(1, 'sedang')")
+    page.goto(server + "/")
+    kartu = page.locator('#readingRow [data-baca="53"]')
+    kartu.wait_for()
+    assert page.locator("#readingRow .reading__item").count() == 2
+    kartu.locator(".reading__hapus").click()
+    page.wait_for_selector('#readingRow [data-baca="53"]', state="detached")
+    assert page.evaluate("Rak.status(53)") == "" and page.evaluate("Rak.progress(53)") is None
+    assert page.locator("#readingRow .reading__item").count() == 1
+    # notifikasi dengan tombol Urungkan mengembalikan status dan posisi baca
+    page.locator("#toast .toast__aksi").click()
+    page.wait_for_selector('#readingRow [data-baca="53"]')
+    assert page.evaluate("Rak.status(53)") == "sedang"
+    assert page.evaluate("Rak.progress(53).persen") == 0.4
+    # buku terakhir dihapus: bagian Lanjutkan membaca hilang
+    page.locator('#readingRow [data-baca="53"] .reading__hapus').click()
+    page.wait_for_selector('#readingRow [data-baca="53"]', state="detached")
+    page.locator('#readingRow [data-baca="1"] .reading__hapus').click()
+    page.wait_for_selector("#reading", state="hidden")
+    page.close()

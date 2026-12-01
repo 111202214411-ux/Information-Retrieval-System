@@ -885,3 +885,7 @@ e9659e Não encontrado
 8c884f Este autor não está no catálogo
 747b28 O link pode ter um erro de digitação ou não valer mais.
 0231b5 Ver todos os livros
+0763ed Remover “{judul}” de Continuar lendo
+b2094c Remover de Continuar lendo
+d7fb4a “{judul}” removido de Continuar lendo
+c8f999 Removido de Continuar lendo

@@ -885,3 +885,7 @@ e9659e Not found
 8c884f This author is not in the catalog
 747b28 The link may have a typo or no longer work.
 0231b5 See all books
+0763ed Remove “{judul}” from Continue reading
+b2094c Remove from Continue reading
+d7fb4a “{judul}” removed from Continue reading
+c8f999 Removed from Continue reading

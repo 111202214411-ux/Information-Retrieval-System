@@ -373,6 +373,7 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 - Keyboard shortcuts (`?`), and page position announcements for screen readers (`aria-live`).
 
 **My Shelf**
+- **Remove from Continue reading**: the × in the corner of each card takes the book out of *Currently reading* and forgets its reading position (on every synced device). Highlights, notes, and bookmarks are kept, and an *Undo* button in the message brings the book back with its position.
 - Custom **Collections** (e.g. "Holiday reading"): the *Collections* button in the book details and the *Collections* tab in My Shelf (rename, delete).
 - **Statistics**: a yearly reading goal, reading streak in days, a chart of pages over the last 7 days, and books finished this year. Pages are counted per day per device and then added up, so two devices do not overwrite each other.
 - Collections, statistics, and the goal are synced to the account too.

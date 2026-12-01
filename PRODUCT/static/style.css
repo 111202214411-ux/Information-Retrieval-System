@@ -897,3 +897,21 @@ html.halus :is(.cover img, .related img, .genre-card img).dimuat { opacity: 1; }
   .book.muncul, .pudar-masuk { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
 }
+
+/* ---------- Lanjutkan membaca: tombol hapus di pojok kartu ---------- */
+.reading__item { position: relative; display: grid; min-width: 0; }
+.reading__item .reading__card { padding-right: 40px; }
+.reading__hapus { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.reading__hapus svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.reading__hapus:hover, .reading__hapus:focus-visible { background: var(--line); color: var(--ink); }
+.reading__hapus:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+[dir="rtl"] .reading__hapus { right: auto; left: 6px; }
+[dir="rtl"] .reading__item .reading__card { padding-right: 14px; padding-left: 40px; }
+@media (max-width: 640px) { .reading__hapus { width: 36px; height: 36px; top: 3px; right: 3px; } [dir="rtl"] .reading__hapus { left: 3px; } }
+
+/* tombol di dalam toast (mis. "Urungkan") */
+.toast.toast--aksi { display: flex; align-items: center; gap: 6px; padding-right: 8px; text-align: start; }
+.toast__aksi { padding: 6px 10px; border: 0; border-radius: 14px; background: transparent; color: inherit; font: inherit; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.toast__aksi:hover, .toast__aksi:focus-visible { background: color-mix(in srgb, currentColor 16%, transparent); }
