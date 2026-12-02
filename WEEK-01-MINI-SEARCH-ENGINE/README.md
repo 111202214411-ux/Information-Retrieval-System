@@ -9,7 +9,7 @@ preprocessing, inverted index lookup, and score calculation.
 This project was built for **Session 1: Introduction to Information Retrieval** of the
 **Information Retrieval Systems** course (*Sistem Temu Kembali Informasi*, STKI).
 
-🔗 **Live demo:** https://information-retrieval-system-9mzr4yjzaakfymgiet859u.streamlit.app
+🔗 **Live demo:** https://information-retrieval-system-buarthmnsprgv8jsopqeyj.streamlit.app/
 
 ## View
 
