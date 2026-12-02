@@ -10,7 +10,7 @@ with the **RAGAS** metrics, and all patterns can be compared on the same 24 test
 This project was built for **Session 11: RAG II, Self-RAG, CRAG & GraphRAG** of the **Information Retrieval
 Systems** course (*Sistem Temu Kembali Informasi*, STKI). It follows the *RAG Pipeline Lab* of Session 10.
 
-🔗 **Live demo:** *(add the Streamlit link here after deploying)*
+🔗 **Live demo:** https://information-retrieval-system-nnf5vds3xdatbeujksvxmg.streamlit.app/
 
 ## View
 
