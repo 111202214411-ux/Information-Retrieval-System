@@ -5,7 +5,7 @@ Coursework repository for the **Information Retrieval Systems** course
 
 - **[`PRODUCT/`](PRODUCT/)**: the course's main project, *Bookshelf*, an ebook web app built around
   search: by title, by author, and by describing a story you remember.
-- **`WEEK-1` to `WEEK-9`**: weekly progress. Each session of the course has its own
+- **`WEEK-1` to `WEEK-11`**: weekly progress. Each session of the course has its own
   interactive lab that puts that week's lecture material into practice.
 
 Every weekly lab is written in Python with Streamlit, runs on its own, and has a live demo and a
@@ -37,7 +37,9 @@ detailed README of its own. The product is a full web app (FastAPI + vanilla Jav
 ├── WEEK-6-SEARCH-ENGINE-LAB/        # Session 6: Search engine architecture & hybrid search
 ├── WEEK-7-IR-EVALUATION-LAB/        # Session 7: Evaluating IR models
 ├── WEEK-8-TEXT-CLASSIFICATION-LAB/  # Session 8: Text classification (Naive Bayes, KNN, transformers)
-└── WEEK-9-TOPIC-MODELING-LAB/       # Session 9: Document clustering & neural topic modeling
+├── WEEK-9-TOPIC-MODELING-LAB/       # Session 9: Document clustering & neural topic modeling
+├── WEEK-10-RAG-PIPELINE-LAB/        # Session 10: RAG I, foundations & the standard pipeline
+└── WEEK-11-ADVANCED-RAG-LAB/        # Session 11: RAG II, Self-RAG, CRAG & GraphRAG
 ```
 
 Each weekly folder follows the same layout:
@@ -127,7 +129,8 @@ run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)). To open it fr
 ## Weekly progress
 
 One lab per session. Each one builds on the previous weeks: from a first mini search engine to a
-full search engine and its evaluation, then on to classifying and clustering text.
+full search engine and its evaluation, then on to classifying and clustering text, and finally to
+retrieval-augmented generation over the Bookshelf collection.
 
 | Week | Lab | Lecture topic | What it covers | Demo |
 |:---:|---|---|---|:---:|
@@ -140,6 +143,8 @@ full search engine and its evaluation, then on to classifying and clustering tex
 | 7 | [📏 IR Evaluation Lab](WEEK-7-IR-EVALUATION-LAB/) | Evaluating IR Models: Classic & Modern Metrics | Precision, recall, F1, P@k, R@k, AP, MAP, MRR, nDCG on a TREC-style collection; significance tests; Cohen's κ; BEIR-style comparison and RAGAS-style RAG metrics | [Open](https://information-retrieval-system-6sot3vl4oedinqb6xb9xtv.streamlit.app/) |
 | 8 | [🏷️ Text Classification Lab](WEEK-8-TEXT-CLASSIFICATION-LAB/) | Text Classification with Naive Bayes, KNN & Transformers | Naive Bayes and KNN worked out by hand; the course notebook's sentiment experiment on 903 Indonesian COVID-19 tweets reproduced; sentence-transformer embeddings and SetFit few-shot learning; classify your own tweet with every model | [Open](https://information-retrieval-system-hdq7u4mstku8w93zqpzkqg.streamlit.app/) |
 | 9 | [🧭 Topic Modeling Lab](WEEK-9-TOPIC-MODELING-LAB/) | Document Clustering & Neural Topic Modeling | K-Means one iteration at a time; choosing K (elbow, silhouette); LDA; BERTopic step by step (embeddings → UMAP → HDBSCAN → c-TF-IDF by hand); all methods compared with coherence, diversity, ARI, and NMI | [Open](https://information-retrieval-system-ct9scgkchobhritgq4d7ym.streamlit.app/) |
+| 10 | [📚 RAG Pipeline Lab](WEEK-10-RAG-PIPELINE-LAB/) | RAG I: Foundations & the Standard Pipeline | RAG over the Bookshelf collection (58 catalog cards, plot summaries, 9 public-domain novels): five chunking strategies (recursive = LangChain's, tested), multilingual embeddings, a Chroma-style vector store, prompt and LLM answer (Groq/Gemini, or extractive without a key), the RAG scoring formula, RAPTOR and FLARE | — |
+| 11 | [🛠️ Advanced RAG Lab](WEEK-11-ADVANCED-RAG-LAB/) | RAG II: Self-RAG, CRAG & GraphRAG | The five limits of standard RAG on real questions; Self-RAG reflection tokens; CRAG evaluator with a Wikipedia fallback; GraphRAG knowledge graph with Leiden communities, local and global search; RAGAS metrics and a comparison of all patterns | — |
 
 ## Learning path
 
@@ -153,6 +158,8 @@ Week 6  Search engine       ──► everything combined into one system
 Week 7  Evaluation          ──► measuring how good a system is
 Week 8  Classification      ──► sorting documents into known classes
 Week 9  Topic modeling      ──► finding groups and topics without labels
+Week 10 RAG pipeline        ──► retrieval feeds an LLM: chunk, embed, retrieve, generate
+Week 11 Advanced RAG        ──► when to retrieve, checking what was retrieved, graphs, evaluation
                                     │
                                     ▼
 PRODUCT  Bookshelf          ──► the concepts applied to a real search app
@@ -165,12 +172,15 @@ PRODUCT  Bookshelf          ──► the concepts applied to a real search app
 | [Python](https://www.python.org/) 3.10+ | All projects |
 | [Streamlit](https://streamlit.io/) | User interface and deployment |
 | pandas, NumPy, Altair | Tables, computation, and charts |
-| scikit-learn | Naive Bayes, KNN, K-Means, LDA, and evaluation metrics (Week 8, 9) |
+| scikit-learn | Naive Bayes, KNN, K-Means, LDA, evaluation metrics, and RAPTOR's clustering (Week 8 to 10) |
 | PySastrawi, NLTK, simplemma | Indonesian and English stemming, stopwords, lemmatization (Week 2, 4, 8) |
 | Hugging Face `tokenizers` | BPE and WordPiece subword tokenization (Week 2) |
 | GloVe (50d) | Pretrained word embeddings (Week 3 to 7) |
 | `sentence-transformers`, `transformers` | Dense retrieval, SPLADE, SetFit, and BERTopic embeddings (Week 4 to 9) |
 | `umap-learn` | Dimensionality reduction for BERTopic (Week 9) |
+| multilingual-e5, LangChain, ChromaDB | RAG embeddings, and the lecture's LangChain + Chroma pipeline (Week 10) |
+| Groq / Gemini API (optional) | LLM generation, critics, and RAGAS judge for the RAG labs (Week 10, 11) |
+| `networkx`, `igraph`, `leidenalg` | Knowledge graph and Leiden communities for GraphRAG (Week 11) |
 
 ## Running a project locally
 
@@ -210,7 +220,9 @@ so it is not deployed on Streamlit Cloud):
    `WEEK-1-MINI-SEARCH-ENGINE/app.py`, then click **Deploy**.
 
 Streamlit installs the `requirements.txt` from the same folder as the main file.
-Apps update automatically whenever changes are pushed to GitHub.
+Apps update automatically whenever changes are pushed to GitHub. The RAG labs (Week 10 and 11) also work
+without an LLM; to use one, add a free Groq or Gemini key under the app's **Settings → Secrets**
+(see their READMEs).
 
 ## References
 
@@ -218,7 +230,7 @@ Apps update automatically whenever changes are pushed to GitHub.
   Cambridge University Press.
 - Croft, W. B., Metzler, D., & Strohman, T. (2010). *Search Engines: Information Retrieval in
   Practice*. Addison-Wesley.
-- Lecture slides, Sessions 1 to 9, STKI Lecturer Team, Faculty of Computer Science,
+- Lecture slides, Sessions 1 to 11, STKI Lecturer Team, Faculty of Computer Science,
   Universitas Dian Nuswantoro.
 
 Each folder's README lists the references specific to that week.
