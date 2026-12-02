@@ -1,0 +1,323 @@
+{
+ "_note": "Retrieval test queries from the Bookshelf product (PRODUCT/data/uji_cerita.json and uji_isi_dunia.json). Each query has one correct book.",
+ "story": [
+  {
+   "query": "tentara yang melawan para raksasa",
+   "book": "Attack on Titan"
+  },
+  {
+   "query": "umat manusia melawan raksasa",
+   "book": "Attack on Titan"
+  },
+  {
+   "query": "motor merah",
+   "book": "Akira"
+  },
+  {
+   "query": "geng motor mengalahkan kekuatan supernatural",
+   "book": "Akira"
+  },
+  {
+   "query": "anak-anak miskin di sekolah yang hampir ditutup",
+   "book": "Laskar Pelangi"
+  },
+  {
+   "query": "gadis yang bisa menghilang ke dunia lain",
+   "book": "Bumi"
+  },
+  {
+   "query": "robot kucing dari masa depan",
+   "book": "Doraemon"
+  },
+  {
+   "query": "detektif yang tubuhnya mengecil jadi anak kecil",
+   "book": "Detektif Conan"
+  },
+  {
+   "query": "buku yang bisa membunuh orang",
+   "book": "Death Note"
+  },
+  {
+   "query": "bajak laut bertubuh karet",
+   "book": "One Piece"
+  },
+  {
+   "query": "pendekar buta dengan monyet",
+   "book": "Si Buta dari Gua Hantu"
+  },
+  {
+   "query": "perempuan dipaksa menikah untuk bayar utang ayahnya",
+   "book": "Siti Nurbaya"
+  },
+  {
+   "query": "bisa melihat hantu anak belanda",
+   "book": "Danur"
+  },
+  {
+   "query": "santri di pondok pesantren",
+   "book": "Negeri 5 Menara"
+  },
+  {
+   "query": "robot salah paham pesanan",
+   "book": "Robo Warung"
+  },
+  {
+   "query": "piano berbunyi sendiri tengah malam",
+   "book": "Rumah Nomor Tiga Belas"
+  },
+  {
+   "query": "sinyal dari satelit yang sudah mati",
+   "book": "Sinyal dari Orbit Tujuh"
+  },
+  {
+   "query": "anak penjual koran menyelundupkan surat",
+   "book": "Kurir Sepeda dari Kotagede"
+  },
+  {
+   "query": "orang tersambar petir jadi pahlawan",
+   "book": "Gundala Putra Petir"
+  },
+  {
+   "query": "ninja yang ingin jadi pemimpin desa",
+   "book": "Naruto"
+  },
+  {
+   "query": "eksil politik di Paris",
+   "book": "Pulang"
+  },
+  {
+   "query": "angin dicuri",
+   "book": "Penjaga Menara Angin 1"
+  },
+  {
+   "query": "berbagi payung di halte bus",
+   "book": "Payung Kuning di Halte Sembilan"
+  },
+  {
+   "query": "mahasiswa indonesia di mesir",
+   "book": "Ayat-Ayat Cinta"
+  },
+  {
+   "query": "perempuan bangkit dari kubur",
+   "book": "Cantik Itu Luka"
+  },
+  {
+   "query": "dua orang jatuh cinta tapi dipisahkan adat",
+   "book": "Azab dan Sengsara"
+  },
+  {
+   "query": "pemuda pribumi jatuh cinta di zaman belanda",
+   "book": "Bumi Manusia"
+  },
+  {
+   "query": "arwah anak-anak belanda",
+   "book": "Danur"
+  },
+  {
+   "query": "perompak mencari harta karun",
+   "book": "One Piece"
+  },
+  {
+   "query": "remaja yang bisa lenyap ke alam lain",
+   "book": "Bumi"
+  },
+  {
+   "query": "tersambar kilat lalu jadi superhero",
+   "book": "Gundala Putra Petir"
+  },
+  {
+   "query": "penyelidik yang badannya mengecil",
+   "book": "Detektif Conan"
+  },
+  {
+   "query": "kisah para perompak",
+   "book": "One Piece"
+  },
+  {
+   "query": "arwah gentayangan",
+   "book": "Danur"
+  },
+  {
+   "query": "prajurit dan titan",
+   "book": "Attack on Titan"
+  },
+  {
+   "query": "serdadu melawan makhluk pemakan manusia",
+   "book": "Attack on Titan"
+  },
+  {
+   "query": "si rambut kuning yang ingin menjadi kepala desa",
+   "book": "Naruto"
+  },
+  {
+   "query": "anak berambut pirang ingin jadi pemimpin desanya",
+   "book": "Naruto"
+  },
+  {
+   "query": "sepeda tanpa lampu ditangkap polisi",
+   "book": "Zonder Lentera"
+  },
+  {
+   "query": "guru dipindahkan ke pontianak",
+   "book": "Memutuskan Pertalian"
+  },
+  {
+   "query": "pinangan ditolak puteri",
+   "book": "Tjerita Si Umbut Muda"
+  },
+  {
+   "query": "kakak beradik miskin di betawi",
+   "book": "Si Djamin dan Si Djohan"
+  },
+  {
+   "query": "istri selingkuh membunuh suami",
+   "book": "Pembalesan Kedji"
+  },
+  {
+   "query": "gadis yang jatuh ke lubang kelinci",
+   "book": "Alice’s Adventures in Wonderland"
+  },
+  {
+   "query": "detektif di baker street",
+   "book": "The Adventures of Sherlock Holmes"
+  },
+  {
+   "query": "ilmuwan menghidupkan makhluk dari mayat",
+   "book": "Frankenstein"
+  },
+  {
+   "query": "vampir dari transilvania",
+   "book": "Dracula"
+  },
+  {
+   "query": "lima bersaudari mencari jodoh",
+   "book": "Pride and Prejudice"
+  },
+  {
+   "query": "mesin waktu ke masa depan",
+   "book": "The Time Machine"
+  },
+  {
+   "query": "taruhan keliling dunia",
+   "book": "Around the World in Eighty Days"
+  },
+  {
+   "query": "mahasiswa membunuh rentenir dengan kapak",
+   "book": "Crime and Punishment"
+  },
+  {
+   "query": "peta harta karun dan bajak laut berkaki satu",
+   "book": "Treasure Island"
+  },
+  {
+   "query": "dokter berubah menjadi orang jahat karena ramuan",
+   "book": "The Strange Case of Dr. Jekyll and Mr. Hyde"
+  },
+  {
+   "query": "anak dibesarkan serigala di hutan",
+   "book": "The Jungle Book"
+  },
+  {
+   "query": "gadis yatim berambut merah diadopsi",
+   "book": "Anne of Green Gables"
+  },
+  {
+   "query": "istri bangsawan terpikat pemimpin gerakan swadeshi",
+   "book": "The Home and the World"
+  },
+  {
+   "query": "hansel dan gretel",
+   "book": "Household Tales"
+  },
+  {
+   "query": "anak yang tidak mau tumbuh dewasa",
+   "book": "Peter and Wendy"
+  }
+ ],
+ "scene": [
+  {
+   "query": "croquet with flamingos",
+   "book": "Alice’s Adventures in Wonderland"
+  },
+  {
+   "query": "cheshire cat grin",
+   "book": "Alice’s Adventures in Wonderland"
+  },
+  {
+   "query": "Mr Darcy proposes at Hunsford",
+   "book": "Pride and Prejudice"
+  },
+  {
+   "query": "stake through the heart",
+   "book": "Dracula"
+  },
+  {
+   "query": "monster made from corpses",
+   "book": "Frankenstein"
+  },
+  {
+   "query": "Weena",
+   "book": "The Time Machine"
+  },
+  {
+   "query": "speckled band snake bell rope",
+   "book": "The Adventures of Sherlock Holmes"
+  },
+  {
+   "query": "kroket dengan flamingo",
+   "book": "Alice’s Adventures in Wonderland"
+  },
+  {
+   "query": "bayi berubah menjadi babi",
+   "book": "Alice’s Adventures in Wonderland"
+  },
+  {
+   "query": "pasak di jantung vampir",
+   "book": "Dracula"
+  },
+  {
+   "query": "ular di tali lonceng",
+   "book": "The Adventures of Sherlock Holmes"
+  },
+  {
+   "query": "rambut jadi hijau",
+   "book": "Anne of Green Gables"
+  },
+  {
+   "query": "anjing pengasuh",
+   "book": "Peter and Wendy"
+  },
+  {
+   "query": "Raskolnikov",
+   "book": "Crime and Punishment"
+  },
+  {
+   "query": "rumah dari roti penyihir oven",
+   "book": "Household Tales"
+  },
+  {
+   "query": "gajah melintasi hutan india",
+   "book": "Around the World in Eighty Days"
+  },
+  {
+   "query": "burung beo keping delapan",
+   "book": "Treasure Island"
+  },
+  {
+   "query": "luwak melawan kobra",
+   "book": "The Jungle Book"
+  },
+  {
+   "query": "mencuri enam ribu rupee dari brankas suami",
+   "book": "The Home and the World"
+  },
+  {
+   "query": "mesin waktu sfinks putih",
+   "book": "The Time Machine"
+  },
+  {
+   "query": "menginjak anak perempuan di jalan",
+   "book": "The Strange Case of Dr. Jekyll and Mr. Hyde"
+  }
+ ]
+}

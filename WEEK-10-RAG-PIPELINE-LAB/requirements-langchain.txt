@@ -1,0 +1,7 @@
+# Only for langchain_chroma_rag.py (the app does not need these)
+langchain-text-splitters>=0.3
+langchain-core>=0.3
+langchain-chroma>=0.2
+langchain-huggingface>=0.1
+langchain-openai>=0.2
+sentence-transformers>=3.0
