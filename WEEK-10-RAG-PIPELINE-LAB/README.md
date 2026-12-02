@@ -10,7 +10,7 @@ early RAG variants from the lecture, **RAPTOR** and **FLARE**.
 This project was built for **Session 10: RAG I, Foundations & the Standard Pipeline** of the **Information
 Retrieval Systems** course (*Sistem Temu Kembali Informasi*, STKI).
 
-🔗 **Live demo:** *(add the Streamlit link here after deploying)*
+🔗 **Live demo:** https://information-retrieval-system-6vghbma2jwxoaeutnbypwv.streamlit.app/
 
 ## View
 
