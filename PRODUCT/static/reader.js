@@ -222,8 +222,8 @@ async function buatKartu(teks, warna = "kuning") {
   const AKSEN = { kuning: "#C9962B", hijau: "#3E8E5E", biru: "#2F6FB0", merah: "#C0507A" }[warna] || "#C9962B";
   g.fillStyle = "#F6EFE2"; g.fillRect(0, 0, W, H);
   g.fillStyle = AKSEN; g.fillRect(0, 0, W, 14);
-  try { await document.fonts.load('400 40px "Libre Caslon Text"'); await document.fonts.load('700 34px "Libre Caslon Text"'); } catch (e) { /* abaikan */ }
-  const serif = '"Libre Caslon Text", Georgia, serif';
+  try { await document.fonts.load('400 40px "Newsreader"'); await document.fonts.load('600 34px "Newsreader"'); } catch (e) { /* abaikan */ }
+  const serif = '"Newsreader", Georgia, serif';
   g.fillStyle = AKSEN; g.font = `700 200px ${serif}`; g.fillText("“", P - 10, 250);
   // ukuran huruf menyesuaikan panjang kutipan
   const bersih = teks.replace(/\s+/g, " ").trim().slice(0, 600);
@@ -480,7 +480,7 @@ async function epubEngine(start) {
   });
   // huruf web juga dimuat di dalam iframe buku
   rendition.hooks.content.register((contents) => {
-    contents.addStylesheet("https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap");
+    contents.addStylesheet(`${location.origin}/static/fonts/fonts.css`);
   });
 
   const apply = () => {
@@ -495,7 +495,7 @@ async function epubEngine(start) {
     rendition.themes.select(settings.tema);
     rendition.themes.fontSize(`${settings.ukuran}%`);
     rendition.themes.override("font-family", settings.huruf === "sans"
-      ? '"Figtree", system-ui, sans-serif' : '"Libre Caslon Text", Georgia, serif', true);
+      ? '"Figtree", system-ui, sans-serif' : '"Literata", Georgia, serif', true);
     rendition.themes.override("line-height", settings.spasi, true);
     if (hlStarted) paintHighlights();      // warna sorotan menyesuaikan tema
     rendition.getContents().forEach(pasangRata);

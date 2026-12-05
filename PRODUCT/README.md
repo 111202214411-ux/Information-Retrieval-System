@@ -107,7 +107,7 @@ The interface is in **English by default**. Readers can switch to any of the 12 
 
 The **Read now** button appears only for books with access level `domain_publik` (public domain) or `izin` (permission granted) whose file has been attached. The contents of `katalog` (catalog-only) books are never sent; `/baca/{id}` redirects to their details.
 
-- **EPUB novels** (epub.js): page by page, Light/Sepia/Dark themes, font size, Serif/Sans, line spacing, table of contents, reading percentage.
+- **EPUB novels** (epub.js): page by page, Light/Sepia/Dark themes, font size, Serif (Literata)/Sans (Figtree), line spacing, table of contents, reading percentage.
 - **PDF novels** (PDF.js): one page fitted to the screen, table of contents from the PDF bookmarks.
 - **CBZ comics**: reading direction **left→right, right→left (manga), or scroll**, adjustable per comic. Two pages at once on wide landscape screens (the cover stays alone), double-tap to zoom, the slider is mirrored in right→left mode, and a **Continue to the next volume** button at the end of a volume.
 - Tap the left/right side or the arrow buttons to turn pages; tap the middle to hide the bars.
@@ -385,6 +385,11 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 - **Save offline** in the book details: the book file (and all comic pages) is stored by the service worker, with an *Available offline* status and a *Delete* button.
 - **The "magic door" story search**: the word *ajaib* (magic) is no longer in the same synonym group as *psikis/magis* (Akira and Cantik Itu Luka used to show up), Doraemon got distinctive keywords (*pintu ke mana saja* "anywhere door", *baling-baling bambu* "bamboo-copter", *alat ajaib* "gadget"), and query words that are not found in any story are reported (`tak_cocok` in `/api/cari-cerita`).
 - **Browser tests** in a real browser: `tests/test_e2e.py` (Playwright; skipped automatically if it is not installed — `pip install playwright && python -m playwright install chromium`).
+
+**Look and feel**
+- *Warm editorial* style: pale sage background, deep green accent, a walnut bookcase with front-facing covers that look like real books (spine shading, gloss, layered shadows), paper-like cards, a frosted header and reader bars, and pill-shaped buttons.
+- Typefaces: **Newsreader** for headings, **Figtree** for the interface, **Literata** for book text in the reader. All three are served from `static/fonts/` (SIL Open Font License, see `static/fonts/LISENSI-HURUF.txt`), so pages no longer load Google Fonts: the fonts work offline and no reader data goes to a third party.
+- Small labels use sentence case instead of all caps; every text and background pair used meets WCAG AA contrast (4.5:1 or more) in light and dark mode.
 
 **Smooth transitions** (`static/halus.js`)
 - **Theme changes** on the shelf and in the reader cross-fade the whole screen at once (View Transitions API), including the book text inside the reader's iframe, so nothing switches color piece by piece.
@@ -699,6 +704,7 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | Pillow | resizing covers | MIT-CMU |
 | cryptography | creating the local HTTPS certificate (`app/tls.py`) | Apache-2.0 / BSD-3 |
 | reportlab | only for creating the sample PDFs | BSD |
+| Newsreader, Figtree, Literata (fonts, via Fontsource) | headings, interface, and book text; latin subsets in `static/fonts/` | SIL OFL 1.1 |
 
 One local change to `static/vendor/epub.min.js`: its two `window.addEventListener("unload", …)` calls are removed. Chrome no longer runs `unload` handlers and logged a *Permissions policy violation* error for each book opened; the handlers only destroyed the rendition while the page was closing anyway.
 

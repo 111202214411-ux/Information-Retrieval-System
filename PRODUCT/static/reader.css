@@ -3,19 +3,20 @@
    Tiga tema baca terpisah dari tema rak: terang, sepia, gelap.
    ========================================================= */
 :root {
-  --bg: #FBF8F1; --ink: #2B2620; --soft: #6B6358; --line: #E2DACB; --bar: rgba(251, 248, 241, .96);
+  --bg: #FBF8F1; --ink: #2B2620; --soft: #6B6358; --line: #E2DACB; --bar: rgba(251, 248, 241, .82);
   --accent: #2F5D50; --on-accent: #F6F7F2; --page-shadow: 0 6px 24px rgba(43, 38, 32, .14);
-  --serif: "Libre Caslon Text", Georgia, serif;
+  --serif: "Newsreader", Georgia, serif;          /* judul & tombol antarmuka */
+  --serif-buku: "Literata", Georgia, serif;       /* isi buku */
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --top: 56px; --bot: 56px;
   color-scheme: light;
 }
 :root[data-rtheme="sepia"] {
-  --bg: #F2E6CF; --ink: #4A3B2A; --soft: #7D6A52; --line: #DCCCAE; --bar: rgba(242, 230, 207, .96);
+  --bg: #F2E6CF; --ink: #4A3B2A; --soft: #7D6A52; --line: #DCCCAE; --bar: rgba(242, 230, 207, .82);
   --accent: #7A4E2D; --on-accent: #F8F0E1;
 }
 :root[data-rtheme="gelap"] {
-  --bg: #151816; --ink: #DCDFD8; --soft: #9AA39A; --line: #2D332F; --bar: rgba(21, 24, 22, .96);
+  --bg: #151816; --ink: #DCDFD8; --soft: #9AA39A; --line: #2D332F; --bar: rgba(21, 24, 22, .82);
   --accent: #7FB8A4; --on-accent: #151816; --page-shadow: 0 6px 24px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
@@ -133,7 +134,7 @@ body[data-lebar="lebar"] #epubView { left: max(52px, calc(50% - 540px)); right: 
 #optTema button[data-v="sepia"]::before { background: #F2E6CF; color: #4A3B2A; }
 #optTema button[data-v="gelap"]::before { background: #151816; color: #DCDFD8; border-color: rgba(255, 255, 255, .25); }
 #optTema button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--on-accent); }
-.f-serif { font-family: var(--serif) !important; } .f-sans { font-family: var(--sans) !important; }
+.f-serif { font-family: var(--serif-buku) !important; } .f-sans { font-family: var(--sans) !important; }
 .stepper { display: flex; align-items: center; gap: 8px; }
 .stepper button { width: 64px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font: 700 15px var(--serif); }
 .stepper output { flex: 1; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -317,3 +318,38 @@ html.halus .scroll img.dimuat { opacity: 1; }
   .panel[open]::backdrop { opacity: 1; }
   @starting-style { .panel[open]::backdrop { opacity: 0; } }
 }
+
+/* =========================================================
+   Tampilan premium (selaras dengan rak): bilah kaca, panel lembut, label huruf biasa
+   ========================================================= */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.bar { -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px); }
+.bar--top, .bar--bottom { border-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.bar__title b { font: 600 16px/1.2 var(--serif); letter-spacing: -.01em; }
+.ibtn { border-radius: 999px; }
+.ibtn--aa { font: 600 17px var(--serif); }
+.panel { box-shadow: 0 2px 6px rgba(0, 0, 0, .08), 0 30px 70px -20px rgba(0, 0, 0, .45); }
+.panel::backdrop { background: rgba(10, 12, 11, .3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.panel--side { border-radius: 0 22px 22px 0; }
+.panel--pop { border-radius: 22px; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.panel__head { padding: 20px 20px 10px; }
+.panel__head h2 { font: 500 22px/1.2 var(--serif); letter-spacing: -.01em; }
+.series h3, .opt__label, .endcard__kicker, .fnpop__head b { text-transform: none; letter-spacing: 0; }
+.series h3, .opt__label { font: 600 13px var(--sans); }
+.endcard__kicker { font: 600 14px var(--sans); color: var(--accent); }
+.toc a, .toc button, .series a { border-radius: 12px; }
+.seg { border-radius: 14px; border-color: color-mix(in srgb, var(--line) 85%, transparent); }
+.seg button { border-radius: 10px; }
+.seg button[aria-pressed="true"] { box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.stepper button { border-radius: 12px; font: 600 16px var(--serif); }
+.toast { border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .1), 0 18px 40px -14px rgba(0, 0, 0, .45); }
+/* penggeser posisi baca: lintasan tipis, kenop bulat beraksen */
+#slider { -webkit-appearance: none; appearance: none; background: transparent; }
+#slider::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+#slider::-moz-range-track { height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+#slider::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--accent); }
+#slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+#slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+#slider:focus-visible { outline: none; }
+#slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
