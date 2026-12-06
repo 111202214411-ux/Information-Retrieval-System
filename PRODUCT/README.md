@@ -225,15 +225,17 @@ Tip for writing keywords: also include **memorable character traits** (*rambut k
    Long texts contain many common words, so this rule keeps books whose synopsis really describes the query on top. *Santri di pondok pesantren* (*a student at an Islamic boarding school*) still shows only Negeri 5 Menara.
 5. Results show the chapter and the matching words (*in the text, Chapter I: **anak**, **muda***). If a book matches only by its text, a short excerpt of the passage is shown as well.
 
-**World literature: the whole story is searchable too.** The 15 world classics are indexed the same way, by their full English text (±8,000 passages, English tokenization), so a query about any scene finds the book: *croquet with flamingos* → Alice (chapter VIII), *stake through the heart* → Dracula, *Weena* → The Time Machine. For Indonesian queries, `data/alur.json` holds a hand-written Indonesian **plot summary per scene** for each of these books (154 scenes), indexed as extra passages: *kroket dengan flamingo* → Alice, *pasak di jantung vampir* → Dracula, *ular di tali lonceng* → The Adventures of Sherlock Holmes. Such results say *in the plot summary* instead of naming a chapter. Rules that keep the long English texts from overruling the synopses:
+**World literature: the whole story is searchable too.** The 32 world classics are indexed the same way, by their full English text (±8,000 passages, English tokenization), so a query about any scene finds the book: *croquet with flamingos* → Alice (chapter VIII), *stake through the heart* → Dracula, *Weena* → The Time Machine. For Indonesian queries, `data/alur.json` holds a hand-written Indonesian **plot summary per scene** for each of these books (345 scenes), indexed as extra passages: *kroket dengan flamingo* → Alice, *pasak di jantung vampir* → Dracula, *ular di tali lonceng* → The Adventures of Sherlock Holmes. Such results say *in the plot summary* instead of naming a chapter. Rules that keep the long English texts from overruling the synopses:
 
 - a book that matches only by its text needs ≥ 80% of the query (IDF-weighted) in one passage **and** at least two query words, unless the single word appears in only one book (a character name such as *Weena* or *Raskolnikov*);
 - its score is `0.25 × coverage + 0.05 × matched words (max 4) + 0.08 if the words are close together + 0.02 per extra matching passage (max 5)`, so a synopsis that describes the query still comes first (*woman forced to marry to pay her father's debt* stays Siti Nurbaya, not Pride and Prejudice);
-- a book that already matches by its synopsis only gets a bonus from the English text when ≥ 80% of the query is in one passage.
+- a book that already matches by its synopsis only gets a bonus from the English text when ≥ 80% of the query is in one passage **and** the words are close together, number four or more, or include a rare word (found in at most two books, such as *doubloon*). Three common words scattered over one page of a long novel are not evidence of a scene;
+- a book that matches only by its text follows the same rule (close together, four or more words, or a rare word);
+- other results must cover at least as many query words as the top result, from the synopsis (two words are enough) or from the text (as many as the top result). When the top result is a single unsplit phrase (Chinese or Japanese queries without spaces), other results need at least 60% of the top score instead of 50%. The semantic model may only reorder results when the top lexical result matches several query words, not add books that contain none of them. This keeps *humanity fighting giants* → Attack on Titan alone, even though *The War of the Worlds* mentions humanity and fighting machines.
 
-`data/uji_isi_dunia.json` holds 21 scene queries (English and Indonesian) whose answers are not in any synopsis; all 21 rank the right book first (`tests/test_bahasa.py`). The other evaluations are unchanged: 58/58 Indonesian queries and P@1 = 1.00 in all 11 other languages.
+`data/uji_isi_dunia.json` holds 36 scene queries (English and Indonesian) whose answers are not in any synopsis; all 36 rank the right book first (`tests/test_bahasa.py`). The other evaluations are unchanged: 58/58 Indonesian queries and P@1 = 1.00 in all 11 other languages.
 
-Copyrighted books are never indexed by their text. The text indexes are built when the server first starts (±7 seconds for all 22 public-domain books) and saved in `storage/.indeks-isi-*.pkl`, so later starts take about a second; they are only rebuilt when an EPUB file changes. The test queries (now 58) still give P@1 = 1.00 and MRR = 1.000 with the book text included. A book that matches only by its text is only shown if nearly all of the query words (coverage ≥ 0.8) are in one passage.
+Copyrighted books are never indexed by their text. The text indexes are built when the server first starts (±15 seconds for all 39 public-domain books) and saved in `storage/.indeks-isi-*.pkl`, so later starts take about a second; they are only rebuilt when an EPUB file changes. The test queries (now 58) still give P@1 = 1.00 and MRR = 1.000 with the book text included. A book that matches only by its text is only shown if nearly all of the query words (coverage ≥ 0.8) are in one passage.
 
 Each result shows its reason, for example *matches: **geng motor**, **kekuatan psikis***. If someone types a long sentence into the title search box, the page offers to search by story instead.
 
@@ -417,7 +419,7 @@ The whole interface (home page, book details, My Shelf, sign in/sign up, account
 
 | Part | How | Where |
 |---|---|---|
-| Synopses, text & cover notes | Translated by hand (not by machine) for all 58 books in 11 languages. The original can be opened with *Translated from Indonesian · see the original*. New books that are not translated yet show the original + a **Translate ↗** link. | All browsers |
+| Synopses, text & cover notes | Translated by hand (not by machine) for all 75 books in 11 languages. The original can be opened with *Translated from Indonesian · see the original*. New books that are not translated yet show the original + a **Translate ↗** link. | All browsers |
 | Search by story | The query is matched against the Indonesian index **and** the index of the interface language (BM25 per language, tokenization that fits the script). The example queries under the box are in the interface language too. Indonesian queries still work in any language. | All browsers |
 | Book content (EPUB) | *Aa → Book content: Original / Translation* (shown when the book's language differs from the interface language, so English books can be read in Indonesian). Translated chapter by chapter by the **browser's built-in Translator API**, on the reader's device; the book content is never sent to any server. The model is downloaded once. | Desktop Chrome 138+ / Edge. Other browsers (including phones) keep the original, with a note. |
 | PDF & comic content | Not translated automatically (PDF: select text → *Translate ↗*; comics are images). | — |
@@ -455,9 +457,9 @@ How the interface translation works:
   builds `static/lang/<code>.js`. Run it whenever interface text changes; `tests/test_bahasa.py` fails if anything is missing.
 - To add a language: add its code to `BAHASA` (`app/config.py`) and `DAFTAR` (`static/i18n.js`), then write `i18n/<code>.txt`.
 
-## World literature (15 public-domain books)
+## World literature (32 public-domain books)
 
-The **Literature → World literature** shelf holds 15 classics from outside Indonesia that can be read in full, with their covers:
+The **Literature → World literature** shelf holds 32 classics from outside Indonesia that can be read in full, with their covers. The 17 added in December 2026 were chosen from the fiction in the [Public Domain Library](https://publicdomainlibrary.org/en/) catalog; their files are built from the matching Standard Ebooks editions (see *Source* below).
 
 | Title | Author (origin) | Notes |
 |---|---|---|
@@ -476,6 +478,23 @@ The **Literature → World literature** shelf holds 15 classics from outside Ind
 | The Home and the World | Rabindranath Tagore (India) | tr. Surendranath Tagore |
 | Household Tales | Jacob & Wilhelm Grimm (Germany) | tr. Margaret Hunt |
 | Peter and Wendy | J. M. Barrie (Scotland) | |
+| Anna Karenina | Leo Tolstoy (Russia) | tr. Constance Garnett |
+| Jane Eyre | Charlotte Brontë (England) | |
+| A Tale of Two Cities | Charles Dickens (England) | |
+| The Adventures of Huckleberry Finn | Mark Twain (USA) | |
+| The Count of Monte Cristo | Alexandre Dumas (France) | anonymous tr. (Chapman and Hall, 1846); cover by the Bookshelf Team |
+| The Call of the Wild | Jack London (USA) | |
+| Moby-Dick | Herman Melville (USA) | |
+| Les Misérables | Victor Hugo (France) | tr. Isabel F. Hapgood |
+| The Great Gatsby | F. Scott Fitzgerald (USA) | cover by the Bookshelf Team |
+| Wuthering Heights | Emily Brontë (England) | |
+| The Wonderful Wizard of Oz | L. Frank Baum (USA) | |
+| War and Peace | Leo Tolstoy (Russia) | tr. Louise and Aylmer Maude |
+| Twenty Years After | Alexandre Dumas (France) | anonymous tr. (Estes and Lauriat, 1893) |
+| The War of the Worlds | H. G. Wells (England) | |
+| The Turn of the Screw | Henry James (USA/England) | |
+| The Odyssey | Homer (Ancient Greece) | verse tr. William Cullen Bryant |
+| Le Morte d’Arthur | Thomas Malory (England) | Caxton's 1485 text, ed. A. W. Pollard |
 
 - **Source**: the [Standard Ebooks](https://standardebooks.org) editions (texts proofread by volunteers, released under CC0), taken from GitHub
   and built with their official tool (`se build`); the steps are at the top of `scripts/siapkan_literatur_dunia.py`.
@@ -483,6 +502,10 @@ The **Literature → World literature** shelf holds 15 classics from outside Ind
   including translators, illustrators, and cover painters (the most recent is Abanindranath Tagore, died 1951). The years of death
   are recorded in that script's `DAFTAR` and checked by the tests.
 - **Covers**: the Standard Ebooks covers, i.e. a public-domain painting + the title. The painting and its painter are named under *About the cover*.
+  Two Standard Ebooks covers use paintings whose painters died less than 70 years ago (*The Great Gatsby*: Francis Cugat, died 1981;
+  *The Count of Monte Cristo*: Mead Schaeffer, died 1980). For these two the Bookshelf Team drew its own cover (`scripts/make_pd_covers.py`),
+  which replaces the cover on the shelf **and inside the EPUB**; the old painter's credit is removed from the colophon and metadata
+  (`SAMPUL_SENDIRI` in `scripts/siapkan_literatur_dunia.py`).
 - **Book language**: a new `bahasa` field (default `id`). Books in other languages get a language code label on their cover (EN), their details
   show *Book language*, and the reader adapts: the dictionary for a selected word uses Wiktionary in that language (KBBI only for
   Indonesian books), *Read aloud* uses a voice for the book's language, and content translation starts from the book's language.
@@ -566,7 +589,7 @@ Indonesian source strings are the keys (`T("…")`, `data-i18n`). `scripts/bangu
 
 - `python -m pytest -q` runs the API, search, reader, account, OPDS, admin, and language tests; `tests/test_e2e.py` drives a real Chromium through Playwright (skipped if Playwright is not installed).
 - `python scripts/evaluasi_cerita.py` reports P@1, P@3, and MRR for story search on `data/uji_cerita.json`.
-- Current results: 58/58 Indonesian story queries ranked first (P@1 = MRR = 1.00), P@1 = 1.00 in the 11 other languages, and 21/21 world-literature scene queries whose answers are only in the book text or scene summaries.
+- Current results: 58/58 Indonesian story queries ranked first (P@1 = MRR = 1.00), P@1 = 1.00 in the 11 other languages, and 36/36 world-literature scene queries whose answers are only in the book text or scene summaries.
 
 ## Structure
 
@@ -627,7 +650,7 @@ tests/
 
 ## Using your own data and `ir.py`
 
-**Data.** `data/books.json` currently holds 58 books; 32 of them can be read (10 Bookshelf team samples and 22 public-domain books). Replace it with your own and run `python scripts/seed_from_json.py`. The old shape (`judul`, `pengarang`, `genre`, `tahun`, `penerbit` — title, author, genre, year, publisher) is still accepted: the Novel/Comic type and the genre are guessed from the `genre` field (for example "manga" → comic). Supported extra fields:
+**Data.** `data/books.json` currently holds 75 books; 49 of them can be read (10 Bookshelf team samples and 39 public-domain books). Replace it with your own and run `python scripts/seed_from_json.py`. The old shape (`judul`, `pengarang`, `genre`, `tahun`, `penerbit` — title, author, genre, year, publisher) is still accepted: the Novel/Comic type and the genre are guessed from the `genre` field (for example "manga" → comic). Supported extra fields:
 
 | Field | Example |
 | --- | --- |

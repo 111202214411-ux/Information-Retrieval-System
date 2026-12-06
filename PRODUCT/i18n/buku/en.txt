@@ -261,6 +261,98 @@ S: Peter Pan, the boy who won't grow up, flies into Wendy Darling's nursery and 
 K: Peter Pan | Neverland | never grow up | flying | fairy | Tinker Bell | Captain Hook | crocodile | Lost Boys | Wendy
 KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Landscape with the Fall of Icarus” (circa 1558) by Pieter Bruegel.
 
+## Anna Karenina
+S: Anna, the wife of a high-ranking official in St. Petersburg, falls in love with the young officer Vronsky and leaves her husband for him, and high society shuts her out. Her story runs alongside that of Levin, an awkward country landowner searching for the meaning of life and for happiness with Kitty.
+K: adultery | train | Vronsky | Levin | Kitty | St. Petersburg | Moscow | high society | Russian countryside | divorce
+KI: English text translated by Constance Garnett (1901). The original language is Russian.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Elizabeth Winthrop Chanler (Mrs. John Jay Chapman)” (1893) by John Singer Sargent.
+
+## Jane Eyre
+S: Jane, an orphan raised by a cruel aunt and a harsh charity school, becomes a governess at Thornfield Hall. She falls in love with her brooding employer, Mr. Rochester, until the secret hidden in the attic comes to light.
+K: orphan | governess | Thornfield | Rochester | attic | secret | fire | Lowood school | independent woman
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Portrait of a Young Girl” (1903–1904) by Vilhelm Hammershøi.
+
+## A Tale of Two Cities
+S: Between London and Paris, before and during the French Revolution, Doctor Manette is freed after eighteen years in the Bastille. His daughter Lucie, the French aristocrat Charles Darnay and the drunken lawyer Sydney Carton are swept up in the revolution, all the way to the guillotine.
+K: French Revolution | Bastille | guillotine | London | Paris | Madame Defarge | knitting | sacrifice | Sydney Carton | look-alike
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Camille Desmoulins au Palais-Royal” (1888) by Félix-Joseph Barrias.
+
+## The Adventures of Huckleberry Finn
+S: Huck runs away from his drunken father and floats down the Mississippi on a raft with Jim, a man escaping slavery. Along the way they meet swindlers and feuding families, and Huck must decide whether he will help his friend reach freedom.
+K: raft | Mississippi River | Jim | escaped slave | running away | swindlers | Tom Sawyer | slavery | America
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Back to the Farm” (1908) by N. C. Wyeth.
+
+## The Count of Monte Cristo
+S: Young sailor Edmond Dantès is arrested on his wedding day, framed by three jealous men, and locked up without trial in the Château d’If. After many years he escapes, finds a treasure on the island of Monte Cristo and returns to Paris as a wealthy nobleman to take his revenge.
+K: framed | prison | Château d’If | treasure | revenge | escape | Edmond Dantès | Abbé Faria | Marseille | disguise
+KI: English text in an anonymous translation published by Chapman and Hall (1846). The original language is French.
+KS: @sampul
+
+## The Call of the Wild
+S: Buck, a big dog living a comfortable life in California, is stolen and sold as a sled dog in the Yukon during the gold rush. In the harsh wild he learns to survive, until the instinct of his ancestors calls him to join a wolf pack.
+K: dog | sled | Yukon | gold rush | Klondike | wolves | Alaska | snow | wild instinct | John Thornton
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Winternight” (1849–1915) by Alfred Wierusz-Kowalski.
+
+## Moby-Dick
+S: Ishmael signs on to the whaling ship Pequod without knowing that its captain, Ahab, has only one goal: revenge on the giant white whale that once took his leg. The chase carries the whole crew into the open ocean and toward disaster.
+K: white whale | whaling | the Pequod | Captain Ahab | wooden leg | obsession | ocean | Queequeg | harpoon
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “The Flying Dutchman” (1887) by Albert Pinkham Ryder.
+
+## Les Misérables
+S: Jean Valjean, a former convict jailed for stealing bread, is transformed by a bishop’s kindness. For years he is hunted by Inspector Javert while raising Cosette, the daughter of a poor working woman, until the street uprising in Paris in 1832.
+K: convict | bread | bishop | Javert | Cosette | Fantine | barricade | Paris | poverty | uprising
+KI: English text translated by Isabel F. Hapgood (1888). The original language is French.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “The Defense of Paris” (1871) by Ernest Meissonier.
+
+## The Great Gatsby
+S: Nick Carraway moves to Long Island next door to Jay Gatsby, a mysterious millionaire who throws lavish parties every night. All that luxury, it turns out, was built to win back Daisy, Gatsby’s old love, who is now married to a rich man.
+K: parties | Long Island | millionaire | green light | Daisy | old love | 1920s | New York | car | accident
+KS: @sampul
+
+## Wuthering Heights
+S: The foundling Heathcliff grows up with Catherine Earnshaw at Wuthering Heights, a farmhouse on the lonely Yorkshire moors. When Catherine marries another man, Heathcliff’s love and revenge tear apart two families and the generation after them.
+K: Heathcliff | Catherine | moors | Yorkshire | foundling | revenge | obsessive love | two families | farmhouse
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Edith Villiers” (1862) by George Frederic Watts.
+
+## The Wonderful Wizard of Oz
+S: A cyclone carries Dorothy’s house from Kansas to the Land of Oz. With a scarecrow who wants a brain, a tin woodman who wants a heart and a cowardly lion, she follows the yellow brick road to the Emerald City to ask the great wizard for help.
+K: cyclone | Kansas | yellow brick road | scarecrow | tin woodman | cowardly lion | Emerald City | witch | silver shoes | Toto
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Heroic Landscape with Rainbow” (1824) by Joseph Anton Koch.
+
+## War and Peace
+S: As Napoleon’s army invades Russia, the fates of several noble families intertwine: awkward Pierre inherits a huge fortune, Prince Andrei seeks glory on the battlefield, and Natasha Rostova grows from a lively girl into a woman. War and love change them all.
+K: Napoleon | war | Moscow burning | Borodino | Pierre | Natasha | Prince Andrei | noble families | Russia | Austerlitz
+KI: English text translated by Louise and Aylmer Maude (1922). The original language is Russian.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “1807, Friedland” (1861–1875) by Ernest Meissonier.
+
+## Twenty Years After
+S: Twenty years after their adventures, d’Artagnan and his three friends Athos, Porthos and Aramis find themselves on opposite sides of the Fronde in France. They reunite to try to save King Charles I of England while facing Milady’s son, who wants revenge.
+K: musketeers | d’Artagnan | Athos | Porthos | Aramis | swords | Cardinal Mazarin | the Fronde | King Charles I | Mordaunt
+KI: English text in an anonymous translation published by Estes and Lauriat (1893). The original language is French. This is the sequel to The Three Musketeers.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “The Night Watch” (1642) by Rembrandt.
+
+## The War of the Worlds
+S: Cylinders from Mars land in England, and the creatures inside build three-legged fighting machines that fire a heat-ray and black smoke. A writer tries to find his wife as he watches London fall and humanity come close to defeat.
+K: Mars | aliens | tripods | heat-ray | black smoke | invasion | London | cylinder | Martians | germs
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “The Great Fire of London” (17th century) by an unknown artist.
+
+## The Turn of the Screw
+S: A young governess is sent to the country house of Bly to look after two orphans, Miles and Flora. She begins to see two former servants of the house who have died and is sure their ghosts want to possess the children, but the reader is left to wonder whether the ghosts are real.
+K: governess | ghosts | country house | Bly | Miles | Flora | tower | lake | orphans | England
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “A Wintry Moon” (1886) by John Atkinson Grimshaw.
+
+## The Odyssey
+S: After the Trojan War, Odysseus needs ten years to get home to Ithaca, blocked by a one-eyed giant, the witch Circe, the Sirens’ song and the anger of the sea god. Meanwhile his wife Penelope holds off the greedy suitors occupying their house, and his son Telemachus sets out to find news of his father.
+K: Odysseus | Ulysses | Troy | Ithaca | one-eyed giant | Cyclops | Sirens | Circe | Penelope | bow
+KI: An Ancient Greek epic poem thought to have been composed between 800 and 700 BC. The English text is a verse translation by William Cullen Bryant.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “Ulysses and the Sirens” (1891) by John William Waterhouse.
+
+## Le Morte d’Arthur
+S: The story of King Arthur from the sword in the stone to his fall: the founding of the Round Table, the adventures of knights such as Lancelot, Tristram and Gareth, the quest for the Holy Grail, and the forbidden love of Lancelot and Queen Guinevere that finally brings down Camelot.
+K: King Arthur | sword in the stone | Excalibur | Round Table | knights | Lancelot | Guinevere | Merlin | Holy Grail | Camelot
+KI: English text from William Caxton’s edition (1485) with spelling modernized by A. W. Pollard (1903). The language is late medieval English.
+KS: Cover from the Standard Ebooks edition (released into the public domain, CC0), featuring the painting “And When They Came to the Sword That the Hand Held, King Arthur Took It Up” (1919) by N. C. Wyeth.
+
 ## UJI
 soldiers fighting the giants => Attack on Titan
 humanity fighting giants => Attack on Titan

@@ -61,6 +61,7 @@ class IsiHit:
     dekat: bool = False      # semua kata kueri yang cocok muncul berdekatan (dalam satu frasa/kalimat pendek)
     jumlah: int = 1          # berapa penggalan di buku ini yang lolos (adegan yang sama disebut berulang)
     unik: bool = False       # kueri satu kata yang hanya ada di satu buku (mis. nama tokoh "Weena")
+    langka: bool = False     # salah satu kata yang cocok hanya ada di sedikit buku (mis. "doubloon", "Thunder Child")
 
 
 def _teks(fragmen: str) -> str:
@@ -237,8 +238,9 @@ class IsiIndex:
             if cur and (cur.score, cur.dekat, cur.rapat) >= (round(score, 4), dekat, rapat):
                 continue
             cocok = sorted({self.surface[i][a] for a in kata})
+            langka = any(len(self.buku_istilah.get(a, ())) <= 2 for a in kata)
             best[p.buku] = IsiHit(p.buku, round(score, 4), p.bab, self.kutipan(p.teks, cocok), cocok, set(covered),
-                                  rapat=rapat, dekat=dekat, unik=unik)
+                                  rapat=rapat, dekat=dekat, unik=unik, langka=langka)
         for d, h in best.items():
             h.jumlah = jumlah[d]
         return best

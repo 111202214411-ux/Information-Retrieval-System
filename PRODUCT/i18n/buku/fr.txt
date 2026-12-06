@@ -261,6 +261,98 @@ S: Peter Pan, le garçon qui ne veut pas grandir, entre en volant dans la chambr
 K: Peter Pan | Pays imaginaire | ne jamais grandir | voler | fée | Clochette | capitaine Crochet | crocodile | Garçons perdus | Wendy
 KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Landscape with the Fall of Icarus » (vers 1558) de Pieter Bruegel.
 
+## Anna Karenina
+S: Anna, épouse d’un haut fonctionnaire de Saint-Pétersbourg, tombe amoureuse du jeune officier Vronski et quitte son mari pour lui, avant d’être rejetée par la haute société. Son histoire se mêle à celle de Levine, propriétaire terrien maladroit qui cherche le sens de la vie et le bonheur auprès de Kitty.
+K: adultère | train | Vronski | Levine | Kitty | Saint-Pétersbourg | Moscou | haute société | campagne russe | divorce
+KI: Texte anglais traduit par Constance Garnett (1901). La langue d’origine est le russe.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Elizabeth Winthrop Chanler (Mrs. John Jay Chapman) » (1893) de John Singer Sargent.
+
+## Jane Eyre
+S: Jane, orpheline élevée par une tante cruelle puis dans une école de charité sévère, devient gouvernante à Thornfield Hall. Elle tombe amoureuse de son maître ténébreux, M. Rochester, jusqu’à ce que le secret caché dans le grenier soit révélé.
+K: orpheline | gouvernante | Thornfield | Rochester | grenier | secret | incendie | école de Lowood | femme indépendante
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Portrait of a Young Girl » (1903–1904) de Vilhelm Hammershøi.
+
+## A Tale of Two Cities
+S: Entre Londres et Paris, avant et pendant la Révolution française, le docteur Manette est libéré après dix-huit ans à la Bastille. Sa fille Lucie, l’aristocrate Charles Darnay et l’avocat ivrogne Sydney Carton sont emportés par la Révolution jusqu’au pied de la guillotine.
+K: Révolution française | Bastille | guillotine | Londres | Paris | Madame Defarge | tricot | sacrifice | Sydney Carton | sosie
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Camille Desmoulins au Palais-Royal » (1888) de Félix-Joseph Barrias.
+
+## The Adventures of Huckleberry Finn
+S: Huck fuit son père ivrogne et descend le Mississippi en radeau avec Jim, un esclave en fuite. En chemin ils croisent des escrocs et des familles ennemies, et Huck doit décider s’il aidera son ami à gagner sa liberté.
+K: radeau | Mississippi | Jim | esclave en fuite | fugue | escrocs | Tom Sawyer | esclavage | Amérique
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Back to the Farm » (1908) de N. C. Wyeth.
+
+## The Count of Monte Cristo
+S: Le jeune marin Edmond Dantès est arrêté le jour de ses noces, victime de la dénonciation de trois envieux, et enfermé sans procès au château d’If. Des années plus tard il s’évade, trouve un trésor sur l’île de Monte-Cristo et revient à Paris en riche gentilhomme pour se venger.
+K: dénonciation | prison | château d’If | trésor | vengeance | évasion | Edmond Dantès | abbé Faria | Marseille | déguisement
+KI: Texte anglais dans une traduction anonyme publiée par Chapman and Hall (1846). La langue d’origine est le français.
+KS: @sampul
+
+## The Call of the Wild
+S: Buck, un grand chien qui mène une vie paisible en Californie, est volé et vendu comme chien de traîneau au Yukon pendant la ruée vers l’or. Dans la nature hostile il apprend à survivre, jusqu’à ce que l’instinct de ses ancêtres l’appelle à rejoindre une meute de loups.
+K: chien | traîneau | Yukon | ruée vers l’or | Klondike | loups | Alaska | neige | instinct sauvage | John Thornton
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Winternight » (1849–1915) de Alfred Wierusz-Kowalski.
+
+## Moby-Dick
+S: Ismaël embarque sur le baleinier Pequod sans savoir que son capitaine, Achab, n’a qu’un but : se venger de la gigantesque baleine blanche qui lui a arraché une jambe. La traque entraîne tout l’équipage au large, vers la catastrophe.
+K: baleine blanche | chasse à la baleine | le Pequod | capitaine Achab | jambe de bois | obsession | océan | Queequeg | harpon
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « The Flying Dutchman » (1887) de Albert Pinkham Ryder.
+
+## Les Misérables
+S: Jean Valjean, ancien forçat condamné pour avoir volé du pain, est transformé par la bonté d’un évêque. Pendant des années il est traqué par l’inspecteur Javert tout en élevant Cosette, fille d’une ouvrière pauvre, jusqu’à l’insurrection de Paris en 1832.
+K: forçat | pain | évêque | Javert | Cosette | Fantine | barricade | Paris | misère | insurrection
+KI: Texte anglais traduit par Isabel F. Hapgood (1888). La langue d’origine est le français.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « The Defense of Paris » (1871) de Ernest Meissonier.
+
+## The Great Gatsby
+S: Nick Carraway s’installe à Long Island, voisin de Jay Gatsby, un millionnaire mystérieux qui donne chaque soir des fêtes somptueuses. Tout ce luxe n’a qu’un but : reconquérir Daisy, son ancien amour, aujourd’hui mariée à un homme riche.
+K: fêtes | Long Island | millionnaire | lumière verte | Daisy | ancien amour | années 1920 | New York | voiture | accident
+KS: @sampul
+
+## Wuthering Heights
+S: L’enfant trouvé Heathcliff grandit avec Catherine Earnshaw à Wuthering Heights, une ferme sur les landes isolées du Yorkshire. Quand Catherine en épouse un autre, l’amour et la vengeance de Heathcliff détruisent deux familles jusqu’à la génération suivante.
+K: Heathcliff | Catherine | landes | Yorkshire | enfant trouvé | vengeance | amour obsessionnel | deux familles | ferme
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Edith Villiers » (1862) de George Frederic Watts.
+
+## The Wonderful Wizard of Oz
+S: Un cyclone emporte la maison de Dorothy du Kansas jusqu’au pays d’Oz. Avec un épouvantail qui veut un cerveau, un bûcheron en fer-blanc qui veut un cœur et un lion peureux, elle suit la route de briques jaunes jusqu’à la Cité d’Émeraude pour demander l’aide du grand magicien.
+K: cyclone | Kansas | route de briques jaunes | épouvantail | homme en fer-blanc | lion peureux | Cité d’Émeraude | sorcière | souliers d’argent | Toto
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Heroic Landscape with Rainbow » (1824) de Joseph Anton Koch.
+
+## War and Peace
+S: Tandis que l’armée de Napoléon envahit la Russie, les destins de plusieurs familles nobles s’entremêlent : le gauche Pierre hérite d’une immense fortune, le prince André cherche la gloire au combat et Natacha Rostova passe de jeune fille enjouée à femme. La guerre et l’amour les transforment tous.
+K: Napoléon | guerre | incendie de Moscou | Borodino | Pierre | Natacha | prince André | familles nobles | Russie | Austerlitz
+KI: Texte anglais traduit par Louise et Aylmer Maude (1922). La langue d’origine est le russe.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « 1807, Friedland » (1861–1875) de Ernest Meissonier.
+
+## Twenty Years After
+S: Vingt ans après leurs aventures, d’Artagnan et ses trois amis Athos, Porthos et Aramis se retrouvent dans des camps opposés pendant la Fronde. Ils se réunissent pour tenter de sauver le roi Charles Ier d’Angleterre, face au fils de Milady qui veut se venger.
+K: mousquetaires | d’Artagnan | Athos | Porthos | Aramis | épées | cardinal Mazarin | la Fronde | roi Charles Ier | Mordaunt
+KI: Texte anglais dans une traduction anonyme publiée par Estes and Lauriat (1893). La langue d’origine est le français. C’est la suite des Trois Mousquetaires.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « The Night Watch » (1642) de Rembrandt.
+
+## The War of the Worlds
+S: Des cylindres venus de Mars s’écrasent en Angleterre, et leurs occupants construisent des machines de combat à trois pieds qui lancent un rayon ardent et une fumée noire. Un écrivain tente de retrouver sa femme tandis que Londres s’effondre et que l’humanité frôle la défaite.
+K: Mars | extraterrestres | tripodes | rayon ardent | fumée noire | invasion | Londres | cylindre | Martiens | microbes
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « The Great Fire of London » (XVIIe siècle) d’un peintre inconnu.
+
+## The Turn of the Screw
+S: Une jeune gouvernante est envoyée au manoir de Bly pour s’occuper de deux orphelins, Miles et Flora. Elle commence à voir deux anciens domestiques morts et se persuade que leurs fantômes veulent s’emparer des enfants, mais le lecteur reste libre de douter de leur réalité.
+K: gouvernante | fantômes | manoir | Bly | Miles | Flora | tour | lac | orphelins | Angleterre
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « A Wintry Moon » (1886) de John Atkinson Grimshaw.
+
+## The Odyssey
+S: Après la guerre de Troie, Ulysse met dix ans à rentrer à Ithaque, retenu par un géant à un œil, la magicienne Circé, le chant des Sirènes et la colère du dieu de la mer. Pendant ce temps, sa femme Pénélope tient à distance les prétendants qui occupent sa maison, et son fils Télémaque part chercher des nouvelles de son père.
+K: Ulysse | Odyssée | Troie | Ithaque | géant à un œil | Cyclope | Sirènes | Circé | Pénélope | arc
+KI: Épopée en grec ancien, probablement composée entre 800 et 700 av. J.-C. Le texte anglais est une traduction en vers de William Cullen Bryant.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « Ulysses and the Sirens » (1891) de John William Waterhouse.
+
+## Le Morte d’Arthur
+S: L’histoire du roi Arthur, de l’épée dans la pierre jusqu’à sa chute : la fondation de la Table ronde, les aventures de chevaliers comme Lancelot, Tristan et Gareth, la quête du Saint Graal et l’amour interdit de Lancelot et de la reine Guenièvre qui finit par abattre Camelot.
+K: roi Arthur | épée dans la pierre | Excalibur | Table ronde | chevaliers | Lancelot | Guenièvre | Merlin | Saint Graal | Camelot
+KI: Texte anglais de l’édition de William Caxton (1485), orthographe modernisée par A. W. Pollard (1903). La langue est l’anglais de la fin du Moyen Âge.
+KS: Couverture de l'édition Standard Ebooks (versée dans le domaine public, CC0), avec le tableau « And When They Came to the Sword That the Hand Held, King Arthur Took It Up » (1919) de N. C. Wyeth.
+
 ## UJI
 des soldats qui combattent les géants => Attack on Titan
 l’humanité contre les géants => Attack on Titan

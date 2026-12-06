@@ -41,7 +41,10 @@ def test_tema_rak_berganti_dengan_pudar_silang(server, browser):
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") != awal
     assert not page.evaluate("document.documentElement.classList.contains('vt-diam')")
     # sampul muncul perlahan, dan semua sampul yang dimuat akhirnya tampil
-    page.wait_for_function("[...document.querySelectorAll('.cover img')].every(i => i.classList.contains('dimuat'))")
+    # (gambar lazy di luar layar belum dimuat; yang sudah selesai dimuat harus sudah tampil)
+    page.wait_for_function("[...document.querySelectorAll('.cover img')].filter(i => i.complete && i.naturalWidth)"
+                           ".every(i => i.classList.contains('dimuat'))")
+    assert page.evaluate("document.querySelectorAll('.cover img.dimuat').length") > 10
     assert page.evaluate("document.querySelectorAll('#shelf .book.muncul').length") > 0
     page.close()
 

@@ -74,9 +74,9 @@ Its full documentation is in [`PRODUCT/README.md`](PRODUCT/README.md).
   P@1 = 1.00 and MRR = 1.000 in all 12 languages.
 - **Read in the browser**: EPUB, PDF, and comic (CBZ) reader with themes, highlights, bookmarks, read-aloud,
   KBBI / Wiktionary lookups, and on-device translation of book content (desktop Chrome / Edge).
-- **58 books**, including **22 readable public-domain titles**: 7 Indonesian classics from Wikisource and
-  15 world classics from Standard Ebooks (*Alice in Wonderland*, *Sherlock Holmes*, *Frankenstein*, *Dracula*,
-  *Crime and Punishment*, Tagore, Grimm, …) with their covers. Every creator, including translators,
+- **75 books**, including **39 readable public-domain titles**: 7 Indonesian classics from Wikisource and
+  32 world classics from Standard Ebooks (*Alice in Wonderland*, *Sherlock Holmes*, *Dracula*, *Anna Karenina*,
+  *Les Misérables*, *Moby-Dick*, *The Great Gatsby*, *The Odyssey*, …) with their covers. Every creator, including translators,
   illustrators, and cover painters, died more than 70 years ago.
 - **Accounts & sync** (reading progress, shelf, highlights), an **admin** page with aggregate-only usage
   monitoring, an OPDS catalog, a PWA, and the whole interface in **12 languages** (incl. right-to-left Arabic).
@@ -123,7 +123,7 @@ run `mkcert -install` once (see [HTTPS](PRODUCT/README.md#https)). To open it fr
 | Interface | Plain HTML, CSS, and JavaScript (no build step); epub.js, PDF.js, and JSZip for the reader; a service worker for offline reading |
 | Title search | Vector Space Model: tokenizing, stopword removal, dictionary-checked Nazief–Adriani stemming, inverted index, TF-IDF `tf × log10(N/df)`, cosine similarity |
 | Story search | TF-IDF over synopses + keywords with synonym expansion and coverage/phrase bonuses (Indonesian); BM25 `k1 = 1.2, b = 0.75` per language (11 more languages); passage index over the full text of public-domain EPUBs; optional embeddings fused with Reciprocal Rank Fusion |
-| Evaluation | P@1, P@3, MRR on 58 queries per language, plus 21 scene queries answered only by the book text |
+| Evaluation | P@1, P@3, MRR on 58 queries per language, plus 36 scene queries answered only by the book text |
 | Security | HTTPS only (`run.py`: certificate from mkcert or a local CA; no HTTP port, plain-HTTP requests refused), scrypt password hashes, hashed session tokens in `HttpOnly` cookies (`Secure` over HTTPS), JSON-only write endpoints, sign-in rate limiting, recovery codes on request (24 h, single use), admin page reachable only from the server computer |
 
 ## Weekly progress

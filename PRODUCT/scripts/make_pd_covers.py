@@ -6,7 +6,7 @@ yang mewakili cerita. Jalankan: python scripts/make_pd_covers.py
 from pathlib import Path
 import math, random
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "demo" / "sampul"
 W, H = 600, 900
@@ -294,8 +294,89 @@ def pembalesan():
     img.save(OUT / "pembalesan-kedji.jpg", quality=90)
 
 
+# ---- sampul pengganti untuk edisi Standard Ebooks yang lukisan sampulnya belum domain publik ----
+OUT_PD = OUT.parent.parent / "domain-publik" / "sampul"
+
+
+def gatsby():
+    """The Great Gatsby: lampu hijau di ujung dermaga, diseberangi teluk pada malam hari."""
+    ink, accent = (24, 34, 44), (46, 138, 92)
+    img = paper((226, 222, 204), 21)
+    d = ImageDraw.Draw(img)
+    frame(d, ink)
+    y = judul_baris(d, 100, [("THE GREAT", 54, "biasa", "tinta"), ("GATSBY", 104, "tebal", "aksen")], ink, accent)
+    rule(d, y + 20, ink)
+    centered(d, y + 42, "pesta, teluk, dan lampu hijau", font(SERIF_I, 22), ink)
+    base = 690
+    # langit malam dan teluk
+    d.rectangle([60, 470, 540, base], fill=(38, 52, 70))
+    for i, x in enumerate(range(70, 530, 23)):
+        d.arc([x, 600 + (i % 3) * 14, x + 20, 612 + (i % 3) * 14], 200, 340, fill=(90, 110, 130), width=2)
+    # rumah besar di kiri, jendela menyala
+    d.rectangle([84, 520, 228, 590], fill=ink)
+    d.polygon([(76, 522), (156, 486), (236, 522)], fill=ink)
+    for x in range(96, 220, 22):
+        for yy in (532, 558):
+            d.rectangle([x, yy, x + 10, yy + 14], fill=(236, 206, 120))
+    # dermaga di kanan dengan lampu hijau
+    d.rectangle([360, 590, 530, 598], fill=(70, 56, 40))
+    for x in (380, 430, 480, 520):
+        d.line([x, 598, x, 620], fill=(70, 56, 40), width=4)
+    lx, ly = 500, 560
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([lx - 60, ly - 60, lx + 60, ly + 60], fill=140)
+    glow = glow.filter(ImageFilter.GaussianBlur(22))
+    kotak = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(kotak).rectangle([60, 470, 540, base], fill=255)   # cahaya tidak keluar dari langit malam
+    img.paste(Image.new("RGB", (W, H), (120, 230, 150)), (0, 0), ImageChops.multiply(glow, kotak))
+    d = ImageDraw.Draw(img)
+    d.line([lx, ly + 6, lx, 590], fill=ink, width=4)
+    d.ellipse([lx - 9, ly - 9, lx + 9, ly + 9], fill=(150, 255, 170))
+    for x, yy in ((300, 490), (340, 500), (420, 484), (250, 478), (470, 500)):
+        d.ellipse([x - 2, yy - 2, x + 2, yy + 2], fill=(240, 236, 210))
+    d.rectangle([60, base, 540, base + 6], fill=ink)
+    kaki(d, ink, "F. SCOTT FITZGERALD", 1925)
+    img.save(OUT_PD / "the-great-gatsby.jpg", quality=90)
+
+
+def monte_cristo():
+    """The Count of Monte Cristo: benteng Château d'If di pulau karang, laut, dan bulan."""
+    ink, accent = (30, 34, 48), (40, 76, 128)
+    img = paper((230, 222, 200), 22)
+    d = ImageDraw.Draw(img)
+    frame(d, ink)
+    y = judul_baris(d, 92, [("THE COUNT OF", 46, "biasa", "tinta"), ("MONTE", 92, "tebal", "aksen"),
+                            ("CRISTO", 92, "tebal", "aksen")], ink, accent)
+    rule(d, y + 14, ink)
+    centered(d, y + 36, "dipenjara, melarikan diri, membalas", font(SERIF_I, 22), ink)
+    base = 700
+    d.ellipse([400, 520, 452, 572], fill=(244, 236, 206))
+    # pulau karang dan benteng
+    d.polygon([(130, base - 20), (190, 620), (300, 600), (420, 626), (470, base - 20)], fill=(110, 98, 80))
+    d.rectangle([210, 560, 380, 612], fill=(150, 136, 110))
+    for x in range(210, 382, 20):
+        d.rectangle([x, 550, x + 10, 560], fill=(150, 136, 110))
+    d.rectangle([262, 520, 322, 560], fill=(132, 118, 94))
+    for x in range(262, 324, 15):
+        d.rectangle([x, 512, x + 8, 520], fill=(132, 118, 94))
+    d.rectangle([286, 536, 298, 550], fill=ink)
+    for x in (232, 352):
+        d.rectangle([x, 578, x + 8, 594], fill=ink)
+    # laut bergelombang
+    d.rectangle([60, base - 20, 540, base], fill=(60, 84, 112))
+    for i, x in enumerate(range(66, 530, 26)):
+        d.arc([x, base - 16 + (i % 2) * 5, x + 22, base - 4 + (i % 2) * 5], 200, 340, fill=(200, 210, 220), width=2)
+    d.rectangle([60, base, 540, base + 4], fill=ink)
+    kaki(d, ink, "ALEXANDRE DUMAS", 1844)
+    img.save(OUT_PD / "the-count-of-monte-cristo.jpg", quality=90)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for buat in (azab, hidjo, memutuskan, umbut, djamin, zonder, pembalesan):
         buat()
     print("ok:", sorted(p.name for p in OUT.glob("*.jpg")))
+    OUT_PD.mkdir(parents=True, exist_ok=True)
+    for buat in (gatsby, monte_cristo):
+        buat()
+    print("ok (domain publik):", "the-great-gatsby.jpg", "the-count-of-monte-cristo.jpg")

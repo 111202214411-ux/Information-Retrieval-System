@@ -261,6 +261,98 @@ S: 不肯长大的男孩彼得·潘飞进温迪·达林的房间，把她和两�
 K: 彼得·潘 | 梦幻岛 | 永不长大 | 飞翔 | 仙女 | 小叮当 | 胡克船长 | 鳄鱼 | 走失的男孩 | 温迪
 KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Pieter Bruegel 的画作《Landscape with the Fall of Icarus》（约 1558 年）。
 
+## Anna Karenina
+S: 圣彼得堡一位高官的妻子安娜爱上了年轻军官渥伦斯基，为他离开丈夫，随后被上流社会排斥。与她的故事并行的是列文的故事：一位笨拙的乡村地主，在乡间寻找人生的意义和与吉蒂的幸福。
+K: 婚外情 | 火车 | 渥伦斯基 | 列文 | 吉蒂 | 圣彼得堡 | 莫斯科 | 上流社会 | 俄国乡村 | 离婚
+KI: 英文文本，Constance Garnett 译（1901）。原文为俄语。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 John Singer Sargent 的画作《Elizabeth Winthrop Chanler (Mrs. John Jay Chapman)》（1893）。
+
+## Jane Eyre
+S: 简是一个孤儿，在冷酷的舅妈家和严苛的慈善学校里长大，后来到桑菲尔德府当家庭教师。她爱上了阴郁的主人罗切斯特先生，直到藏在阁楼里的秘密被揭开。
+K: 孤儿 | 家庭教师 | 桑菲尔德 | 罗切斯特 | 阁楼 | 秘密 | 火灾 | 洛伍德学校 | 独立女性
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Vilhelm Hammershøi 的画作《Portrait of a Young Girl》（1903–1904）。
+
+## A Tale of Two Cities
+S: 在法国大革命前夕和革命期间的伦敦与巴黎，曼内特医生在巴士底狱关押十八年后获释。他的女儿露西、法国贵族查尔斯·达尔内和酗酒的律师西德尼·卡顿被卷入革命的漩涡，一直走到断头台下。
+K: 法国大革命 | 巴士底狱 | 断头台 | 伦敦 | 巴黎 | 德发日太太 | 编织 | 牺牲 | 西德尼·卡顿 | 长相相似
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Félix-Joseph Barrias 的画作《Camille Desmoulins au Palais-Royal》（1888）。
+
+## The Adventures of Huckleberry Finn
+S: 哈克逃离酗酒的父亲，和逃离奴隶身份的吉姆一起乘木筏顺密西西比河而下。一路上他们遇到骗子和世代结仇的家族，哈克必须决定是否帮助朋友获得自由。
+K: 木筏 | 密西西比河 | 吉姆 | 逃亡奴隶 | 离家出走 | 骗子 | 汤姆·索亚 | 奴隶制 | 美国
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 N. C. Wyeth 的画作《Back to the Farm》（1908）。
+
+## The Count of Monte Cristo
+S: 年轻水手爱德蒙·唐泰斯在婚礼当天遭三个心怀嫉妒的人诬告被捕，未经审判就被关进伊夫堡。多年后他越狱成功，在基督山岛找到宝藏，以富有贵族的身份回到巴黎复仇。
+K: 诬告 | 监狱 | 伊夫堡 | 宝藏 | 复仇 | 越狱 | 爱德蒙·唐泰斯 | 法利亚神父 | 马赛 | 乔装
+KI: 英文文本，Chapman and Hall 出版的匿名译本（1846）。原文为法语。
+KS: @sampul
+
+## The Call of the Wild
+S: 在加利福尼亚过着舒适生活的大狗巴克，在淘金热时期被偷走，卖到育空当雪橇犬。在严酷的荒野中他学会了生存，直到祖先的本能召唤他加入狼群。
+K: 狗 | 雪橇 | 育空 | 淘金热 | 克朗代克 | 狼 | 阿拉斯加 | 雪 | 野性本能 | 约翰·桑顿
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Alfred Wierusz-Kowalski 的画作《Winternight》（1849–1915）。
+
+## Moby-Dick
+S: 以实玛利登上捕鲸船“裴廓德号”，却不知道船长亚哈只有一个目标：向曾经夺走他一条腿的巨大白鲸复仇。这场追逐把全体船员带到茫茫大海，也带向灾难。
+K: 白鲸 | 捕鲸 | 裴廓德号 | 亚哈船长 | 假腿 | 执念 | 大海 | 魁魁格 | 鱼叉
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Albert Pinkham Ryder 的画作《The Flying Dutchman》（1887）。
+
+## Les Misérables
+S: 因偷面包而入狱的前苦役犯冉阿让，因一位主教的仁慈而脱胎换骨。多年来他一边抚养贫穷女工的女儿珂赛特，一边被沙威探长追捕，直到1832年巴黎的街头起义。
+K: 苦役犯 | 面包 | 主教 | 沙威 | 珂赛特 | 芳汀 | 街垒 | 巴黎 | 贫穷 | 起义
+KI: 英文文本，Isabel F. Hapgood 译（1888）。原文为法语。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Ernest Meissonier 的画作《The Defense of Paris》（1871）。
+
+## The Great Gatsby
+S: 尼克·卡拉韦搬到长岛，与神秘的富豪杰伊·盖茨比为邻，后者每晚都举办奢华的派对。原来这一切奢华，都是为了赢回他的旧爱黛西，而她如今已嫁给一个有钱人。
+K: 派对 | 长岛 | 富豪 | 绿灯 | 黛西 | 旧爱 | 1920年代 | 纽约 | 汽车 | 车祸
+KS: @sampul
+
+## Wuthering Heights
+S: 弃儿希刺克厉夫与凯瑟琳·恩肖一起在约克郡荒凉沼地上的农庄“呼啸山庄”长大。凯瑟琳嫁给别人之后，希刺克厉夫的爱与复仇毁掉了两个家族，一直延续到下一代。
+K: 希刺克厉夫 | 凯瑟琳 | 荒原 | 约克郡 | 弃儿 | 复仇 | 偏执的爱 | 两个家族 | 呼啸山庄
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 George Frederic Watts 的画作《Edith Villiers》（1862）。
+
+## The Wonderful Wizard of Oz
+S: 一场龙卷风把多萝西的房子从堪萨斯吹到了奥兹国。她和想要大脑的稻草人、想要心的铁皮樵夫以及胆小的狮子一起，沿着黄砖路前往翡翠城，请求伟大的魔法师帮忙。
+K: 龙卷风 | 堪萨斯 | 黄砖路 | 稻草人 | 铁皮人 | 胆小的狮子 | 翡翠城 | 女巫 | 银鞋 | 托托
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Joseph Anton Koch 的画作《Heroic Landscape with Rainbow》（1824）。
+
+## War and Peace
+S: 拿破仑大军入侵俄国之际，几个贵族家庭的命运交织在一起：笨拙的皮埃尔继承了巨额财产，安德烈公爵在战场上追求荣耀，娜塔莎·罗斯托娃从活泼的少女成长为成熟的女人。战争与爱情改变了他们每一个人。
+K: 拿破仑 | 战争 | 莫斯科大火 | 博罗季诺 | 皮埃尔 | 娜塔莎 | 安德烈公爵 | 贵族家庭 | 俄国 | 奥斯特里茨
+KI: 英文文本，Louise Maude 与 Aylmer Maude 译（1922）。原文为俄语。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Ernest Meissonier 的画作《1807, Friedland》（1861–1875）。
+
+## Twenty Years After
+S: 冒险结束二十年后，达达尼昂和他的三位朋友阿多斯、波尔多斯、阿拉密斯在法国投石党运动中分属不同阵营。他们再次联手，试图营救英国国王查理一世，同时迎战一心复仇的米莱迪之子。
+K: 火枪手 | 达达尼昂 | 阿多斯 | 波尔多斯 | 阿拉密斯 | 剑 | 马扎然枢机主教 | 投石党运动 | 查理一世 | 莫尔当
+KI: 英文文本，Estes and Lauriat 出版的匿名译本（1893）。原文为法语。本书是《三个火枪手》的续集。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 Rembrandt 的画作《The Night Watch》（1642）。
+
+## The War of the Worlds
+S: 来自火星的圆筒落在英国，里面的生物造出三条腿的战斗机器，发射热射线和黑烟。一位作家一路寻找妻子，亲眼看着伦敦陷落、人类濒临失败。
+K: 火星 | 外星人 | 三脚战斗机 | 热射线 | 黑烟 | 入侵 | 伦敦 | 圆筒 | 火星人 | 细菌
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用一位佚名画家的画作《The Great Fire of London》（17世纪）。
+
+## The Turn of the Screw
+S: 一位年轻的家庭教师被派到乡间宅邸布莱照顾两个孤儿迈尔斯和弗洛拉。她开始看到宅子里两个已经死去的旧仆人，坚信他们的鬼魂想要控制孩子，但鬼魂是否真实，留给读者自己判断。
+K: 家庭教师 | 鬼魂 | 乡间宅邸 | 布莱 | 迈尔斯 | 弗洛拉 | 塔楼 | 湖 | 孤儿 | 英国
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 John Atkinson Grimshaw 的画作《A Wintry Moon》（1886）。
+
+## The Odyssey
+S: 特洛伊战争之后，奥德修斯花了十年才回到伊塔卡：独眼巨人、女巫喀耳刻、塞壬的歌声和海神的怒火一路阻挠。与此同时，他的妻子珀涅罗珀应付着霸占家中的贪婪求婚者，儿子忒勒马科斯则出门寻找父亲的消息。
+K: 奥德修斯 | 尤利西斯 | 特洛伊 | 伊塔卡 | 独眼巨人 | 库克洛普斯 | 塞壬 | 喀耳刻 | 珀涅罗珀 | 弓
+KI: 古希腊史诗，大约创作于公元前800年至前700年之间。英文文本为 William Cullen Bryant 的诗体译本。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 John William Waterhouse 的画作《Ulysses and the Sirens》（1891）。
+
+## Le Morte d’Arthur
+S: 亚瑟王的故事，从石中剑一直到他的覆灭：圆桌的建立，兰斯洛特、特里斯特拉姆和加雷斯等骑士的冒险，寻找圣杯，以及兰斯洛特与王后桂妮维亚的禁忌之恋，最终导致卡美洛的崩塌。
+K: 亚瑟王 | 石中剑 | 王者之剑 | 圆桌 | 骑士 | 兰斯洛特 | 桂妮维亚 | 梅林 | 圣杯 | 卡美洛
+KI: 英文文本，来自 William Caxton 版本（1485），由 A. W. Pollard 将拼写现代化（1903）。语言为中世纪晚期英语。
+KS: 封面来自 Standard Ebooks 版本（已贡献至公有领域，CC0），采用 N. C. Wyeth 的画作《And When They Came to the Sword That the Hand Held, King Arthur Took It Up》（1919）。
+
 ## UJI
 与巨人作战的士兵 => Attack on Titan
 人类对抗巨人 => Attack on Titan

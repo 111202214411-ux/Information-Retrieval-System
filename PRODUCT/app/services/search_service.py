@@ -354,7 +354,10 @@ class SearchService:
             sudah = isi_id[d].score if d in isi_id else 0.0
             if d in cerita:
                 # teks berbahasa lain sangat panjang: tambahan hanya kalau hampir semua kata kueri ada di satu penggalan
-                if ih.score >= 0.8:
+                # dan kata-katanya berdekatan (satu adegan), banyak (empat kata atau lebih), atau ada yang langka
+                # (hanya di satu-dua buku, mis. "doubloon"); tiga kata umum
+                # yang tersebar di satu halaman novel panjang ("humanity", "fighting", "giant") bukan bukti adegan
+                if ih.score >= 0.8 and (ih.dekat or ih.langka or len(ih.kata) >= 4):
                     skor[d] = skor.get(d, 0.0) + 0.2 * max(ih.score - sudah, 0.0) + (0.05 if ih.dekat else 0.0)
             else:
                 skor[d] = max(skor.get(d, 0.0), _skor_isi(ih))
@@ -366,7 +369,8 @@ class SearchService:
         # buku yang hanya cocok dari isinya perlu cakupan >= 0,8 (hampir semua kata kueri ada di satu penggalan)
         # dan minimal dua kata kueri: satu kata saja ("hantu", "pirates") ada di banyak penggalan buku mana pun
         isi_hits = {d: ih for d, ih in isi_hits.items()
-                    if d in cerita or (ih.score >= 0.8 and (len(ih.kata) >= 2 or ih.unik) and skor[d] >= 0.5 * puncak)}
+                    if d in cerita or (ih.score >= 0.8 and (len(ih.kata) >= 2 or ih.unik) and skor[d] >= 0.5 * puncak
+                                       and (ih.dekat or ih.langka or len(ih.kata) >= 4 or d in isi_id))}
         skor = {d: v for d, v in skor.items() if d in cerita or d in isi_hits}
         order = sorted((d for d in skor if d in by_doc or d in isi_hits or d in by_lain), key=lambda d: -skor[d])
         if order:
@@ -374,16 +378,34 @@ class SearchService:
             # buang hasil yang jauh lebih lemah dari hasil teratas, dan hasil yang hanya cocok satu kata
             # padahal hasil teratas cocok beberapa kata. Contoh: "humanity fighting giants" -> Attack on Titan
             # saja, tanpa buku yang kebetulan memuat "humanity" atau "fighting".
+            def cak_cerita(d: int) -> int:
+                h, hl = by_doc.get(d), by_lain.get(d)
+                return max(h.cakupan if h else 0, len(hl.cocok) if hl else 0)
+
+            def cak_isi(d: int) -> int:
+                ih = isi_hits.get(d)
+                return len(ih.kata) if ih else 0
+
             def cakupan(d: int) -> int:
-                h, hl, ih = by_doc.get(d), by_lain.get(d), isi_hits.get(d)
-                return max(h.cakupan if h else 0, len(hl.cocok) if hl else 0, len(ih.kata) if ih else 0)
+                return max(cak_cerita(d), cak_isi(d))
             puncak, top_cak = skor[order[0]], cakupan(order[0])
+            # bila hasil teratas hanya cocok sebagai satu frasa utuh (mis. kueri bahasa Tionghoa/Jepang tanpa spasi),
+            # tidak ada hitungan kata untuk menyaring: pakai batas skor yang sedikit lebih ketat
+            rasio = RASIO_GABUNG if top_cak >= 2 else 0.6
+            # Bukti dari isi buku saja harus memuat paling tidak sebanyak kata kueri yang dimuat hasil teratas:
+            # novel panjang hampir pasti memuat dua kata umum ("humanity", "fighting") di satu halaman, dan itu
+            # bukan bukti bahwa adegannya cocok. Bukti dari cerita/sinopsis cukup dua kata.
             order = [d for d in order if d == order[0] or (
-                skor[d] >= RASIO_GABUNG * puncak and not (top_cak >= 2 and cakupan(d) <= 1))]
+                skor[d] >= rasio * puncak and not (top_cak >= 2 and cakupan(d) <= 1)
+                and (top_cak < 2 or cak_cerita(d) >= 2 or cak_isi(d) >= top_cak))]
         metode = "leksikal"
         if self.semantic:
             # model e5 memberi cosine tinggi untuk hampir semua teks, jadi hanya yang sangat mirip ikut dihitung
             sem = [d for d, s in self.semantic.search(q, top_k=10) if s >= 0.8]
+            if order and cakupan(order[0]) >= 2:
+                # hasil leksikal teratas sudah cocok beberapa kata kueri: model semantik hanya boleh menyusun ulang,
+                # bukan menambah buku yang tidak memuat kata kueri sama sekali
+                sem = [d for d in sem if d in order]
             order = [d for d, _ in rrf([order, sem])]
             metode = "hibrida"
         results = []

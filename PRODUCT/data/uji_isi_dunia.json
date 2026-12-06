@@ -1,26 +1,185 @@
 {
   "_keterangan": "Kueri uji adegan dari literatur dunia: adegan, tokoh, atau benda yang TIDAK disebut di sinopsis, jadi hanya bisa ditemukan dari isi lengkap buku (kueri bahasa Inggris) atau dari ringkasan alur data/alur.json (kueri bahasa Indonesia). Format: [kueri, kode bahasa tampilan, judul yang benar].",
   "kueri": [
-    ["croquet with flamingos", "en", "Alice’s Adventures in Wonderland"],
-    ["cheshire cat grin", "en", "Alice’s Adventures in Wonderland"],
-    ["Mr Darcy proposes at Hunsford", "en", "Pride and Prejudice"],
-    ["stake through the heart", "en", "Dracula"],
-    ["monster made from corpses", "en", "Frankenstein"],
-    ["Weena", "en", "The Time Machine"],
-    ["speckled band snake bell rope", "id", "The Adventures of Sherlock Holmes"],
-    ["kroket dengan flamingo", "id", "Alice’s Adventures in Wonderland"],
-    ["bayi berubah menjadi babi", "id", "Alice’s Adventures in Wonderland"],
-    ["pasak di jantung vampir", "id", "Dracula"],
-    ["ular di tali lonceng", "id", "The Adventures of Sherlock Holmes"],
-    ["rambut jadi hijau", "id", "Anne of Green Gables"],
-    ["anjing pengasuh", "id", "Peter and Wendy"],
-    ["Raskolnikov", "id", "Crime and Punishment"],
-    ["rumah dari roti penyihir oven", "id", "Household Tales"],
-    ["gajah melintasi hutan india", "id", "Around the World in Eighty Days"],
-    ["burung beo keping delapan", "id", "Treasure Island"],
-    ["luwak melawan kobra", "id", "The Jungle Book"],
-    ["mencuri enam ribu rupee dari brankas suami", "id", "The Home and the World"],
-    ["mesin waktu sfinks putih", "id", "The Time Machine"],
-    ["menginjak anak perempuan di jalan", "id", "The Strange Case of Dr. Jekyll and Mr. Hyde"]
+    [
+      "croquet with flamingos",
+      "en",
+      "Alice’s Adventures in Wonderland"
+    ],
+    [
+      "cheshire cat grin",
+      "en",
+      "Alice’s Adventures in Wonderland"
+    ],
+    [
+      "Mr Darcy proposes at Hunsford",
+      "en",
+      "Pride and Prejudice"
+    ],
+    [
+      "stake through the heart",
+      "en",
+      "Dracula"
+    ],
+    [
+      "monster made from corpses",
+      "en",
+      "Frankenstein"
+    ],
+    [
+      "Weena",
+      "en",
+      "The Time Machine"
+    ],
+    [
+      "speckled band snake bell rope",
+      "id",
+      "The Adventures of Sherlock Holmes"
+    ],
+    [
+      "kroket dengan flamingo",
+      "id",
+      "Alice’s Adventures in Wonderland"
+    ],
+    [
+      "bayi berubah menjadi babi",
+      "id",
+      "Alice’s Adventures in Wonderland"
+    ],
+    [
+      "pasak di jantung vampir",
+      "id",
+      "Dracula"
+    ],
+    [
+      "ular di tali lonceng",
+      "id",
+      "The Adventures of Sherlock Holmes"
+    ],
+    [
+      "rambut jadi hijau",
+      "id",
+      "Anne of Green Gables"
+    ],
+    [
+      "anjing pengasuh",
+      "id",
+      "Peter and Wendy"
+    ],
+    [
+      "Raskolnikov",
+      "id",
+      "Crime and Punishment"
+    ],
+    [
+      "rumah dari roti penyihir oven",
+      "id",
+      "Household Tales"
+    ],
+    [
+      "gajah melintasi hutan india",
+      "id",
+      "Around the World in Eighty Days"
+    ],
+    [
+      "burung beo keping delapan",
+      "id",
+      "Treasure Island"
+    ],
+    [
+      "luwak melawan kobra",
+      "id",
+      "The Jungle Book"
+    ],
+    [
+      "mencuri enam ribu rupee dari brankas suami",
+      "id",
+      "The Home and the World"
+    ],
+    [
+      "mesin waktu sfinks putih",
+      "id",
+      "The Time Machine"
+    ],
+    [
+      "menginjak anak perempuan di jalan",
+      "id",
+      "The Strange Case of Dr. Jekyll and Mr. Hyde"
+    ],
+    [
+      "lotus eaters",
+      "en",
+      "The Odyssey"
+    ],
+    [
+      "tukang kebun menjual anjing untuk utang judi",
+      "id",
+      "The Call of the Wild"
+    ],
+    [
+      "sepatu perak diketukkan tiga kali",
+      "id",
+      "The Wonderful Wizard of Oz"
+    ],
+    [
+      "kesatria bekerja di dapur",
+      "id",
+      "Le Morte d’Arthur"
+    ],
+    [
+      "menyamar jadi anak perempuan ketahuan saat memasukkan benang ke jarum",
+      "id",
+      "The Adventures of Huckleberry Finn"
+    ],
+    [
+      "masuk ke karung mayat dan dilempar ke laut",
+      "id",
+      "The Count of Monte Cristo"
+    ],
+    [
+      "kamar merah",
+      "id",
+      "Jane Eyre"
+    ],
+    [
+      "tong anggur pecah di jalan",
+      "id",
+      "A Tale of Two Cities"
+    ],
+    [
+      "menyabit rumput bersama petani",
+      "id",
+      "Anna Karenina"
+    ],
+    [
+      "menari tarian rakyat setelah berburu serigala",
+      "id",
+      "War and Peace"
+    ],
+    [
+      "sembunyi di bawah panggung eksekusi raja",
+      "id",
+      "Twenty Years After"
+    ],
+    [
+      "pengasuh melihat lelaki di puncak menara",
+      "id",
+      "The Turn of the Screw"
+    ],
+    [
+      "tangan hantu mengetuk jendela",
+      "id",
+      "Wuthering Heights"
+    ],
+    [
+      "mobil kuning menabrak perempuan di lembah abu",
+      "id",
+      "The Great Gatsby"
+    ],
+    [
+      "menggendong pemuda terluka lewat saluran pembuangan",
+      "id",
+      "Les Misérables"
+    ]
   ]
 }
