@@ -852,17 +852,7 @@ cbe455 Every book here can be read
 7c1d21 {n} books in this list can be read for free.
 7c3f91 Show all
 23ac63 in the plot summary
-625525 Open Bookshelf on a device that is <b>still signed in</b> to your account (another phone or laptop).
-acfc25 Click your name in the top-right corner, then <b>Get recovery code</b>.
-54fa45 Enter your username, that code, and a new password below. The code is valid for 24 hours and can be used only once.
-be3323 No device still signed in? Ask the Bookshelf administrator for a temporary password.
-3b3799 Get recovery code
-ce0971 Open <b>Sign in → Forgot your password?</b> on the other device, then enter your username and this code. The code is valid for 24 hours and can be used only once.
-3def8f Forgot your password on another device? Get a recovery code here, then use it on the Forgot password page to set a new password. Any older code stops working.
-ef00ec Show recovery code
-810d90 Set a new password with a recovery code.
 d205cb Not found
-5085f3 Wrong username or recovery code, or the code has expired.
 7bc7fa Martial arts
 44b667 A digital bookshelf for fiction readers. Find novels and comics by title, author, or a fragment of the story you remember, then read public-domain works for free.
 de8b4c Explore
@@ -889,3 +879,50 @@ e9659e Not found
 b2094c Remove from Continue reading
 d7fb4a “{judul}” removed from Continue reading
 c8f999 Removed from Continue reading
+48bd6e I have a recovery code
+db92b6 The 16-character code you saved when you signed up.
+a782b5 Email me a code
+d95bb2 For accounts that have a recovery email set up.
+2c7858 Email me a code
+e92697 No recovery code and no recovery email? Ask the Bookshelf administrator to create a temporary password for you.
+c6c4a1 Download (.txt)
+b782ed Keep it somewhere safe, such as a note on your phone or a password manager. Anyone who has this code and knows your username can change your password.
+ae4442 I've saved this code
+05ef1d Continue to Bookshelf
+774083 Not set
+ff9855 Keep this code somewhere safe. If you forget your password, open <b>Sign in → Forgot your password?</b>, then enter your username and this code. The old code no longer works.
+c596b9 You already have a recovery code. Create a new one if you lost it; the old code stops working immediately.
+21e355 You don't have a recovery code yet. Create one now and save it so you can still sign in if you forget your password.
+e92e89 Create a new recovery code
+05146d Recovery email
+1ddd6d Not set up
+c6f226 A 6-digit code was sent to <b>{email}</b>. Enter it here (valid for 15 minutes). Check your spam folder too.
+55d220 Code from email
+948687 Verify email
+10224f Resend or change address
+090138 This email is only used to send you a code if you forget your password.
+d0c8bb Email address
+26c65a Send verification code
+0835f4 Remove email
+170526 Type your password to remove the email.
+d6f9b0 Bookshelf recovery code for @{username}
+c0b2c8 Created: {waktu}
+9b2cd3 If you forget your password: open {alamat}/masuk, choose Forgot your password?, then enter your username and this code.
+20b5fa Invalid email address.
+3cca78 Set a new password with the recovery code you saved when you signed up.
+b6b9e1 Code from email (6 digits)
+5ca301 We'll send a 6-digit code to your account's recovery email. Enter that code and a new password.
+749fe5 If this account has a recovery email, the code has been sent. Check your inbox and spam folder; the code is valid for 15 minutes.
+1a5af6 Resend code
+dcddc7 The code from the email has 6 digits.
+b1b11d Save your recovery code
+07cc50 New password saved
+ad3840 Your account has been created. If you ever forget your password, this code is the only way to set a new one (unless you add a recovery email later). It is shown only once.
+a432b7 Your old recovery code no longer works. Here is your new one; keep it just in case.
+db9613 Recovery code for @{username}:
+768eb1 This server isn't set up to send email yet.
+00e316 Too many code requests. Try again in a few minutes.
+3b69b9 The email couldn't be sent. Try again later or use your recovery code.
+64364c Wrong username or code, or the code has expired.
+2b0ef2 The email couldn't be sent. Check the address or try again later.
+fa7393 Wrong or expired code.

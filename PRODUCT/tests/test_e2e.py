@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
-from bantu import Peramban, server_https  # noqa: E402
+from bantu import Peramban, lewati_kode_pemulihan, server_https  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -47,13 +47,16 @@ def browser():
         b.close()
 
 
-def daftar(page, base):
-    """Daftar langsung masuk ke beranda (tanpa layar kode pemulihan)."""
+def daftar(page, base, kode=None):
+    """Daftar, lewati layar kode pemulihan (kodenya dimasukkan ke `kode` kalau diberikan), lalu ke beranda."""
     nama = "e2e_" + uuid.uuid4().hex[:6]
     page.goto(base + "/masuk?daftar")
     page.fill("input[name=username]", nama)
     page.fill("input[name=sandi]", "rahasia12345")
     page.click("#kirim")
+    k = lewati_kode_pemulihan(page)
+    if kode is not None:
+        kode.append(k)
     page.wait_for_url(base + "/")
     return nama
 
@@ -199,29 +202,48 @@ def test_jenis_dan_ketersediaan_di_bawah_judul_daftar(server, browser):
     page.close()
 
 
-def test_lupa_sandi_dengan_kode_dari_perangkat_yang_masih_masuk(server, browser):
-    """Kode pemulihan baru muncul saat pemiliknya mengklik "Dapatkan kode pemulihan" di jendela akun,
-    lalu dipakai di laman Lupa kata sandi pada perangkat lain."""
-    hp = browser.new_context(locale="id-ID")
+def test_kode_pemulihan_saat_daftar_lalu_dipakai_saat_lupa_sandi(server, browser):
+    """Kode pemulihan ditunjukkan sekali setelah daftar (bisa disalin/diunduh, harus dicentang dulu),
+    lalu cukup kode itu + nama pengguna untuk membuat kata sandi baru: tidak butuh akun atau perangkat lain."""
+    hp = browser.new_context(locale="id-ID", accept_downloads=True)
     p = hp.new_page()
-    nama = daftar(p, server)
-    p.click("#akunBtn")
-    p.click('[data-panel="kode"]')
-    p.click('#kodeForm button[type="submit"]')
-    p.wait_for_selector(".kode__isi")
-    kode = p.inner_text(".kode__isi")
-    assert len(kode.replace("-", "")) == 16 and "24" in p.inner_text(".kode__info")
+    nama = "e2e_" + uuid.uuid4().hex[:6]
+    p.goto(server + "/masuk?daftar")
+    p.fill("input[name=username]", nama)
+    p.fill("input[name=sandi]", "rahasia12345")
+    p.click("#kirim")
+    p.wait_for_selector("#simpanKode:not([hidden])")
+    assert p.inner_text("#judulMasuk") == "Simpan kode pemulihan Anda" and p.is_hidden("#form")
+    with p.expect_download() as unduh:
+        p.click("#unduhKode")
+    kode = p.inner_text("#kodeIsi")
+    isi = open(unduh.value.path(), encoding="utf-8").read()
+    assert kode in isi and f"@{nama}" in isi and "/masuk" in isi
+    assert p.url.endswith("/masuk?daftar")                    # belum pindah sebelum dicentang
+    lewati_kode_pemulihan(p)
+    p.wait_for_url(server + "/")
+    hp.close()
+
     laptop = browser.new_context(locale="id-ID")
     q = laptop.new_page()
     q.goto(server + "/masuk?lupa")
-    assert q.is_visible(".gerbang__langkah") and "Dapatkan kode pemulihan" in q.inner_text(".gerbang__langkah")
+    q.wait_for_load_state("networkidle")
+    assert q.is_hidden("#caraPulih") and q.is_hidden("#kirimEmail")   # server uji belum bisa mengirim email
+    assert "kata sandi sementara" in q.inner_text(".gerbang__kartu")
     q.fill("input[name=username]", nama)
-    q.fill("input[name=kode]", kode)
+    q.fill("input[name=kode]", "ABCD")
     q.fill("input[name=sandi]", "sandibaru123")
     q.click("#kirim")
+    assert "16 huruf/angka" in q.inner_text("#pesan")
+    q.fill("input[name=kode]", kode)
+    q.click("#kirim")
+    q.wait_for_selector("#simpanKode:not([hidden])")
+    assert "sudah tidak berlaku" in q.inner_text("#lead")
+    assert q.inner_text("#kodeIsi") != kode
+    lewati_kode_pemulihan(q)
     q.wait_for_url(server + "/")
     assert q.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.masuk)")
-    hp.close(); laptop.close()
+    laptop.close()
 
 
 def test_kaki_halaman_berisi_tautan_dan_berpindah_tanpa_muat_ulang(server, browser):

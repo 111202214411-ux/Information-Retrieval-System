@@ -852,17 +852,7 @@ cbe455 Tous les livres ici sont lisibles
 7c1d21 {n} livres de cette liste sont lisibles gratuitement.
 7c3f91 Tout afficher
 23ac63 dans le résumé de l'intrigue
-625525 Ouvrez Bookshelf sur un appareil <b>encore connecté</b> à votre compte (un autre téléphone ou ordinateur).
-acfc25 Cliquez sur votre nom en haut à droite, puis sur <b>Obtenir un code de récupération</b>.
-54fa45 Saisissez ci-dessous votre nom d'utilisateur, ce code et un nouveau mot de passe. Le code est valable 24 heures et ne sert qu'une fois.
-be3323 Aucun appareil encore connecté ? Demandez un mot de passe temporaire à l'administrateur de Bookshelf.
-3b3799 Obtenir un code de récupération
-ce0971 Ouvrez <b>Se connecter → Mot de passe oublié ?</b> sur l'autre appareil, puis saisissez votre nom d'utilisateur et ce code. Le code est valable 24 heures et ne sert qu'une fois.
-3def8f Mot de passe oublié sur un autre appareil ? Obtenez ici un code de récupération, puis utilisez-le sur la page Mot de passe oublié pour en créer un nouveau. Tout code précédent devient invalide.
-ef00ec Afficher le code de récupération
-810d90 Créez un nouveau mot de passe avec un code de récupération.
 d205cb Introuvable
-5085f3 Nom d'utilisateur ou code de récupération incorrect, ou code expiré.
 7bc7fa Arts martiaux
 44b667 Une bibliothèque numérique pour les lecteurs de fiction. Trouvez romans et bandes dessinées par titre, auteur ou fragment d'histoire dont vous vous souvenez, puis lisez gratuitement des œuvres du domaine public.
 de8b4c Explorer
@@ -889,3 +879,50 @@ e9659e Introuvable
 b2094c Retirer de Reprendre la lecture
 d7fb4a « {judul} » retiré de Reprendre la lecture
 c8f999 Retiré de Reprendre la lecture
+48bd6e J'ai un code de récupération
+db92b6 Le code de 16 caractères enregistré lors de votre inscription.
+a782b5 M'envoyer un code par e-mail
+d95bb2 Pour les comptes qui ont un e-mail de récupération.
+2c7858 M'envoyer un code par e-mail
+e92697 Pas de code de récupération ni d'e-mail de récupération ? Demandez à l'administrateur de Bookshelf de vous créer un mot de passe temporaire.
+c6c4a1 Télécharger (.txt)
+b782ed Gardez-le en lieu sûr, par exemple dans une note sur votre téléphone ou un gestionnaire de mots de passe. Toute personne qui a ce code et connaît votre nom d'utilisateur peut changer votre mot de passe.
+ae4442 J'ai enregistré ce code
+05ef1d Continuer vers Bookshelf
+774083 À faire
+ff9855 Gardez ce code en lieu sûr. Si vous oubliez votre mot de passe, ouvrez <b>Se connecter → Mot de passe oublié ?</b>, puis saisissez votre nom d'utilisateur et ce code. L'ancien code ne fonctionne plus.
+c596b9 Vous avez déjà un code de récupération. Créez-en un nouveau si vous l'avez perdu ; l'ancien cesse aussitôt de fonctionner.
+21e355 Vous n'avez pas encore de code de récupération. Créez-en un maintenant et gardez-le pour pouvoir vous connecter même si vous oubliez votre mot de passe.
+e92e89 Créer un nouveau code de récupération
+05146d E-mail de récupération
+1ddd6d Non configuré
+c6f226 Un code à 6 chiffres a été envoyé à <b>{email}</b>. Saisissez-le ici (valable 15 minutes). Vérifiez aussi vos spams.
+55d220 Code reçu par e-mail
+948687 Vérifier l'e-mail
+10224f Renvoyer ou changer d'adresse
+090138 Cet e-mail sert uniquement à vous envoyer un code si vous oubliez votre mot de passe.
+d0c8bb Adresse e-mail
+26c65a Envoyer le code de vérification
+0835f4 Supprimer l'e-mail
+170526 Saisissez votre mot de passe pour supprimer l'e-mail.
+d6f9b0 Code de récupération Bookshelf pour @{username}
+c0b2c8 Créé : {waktu}
+9b2cd3 En cas d'oubli du mot de passe : ouvrez {alamat}/masuk, choisissez Mot de passe oublié ?, puis saisissez votre nom d'utilisateur et ce code.
+20b5fa Adresse e-mail non valide.
+3cca78 Créez un nouveau mot de passe avec le code de récupération enregistré lors de votre inscription.
+b6b9e1 Code reçu par e-mail (6 chiffres)
+5ca301 Nous envoyons un code à 6 chiffres à l'e-mail de récupération de votre compte. Saisissez ce code et un nouveau mot de passe.
+749fe5 Si ce compte a un e-mail de récupération, le code a été envoyé. Vérifiez votre boîte de réception et vos spams ; le code est valable 15 minutes.
+1a5af6 Renvoyer le code
+dcddc7 Le code reçu par e-mail compte 6 chiffres.
+b1b11d Enregistrez votre code de récupération
+07cc50 Nouveau mot de passe enregistré
+ad3840 Votre compte est créé. Si vous oubliez un jour votre mot de passe, ce code est le seul moyen d'en définir un nouveau (sauf si vous ajoutez plus tard un e-mail de récupération). Il n'est affiché qu'une fois.
+a432b7 Votre ancien code de récupération ne fonctionne plus. Voici le nouveau ; gardez-le au cas où.
+db9613 Code de récupération pour @{username} :
+768eb1 Ce serveur n'est pas encore configuré pour envoyer des e-mails.
+00e316 Trop de demandes de code. Réessayez dans quelques minutes.
+3b69b9 L'e-mail n'a pas pu être envoyé. Réessayez plus tard ou utilisez votre code de récupération.
+64364c Nom d'utilisateur ou code incorrect, ou le code a expiré.
+2b0ef2 L'e-mail n'a pas pu être envoyé. Vérifiez l'adresse ou réessayez plus tard.
+fa7393 Code incorrect ou expiré.

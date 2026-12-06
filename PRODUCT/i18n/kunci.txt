@@ -70,19 +70,26 @@ c9c379	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang And
 1b3b64	Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.
 2274d2	Sorot kalimat favorit, beri catatan, dan tandai halaman.
 22212a	Daftar
-625525	Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akun Anda (HP atau laptop lain).
-acfc25	Klik nama Anda di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.
-54fa45	Masukkan nama pengguna, kode itu, dan kata sandi baru di bawah ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
-be3323	Tidak ada perangkat yang masih masuk? Minta pengelola Bookshelf membuatkan kata sandi sementara.
+48bd6e	Saya punya kode pemulihan
+db92b6	Kode 16 huruf/angka yang Anda simpan saat daftar.
+a782b5	Kirim kode ke email saya
+d95bb2	Untuk akun yang sudah memasang email pemulihan.
 7f64a3	Nama pengguna
 135d3e	Nama tampilan
 950992	(opsional)
 14c145	Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.
+2c7858	Kirim kode ke email
 e82ea2	Kode pemulihan
 c4cb89	(minimal 8 karakter)
 f78db1	Lihat
 2fe313	Lupa kata sandi?
+e92697	Tidak punya kode pemulihan dan belum memasang email? Minta pengelola Bookshelf membuatkan kata sandi sementara.
 a81280	← Kembali ke Masuk
+276d05	Salin
+c6c4a1	Unduh (.txt)
+b782ed	Simpan di tempat yang aman, misalnya catatan di HP atau pengelola kata sandi. Siapa pun yang punya kode ini dan tahu nama pengguna Anda bisa mengganti kata sandi.
+ae4442	Saya sudah menyimpan kode ini
+05ef1d	Lanjut ke Bookshelf
 dd7e5b	Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.
 fd4161	← Kembali menjelajah katalog
 f89332	Rak
@@ -135,7 +142,6 @@ c7e821	Satu
 6704cd	Arti di KBBI ↗
 0e7763	Terjemahkan ↗
 9f09ae	Catatan
-276d05	Salin
 fb884d	Kartu
 9d053c	Hapus
 a35dc3	Catatan Anda
@@ -442,10 +448,13 @@ cd8681	Kata sandi
 ecab68	Masuk sebagai <b>@{username}</b>
 942db8	Ubah profil
 d71ed5	Sinkronkan sekarang
-3b3799	Dapatkan kode pemulihan
-ce0971	Buka laman <b>Masuk → Lupa kata sandi?</b> di perangkat lain, lalu masukkan nama pengguna dan kode ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.
-3def8f	Lupa kata sandi di perangkat lain? Minta kode pemulihan di sini, lalu pakai kode itu di laman Lupa kata sandi untuk membuat kata sandi baru. Kode lama tidak berlaku lagi.
-ef00ec	Tampilkan kode pemulihan
+774083	Belum ada
+ff9855	Simpan kode ini di tempat aman. Kalau lupa kata sandi, buka <b>Masuk → Lupa kata sandi?</b>, lalu masukkan nama pengguna dan kode ini. Kode lama sudah tidak berlaku.
+c596b9	Anda sudah punya kode pemulihan. Buat kode baru kalau kode itu hilang; kode lama langsung tidak berlaku.
+21e355	Anda belum punya kode pemulihan. Buat sekarang dan simpan, supaya tetap bisa masuk kalau lupa kata sandi.
+e92e89	Buat kode pemulihan baru
+05146d	Email pemulihan
+1ddd6d	Belum dipasang
 8c0b81	Unduh salinan data saya (JSON)
 83b0d4	Ganti kata sandi
 c0a6a1	Kata sandi lama
@@ -465,11 +474,24 @@ a558e0	Kelompok karakter
 ab0c01	Warna latar
 7cde9f	Simpan profil
 143353	Batal
+c6f226	Kode 6 angka sudah dikirim ke <b>{email}</b>. Masukkan di sini (berlaku 15 menit). Periksa juga folder spam.
+55d220	Kode dari email
+948687	Verifikasi email
+10224f	Kirim ulang atau ganti alamat
+090138	Email ini hanya dipakai untuk mengirim kode kalau Anda lupa kata sandi.
+d0c8bb	Alamat email
+26c65a	Kirim kode verifikasi
+0835f4	Hapus email
+d6f9b0	Kode pemulihan Bookshelf untuk @{username}
+c0b2c8	Dibuat: {waktu}
+9b2cd3	Kalau lupa kata sandi: buka {alamat}/masuk, pilih Lupa kata sandi?, lalu masukkan nama pengguna dan kode ini.
 f0a485	Isian
 3d6097	{label} belum diisi.
 d255d0	{label} minimal {n} karakter.
 e9b67e	Nama pengguna hanya boleh berisi huruf, angka, titik, atau garis bawah.
 30aa15	Tersalin ✓
+170526	Ketik kata sandi untuk menghapus email.
+20b5fa	Alamat email tidak valid.
 aa67a4	Masuk untuk membaca buku ini.
 fb04fc	Masuk untuk membuka Rak Saya.
 8820eb	Masuk untuk menyimpan buku ke Rak Saya.
@@ -478,14 +500,24 @@ d85cbb	Buat akun gratis untuk membaca buku ini.
 173e88	Buat akun gratis untuk membuka Rak Saya.
 80fb0f	Buat akun gratis untuk menyimpan buku ke Rak Saya.
 e0cffc	Buat akun gratis untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.
-810d90	Buat kata sandi baru dengan kode pemulihan.
+3cca78	Buat kata sandi baru dengan kode pemulihan yang Anda simpan saat daftar.
 00459e	Simpan kata sandi baru
+b6b9e1	Kode dari email (6 angka)
+5ca301	Kami kirim kode 6 angka ke email pemulihan akun Anda. Masukkan kode itu dan kata sandi baru.
 400bbb	Nama pengguna belum diisi.
+749fe5	Kalau akun ini sudah memasang email pemulihan, kodenya sudah dikirim. Periksa kotak masuk dan folder spam; kode berlaku 15 menit.
+1a5af6	Kirim ulang kode
+0d5372	Tidak bisa terhubung ke server.
 0eae0a	Kode pemulihan terdiri dari 16 huruf/angka, misalnya ABCD-EFGH-JKLM-NPQR.
+dcddc7	Kode dari email terdiri dari 6 angka.
 7d4137	Kata sandi baru belum diisi.
 14dc26	Kata sandi belum diisi.
 52eb25	Kata sandi minimal {n} karakter.
-0d5372	Tidak bisa terhubung ke server.
+b1b11d	Simpan kode pemulihan Anda
+07cc50	Kata sandi baru tersimpan
+ad3840	Akun Anda sudah dibuat. Kalau suatu saat lupa kata sandi, kode ini satu-satunya cara membuat kata sandi baru (kecuali Anda memasang email pemulihan nanti). Kode ini hanya ditampilkan sekali.
+a432b7	Kode pemulihan lama sudah tidak berlaku. Ini kode pemulihan baru Anda; simpan untuk berjaga-jaga.
+db9613	Kode pemulihan untuk @{username}:
 0a9b99	Kembali ke detail buku
 941370	Tidak bisa dibuka
 ec0080	{n} persen
@@ -706,9 +738,14 @@ cf8e8e	Kata sandi jangan sama dengan nama pengguna.
 dd43ac	Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
 ae6f59	Nama pengguna atau kata sandi salah.
 093794	Kata sandi lama salah.
+768eb1	Server ini belum diatur untuk mengirim email.
+00e316	Terlalu banyak permintaan kode. Coba lagi beberapa menit lagi.
+3b69b9	Email gagal dikirim. Coba lagi nanti atau pakai kode pemulihan.
 f22dd4	Kata sandi baru minimal {n} karakter.
-5085f3	Nama pengguna atau kode pemulihan salah, atau kodenya sudah kedaluwarsa.
+64364c	Nama pengguna atau kode salah, atau kodenya sudah kedaluwarsa.
 4ebcaa	Kata sandi salah.
+2b0ef2	Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.
+fa7393	Kode salah atau sudah kedaluwarsa.
 06f6b1	Jenis data tidak dikenal
 5e2900	Data terlalu besar (mis. catatan sorotan terlalu panjang).
 91c13a	Data akun ini sudah terlalu banyak.

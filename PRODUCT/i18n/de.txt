@@ -852,17 +852,7 @@ cbe455 Alle Bücher hier sind lesbar
 7c1d21 {n} Bücher in dieser Liste sind kostenlos lesbar.
 7c3f91 Alle anzeigen
 23ac63 in der Handlungsübersicht
-625525 Öffne Bookshelf auf einem Gerät, auf dem du <b>noch angemeldet</b> bist (anderes Handy oder anderer Laptop).
-acfc25 Klicke oben rechts auf deinen Namen und dann auf <b>Wiederherstellungscode anfordern</b>.
-54fa45 Gib unten deinen Benutzernamen, diesen Code und ein neues Passwort ein. Der Code gilt 24 Stunden und nur einmal.
-be3323 Kein Gerät mehr angemeldet? Bitte die Bookshelf-Verwaltung um ein vorläufiges Passwort.
-3b3799 Wiederherstellungscode anfordern
-ce0971 Öffne auf dem anderen Gerät <b>Anmelden → Passwort vergessen?</b> und gib deinen Benutzernamen und diesen Code ein. Der Code gilt 24 Stunden und nur einmal.
-3def8f Passwort auf einem anderen Gerät vergessen? Hol dir hier einen Wiederherstellungscode und setze damit auf der Seite „Passwort vergessen“ ein neues Passwort. Ältere Codes werden ungültig.
-ef00ec Wiederherstellungscode anzeigen
-810d90 Lege mit einem Wiederherstellungscode ein neues Passwort fest.
 d205cb Nicht gefunden
-5085f3 Benutzername oder Wiederherstellungscode falsch, oder der Code ist abgelaufen.
 7bc7fa Kampfkunst
 44b667 Ein digitales Bücherregal für Leserinnen und Leser von Belletristik. Finde Romane und Comics über Titel, Autor oder einen Teil der Handlung, an den du dich erinnerst, und lies gemeinfreie Werke kostenlos.
 de8b4c Entdecken
@@ -889,3 +879,50 @@ e9659e Nicht gefunden
 b2094c Aus Weiterlesen entfernen
 d7fb4a „{judul}“ aus Weiterlesen entfernt
 c8f999 Aus Weiterlesen entfernt
+48bd6e Ich habe einen Wiederherstellungscode
+db92b6 Der 16-stellige Code, den du bei der Registrierung gespeichert hast.
+a782b5 Code per E-Mail senden
+d95bb2 Für Konten mit hinterlegter Wiederherstellungs-E-Mail.
+2c7858 Code per E-Mail senden
+e92697 Kein Wiederherstellungscode und keine E-Mail hinterlegt? Bitte den Bookshelf-Administrator um ein vorläufiges Passwort.
+c6c4a1 Herunterladen (.txt)
+b782ed Bewahre ihn sicher auf, etwa in einer Notiz auf dem Handy oder in einem Passwortmanager. Wer diesen Code hat und deinen Benutzernamen kennt, kann dein Passwort ändern.
+ae4442 Ich habe diesen Code gespeichert
+05ef1d Weiter zu Bookshelf
+774083 Fehlt noch
+ff9855 Bewahre diesen Code sicher auf. Wenn du dein Passwort vergisst, öffne <b>Anmelden → Passwort vergessen?</b> und gib deinen Benutzernamen und diesen Code ein. Der alte Code gilt nicht mehr.
+c596b9 Du hast bereits einen Wiederherstellungscode. Erstelle einen neuen, falls er verloren ist; der alte gilt dann sofort nicht mehr.
+21e355 Du hast noch keinen Wiederherstellungscode. Erstelle jetzt einen und speichere ihn, damit du dich auch mit vergessenem Passwort anmelden kannst.
+e92e89 Neuen Wiederherstellungscode erstellen
+05146d Wiederherstellungs-E-Mail
+1ddd6d Nicht eingerichtet
+c6f226 Ein 6-stelliger Code wurde an <b>{email}</b> gesendet. Gib ihn hier ein (15 Minuten gültig). Sieh auch im Spam-Ordner nach.
+55d220 Code aus der E-Mail
+948687 E-Mail bestätigen
+10224f Erneut senden oder Adresse ändern
+090138 Diese E-Mail dient nur dazu, dir einen Code zu senden, wenn du dein Passwort vergisst.
+d0c8bb E-Mail-Adresse
+26c65a Bestätigungscode senden
+0835f4 E-Mail entfernen
+170526 Gib dein Passwort ein, um die E-Mail zu entfernen.
+d6f9b0 Bookshelf-Wiederherstellungscode für @{username}
+c0b2c8 Erstellt: {waktu}
+9b2cd3 Passwort vergessen? Öffne {alamat}/masuk, wähle „Passwort vergessen?“ und gib deinen Benutzernamen und diesen Code ein.
+20b5fa Ungültige E-Mail-Adresse.
+3cca78 Lege mit dem Wiederherstellungscode, den du bei der Registrierung gespeichert hast, ein neues Passwort fest.
+b6b9e1 Code aus der E-Mail (6 Ziffern)
+5ca301 Wir senden einen 6-stelligen Code an die Wiederherstellungs-E-Mail deines Kontos. Gib den Code und ein neues Passwort ein.
+749fe5 Falls dieses Konto eine Wiederherstellungs-E-Mail hat, wurde der Code gesendet. Sieh im Posteingang und im Spam-Ordner nach; der Code gilt 15 Minuten.
+1a5af6 Code erneut senden
+dcddc7 Der Code aus der E-Mail hat 6 Ziffern.
+b1b11d Speichere deinen Wiederherstellungscode
+07cc50 Neues Passwort gespeichert
+ad3840 Dein Konto wurde erstellt. Wenn du dein Passwort einmal vergisst, ist dieser Code der einzige Weg zu einem neuen (außer du richtest später eine Wiederherstellungs-E-Mail ein). Er wird nur einmal angezeigt.
+a432b7 Dein alter Wiederherstellungscode gilt nicht mehr. Hier ist dein neuer; bewahre ihn für alle Fälle auf.
+db9613 Wiederherstellungscode für @{username}:
+768eb1 Dieser Server ist noch nicht für den E-Mail-Versand eingerichtet.
+00e316 Zu viele Code-Anfragen. Versuche es in ein paar Minuten erneut.
+3b69b9 Die E-Mail konnte nicht gesendet werden. Versuche es später erneut oder nutze deinen Wiederherstellungscode.
+64364c Falscher Benutzername oder Code, oder der Code ist abgelaufen.
+2b0ef2 Die E-Mail konnte nicht gesendet werden. Prüfe die Adresse oder versuche es später erneut.
+fa7393 Falscher oder abgelaufener Code.

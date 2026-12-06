@@ -15,3 +15,4 @@ storage/lokasi/
 .env
 storage/.indeks-isi-*.pkl
 storage/tls/
+storage/email.json

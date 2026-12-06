@@ -111,10 +111,13 @@ def lupakan_basic(user_id: int) -> None:
 
 
 # ------------------------------------------------------------------ kode pemulihan (lupa kata sandi)
-# Tanpa email, akun dipulihkan dengan kode acak yang dibuat HANYA saat pemiliknya memintanya ("Get recovery
-# code" di jendela akun, dari perangkat yang masih masuk). Tidak ada kode yang harus diingat sejak daftar.
-# Server hanya menyimpan hash-nya; kode berlaku KODE_BERLAKU detik dan hanya sekali pakai.
-KODE_BERLAKU = 24 * 3600
+# Akun dipulihkan dengan kode acak 16 huruf/angka yang diberikan SAAT DAFTAR (pemiliknya menyimpannya), atau
+# dibuat ulang dari jendela akun. Kode ini tidak kedaluwarsa, tetapi sekali pakai: setelah dipakai untuk
+# membuat kata sandi baru, kode baru langsung diberikan. Server hanya menyimpan hash-nya.
+# Kalau server punya pengaturan email (app/services/surel.py) dan pembaca sudah memasang email, kode 6 angka
+# juga bisa dikirim ke email itu (berlaku SUREL_BERLAKU detik).
+KODE_BERLAKU = 24 * 3600          # hanya untuk kode lama (sebelum Desember 2026) yang masih punya batas waktu
+SUREL_BERLAKU = 15 * 60
 _ABJAD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"        # tanpa 0/O dan 1/I/L supaya tidak salah baca
 
 
@@ -137,3 +140,12 @@ def cek_kode(kode: str, tersimpan: str | None) -> bool:
 
 def sandi_sementara() -> str:
     return "-".join("".join(secrets.choice(_ABJAD.lower()) for _ in range(4)) for _ in range(3))
+
+
+def buat_kode_surel() -> str:
+    return f"{secrets.randbelow(1_000_000):06d}"
+
+
+def cek_kode_surel(kode: str, tersimpan: str | None) -> bool:
+    angka = re.sub(r"\D", "", kode or "")
+    return len(angka) == 6 and bool(tersimpan) and cek_sandi(angka, tersimpan)

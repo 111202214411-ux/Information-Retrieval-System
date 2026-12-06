@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 
 from app.config import BAHASA
 from app.main import app
-from bantu import Peramban, server_https
+from bantu import Peramban, lewati_kode_pemulihan, server_https
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("bangun_bahasa", ROOT / "scripts" / "bangun_bahasa.py")
@@ -146,6 +146,7 @@ def test_pilih_bahasa_lalu_tersimpan_di_akun(server, browser):
     page.fill("input[name=username]", "lang_" + uuid.uuid4().hex[:6])
     page.fill("input[name=sandi]", "rahasia12345")
     page.click("#kirim")
+    lewati_kode_pemulihan(page)
     page.wait_for_url(server + "/")
     page.wait_for_selector(".book")
     teks = page.inner_text("body")
@@ -175,6 +176,7 @@ def test_pembaca_dan_admin_ikut_bahasa(server, browser):
     page.fill("input[name=username]", "lang_" + uuid.uuid4().hex[:6])
     page.fill("input[name=sandi]", "rahasia12345")
     page.click("#kirim")
+    lewati_kode_pemulihan(page)
     page.wait_for_url(server + "/")
     page.goto(server + "/baca/17")
     page.wait_for_function("document.querySelector('#pct').textContent.includes('%') && document.querySelector('#bookTitle').textContent !== 'Wird geladen…'")
@@ -271,6 +273,7 @@ def _masuk(page, server):
     page.fill("input[name=username]", "isi_" + uuid.uuid4().hex[:6])
     page.fill("input[name=sandi]", "rahasia12345")
     page.click("#kirim")
+    lewati_kode_pemulihan(page)
     page.wait_for_url(server + "/")
 
 

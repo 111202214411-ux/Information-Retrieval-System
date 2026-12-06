@@ -1,5 +1,6 @@
 """Tahap lanjutan: lupa kata sandi, lokasi halaman bersama, pencarian cerita (pintu ajaib)."""
 import json
+import re
 import time
 import uuid
 
@@ -21,52 +22,129 @@ def akun_baru(c, sandi="rahasia12345"):
     u = "uji_" + uuid.uuid4().hex[:8]
     r = c.post("/api/akun/daftar", json={"username": u, "sandi": sandi})
     assert r.status_code == 201
-    assert "kode_pemulihan" not in r.json()            # tidak ada kode yang harus diingat sejak daftar
-    return u, None
+    kode = r.json()["kode_pemulihan"]                  # ditunjukkan sekali saat daftar
+    assert len(kode.replace("-", "")) == 16
+    return u, kode
 
 
-def test_kode_pemulihan_hanya_saat_diminta_dari_perangkat_yang_masih_masuk():
-    """Lupa kata sandi: pemilik meminta kode di perangkat yang masih masuk (tanpa kata sandi),
-    lalu memakainya di perangkat lain. Kode sekali pakai dan memutus semua sesi lama."""
+@pytest.fixture
+def kotak(monkeypatch):
+    """Server "bisa mengirim email": email ditampung di KOTAK_UJI, bukan dikirim."""
+    from app.routers import akun
+    from app.services import surel
+    monkeypatch.setenv("BOOKSHELF_SMTP_UJI", "1")
+    surel.KOTAK_UJI.clear()
+    akun._SUREL.clear()
+    yield surel.KOTAK_UJI
+    surel.KOTAK_UJI.clear()
+    akun._SUREL.clear()
+
+
+def _kode_email(kotak, ke):
+    surat = [m for m in kotak if m["ke"] == ke][-1]
+    return re.search(r"\b(\d{6})\b", surat["teks"]).group(1)
+
+
+def test_kode_pemulihan_dari_daftar_tanpa_akun_lain():
+    """Lupa kata sandi cukup dengan nama pengguna + kode yang disimpan saat daftar (tidak butuh perangkat
+    atau akun lain). Kode sekali pakai, memutus semua sesi lama, lalu kode baru diberikan."""
     with TestClient(app) as hp, TestClient(app) as laptop:
-        u, _ = akun_baru(hp)
-        # tamu tidak bisa meminta kode
-        assert laptop.post("/api/akun/kode-pemulihan", json={}).status_code == 401
-        # belum ada kode: pemulihan apa pun gagal
+        u, kode = akun_baru(hp)
+        assert hp.get("/api/akun/saya").json()["punya_kode"] is True
+        # kode salah / nama salah
         assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": "AAAA-AAAA-AAAA-AAAA", "baru": "sandibaru123"}).status_code == 401
-        # di HP yang masih masuk: "Dapatkan kode pemulihan", cukup dengan sesi (sandinya sudah lupa)
-        r = hp.post("/api/akun/kode-pemulihan", json={}).json()
-        kode = r["kode_pemulihan"]
-        assert len(kode.replace("-", "")) == 16 and r["berlaku_sampai"] > time.time() + 23 * 3600
-        # meminta lagi membatalkan kode sebelumnya
-        kode2 = hp.post("/api/akun/kode-pemulihan", json={}).json()["kode_pemulihan"]
-        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "sandibaru123"}).status_code == 401
-        # di laptop: kode benar (huruf kecil & tanpa tanda hubung juga diterima)
-        r = laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode2.replace("-", "").lower(), "baru": "sandibaru123"})
-        assert r.status_code == 200 and "kode_pemulihan" not in r.json()
+        assert laptop.post("/api/akun/pulihkan", json={"username": "tidak_ada", "kode": kode, "baru": "sandibaru123"}).status_code == 401
+        # kode benar (huruf kecil & tanpa tanda hubung juga diterima)
+        r = laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode.replace("-", "").lower(), "baru": "sandibaru123"})
+        assert r.status_code == 200
+        kode2 = r.json()["kode_pemulihan"]
+        assert kode2 != kode and len(kode2.replace("-", "")) == 16
         assert laptop.get("/api/akun/saya").json()["masuk"]
         assert hp.get("/api/akun/saya").json() == {"masuk": False}          # sesi lain diputus
-        # kode sekali pakai, sandi lama tidak berlaku
+        # kode lama hangus, kode baru berlaku, sandi lama tidak berlaku
         laptop.post("/api/akun/keluar")
-        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode2, "baru": "x" * 10}).status_code == 401
+        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "x" * 10}).status_code == 401
         assert laptop.post("/api/akun/masuk", json={"username": u, "sandi": "rahasia12345"}).status_code == 401
         assert laptop.post("/api/akun/masuk", json={"username": u, "sandi": "sandibaru123"}).status_code == 200
+        assert laptop.post("/api/akun/keluar").status_code == 200
+        assert laptop.post("/api/akun/pulihkan", json={"username": u, "kode": kode2, "baru": "sandiketiga1"}).status_code == 200
 
 
-def test_kode_pemulihan_kedaluwarsa_setelah_24_jam():
+def test_buat_kode_pemulihan_baru_dari_menu_akun():
+    with TestClient(app) as c, TestClient(app) as lain:
+        u, kode = akun_baru(c)
+        assert lain.post("/api/akun/kode-pemulihan", json={}).status_code == 401      # tamu tidak bisa
+        r = c.post("/api/akun/kode-pemulihan", json={}).json()
+        assert r["berlaku_sampai"] is None                                          # tidak kedaluwarsa
+        # kode lama langsung hangus
+        assert lain.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "sandibaru123"}).status_code == 401
+        assert lain.post("/api/akun/pulihkan", json={"username": u, "kode": r["kode_pemulihan"], "baru": "sandibaru123"}).status_code == 200
+
+
+def test_tanpa_pengaturan_email_pilihan_email_tidak_ada(monkeypatch):
+    monkeypatch.delenv("BOOKSHELF_SMTP_UJI", raising=False)
+    from app.services import surel
+    monkeypatch.setattr(surel, "pengaturan", lambda: None)
+    with TestClient(app) as c:
+        assert c.get("/api/akun/lupa").json() == {"email_aktif": False}
+        assert c.post("/api/akun/lupa/kirim", json={"username": "siapa"}).status_code == 503
+        akun_baru(c)
+        assert c.get("/api/akun/saya").json()["email_aktif"] is False
+        assert c.post("/api/akun/email", json={"email": "a@contoh.id", "sandi": "rahasia12345"}).status_code == 503
+
+
+def test_email_pemulihan_dipasang_diverifikasi_lalu_dipakai(kotak):
+    with TestClient(app) as c, TestClient(app) as lain:
+        assert c.get("/api/akun/lupa").json() == {"email_aktif": True}
+        u, kode = akun_baru(c)
+        # perlu kata sandi & alamat yang sah
+        assert c.post("/api/akun/email", json={"email": "bukan-email", "sandi": "rahasia12345"}).status_code == 422
+        assert c.post("/api/akun/email", json={"email": "saya@contoh.id", "sandi": "salah"}).status_code == 401
+        r = c.post("/api/akun/email", json={"email": "saya@contoh.id", "sandi": "rahasia12345"}).json()
+        assert r["email"] is None and r["email_tunda"] == "saya@contoh.id"
+        # belum terverifikasi: kode lupa sandi tidak dikirim ke alamat itu
+        kotak_awal = len(kotak)
+        assert lain.post("/api/akun/lupa/kirim", json={"username": u}).json() == {"ok": True}
+        assert len(kotak) == kotak_awal
+        # verifikasi
+        assert c.post("/api/akun/email/verifikasi", json={"kode": "000000" if _kode_email(kotak, "saya@contoh.id") != "000000" else "111111"}).status_code == 401
+        r = c.post("/api/akun/email/verifikasi", json={"kode": _kode_email(kotak, "saya@contoh.id")}).json()
+        assert r["email"] == "saya@contoh.id" and r["email_tunda"] is None
+        # lupa kata sandi lewat email: jawaban sama untuk akun ada / tidak ada (tidak membocorkan akun)
+        assert lain.post("/api/akun/lupa/kirim", json={"username": "tidak_ada_" + u}).json() == {"ok": True}
+        assert lain.post("/api/akun/lupa/kirim", json={"username": u}).json() == {"ok": True}
+        kode_email = _kode_email(kotak, "saya@contoh.id")
+        r = lain.post("/api/akun/pulihkan", json={"username": u, "kode": kode_email, "baru": "sandibaru123"})
+        assert r.status_code == 200 and r.json()["kode_pemulihan"]
+        # kode email sekali pakai; kode pemulihan lama ikut diganti
+        lain.post("/api/akun/keluar")
+        assert lain.post("/api/akun/pulihkan", json={"username": u, "kode": kode_email, "baru": "x" * 10}).status_code == 401
+        assert lain.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "x" * 10}).status_code == 401
+        assert lain.post("/api/akun/masuk", json={"username": u, "sandi": "sandibaru123"}).status_code == 200
+        # hapus email (perlu kata sandi)
+        assert lain.post("/api/akun/email/hapus", json={"sandi": "salah"}).status_code == 401
+        assert lain.post("/api/akun/email/hapus", json={"sandi": "sandibaru123"}).json()["email"] is None
+
+
+def test_kode_email_kedaluwarsa_dan_pengiriman_dibatasi(kotak):
     from sqlmodel import Session, select
     from app.db import engine
     from app.models import User
-    with TestClient(app) as c:
+    with TestClient(app) as c, TestClient(app) as lain:
         u, _ = akun_baru(c)
-        kode = c.post("/api/akun/kode-pemulihan", json={}).json()["kode_pemulihan"]
+        c.post("/api/akun/email", json={"email": "b@contoh.id", "sandi": "rahasia12345"})
+        c.post("/api/akun/email/verifikasi", json={"kode": _kode_email(kotak, "b@contoh.id")})
+        assert lain.post("/api/akun/lupa/kirim", json={"username": u}).status_code == 200
+        kode_email = _kode_email(kotak, "b@contoh.id")
         with Session(engine) as s:
             row = s.exec(select(User).where(User.username == u)).one()
-            row.pemulihan_sampai = time.time() - 1
+            row.surel_kode_sampai = time.time() - 1
             s.add(row); s.commit()
-        c.post("/api/akun/keluar")
-        r = c.post("/api/akun/pulihkan", json={"username": u, "kode": kode, "baru": "sandibaru123"})
+        r = lain.post("/api/akun/pulihkan", json={"username": u, "kode": kode_email, "baru": "sandibaru123"})
         assert r.status_code == 401 and "kedaluwarsa" in r.json()["detail"]
+        # paling banyak 3 email per 10 menit (verifikasi tadi + 2 permintaan lagi)
+        assert lain.post("/api/akun/lupa/kirim", json={"username": u}).status_code == 200
+        assert lain.post("/api/akun/lupa/kirim", json={"username": u}).status_code == 429
 
 
 def test_admin_membuat_sandi_sementara():
