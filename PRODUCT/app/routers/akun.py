@@ -25,7 +25,7 @@ from ..config import BAHASA
 from ..db import engine
 from ..models import DataPembaca, User
 from ..services import akun as A
-from ..services import pantau, surel
+from ..services import pantau, surat_akun, surel
 
 router = APIRouter(tags=["akun"])
 
@@ -132,31 +132,19 @@ def _boleh_kirim_surel(*kunci: str) -> bool:
     return True
 
 
-def _kirim_reset(u: User) -> None:
+def _kirim_reset(u: User, bahasa: str | None = None) -> None:
     """Kirim tautan reset kata sandi ke email akun (token lama, kalau ada, langsung tidak berlaku)."""
     token = A.buat_token_reset()
     tautan = f"{surel.pengaturan()['alamat']}/masuk?reset={token}"
-    menit = A.RESET_BERLAKU // 60
-    teks = (f"Halo @{u.username},\n\nSeseorang (semoga Anda) meminta untuk mengatur ulang kata sandi akun Bookshelf Anda. "
-            f"Buka tautan ini untuk membuat kata sandi baru:\n\n{tautan}\n\n"
-            f"Tautan berlaku {menit} menit dan hanya bisa dipakai sekali. Kalau Anda tidak memintanya, abaikan email ini; "
-            f"kata sandi Anda tidak berubah.\n\n---\n\n"
-            f"Hi @{u.username},\n\nSomeone (hopefully you) asked to reset the password of your Bookshelf account. "
-            f"Open this link to set a new password:\n\n{tautan}\n\n"
-            f"The link is valid for {menit} minutes and can be used once. If you did not ask for it, ignore this email; "
-            f"your password stays the same.\n\nBookshelf")
-    surel.kirim(u.email, "Atur ulang kata sandi Bookshelf / Reset your Bookshelf password", teks)
+    subjek, teks, html = surat_akun.reset(u.nama, u.username, tautan, A.RESET_BERLAKU // 60, bahasa or u.bahasa)
+    surel.kirim(u.email, subjek, teks, html)
     u.surel_kode_hash, u.surel_kode_sampai, u.surel_kode_untuk = A.hash_token_reset(token), time.time() + A.RESET_BERLAKU, "reset"
 
 
-def _kirim_verifikasi(u: User, ke: str) -> None:
+def _kirim_verifikasi(u: User, ke: str, bahasa: str | None = None) -> None:
     kode = A.buat_kode_surel()
-    menit = A.SUREL_BERLAKU // 60
-    teks = (f"Masukkan kode ini untuk memakai alamat ini sebagai email akun Bookshelf @{u.username}.\n\n    {kode}\n\n"
-            f"Kode berlaku {menit} menit. Kalau Anda tidak memintanya, abaikan email ini.\n\n---\n\n"
-            f"Enter this code to use this address as the email of the Bookshelf account @{u.username}.\n\n    {kode}\n\n"
-            f"The code is valid for {menit} minutes. If you did not ask for it, ignore this email.\n\nBookshelf")
-    surel.kirim(ke, f"Kode verifikasi email Bookshelf: {kode}", teks)
+    subjek, teks, html = surat_akun.verifikasi(u.nama, u.username, kode, A.SUREL_BERLAKU // 60, bahasa or u.bahasa)
+    surel.kirim(ke, subjek, teks, html)
     u.surel_kode_hash, u.surel_kode_sampai, u.surel_kode_untuk = A.hash_sandi(kode), time.time() + A.SUREL_BERLAKU, "verifikasi"
 
 
@@ -317,6 +305,7 @@ def lupa_info():
 
 class LupaKirim(BaseModel):
     email: str = Field(max_length=254)             # email akun (nama pengguna juga diterima)
+    bahasa: str | None = Field(None, max_length=8) # bahasa tampilan saat meminta (bahasa emailnya)
 
 
 @router.post("/api/akun/lupa/kirim")
@@ -336,7 +325,7 @@ def lupa_kirim(body: LupaKirim, request: Request):
         u = s.exec(select(User).where(kolom == kunci)).first()
         if u and u.email:
             try:
-                _kirim_reset(u)
+                _kirim_reset(u, body.bahasa)
                 s.add(u)
                 s.commit()
             except RuntimeError:
@@ -393,6 +382,7 @@ def reset_sandi(body: Reset, request: Request, response: Response):
 class PasangEmail(BaseModel):
     email: str = Field(max_length=254)
     sandi: str = Field(max_length=256)
+    bahasa: str | None = Field(None, max_length=8)
 
 
 class VerifikasiEmail(BaseModel):
@@ -422,7 +412,7 @@ def pasang_email(body: PasangEmail, request: Request):
             if not _boleh_kirim_surel(f"u:{u.username}", f"ip:{ip}"):
                 raise HTTPException(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.")
             try:
-                _kirim_verifikasi(u, alamat)
+                _kirim_verifikasi(u, alamat, body.bahasa)
             except RuntimeError:
                 raise HTTPException(502, "Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.")
             u.email_tunda = alamat

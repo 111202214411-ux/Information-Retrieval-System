@@ -276,7 +276,7 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d0.get("email")).trim())) {
         pesan = T("Alamat email tidak valid."); render(); box.querySelector('#emailForm input[name="email"]')?.focus(); return;
       }
-      if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email", { email: String(d.get("email")).trim(), sandi: d.get("sandi") })))) {
+      if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email", { email: String(d.get("email")).trim(), sandi: d.get("sandi"), bahasa: I18n.kode })))) {
         gantiEmail = false; pesan = ""; isian = {};
         if (!Sinkron.user.email_tunda) panel = "";          // tersimpan langsung (server belum bisa mengirim email)
         render(); (box.querySelector('#verifForm input') || box.querySelector('[data-panel="email"]'))?.focus();

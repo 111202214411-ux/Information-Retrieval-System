@@ -83,13 +83,13 @@ def samarkan(alamat: str | None) -> str | None:
     return f"{nama[:1]}***@{domain}"
 
 
-def kirim(ke: str, subjek: str, teks: str) -> None:
-    """Kirim email teks biasa. Melempar RuntimeError kalau pengiriman gagal atau belum diatur."""
+def kirim(ke: str, subjek: str, teks: str, html: str | None = None) -> None:
+    """Kirim email (teks biasa, plus versi HTML kalau ada). Melempar RuntimeError kalau pengiriman gagal atau belum diatur."""
     cfg = pengaturan()
     if not cfg:
         raise RuntimeError("Pengiriman email belum diatur.")
     if _uji():
-        surat = {"ke": ke, "subjek": subjek, "teks": teks}
+        surat = {"ke": ke, "subjek": subjek, "teks": teks, "html": html}
         KOTAK_UJI.append(surat)
         try:
             with open(STORAGE_DIR / "kotak-uji.jsonl", "a", encoding="utf-8") as f:
@@ -102,6 +102,8 @@ def kirim(ke: str, subjek: str, teks: str) -> None:
     msg["To"] = ke
     msg["Subject"] = subjek
     msg.set_content(teks)
+    if html:
+        msg.add_alternative(html, subtype="html")
     try:
         konteks = ssl.create_default_context()
         if cfg["port"] == 465:

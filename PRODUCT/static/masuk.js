@@ -171,7 +171,7 @@
 
   async function mintaTautan() {
     const email = form.email.value.trim();
-    await api("/api/akun/lupa/kirim", { email });
+    await api("/api/akun/lupa/kirim", { email, bahasa: I18n.kode });
     return email;
   }
 
