@@ -47,7 +47,6 @@ c9c379 Explora el catálogo libre: busca un título o autor, o simplemente cuent
 135d3e Nombre visible
 950992 (opcional)
 14c145 Nombre de usuario de 3–32 caracteres: letras, números, puntos o guiones bajos.
-e82ea2 Código de recuperación
 c4cb89 (mínimo 8 caracteres)
 f78db1 Mostrar
 2fe313 ¿Olvidaste tu contraseña?
@@ -195,7 +194,6 @@ dd9f7d Los libros de <code>data/books.json</code> no se pueden borrar aquí, per
 89fa19 Título
 719ee5 Archivo
 ff648a Origen
-bd48aa Para lectores que olvidaron su contraseña <b>y</b> perdieron su código de recuperación. Crea una contraseña temporal, entrégala directamente al titular y pídele que la cambie en la ventana de cuenta.
 40b821 Crear contraseña temporal
 9dcb1f Lista de cuentas
 37bc97 Ordenadas por actividad más reciente. Solo se muestran cantidades, nunca el contenido.
@@ -416,7 +414,6 @@ f0a485 Campo
 3d6097 {label} es obligatorio.
 d255d0 {label} debe tener al menos {n} caracteres.
 e9b67e El nombre de usuario solo puede tener letras, números, puntos o guiones bajos.
-30aa15 Copiado ✓
 aa67a4 Inicia sesión para leer este libro.
 fb04fc Inicia sesión para abrir Mi estante.
 8820eb Inicia sesión para guardar libros en Mi estante.
@@ -429,7 +426,6 @@ e0cffc Crea una cuenta gratis para leer, guardar en Mi estante y seguir donde lo
 00459e Guardar contraseña nueva
 3876f6 Ocultar
 400bbb Escribe tu nombre de usuario.
-0eae0a El código de recuperación tiene 16 letras/números, por ejemplo ABCD-EFGH-JKLM-NPQR.
 7d4137 Escribe una contraseña nueva.
 14dc26 Escribe tu contraseña.
 52eb25 La contraseña debe tener al menos {n} caracteres.
@@ -879,50 +875,41 @@ e9659e No encontrado
 b2094c Quitar de Seguir leyendo
 d7fb4a “{judul}” se quitó de Seguir leyendo
 c8f999 Quitado de Seguir leyendo
-48bd6e Tengo un código de recuperación
-db92b6 El código de 16 caracteres que guardaste al registrarte.
-a782b5 Enviarme un código por correo
-d95bb2 Para cuentas que tienen un correo de recuperación.
-2c7858 Enviarme un código por correo
-e92697 ¿Sin código de recuperación ni correo de recuperación? Pide al administrador de Bookshelf que te cree una contraseña temporal.
-c6c4a1 Descargar (.txt)
-b782ed Guárdalo en un lugar seguro, como una nota en tu teléfono o un gestor de contraseñas. Quien tenga este código y conozca tu nombre de usuario puede cambiar tu contraseña.
-ae4442 Ya guardé este código
-05ef1d Continuar a Bookshelf
 774083 Falta
-ff9855 Guarda este código en un lugar seguro. Si olvidas tu contraseña, abre <b>Iniciar sesión → ¿Olvidaste tu contraseña?</b> e introduce tu nombre de usuario y este código. El código anterior ya no sirve.
-c596b9 Ya tienes un código de recuperación. Crea uno nuevo si lo perdiste; el anterior dejará de funcionar de inmediato.
-21e355 Aún no tienes código de recuperación. Créalo ahora y guárdalo para poder entrar aunque olvides tu contraseña.
-e92e89 Crear un nuevo código de recuperación
-05146d Correo de recuperación
-1ddd6d Sin configurar
 c6f226 Enviamos un código de 6 dígitos a <b>{email}</b>. Introdúcelo aquí (válido 15 minutos). Revisa también la carpeta de spam.
 55d220 Código del correo
 948687 Verificar correo
 10224f Reenviar o cambiar dirección
-090138 Este correo solo se usa para enviarte un código si olvidas tu contraseña.
-d0c8bb Dirección de correo
 26c65a Enviar código de verificación
-0835f4 Quitar correo
-170526 Escribe tu contraseña para quitar el correo.
-d6f9b0 Código de recuperación de Bookshelf para @{username}
-c0b2c8 Creado: {waktu}
-9b2cd3 Si olvidas tu contraseña: abre {alamat}/masuk, elige ¿Olvidaste tu contraseña? e introduce tu nombre de usuario y este código.
 20b5fa Dirección de correo no válida.
-3cca78 Crea una contraseña nueva con el código de recuperación que guardaste al registrarte.
-b6b9e1 Código del correo (6 dígitos)
-5ca301 Enviaremos un código de 6 dígitos al correo de recuperación de tu cuenta. Introduce ese código y una contraseña nueva.
-749fe5 Si esta cuenta tiene correo de recuperación, el código ya se envió. Revisa la bandeja de entrada y el spam; el código vale 15 minutos.
-1a5af6 Reenviar código
-dcddc7 El código del correo tiene 6 dígitos.
-b1b11d Guarda tu código de recuperación
-07cc50 Nueva contraseña guardada
-ad3840 Tu cuenta está creada. Si algún día olvidas tu contraseña, este código es la única forma de crear una nueva (salvo que añadas un correo de recuperación más adelante). Solo se muestra una vez.
-a432b7 Tu código de recuperación anterior ya no sirve. Este es el nuevo; guárdalo por si acaso.
-db9613 Código de recuperación para @{username}:
 768eb1 Este servidor aún no está configurado para enviar correos.
-00e316 Demasiadas solicitudes de código. Inténtalo de nuevo en unos minutos.
-3b69b9 No se pudo enviar el correo. Inténtalo más tarde o usa tu código de recuperación.
-64364c Nombre de usuario o código incorrecto, o el código ha caducado.
 2b0ef2 No se pudo enviar el correo. Revisa la dirección o inténtalo más tarde.
 fa7393 Código incorrecto o caducado.
+2aaae7 Nombre de usuario o correo
+84add5 Correo electrónico
+80c55c Se usa para restablecer tu contraseña si la olvidas. No se muestra a nadie.
+d98baa Pedir un enlace nuevo
+bd6750 ¿Ya no puedes abrir ese correo o tu cuenta no tiene correo? Pide al administrador de Bookshelf que te cree una contraseña temporal.
+fdf7b3 Reenviar enlace
+d2cdd3 Para lectores que olvidaron su contraseña <b>y</b> no pueden recibir el correo de restablecimiento (la cuenta no tiene correo o ya no pueden abrirlo). Crea una contraseña temporal, entrégala directamente al titular de la cuenta y pídele que la cambie en la ventana de la cuenta.
+d842ed Cancelar el cambio de correo
+ab49d8 Si olvidas tu contraseña, enviaremos a este correo un enlace para crear una nueva.
+3ea7ee Tu cuenta aún no tiene correo. Sin él, no podrás restablecer tu contraseña por tu cuenta si la olvidas.
+6e78b1 Correo nuevo
+088601 Guardar correo
+c5ff16 Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.
+22265e Enviar enlace de restablecimiento
+3f2949 Crear una contraseña nueva
+dd41e6 Comprobando el enlace…
+71b28e Este servidor de Bookshelf aún no está configurado para enviar correos, así que no se puede enviar el enlace de restablecimiento.
+48e61e Crea una contraseña nueva para @{username}.
+29bc6c Enviado de nuevo ✓
+c54a15 Este enlace ya no se puede usar.
+ed79ef Escribe tu nombre de usuario o correo.
+c2256a Escribe tu correo.
+eddb53 Revisa tu correo
+548dbd Si {email} está registrado en Bookshelf, te enviamos un enlace para crear una contraseña nueva. Revisa la bandeja de entrada y el spam; el enlace vale 60 minutos.
+1f9492 Ese correo ya lo usa otra cuenta.
+08f5ba Demasiadas solicitudes. Inténtalo de nuevo en unos minutos.
+d51fdc No se pudo enviar el correo. Inténtalo más tarde.
+b1b5b9 Este enlace caducó o ya se usó. Pide uno nuevo.

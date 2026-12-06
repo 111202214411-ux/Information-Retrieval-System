@@ -65,8 +65,8 @@ class User(SQLModel, table=True):
     username: str = Field(index=True, unique=True)   # huruf kecil, 3–32 karakter
     nama: str                                        # nama tampilan
     sandi_hash: str                                  # scrypt$n$r$p$salt$hash
-    pemulihan_hash: Optional[str] = None             # hash kode pemulihan (untuk lupa kata sandi)
-    pemulihan_sampai: Optional[float] = None         # kode pemulihan berlaku sampai (unix detik); None = tidak kedaluwarsa
+    pemulihan_hash: Optional[str] = None             # tidak dipakai lagi (dulu kode pemulihan); dibiarkan agar basis data lama terbaca
+    pemulihan_sampai: Optional[float] = None         # tidak dipakai lagi
     email: Optional[str] = None                      # email pemulihan yang sudah diverifikasi (opsional)
     email_tunda: Optional[str] = None                # email baru yang menunggu verifikasi
     surel_kode_hash: Optional[str] = None            # hash kode 6 angka yang dikirim lewat email

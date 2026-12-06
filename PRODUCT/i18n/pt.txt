@@ -47,7 +47,6 @@ c9c379 Explore o catálogo livremente: busque um título ou autor, ou simplesmen
 135d3e Nome de exibição
 950992 (opcional)
 14c145 Nome de usuário com 3–32 caracteres: letras, números, pontos ou sublinhados.
-e82ea2 Código de recuperação
 c4cb89 (mínimo de 8 caracteres)
 f78db1 Mostrar
 2fe313 Esqueceu a senha?
@@ -195,7 +194,6 @@ dd9f7d Livros de <code>data/books.json</code> não podem ser excluídos aqui, ma
 89fa19 Título
 719ee5 Arquivo
 ff648a Origem
-bd48aa Para leitores que esqueceram a senha <b>e</b> perderam o código de recuperação. Crie uma senha temporária, entregue diretamente ao dono da conta e peça que ele a troque na janela da conta.
 40b821 Criar senha temporária
 9dcb1f Lista de contas
 37bc97 Ordenadas pela atividade mais recente. Só aparecem contagens, nunca o conteúdo.
@@ -416,7 +414,6 @@ f0a485 Campo
 3d6097 {label} é obrigatório.
 d255d0 {label} precisa ter pelo menos {n} caracteres.
 e9b67e O nome de usuário só pode ter letras, números, pontos ou sublinhados.
-30aa15 Copiado ✓
 aa67a4 Entre para ler este livro.
 fb04fc Entre para abrir a Minha estante.
 8820eb Entre para salvar livros na Minha estante.
@@ -429,7 +426,6 @@ e0cffc Crie uma conta grátis para ler, salvar na Minha estante e continuar de o
 00459e Salvar nova senha
 3876f6 Ocultar
 400bbb Digite seu nome de usuário.
-0eae0a O código de recuperação tem 16 letras/números, por exemplo ABCD-EFGH-JKLM-NPQR.
 7d4137 Digite uma nova senha.
 14dc26 Digite sua senha.
 52eb25 A senha precisa ter pelo menos {n} caracteres.
@@ -879,50 +875,41 @@ e9659e Não encontrado
 b2094c Remover de Continuar lendo
 d7fb4a “{judul}” removido de Continuar lendo
 c8f999 Removido de Continuar lendo
-48bd6e Tenho um código de recuperação
-db92b6 O código de 16 caracteres que você guardou ao se cadastrar.
-a782b5 Enviar um código para meu e-mail
-d95bb2 Para contas com e-mail de recuperação configurado.
-2c7858 Enviar código por e-mail
-e92697 Sem código de recuperação e sem e-mail de recuperação? Peça ao administrador do Bookshelf para criar uma senha temporária.
-c6c4a1 Baixar (.txt)
-b782ed Guarde em um lugar seguro, como uma nota no celular ou um gerenciador de senhas. Quem tiver este código e souber seu nome de usuário pode mudar sua senha.
-ae4442 Já guardei este código
-05ef1d Continuar para o Bookshelf
 774083 Pendente
-ff9855 Guarde este código em um lugar seguro. Se esquecer a senha, abra <b>Entrar → Esqueceu a senha?</b> e informe seu nome de usuário e este código. O código anterior não funciona mais.
-c596b9 Você já tem um código de recuperação. Crie um novo se o perdeu; o anterior deixa de funcionar na hora.
-21e355 Você ainda não tem um código de recuperação. Crie agora e guarde-o para conseguir entrar mesmo se esquecer a senha.
-e92e89 Criar novo código de recuperação
-05146d E-mail de recuperação
-1ddd6d Não configurado
 c6f226 Enviamos um código de 6 dígitos para <b>{email}</b>. Digite-o aqui (válido por 15 minutos). Veja também a pasta de spam.
 55d220 Código do e-mail
 948687 Verificar e-mail
 10224f Reenviar ou trocar endereço
-090138 Este e-mail só é usado para enviar um código se você esquecer a senha.
-d0c8bb Endereço de e-mail
 26c65a Enviar código de verificação
-0835f4 Remover e-mail
-170526 Digite sua senha para remover o e-mail.
-d6f9b0 Código de recuperação do Bookshelf para @{username}
-c0b2c8 Criado em: {waktu}
-9b2cd3 Se esquecer a senha: abra {alamat}/masuk, escolha Esqueceu a senha? e informe seu nome de usuário e este código.
 20b5fa Endereço de e-mail inválido.
-3cca78 Crie uma nova senha com o código de recuperação que você guardou ao se cadastrar.
-b6b9e1 Código do e-mail (6 dígitos)
-5ca301 Enviaremos um código de 6 dígitos para o e-mail de recuperação da sua conta. Digite esse código e uma nova senha.
-749fe5 Se esta conta tiver e-mail de recuperação, o código foi enviado. Veja a caixa de entrada e o spam; o código vale por 15 minutos.
-1a5af6 Reenviar código
-dcddc7 O código do e-mail tem 6 dígitos.
-b1b11d Guarde seu código de recuperação
-07cc50 Nova senha salva
-ad3840 Sua conta foi criada. Se algum dia esquecer a senha, este código é a única forma de criar uma nova (a menos que você adicione um e-mail de recuperação depois). Ele é mostrado só uma vez.
-a432b7 Seu código de recuperação anterior não funciona mais. Este é o novo; guarde-o por precaução.
-db9613 Código de recuperação para @{username}:
 768eb1 Este servidor ainda não está configurado para enviar e-mails.
-00e316 Muitos pedidos de código. Tente de novo em alguns minutos.
-3b69b9 Não foi possível enviar o e-mail. Tente mais tarde ou use seu código de recuperação.
-64364c Nome de usuário ou código incorreto, ou o código expirou.
 2b0ef2 Não foi possível enviar o e-mail. Confira o endereço ou tente mais tarde.
 fa7393 Código incorreto ou expirado.
+2aaae7 Nome de usuário ou e-mail
+84add5 E-mail
+80c55c Usado para redefinir sua senha se você esquecê-la. Não é mostrado a ninguém.
+d98baa Pedir um novo link
+bd6750 Não consegue mais abrir esse e-mail ou sua conta não tem e-mail? Peça ao administrador do Bookshelf para criar uma senha temporária.
+fdf7b3 Reenviar link
+d2cdd3 Para leitores que esqueceram a senha <b>e</b> não conseguem receber o e-mail de redefinição (a conta não tem e-mail ou não têm mais acesso a ele). Crie uma senha temporária, entregue diretamente ao dono da conta e peça que ele a troque na janela da conta.
+d842ed Cancelar troca de e-mail
+ab49d8 Se você esquecer a senha, um link para criar uma nova é enviado para este e-mail.
+3ea7ee Sua conta ainda não tem e-mail. Sem ele, você não consegue redefinir a senha sozinho se esquecê-la.
+6e78b1 Novo e-mail
+088601 Salvar e-mail
+c5ff16 Digite o e-mail da sua conta. Enviaremos um link para criar uma nova senha.
+22265e Enviar link de redefinição
+3f2949 Criar nova senha
+dd41e6 Verificando o link…
+71b28e Este servidor do Bookshelf ainda não está configurado para enviar e-mails, então o link de redefinição não pode ser enviado.
+48e61e Crie uma nova senha para @{username}.
+29bc6c Enviado de novo ✓
+c54a15 Este link não pode mais ser usado.
+ed79ef Digite seu nome de usuário ou e-mail.
+c2256a Digite seu e-mail.
+eddb53 Confira seu e-mail
+548dbd Se {email} estiver cadastrado no Bookshelf, enviamos um link para criar uma nova senha. Veja a caixa de entrada e o spam; o link vale por 60 minutos.
+1f9492 Esse e-mail já é usado por outra conta.
+08f5ba Muitos pedidos. Tente de novo em alguns minutos.
+d51fdc Não foi possível enviar o e-mail. Tente mais tarde.
+b1b5b9 Este link expirou ou já foi usado. Peça um novo.

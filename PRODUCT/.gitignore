@@ -16,3 +16,4 @@ storage/lokasi/
 storage/.indeks-isi-*.pkl
 storage/tls/
 storage/email.json
+storage/kotak-uji.jsonl

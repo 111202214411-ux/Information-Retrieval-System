@@ -46,49 +46,35 @@
         <button type="button" role="tab" data-mode="masuk" aria-selected="true" data-i18n>Masuk</button>
         <button type="button" role="tab" data-mode="daftar" aria-selected="false" data-i18n>Daftar</button>
       </div>
-      <div class="pulih-cara" data-pulih hidden id="caraPulih" role="radiogroup" aria-label="Cara memulihkan akun">
-        <label class="pulih-cara__opsi"><input type="radio" name="cara" value="kode" checked>
-          <span><b data-i18n>Saya punya kode pemulihan</b><small data-i18n>Kode 16 huruf/angka yang Anda simpan saat daftar.</small></span></label>
-        <label class="pulih-cara__opsi"><input type="radio" name="cara" value="email">
-          <span><b data-i18n>Kirim kode ke email saya</b><small data-i18n>Untuk akun yang sudah memasang email pemulihan.</small></span></label>
-      </div>
       <form class="akun__form" id="form" novalidate>
-        <div class="gerbang__baris">
-          <label class="akun__field"><span data-i18n>Nama pengguna</span>
-            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required aria-describedby="hintUser"></label>
-          <label class="akun__field" data-daftar hidden><span><span data-i18n>Nama tampilan</span> <i data-i18n>(opsional)</i></span>
+        <div class="gerbang__baris" data-di="masuk daftar">
+          <label class="akun__field"><span id="labelUser" data-i18n>Nama pengguna atau email</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="hintUser"></label>
+          <label class="akun__field" data-di="daftar" hidden><span><span data-i18n>Nama tampilan</span> <i data-i18n>(opsional)</i></span>
             <input name="nama" autocomplete="nickname" maxlength="60"></label>
         </div>
-        <small class="akun__hint" id="hintUser" data-daftar hidden data-i18n>Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.</small>
-        <div class="pulih-email" data-pulih-email hidden>
-          <button type="button" class="btn" id="kirimEmail" data-i18n>Kirim kode ke email</button>
-          <p class="akun__catatan" id="infoEmail" role="status"></p>
-        </div>
-        <label class="akun__field" data-pulih hidden><span id="labelKode" data-i18n>Kode pemulihan</span>
-          <input name="kode" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-        <label class="akun__field"><span><span id="labelSandi">Kata sandi</span> <i data-baru hidden data-i18n>(minimal 8 karakter)</i></span>
+        <small class="akun__hint" id="hintUser" data-di="daftar" hidden data-i18n>Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.</small>
+        <label class="akun__field" data-di="daftar lupa" hidden><span data-i18n>Email</span>
+          <input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="hintEmail"></label>
+        <small class="akun__hint" id="hintEmail" data-di="daftar" hidden data-i18n>Dipakai untuk mengatur ulang kata sandi kalau Anda lupa. Tidak ditampilkan kepada siapa pun.</small>
+        <label class="akun__field" data-di="masuk daftar reset"><span><span id="labelSandi">Kata sandi</span> <i data-di="daftar reset" hidden data-i18n>(minimal 8 karakter)</i></span>
           <span class="sandi">
             <input name="sandi" type="password" autocomplete="current-password" maxlength="256" required>
             <button type="button" class="sandi__lihat" id="lihat" aria-pressed="false" data-i18n>Lihat</button>
           </span></label>
         <p class="akun__pesan" id="pesan" role="alert"></p>
+        <button type="button" class="btn akun__kirim" id="mintaBaru" hidden data-i18n>Minta tautan baru</button>
         <button class="btn btn--primary akun__kirim" type="submit" id="kirim">Masuk</button>
-        <p class="gerbang__lupa" data-masuk><button type="button" class="linklike" id="lupa" data-i18n>Lupa kata sandi?</button></p>
-        <p class="gerbang__catatan" data-pulih hidden data-i18n>Tidak punya kode pemulihan dan belum memasang email? Minta pengelola Bookshelf membuatkan kata sandi sementara.</p>
-        <p class="gerbang__lupa" data-pulih hidden><button type="button" class="linklike" id="batalPulih" data-i18n>← Kembali ke Masuk</button></p>
+        <p class="gerbang__lupa" data-di="masuk"><button type="button" class="linklike" id="lupa" data-i18n>Lupa kata sandi?</button></p>
+        <p class="gerbang__catatan" data-di="lupa" hidden data-i18n>Tidak bisa membuka email itu lagi, atau akun Anda belum punya email? Minta pengelola Bookshelf membuatkan kata sandi sementara.</p>
+        <p class="gerbang__lupa" data-di="lupa reset" hidden><button type="button" class="linklike" data-ke="masuk" data-i18n>← Kembali ke Masuk</button></p>
       </form>
 
-      <!-- kode pemulihan: ditunjukkan sekali setelah daftar / pulihkan -->
-      <div class="kode simpan-kode" id="simpanKode" hidden>
-        <p class="kode__info" id="simpanLead"></p>
-        <output class="kode__isi" id="kodeIsi"></output>
-        <div class="kode__aksi">
-          <button type="button" class="btn" id="salinKode" data-i18n>Salin</button>
-          <button type="button" class="btn" id="unduhKode" data-i18n>Unduh (.txt)</button>
-        </div>
-        <p class="akun__catatan" data-i18n>Simpan di tempat yang aman, misalnya catatan di HP atau pengelola kata sandi. Siapa pun yang punya kode ini dan tahu nama pengguna Anda bisa mengganti kata sandi.</p>
-        <label class="kode__cek"><input type="checkbox" id="sudahSimpan"> <span data-i18n>Saya sudah menyimpan kode ini</span></label>
-        <button type="button" class="btn btn--primary akun__kirim" id="lanjutKode" disabled data-i18n>Lanjut ke Bookshelf</button>
+      <!-- setelah meminta tautan reset -->
+      <div class="terkirim" id="terkirim" hidden>
+        <p class="terkirim__info" id="terkirimInfo"></p>
+        <button type="button" class="btn" id="kirimUlang" data-i18n>Kirim ulang tautan</button>
+        <p class="gerbang__lupa"><button type="button" class="linklike" data-ke="masuk" data-i18n>← Kembali ke Masuk</button></p>
       </div>
       <p class="gerbang__catatan" data-i18n>Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.</p>
       <p class="gerbang__kembali"><a href="/" id="kembali" data-i18n>← Kembali menjelajah katalog</a></p>

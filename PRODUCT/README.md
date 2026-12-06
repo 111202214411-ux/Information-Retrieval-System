@@ -362,21 +362,23 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 
 ## More features (after stage 4)
 
-**Forgot your password.** Two ways, and neither needs another account or another device (so it works even when Bookshelf has only one account):
+**Forgot your password.** It works like most websites:
 
-1. **Recovery code (always available).** Right after signing up, Bookshelf shows a 16-character recovery code **once**, with *Copy* and *Download (.txt)*; the reader must tick *I've saved this code* before continuing. On *Sign in → Forgot your password?*, the username + this code + a new password set the new password and sign out every old session. The code does not expire but works **once**: after it is used, a new code is shown the same way. A lost code can be replaced from the account window → *Recovery code* → *Create a new recovery code* (the old one stops working immediately). The server stores only a hash of the code.
-2. **Code by email (optional).** If the server owner has set up email sending (see below), readers can add a **recovery email** in the account window (password required, then a 6-digit code is sent to that address to verify it). On *Forgot your password?* they choose *Email me a code*, and a 6-digit code valid for **15 minutes** is sent to that address. The page gives the same answer whether or not the account exists or has an email, so it cannot be used to find out who uses Bookshelf. At most 3 emails per username (10 per IP) every 10 minutes. Recovering by email also replaces the recovery code.
+- **Sign-up asks for an email** (in addition to the username); one email per account. You can sign in with either the username or the email.
+- *Sign in → Forgot your password?* asks for that email and sends a **reset link** (`/masuk?reset=…`). The link is valid for **60 minutes** and works **once**; asking again cancels the previous link. Opening it shows "Set a new password for @username"; saving signs out every other session. The server stores only a SHA-256 hash of the link's token, and the page removes the token from the address bar as soon as it is read.
+- The page gives the same answer whether or not the email is registered, so it cannot be used to find out who has an account. At most 3 emails per account (10 per IP) every 10 minutes.
+- The account window → *Email* adds or changes the email (password required). When the server can send email, the new address is confirmed with a 6-digit code first; the old address keeps working until then.
+- Readers who cannot receive the email (old accounts without one, or a lost mailbox) ask the admin for a **temporary password** at `/admin` → *Reader accounts*.
 
-If a reader has neither, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
-
-**Setting up email sending (optional).** Create `storage/email.json` (it is not committed to git):
+**Setting up email sending.** Create `storage/email.json` (it is not committed to git):
 
 ```json
 { "host": "smtp.gmail.com", "port": 587, "user": "youraddress@gmail.com",
-  "sandi": "the 16-letter app password", "dari": "Bookshelf <youraddress@gmail.com>" }
+  "sandi": "the 16-letter app password", "dari": "Bookshelf <youraddress@gmail.com>",
+  "alamat": "https://your-name.your-tailnet.ts.net" }
 ```
 
-For Gmail, turn on 2-Step Verification, then create an **app password** at <https://myaccount.google.com/apppasswords> and use it as `sandi` (not your normal Gmail password). Port 587 uses STARTTLS; port 465 uses SSL. The same values can be given as environment variables `BOOKSHELF_SMTP_HOST`, `BOOKSHELF_SMTP_PORT`, `BOOKSHELF_SMTP_USER`, `BOOKSHELF_SMTP_SANDI`, `BOOKSHELF_SMTP_DARI`. Restart `run.py` afterwards; the *Email me a code* option and the *Recovery email* menu item appear only once sending is set up.
+For Gmail, turn on 2-Step Verification, then create an **app password** at <https://myaccount.google.com/apppasswords> and use it as `sandi` (not your normal Gmail password). Port 587 uses STARTTLS; port 465 uses SSL. `alamat` is the public address of your Bookshelf: reset links are built from it rather than from the request's `Host` header, which an attacker could forge to make the emailed link point to their own site (*password reset poisoning*). Without `alamat`, email counts as not set up. The same values can be given as environment variables `BOOKSHELF_SMTP_HOST`, `…_PORT`, `…_USER`, `…_SANDI`, `…_DARI`, `…_ALAMAT`. Restart `run.py` afterwards; until email is set up, the Forgot password page explains that a link cannot be sent and points to the admin.
 
 **Reader**
 - **Search inside the book** (EPUB & PDF): left panel → *Search* tab, or press `/` / `Ctrl+F`. Not sensitive to case or diacritics, and also matches **old Indonesian spelling** (`uang` ↔ `oewang`, `jaman` ↔ `djaman`, `cerita` ↔ `tjerita`). Results show the chapter, page, and a snippet; tap one to open and underline the spot.
@@ -715,18 +717,17 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | GET | `/api/suasana` | Moods and their number of books; `/api/books?suasana=Lucu` to filter |
 | GET/POST/DELETE | `/api/admin/...` | Add books, attach files/covers, delete (`X-Admin-Token` header; only from the server computer) |
 | GET | `/api/akun/saya` | Sign-in status (`{"masuk": false}` or the username) |
-| POST | `/api/akun/daftar`, `/masuk`, `/keluar` | Sign up, sign in, sign out (JSON; session in a cookie) |
+| POST | `/api/akun/daftar`, `/masuk`, `/keluar` | Sign up (username, email, password), sign in (username or email), sign out (JSON; session in a cookie) |
 | POST | `/api/akun/ganti-sandi`, `/hapus` | Change password; delete the account + all its data |
 | POST | `/api/akun/profil` | Change display name, profile character, its background color, and interface language |
 | GET | `/api/akun/ekspor` | Download all account data (JSON) |
 | POST | `/api/sinkron` | `{sejak, data: [{jenis, kunci, isi, t}]}` → changes since `sejak` + `sekarang` |
 | GET | `/opds`, `/opds/baca`, `/opds/semua`, `/opds/jenis/{novel,komik}`, `/opds/genre[/{nama}]` | OPDS catalog |
 | GET | `/opds/cari?q=`, `/opds/opensearch.xml` | OPDS search |
-| POST | `/api/akun/kode-pemulihan` | Create a new recovery code (requires signing in; single use, the old code stops working) |
-| GET | `/api/akun/lupa` | Whether this server can send recovery codes by email (`{"email_aktif": …}`) |
-| POST | `/api/akun/lupa/kirim` | `{username}` → send a 6-digit code to the account's recovery email (same answer for every username) |
-| POST | `/api/akun/pulihkan` | `{username, kode, baru}` → new password with the recovery code or the email code; returns a new recovery code |
-| POST | `/api/akun/email`, `/email/verifikasi`, `/email/hapus` | Add a recovery email (password + 6-digit verification code), or remove it |
+| GET | `/api/akun/lupa` | Whether this server can send email (`{"email_aktif": …}`) |
+| POST | `/api/akun/lupa/kirim` | `{email}` → email a password reset link (same answer for every address) |
+| POST | `/api/akun/reset/cek`, `/api/akun/reset` | `{token}` → is the link still valid; `{token, baru}` → set the new password |
+| POST | `/api/akun/email`, `/email/verifikasi`, `/email/batal` | Add or change the account email (password + 6-digit code), or cancel a pending change |
 | POST | `/api/admin/akun/{username}/reset-sandi` | Temporary password (requires the admin token) |
 | GET/PUT | `/api/books/{id}/lokasi?n=` | Shared EPUB page division (requires signing in) |
 | GET | `/opds/unduh/{id}` | Download a book for OPDS apps (requires signing in, HTTP Basic) |

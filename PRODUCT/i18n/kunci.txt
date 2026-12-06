@@ -70,26 +70,19 @@ c9c379	Jelajahi katalog bebas: cari judul, penulis, atau ceritakan saja yang And
 1b3b64	Dengan akun: baca novel dan komik gratis, lanjutkan di perangkat mana pun.
 2274d2	Sorot kalimat favorit, beri catatan, dan tandai halaman.
 22212a	Daftar
-48bd6e	Saya punya kode pemulihan
-db92b6	Kode 16 huruf/angka yang Anda simpan saat daftar.
-a782b5	Kirim kode ke email saya
-d95bb2	Untuk akun yang sudah memasang email pemulihan.
-7f64a3	Nama pengguna
+2aaae7	Nama pengguna atau email
 135d3e	Nama tampilan
 950992	(opsional)
 14c145	Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.
-2c7858	Kirim kode ke email
-e82ea2	Kode pemulihan
+84add5	Email
+80c55c	Dipakai untuk mengatur ulang kata sandi kalau Anda lupa. Tidak ditampilkan kepada siapa pun.
 c4cb89	(minimal 8 karakter)
 f78db1	Lihat
+d98baa	Minta tautan baru
 2fe313	Lupa kata sandi?
-e92697	Tidak punya kode pemulihan dan belum memasang email? Minta pengelola Bookshelf membuatkan kata sandi sementara.
+bd6750	Tidak bisa membuka email itu lagi, atau akun Anda belum punya email? Minta pengelola Bookshelf membuatkan kata sandi sementara.
 a81280	← Kembali ke Masuk
-276d05	Salin
-c6c4a1	Unduh (.txt)
-b782ed	Simpan di tempat yang aman, misalnya catatan di HP atau pengelola kata sandi. Siapa pun yang punya kode ini dan tahu nama pengguna Anda bisa mengganti kata sandi.
-ae4442	Saya sudah menyimpan kode ini
-05ef1d	Lanjut ke Bookshelf
+fdf7b3	Kirim ulang tautan
 dd7e5b	Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.
 fd4161	← Kembali menjelajah katalog
 f89332	Rak
@@ -142,6 +135,7 @@ c7e821	Satu
 6704cd	Arti di KBBI ↗
 0e7763	Terjemahkan ↗
 9f09ae	Catatan
+276d05	Salin
 fb884d	Kartu
 9d053c	Hapus
 a35dc3	Catatan Anda
@@ -235,7 +229,7 @@ dd9f7d	Buku dari <code>data/books.json</code> tidak bisa dihapus dari sini, tapi
 89fa19	Judul
 719ee5	Berkas
 ff648a	Sumber
-bd48aa	Untuk pembaca yang lupa kata sandi <b>dan</b> kehilangan kode pemulihannya. Buat kata sandi sementara, berikan langsung ke pemilik akun, lalu minta ia menggantinya di jendela akun.
+d2cdd3	Untuk pembaca yang lupa kata sandi <b>dan</b> tidak bisa menerima email reset (belum memasang email, atau emailnya tidak bisa dibuka lagi). Buat kata sandi sementara, berikan langsung ke pemilik akun, lalu minta ia menggantinya di jendela akun.
 40b821	Buat sandi sementara
 9dcb1f	Daftar akun
 37bc97	Diurutkan dari yang terakhir aktif. Hanya jumlah data yang ditampilkan, bukan isinya.
@@ -245,6 +239,7 @@ bd48aa	Untuk pembaca yang lupa kata sandi <b>dan</b> kehilangan kode pemulihanny
 bb3aab	Saring judul…
 1fc159	Saring judul
 54ce14	nama pengguna
+7f64a3	Nama pengguna
 0426e0	Cari nama pengguna…
 1f6177	Cari akun
 724c11	Simpan ke Rak Saya
@@ -449,12 +444,6 @@ ecab68	Masuk sebagai <b>@{username}</b>
 942db8	Ubah profil
 d71ed5	Sinkronkan sekarang
 774083	Belum ada
-ff9855	Simpan kode ini di tempat aman. Kalau lupa kata sandi, buka <b>Masuk → Lupa kata sandi?</b>, lalu masukkan nama pengguna dan kode ini. Kode lama sudah tidak berlaku.
-c596b9	Anda sudah punya kode pemulihan. Buat kode baru kalau kode itu hilang; kode lama langsung tidak berlaku.
-21e355	Anda belum punya kode pemulihan. Buat sekarang dan simpan, supaya tetap bisa masuk kalau lupa kata sandi.
-e92e89	Buat kode pemulihan baru
-05146d	Email pemulihan
-1ddd6d	Belum dipasang
 8c0b81	Unduh salinan data saya (JSON)
 83b0d4	Ganti kata sandi
 c0a6a1	Kata sandi lama
@@ -478,19 +467,16 @@ c6f226	Kode 6 angka sudah dikirim ke <b>{email}</b>. Masukkan di sini (berlaku 1
 55d220	Kode dari email
 948687	Verifikasi email
 10224f	Kirim ulang atau ganti alamat
-090138	Email ini hanya dipakai untuk mengirim kode kalau Anda lupa kata sandi.
-d0c8bb	Alamat email
+d842ed	Batalkan penggantian email
+ab49d8	Kalau lupa kata sandi, tautan untuk membuat kata sandi baru dikirim ke email ini.
+3ea7ee	Akun Anda belum punya email. Tanpa email, Anda tidak bisa mengatur ulang kata sandi sendiri kalau lupa.
+6e78b1	Email baru
 26c65a	Kirim kode verifikasi
-0835f4	Hapus email
-d6f9b0	Kode pemulihan Bookshelf untuk @{username}
-c0b2c8	Dibuat: {waktu}
-9b2cd3	Kalau lupa kata sandi: buka {alamat}/masuk, pilih Lupa kata sandi?, lalu masukkan nama pengguna dan kode ini.
+088601	Simpan email
 f0a485	Isian
 3d6097	{label} belum diisi.
 d255d0	{label} minimal {n} karakter.
 e9b67e	Nama pengguna hanya boleh berisi huruf, angka, titik, atau garis bawah.
-30aa15	Tersalin ✓
-170526	Ketik kata sandi untuk menghapus email.
 20b5fa	Alamat email tidak valid.
 aa67a4	Masuk untuk membaca buku ini.
 fb04fc	Masuk untuk membuka Rak Saya.
@@ -500,24 +486,24 @@ d85cbb	Buat akun gratis untuk membaca buku ini.
 173e88	Buat akun gratis untuk membuka Rak Saya.
 80fb0f	Buat akun gratis untuk menyimpan buku ke Rak Saya.
 e0cffc	Buat akun gratis untuk membaca, menyimpan ke Rak Saya, dan melanjutkan bacaan Anda.
-3cca78	Buat kata sandi baru dengan kode pemulihan yang Anda simpan saat daftar.
+c5ff16	Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sandi baru.
+22265e	Kirim tautan reset
+3f2949	Buat kata sandi baru
+dd41e6	Memeriksa tautan…
 00459e	Simpan kata sandi baru
-b6b9e1	Kode dari email (6 angka)
-5ca301	Kami kirim kode 6 angka ke email pemulihan akun Anda. Masukkan kode itu dan kata sandi baru.
-400bbb	Nama pengguna belum diisi.
-749fe5	Kalau akun ini sudah memasang email pemulihan, kodenya sudah dikirim. Periksa kotak masuk dan folder spam; kode berlaku 15 menit.
-1a5af6	Kirim ulang kode
+71b28e	Server Bookshelf ini belum diatur untuk mengirim email, jadi tautan reset belum bisa dikirim.
+48e61e	Buat kata sandi baru untuk @{username}.
+29bc6c	Terkirim lagi ✓
 0d5372	Tidak bisa terhubung ke server.
-0eae0a	Kode pemulihan terdiri dari 16 huruf/angka, misalnya ABCD-EFGH-JKLM-NPQR.
-dcddc7	Kode dari email terdiri dari 6 angka.
+c54a15	Tautan ini tidak bisa dipakai lagi.
+ed79ef	Nama pengguna atau email belum diisi.
+400bbb	Nama pengguna belum diisi.
+c2256a	Email belum diisi.
 7d4137	Kata sandi baru belum diisi.
 14dc26	Kata sandi belum diisi.
 52eb25	Kata sandi minimal {n} karakter.
-b1b11d	Simpan kode pemulihan Anda
-07cc50	Kata sandi baru tersimpan
-ad3840	Akun Anda sudah dibuat. Kalau suatu saat lupa kata sandi, kode ini satu-satunya cara membuat kata sandi baru (kecuali Anda memasang email pemulihan nanti). Kode ini hanya ditampilkan sekali.
-a432b7	Kode pemulihan lama sudah tidak berlaku. Ini kode pemulihan baru Anda; simpan untuk berjaga-jaga.
-db9613	Kode pemulihan untuk @{username}:
+eddb53	Periksa email Anda
+548dbd	Kalau {email} terdaftar di Bookshelf, kami sudah mengirim tautan untuk membuat kata sandi baru. Periksa kotak masuk dan folder spam; tautannya berlaku 60 menit.
 0a9b99	Kembali ke detail buku
 941370	Tidak bisa dibuka
 ec0080	{n} persen
@@ -735,14 +721,15 @@ df1291	Nama tampilan maksimal 60 karakter.
 7be4d6	Nama pengguna 3–32 karakter: huruf kecil, angka, titik, atau garis bawah.
 cf8e8e	Kata sandi jangan sama dengan nama pengguna.
 81976a	Nama pengguna itu sudah dipakai.
+1f9492	Email itu sudah dipakai akun lain.
 dd43ac	Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
 ae6f59	Nama pengguna atau kata sandi salah.
 093794	Kata sandi lama salah.
 768eb1	Server ini belum diatur untuk mengirim email.
-00e316	Terlalu banyak permintaan kode. Coba lagi beberapa menit lagi.
-3b69b9	Email gagal dikirim. Coba lagi nanti atau pakai kode pemulihan.
+08f5ba	Terlalu banyak permintaan. Coba lagi beberapa menit lagi.
+d51fdc	Email gagal dikirim. Coba lagi nanti.
+b1b5b9	Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.
 f22dd4	Kata sandi baru minimal {n} karakter.
-64364c	Nama pengguna atau kode salah, atau kodenya sudah kedaluwarsa.
 4ebcaa	Kata sandi salah.
 2b0ef2	Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.
 fa7393	Kode salah atau sudah kedaluwarsa.

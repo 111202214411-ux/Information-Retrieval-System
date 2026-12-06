@@ -630,38 +630,16 @@ body.gerbang { min-height: 100vh; background: var(--wall); }
 .gerbang__kembali a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .gerbang__kembali a:hover { text-decoration: underline; }
 
-/* ---------------------------------------------------------------- lupa kata sandi & kode pemulihan */
+/* ---------------------------------------------------------------- lupa kata sandi */
 .gerbang__lupa { margin: 10px 0 0; text-align: center; font-size: 14px; }
-.kode { display: flex; flex-direction: column; gap: 12px; }
-.kode__info { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
-.kode__info b { color: var(--ink); }
-.kode__isi { display: block; padding: 16px; border: 2px dashed var(--accent); border-radius: 12px; background: var(--paper);
-  font: 700 22px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .08em; text-align: center; user-select: all; }
-.kode__aksi { display: flex; gap: 8px; }
-.kode__aksi .btn { flex: 1; }
-.kode__cek { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-.kode__cek input { width: 18px; height: 18px; accent-color: var(--accent); }
-.akun .kode, .akun__box .kode { margin-top: 10px; }
-.kode[hidden] { display: none; }
-.kode__cek { cursor: pointer; }
-.simpan-kode .akun__kirim { margin-top: 4px; }
-.simpan-kode .akun__kirim:disabled { opacity: .5; cursor: not-allowed; }
-/* lupa kata sandi: pilih kode pemulihan atau kode lewat email */
-.pulih-cara { display: grid; gap: 8px; margin: -6px 0 16px; }
-.pulih-cara[hidden], .pulih-email[hidden] { display: none; }
-.pulih-cara__opsi { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--card); cursor: pointer; transition: border-color .2s, background-color .2s; }
-.pulih-cara__opsi:hover { border-color: var(--ink-soft); }
-.pulih-cara__opsi:has(input:checked) { border-color: var(--accent); background: var(--paper); }
-.pulih-cara__opsi input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
-.pulih-cara__opsi span { display: grid; gap: 2px; }
-.pulih-cara__opsi b { font-size: 14px; }
-.pulih-cara__opsi small { color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
-.pulih-email { display: grid; gap: 6px; }
-.pulih-email .akun__catatan:empty { display: none; }
+/* setelah meminta tautan reset */
+.terkirim { display: grid; gap: 14px; }
+.terkirim__info { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.terkirim .gerbang__lupa { margin: 0; }
 .akun__perlu { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(233, 176, 60, .18);
   color: var(--ink); font-size: 11px; font-weight: 700; vertical-align: 1px; }
-.akun__link:has(.akun__nilai) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.akun__link:has(.akun__nilai), .akun__link:has(.akun__perlu) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .akun__nilai { min-width: 0; color: var(--ink-soft); font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .akun__peringatan { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(233, 176, 60, .14); border: 1px solid rgba(201, 146, 46, .45); font-size: 13px; line-height: 1.5; }
 
