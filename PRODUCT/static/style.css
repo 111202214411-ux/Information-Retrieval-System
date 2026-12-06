@@ -1065,7 +1065,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .modal__close { background: color-mix(in srgb, var(--card) 80%, transparent); box-shadow: var(--shadow-sm);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .modal__close:hover { background: var(--card); }
-.modal__nav { background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* bilah buku sebelumnya/berikutnya: latar padat supaya isi detail (mis. Buku yang berkaitan) tidak tembus di belakangnya */
+.modal__nav { z-index: 5; background: var(--paper); box-shadow: 0 -8px 16px -12px rgba(0, 0, 0, .18); }
 .navbtn { border-radius: 999px; }
 .badge { border-radius: 999px; }
 .facts { border-color: color-mix(in srgb, var(--line) 80%, transparent); }
