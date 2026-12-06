@@ -639,7 +639,7 @@ body.gerbang { min-height: 100vh; background: var(--wall); }
 .terkirim .gerbang__lupa { margin: 0; }
 .akun__perlu { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(233, 176, 60, .18);
   color: var(--ink); font-size: 11px; font-weight: 700; vertical-align: 1px; }
-.akun__link:has(.akun__nilai), .akun__link:has(.akun__perlu) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.akun__link:has(.akun__nilai), .akun__link:has(.akun__perlu) { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .akun__nilai { min-width: 0; color: var(--ink-soft); font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .akun__peringatan { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(233, 176, 60, .14); border: 1px solid rgba(201, 146, 46, .45); font-size: 13px; line-height: 1.5; }
 
