@@ -2106,5 +2106,812 @@
     "sampul": "domain-publik/sampul/peter-and-wendy.jpg",
     "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Landscape with the Fall of Icarus” (sekitar 1558) karya Pieter Bruegel tua.",
     "file": "domain-publik/peter-and-wendy.epub"
+  },
+  {
+    "judul": "Anna Karenina",
+    "pengarang": "Leo Tolstoy",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cinta tragis",
+      "Kritik sosial",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1878,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Anna, istri seorang pejabat tinggi di Sankt Peterburg, jatuh cinta pada perwira muda Vronsky dan meninggalkan suaminya demi cinta itu, lalu dikucilkan kalangan atas. Kisahnya berjalan berdampingan dengan Levin, tuan tanah canggung di pedesaan yang mencari makna hidup dan kebahagiaan bersama Kitty.",
+    "kata_kunci": [
+      "perselingkuhan",
+      "kereta api",
+      "Vronsky",
+      "Levin",
+      "Kitty",
+      "Sankt Peterburg",
+      "Moskwa",
+      "kalangan atas",
+      "pedesaan Rusia",
+      "perceraian"
+    ],
+    "suasana": [
+      "Sedih",
+      "Romantis",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/anna-karenina.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Elizabeth Winthrop Chanler (Mrs. John Jay Chapman)” (1893) karya John Singer Sargent.",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Constance Garnett (1901). Bahasa aslinya Rusia.",
+    "file": "domain-publik/anna-karenina.epub"
+  },
+  {
+    "judul": "Jane Eyre",
+    "pengarang": "Charlotte Brontë",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Remaja",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Tumbuh dewasa",
+      "Keluarga",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1847,
+    "penerbit": "Smith, Elder & Co.",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Jane, anak yatim yang tumbuh di bawah perlakuan kejam bibinya dan sekolah amal yang keras, menjadi guru pribadi di Thornfield Hall. Ia jatuh cinta pada majikannya yang murung, Tuan Rochester, sampai rahasia yang tersembunyi di loteng rumah itu terbongkar.",
+    "kata_kunci": [
+      "yatim piatu",
+      "guru pribadi",
+      "Thornfield",
+      "Rochester",
+      "loteng",
+      "rahasia",
+      "kebakaran",
+      "sekolah Lowood",
+      "perempuan mandiri"
+    ],
+    "suasana": [
+      "Romantis",
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/jane-eyre.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Portrait of a Young Girl” (1903–1904) karya Vilhelm Hammershøi.",
+    "file": "domain-publik/jane-eyre.epub"
+  },
+  {
+    "judul": "A Tale of Two Cities",
+    "pengarang": "Charles Dickens",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Romansa",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Sejarah dunia",
+      "Romansa sejarah",
+      "Kritik sosial",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1859,
+    "penerbit": "Chapman & Hall",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Di antara London dan Paris menjelang dan selama Revolusi Prancis, Dokter Manette dibebaskan setelah delapan belas tahun dipenjara di Bastille. Putrinya Lucie, bangsawan Prancis Charles Darnay, dan pengacara pemabuk Sydney Carton ikut terseret pusaran revolusi sampai ke bawah guilotin.",
+    "kata_kunci": [
+      "Revolusi Prancis",
+      "Bastille",
+      "guilotin",
+      "London",
+      "Paris",
+      "Madame Defarge",
+      "merajut",
+      "pengorbanan",
+      "Sydney Carton",
+      "mirip kembar"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/a-tale-of-two-cities.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Camille Desmoulins au Palais-Royal” (1888) karya Félix-Joseph Barrias.",
+    "file": "domain-publik/a-tale-of-two-cities.epub"
+  },
+  {
+    "judul": "The Adventures of Huckleberry Finn",
+    "pengarang": "Mark Twain",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Komedi",
+      "Remaja",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Perjalanan",
+      "Tumbuh dewasa",
+      "Kritik sosial",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1884,
+    "penerbit": "Chatto & Windus",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Huck kabur dari ayahnya yang pemabuk dan menyusuri Sungai Mississippi dengan rakit bersama Jim, seorang budak yang melarikan diri. Sepanjang perjalanan mereka bertemu penipu dan keluarga yang saling bermusuhan, dan Huck harus memutuskan apakah ia akan menolong sahabatnya meraih kebebasan.",
+    "kata_kunci": [
+      "rakit",
+      "Sungai Mississippi",
+      "Jim",
+      "budak pelarian",
+      "kabur dari rumah",
+      "penipu",
+      "Tom Sawyer",
+      "perbudakan",
+      "Amerika"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Lucu",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Diskriminasi",
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-adventures-of-huckleberry-finn.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Back to the Farm” (1908) karya N. C. Wyeth.",
+    "file": "domain-publik/the-adventures-of-huckleberry-finn.epub"
+  },
+  {
+    "judul": "The Count of Monte Cristo",
+    "pengarang": "Alexandre Dumas",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Thriller",
+      "Sejarah",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Konspirasi",
+      "Sejarah dunia",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1844,
+    "penerbit": "Journal des Débats",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Pelaut muda Edmond Dantès ditangkap pada hari pernikahannya karena fitnah tiga orang yang iri, lalu dipenjara tanpa pengadilan di benteng Château d’If. Setelah belasan tahun ia lolos, menemukan harta karun di Pulau Monte Cristo, dan kembali ke Paris sebagai bangsawan kaya untuk membalas dendam.",
+    "kata_kunci": [
+      "fitnah",
+      "penjara",
+      "Château d’If",
+      "harta karun",
+      "balas dendam",
+      "pelarian",
+      "Edmond Dantès",
+      "Abbé Faria",
+      "Marseille",
+      "menyamar"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Penuh petualangan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-count-of-monte-cristo.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan anonim terbitan Chapman and Hall (1846). Bahasa aslinya Prancis.",
+    "file": "domain-publik/the-count-of-monte-cristo.epub"
+  },
+  {
+    "judul": "The Call of the Wild",
+    "pengarang": "Jack London",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Penjelajahan",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1903,
+    "penerbit": "Macmillan",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Buck, anjing besar yang hidup nyaman di California, dicuri dan dijual menjadi anjing penarik kereta salju di Yukon pada masa demam emas. Di alam liar yang keras ia belajar bertahan hidup, sampai naluri leluhurnya memanggilnya bergabung dengan kawanan serigala.",
+    "kata_kunci": [
+      "anjing",
+      "kereta salju",
+      "Yukon",
+      "demam emas",
+      "Klondike",
+      "serigala",
+      "Alaska",
+      "salju",
+      "naluri liar",
+      "John Thornton"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-call-of-the-wild.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Winternight” (1849–1915) karya Alfred Wierusz-Kowalski.",
+    "file": "domain-publik/the-call-of-the-wild.epub"
+  },
+  {
+    "judul": "Moby-Dick",
+    "pengarang": "Herman Melville",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Sastra"
+    ],
+    "subgenre": [
+      "Penjelajahan",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1851,
+    "penerbit": "Harper & Brothers",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Ishmael ikut berlayar dengan kapal pemburu paus Pequod tanpa tahu bahwa kaptennya, Ahab, hanya punya satu tujuan: membalas dendam pada paus putih raksasa yang dulu merenggut kakinya. Pengejaran itu membawa seluruh awak ke tengah samudra dan menuju bencana.",
+    "kata_kunci": [
+      "paus putih",
+      "perburuan paus",
+      "kapal Pequod",
+      "Kapten Ahab",
+      "kaki palsu",
+      "obsesi",
+      "samudra",
+      "Queequeg",
+      "harpun"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Bikin mikir",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/moby-dick.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Flying Dutchman” (1887) karya Albert Pinkham Ryder.",
+    "file": "domain-publik/moby-dick.epub"
+  },
+  {
+    "judul": "Les Misérables",
+    "pengarang": "Victor Hugo",
+    "jenis": "novel",
+    "genre": "Drama & keseharian",
+    "genre_tambahan": [
+      "Sejarah",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Keluarga",
+      "Sejarah dunia",
+      "Kritik sosial",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1862,
+    "penerbit": "A. Lacroix, Verboeckhoven & Cie",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Jean Valjean, mantan narapidana yang dipenjara karena mencuri roti, berubah hidupnya berkat kebaikan seorang uskup. Bertahun-tahun ia dikejar Inspektur Javert sambil membesarkan Cosette, putri seorang buruh miskin, sampai pemberontakan di jalanan Paris tahun 1832.",
+    "kata_kunci": [
+      "narapidana",
+      "roti",
+      "uskup",
+      "Javert",
+      "Cosette",
+      "Fantine",
+      "barikade",
+      "Paris",
+      "kemiskinan",
+      "pemberontakan"
+    ],
+    "suasana": [
+      "Sedih",
+      "Hangat",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/les-miserables.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Defense of Paris” (1871) karya Ernest Meissonier.",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Isabel F. Hapgood (1888). Bahasa aslinya Prancis.",
+    "file": "domain-publik/les-miserables.epub"
+  },
+  {
+    "judul": "The Great Gatsby",
+    "pengarang": "F. Scott Fitzgerald",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cinta tragis",
+      "Kritik sosial",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1925,
+    "penerbit": "Charles Scribner’s Sons",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Nick Carraway pindah ke Long Island dan bertetangga dengan Jay Gatsby, jutawan misterius yang tiap malam menggelar pesta mewah. Ternyata semua kemewahan itu dibangun demi merebut kembali Daisy, cinta lama Gatsby yang kini menikah dengan lelaki kaya.",
+    "kata_kunci": [
+      "pesta",
+      "Long Island",
+      "jutawan",
+      "lampu hijau",
+      "Daisy",
+      "cinta lama",
+      "tahun 1920-an",
+      "New York",
+      "mobil",
+      "kecelakaan"
+    ],
+    "suasana": [
+      "Romantis",
+      "Sedih",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian",
+      "Kekerasan"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-great-gatsby.jpg",
+    "keterangan_sampul": "Bukan sampul asli. Sampul ini dibuat ulang oleh Tim Bookshelf karena sampul edisi pertamanya tidak tersedia sebagai domain publik.",
+    "file": "domain-publik/the-great-gatsby.epub"
+  },
+  {
+    "judul": "Wuthering Heights",
+    "pengarang": "Emily Brontë",
+    "jenis": "novel",
+    "genre": "Romansa",
+    "genre_tambahan": [
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Cinta tragis",
+      "Keluarga",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1847,
+    "penerbit": "Thomas Cautley Newby",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Anak pungut Heathcliff tumbuh bersama Catherine Earnshaw di rumah pertanian Wuthering Heights di tanah tinggi Yorkshire yang sunyi. Ketika Catherine memilih menikah dengan lelaki lain, cinta dan dendam Heathcliff menghancurkan dua keluarga sampai ke generasi berikutnya.",
+    "kata_kunci": [
+      "Heathcliff",
+      "Catherine",
+      "tanah tinggi",
+      "Yorkshire",
+      "anak pungut",
+      "dendam",
+      "cinta obsesif",
+      "dua keluarga",
+      "rumah pertanian"
+    ],
+    "suasana": [
+      "Sedih",
+      "Romantis",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/wuthering-heights.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Edith Villiers” (1862) karya George Frederic Watts.",
+    "file": "domain-publik/wuthering-heights.epub"
+  },
+  {
+    "judul": "The Wonderful Wizard of Oz",
+    "pengarang": "L. Frank Baum",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Anak-anak",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Dunia lain",
+      "Sihir",
+      "Petualangan anak",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1900,
+    "penerbit": "George M. Hill Company",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Angin topan menerbangkan rumah Dorothy dari Kansas ke Negeri Oz. Bersama orang-orangan sawah yang ingin punya otak, manusia kaleng yang ingin punya hati, dan singa yang penakut, ia menyusuri jalan bata kuning menuju Kota Zamrud untuk meminta pertolongan sang penyihir agung.",
+    "kata_kunci": [
+      "angin topan",
+      "Kansas",
+      "jalan bata kuning",
+      "orang-orangan sawah",
+      "manusia kaleng",
+      "singa penakut",
+      "Kota Zamrud",
+      "penyihir",
+      "sepatu perak",
+      "Toto"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Hangat",
+      "Lucu"
+    ],
+    "peringatan": [],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-wonderful-wizard-of-oz.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Heroic Landscape with Rainbow” (1824) karya Joseph Anton Koch.",
+    "file": "domain-publik/the-wonderful-wizard-of-oz.epub"
+  },
+  {
+    "judul": "War and Peace",
+    "pengarang": "Leo Tolstoy",
+    "jenis": "novel",
+    "genre": "Sejarah",
+    "genre_tambahan": [
+      "Romansa",
+      "Aksi & petualangan",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Sejarah dunia",
+      "Perang",
+      "Romansa sejarah",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1869,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Saat pasukan Napoleon menyerbu Rusia, nasib beberapa keluarga bangsawan saling bertaut: Pierre yang canggung mewarisi kekayaan besar, Pangeran Andrei mencari kemuliaan di medan perang, dan Natasha Rostova tumbuh dari gadis riang menjadi perempuan dewasa. Perang dan cinta mengubah mereka semua.",
+    "kata_kunci": [
+      "Napoleon",
+      "perang",
+      "Moskwa terbakar",
+      "Borodino",
+      "Pierre",
+      "Natasha",
+      "Pangeran Andrei",
+      "keluarga bangsawan",
+      "Rusia",
+      "Austerlitz"
+    ],
+    "suasana": [
+      "Bikin mikir",
+      "Sedih",
+      "Romantis"
+    ],
+    "peringatan": [
+      "Perang",
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/war-and-peace.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “1807, Friedland” (1861–1875) karya Ernest Meissonier.",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan Louise dan Aylmer Maude (1922). Bahasa aslinya Rusia.",
+    "file": "domain-publik/war-and-peace.epub"
+  },
+  {
+    "judul": "Twenty Years After",
+    "pengarang": "Alexandre Dumas",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Sejarah",
+      "Drama & keseharian",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Persahabatan",
+      "Sejarah dunia",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1845,
+    "penerbit": "Le Siècle",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Dua puluh tahun setelah petualangan mereka, d’Artagnan dan tiga sahabatnya, Athos, Porthos, dan Aramis, berada di pihak yang berbeda dalam kekacauan Fronde di Prancis. Mereka bersatu lagi untuk mencoba menyelamatkan Raja Charles I di Inggris sambil menghadapi putra Milady yang menuntut balas.",
+    "kata_kunci": [
+      "musketir",
+      "d’Artagnan",
+      "Athos",
+      "Porthos",
+      "Aramis",
+      "pedang",
+      "Kardinal Mazarin",
+      "Fronde",
+      "Raja Charles I",
+      "Mordaunt"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan",
+      "Lucu"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/twenty-years-after.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Night Watch” (1642) karya Rembrandt.",
+    "keterangan_isi": "Teks bahasa Inggris terjemahan anonim terbitan Estes and Lauriat (1893). Bahasa aslinya Prancis. Ini lanjutan dari The Three Musketeers.",
+    "file": "domain-publik/twenty-years-after.epub"
+  },
+  {
+    "judul": "The War of the Worlds",
+    "pengarang": "H. G. Wells",
+    "jenis": "novel",
+    "genre": "Fiksi ilmiah",
+    "genre_tambahan": [
+      "Horor",
+      "Thriller",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Luar angkasa",
+      "Monster",
+      "Bencana & bertahan hidup",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1898,
+    "penerbit": "William Heinemann",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Silinder-silinder dari Mars jatuh di Inggris, dan makhluk di dalamnya membangun mesin perang berkaki tiga yang menembakkan sinar panas dan asap hitam. Seorang penulis berusaha menemukan istrinya sambil menyaksikan London runtuh dan umat manusia nyaris kalah.",
+    "kata_kunci": [
+      "Mars",
+      "alien",
+      "mesin berkaki tiga",
+      "sinar panas",
+      "asap hitam",
+      "invasi",
+      "London",
+      "silinder",
+      "makhluk asing",
+      "kuman"
+    ],
+    "suasana": [
+      "Menegangkan",
+      "Seram"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-war-of-the-worlds.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “The Great Fire of London” (abad ke-17) karya pelukis yang tidak diketahui namanya.",
+    "file": "domain-publik/the-war-of-the-worlds.epub"
+  },
+  {
+    "judul": "The Turn of the Screw",
+    "pengarang": "Henry James",
+    "jenis": "novel",
+    "genre": "Horor",
+    "genre_tambahan": [
+      "Misteri",
+      "Thriller",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Hantu",
+      "Gotik",
+      "Psikologis",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1898,
+    "penerbit": "Macmillan",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Seorang pengasuh muda dikirim ke rumah pedesaan Bly untuk menjaga dua anak yatim, Miles dan Flora. Ia mulai melihat sosok dua bekas pegawai rumah itu yang sudah meninggal dan yakin hantu mereka hendak menguasai anak-anak, tetapi pembaca dibiarkan menebak apakah hantu itu nyata.",
+    "kata_kunci": [
+      "pengasuh",
+      "hantu",
+      "rumah pedesaan",
+      "Bly",
+      "Miles",
+      "Flora",
+      "menara",
+      "danau",
+      "anak yatim",
+      "Inggris"
+    ],
+    "suasana": [
+      "Seram",
+      "Menegangkan",
+      "Bikin mikir"
+    ],
+    "peringatan": [
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-turn-of-the-screw.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “A Wintry Moon” (1886) karya John Atkinson Grimshaw.",
+    "file": "domain-publik/the-turn-of-the-screw.epub"
+  },
+  {
+    "judul": "The Odyssey",
+    "pengarang": "Homer",
+    "jenis": "novel",
+    "genre": "Aksi & petualangan",
+    "genre_tambahan": [
+      "Fantasi",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Perjalanan",
+      "Mitologi",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": null,
+    "penerbit": null,
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Setelah Perang Troya, Odysseus butuh sepuluh tahun untuk pulang ke Ithaka karena dihadang raksasa bermata satu, penyihir Kirke, nyanyian Siren, dan murka dewa laut. Sementara itu istrinya, Penelope, menahan para pelamar rakus yang menduduki rumahnya, dan putranya Telemakhos pergi mencari kabar ayahnya.",
+    "kata_kunci": [
+      "Odysseus",
+      "Ulysses",
+      "Troya",
+      "Ithaka",
+      "raksasa bermata satu",
+      "Kiklops",
+      "Siren",
+      "Kirke",
+      "Penelope",
+      "busur"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Menegangkan"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/the-odyssey.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “Ulysses and the Sirens” (1891) karya John William Waterhouse.",
+    "keterangan_isi": "Puisi epik Yunani Kuno yang diperkirakan digubah antara 800 dan 700 SM. Teks bahasa Inggris berupa terjemahan puisi oleh William Cullen Bryant.",
+    "file": "domain-publik/the-odyssey.epub"
+  },
+  {
+    "judul": "Le Morte d’Arthur",
+    "pengarang": "Thomas Malory",
+    "jenis": "novel",
+    "genre": "Fantasi",
+    "genre_tambahan": [
+      "Romansa",
+      "Sastra"
+    ],
+    "subgenre": [
+      "Fantasi epik",
+      "Sihir",
+      "Cerita rakyat",
+      "Cinta tragis",
+      "Sastra klasik",
+      "Sastra dunia"
+    ],
+    "tahun": 1485,
+    "penerbit": "William Caxton",
+    "seri": null,
+    "nomor_seri": null,
+    "sinopsis": "Kisah Raja Arthur dari pedang di batu sampai kejatuhannya: berdirinya Meja Bundar, petualangan para kesatria seperti Lancelot, Tristram, dan Gareth, pencarian Cawan Suci, serta cinta terlarang Lancelot dan Ratu Guinevere yang akhirnya meruntuhkan Camelot.",
+    "kata_kunci": [
+      "Raja Arthur",
+      "pedang di batu",
+      "Excalibur",
+      "Meja Bundar",
+      "kesatria",
+      "Lancelot",
+      "Guinevere",
+      "Merlin",
+      "Cawan Suci",
+      "Camelot"
+    ],
+    "suasana": [
+      "Penuh petualangan",
+      "Sedih",
+      "Romantis"
+    ],
+    "peringatan": [
+      "Kekerasan",
+      "Kematian",
+      "Perang"
+    ],
+    "bahasa": "en",
+    "hak_akses": "domain_publik",
+    "sampul": "domain-publik/sampul/le-morte-darthur.jpg",
+    "keterangan_sampul": "Sampul dari edisi Standard Ebooks (dilepas ke domain publik, CC0) dengan lukisan “And When They Came to the Sword That the Hand Held, King Arthur Took It Up” (1919) karya N. C. Wyeth.",
+    "keterangan_isi": "Teks bahasa Inggris dari edisi William Caxton (1485) dengan ejaan yang disesuaikan oleh A. W. Pollard (1903). Bahasanya bahasa Inggris akhir abad pertengahan.",
+    "file": "domain-publik/le-morte-darthur.epub"
   }
 ]

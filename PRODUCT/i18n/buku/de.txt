@@ -261,6 +261,98 @@ S: Peter Pan, der Junge, der nicht erwachsen werden will, fliegt in das Kinderzi
 K: Peter Pan | Nimmerland | nie erwachsen werden | fliegen | Fee | Tinker Bell | Kapitän Hook | Krokodil | Verlorene Jungs | Wendy
 KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Landscape with the Fall of Icarus“ (um 1558) von Pieter Bruegel.
 
+## Anna Karenina
+S: Anna, die Frau eines hohen Beamten in Sankt Petersburg, verliebt sich in den jungen Offizier Wronski, verlässt für ihn ihren Mann und wird von der feinen Gesellschaft ausgestoßen. Parallel dazu sucht Lewin, ein linkischer Gutsbesitzer auf dem Land, den Sinn des Lebens und sein Glück mit Kitty.
+K: Ehebruch | Eisenbahn | Wronski | Lewin | Kitty | Sankt Petersburg | Moskau | feine Gesellschaft | russisches Land | Scheidung
+KI: Englischer Text in der Übersetzung von Constance Garnett (1901). Originalsprache: Russisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Elizabeth Winthrop Chanler (Mrs. John Jay Chapman)“ (1893) von John Singer Sargent.
+
+## Jane Eyre
+S: Jane, eine Waise, die bei einer grausamen Tante und in einer strengen Armenschule aufwächst, wird Gouvernante auf Thornfield Hall. Sie verliebt sich in ihren düsteren Dienstherrn Mr. Rochester, bis das Geheimnis auf dem Dachboden ans Licht kommt.
+K: Waise | Gouvernante | Thornfield | Rochester | Dachboden | Geheimnis | Feuer | Lowood-Schule | unabhängige Frau
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Portrait of a Young Girl“ (1903–1904) von Vilhelm Hammershøi.
+
+## A Tale of Two Cities
+S: Zwischen London und Paris, vor und während der Französischen Revolution, kommt Doktor Manette nach achtzehn Jahren in der Bastille frei. Seine Tochter Lucie, der französische Adlige Charles Darnay und der trinkende Anwalt Sydney Carton geraten in den Strudel der Revolution bis unter die Guillotine.
+K: Französische Revolution | Bastille | Guillotine | London | Paris | Madame Defarge | Stricken | Opfer | Sydney Carton | Doppelgänger
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Camille Desmoulins au Palais-Royal“ (1888) von Félix-Joseph Barrias.
+
+## The Adventures of Huckleberry Finn
+S: Huck flieht vor seinem trunksüchtigen Vater und treibt auf einem Floß den Mississippi hinunter, zusammen mit Jim, einem entflohenen Sklaven. Unterwegs treffen sie Betrüger und verfeindete Familien, und Huck muss entscheiden, ob er seinem Freund in die Freiheit hilft.
+K: Floß | Mississippi | Jim | entflohener Sklave | Ausreißer | Betrüger | Tom Sawyer | Sklaverei | Amerika
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Back to the Farm“ (1908) von N. C. Wyeth.
+
+## The Count of Monte Cristo
+S: Der junge Seemann Edmond Dantès wird an seinem Hochzeitstag durch die Intrige dreier neidischer Männer verhaftet und ohne Prozess im Château d’If eingesperrt. Nach vielen Jahren entkommt er, findet auf der Insel Monte Cristo einen Schatz und kehrt als reicher Adliger nach Paris zurück, um sich zu rächen.
+K: Intrige | Gefängnis | Château d’If | Schatz | Rache | Flucht | Edmond Dantès | Abbé Faria | Marseille | Verkleidung
+KI: Englischer Text in einer anonymen Übersetzung, erschienen bei Chapman and Hall (1846). Originalsprache: Französisch.
+KS: @sampul
+
+## The Call of the Wild
+S: Buck, ein großer Hund mit einem bequemen Leben in Kalifornien, wird gestohlen und im Goldrausch als Schlittenhund an den Yukon verkauft. In der rauen Wildnis lernt er zu überleben, bis der Instinkt seiner Vorfahren ihn ruft, sich einem Wolfsrudel anzuschließen.
+K: Hund | Schlitten | Yukon | Goldrausch | Klondike | Wölfe | Alaska | Schnee | Wildnis | John Thornton
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Winternight“ (1849–1915) von Alfred Wierusz-Kowalski.
+
+## Moby-Dick
+S: Ishmael heuert auf dem Walfänger Pequod an, ohne zu ahnen, dass Kapitän Ahab nur ein Ziel kennt: Rache an dem riesigen weißen Wal, der ihm einst ein Bein nahm. Die Jagd führt die ganze Mannschaft hinaus auf den Ozean und ins Verderben.
+K: weißer Wal | Walfang | die Pequod | Kapitän Ahab | Holzbein | Besessenheit | Ozean | Queequeg | Harpune
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Flying Dutchman“ (1887) von Albert Pinkham Ryder.
+
+## Les Misérables
+S: Jean Valjean, ein ehemaliger Sträfling, der wegen eines gestohlenen Brotes im Zuchthaus saß, wird durch die Güte eines Bischofs verwandelt. Jahrelang verfolgt ihn Inspektor Javert, während er Cosette großzieht, die Tochter einer armen Arbeiterin, bis zum Straßenaufstand in Paris 1832.
+K: Sträfling | Brot | Bischof | Javert | Cosette | Fantine | Barrikade | Paris | Armut | Aufstand
+KI: Englischer Text in der Übersetzung von Isabel F. Hapgood (1888). Originalsprache: Französisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Defense of Paris“ (1871) von Ernest Meissonier.
+
+## The Great Gatsby
+S: Nick Carraway zieht nach Long Island neben Jay Gatsby, einen geheimnisvollen Millionär, der jede Nacht prächtige Feste gibt. All der Luxus dient nur dazu, Daisy zurückzugewinnen, Gatsbys alte Liebe, die nun mit einem reichen Mann verheiratet ist.
+K: Partys | Long Island | Millionär | grünes Licht | Daisy | alte Liebe | 1920er | New York | Auto | Unfall
+KS: @sampul
+
+## Wuthering Heights
+S: Das Findelkind Heathcliff wächst mit Catherine Earnshaw auf Wuthering Heights auf, einem Bauernhaus im einsamen Moor von Yorkshire. Als Catherine einen anderen heiratet, zerstören Heathcliffs Liebe und Rache zwei Familien bis in die nächste Generation.
+K: Heathcliff | Catherine | Moor | Yorkshire | Findelkind | Rache | besessene Liebe | zwei Familien | Bauernhaus
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Edith Villiers“ (1862) von George Frederic Watts.
+
+## The Wonderful Wizard of Oz
+S: Ein Wirbelsturm trägt Dorothys Haus von Kansas ins Land Oz. Mit einer Vogelscheuche, die ein Gehirn möchte, einem Blechholzfäller, der ein Herz möchte, und einem feigen Löwen folgt sie der gelben Ziegelsteinstraße zur Smaragdstadt, um den großen Zauberer um Hilfe zu bitten.
+K: Wirbelsturm | Kansas | gelbe Ziegelsteinstraße | Vogelscheuche | Blechmann | feiger Löwe | Smaragdstadt | Hexe | silberne Schuhe | Toto
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Heroic Landscape with Rainbow“ (1824) von Joseph Anton Koch.
+
+## War and Peace
+S: Als Napoleons Armee in Russland einfällt, verflechten sich die Schicksale mehrerer Adelsfamilien: Der linkische Pierre erbt ein riesiges Vermögen, Fürst Andrei sucht Ruhm auf dem Schlachtfeld, und Natascha Rostowa wird vom fröhlichen Mädchen zur erwachsenen Frau. Krieg und Liebe verändern sie alle.
+K: Napoleon | Krieg | Brand von Moskau | Borodino | Pierre | Natascha | Fürst Andrei | Adelsfamilien | Russland | Austerlitz
+KI: Englischer Text in der Übersetzung von Louise und Aylmer Maude (1922). Originalsprache: Russisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „1807, Friedland“ (1861–1875) von Ernest Meissonier.
+
+## Twenty Years After
+S: Zwanzig Jahre nach ihren Abenteuern stehen d’Artagnan und seine drei Freunde Athos, Porthos und Aramis in den Wirren der Fronde auf verschiedenen Seiten. Sie finden wieder zusammen, um König Karl I. von England zu retten, und stellen sich dem Sohn von Mylady, der Rache sucht.
+K: Musketiere | d’Artagnan | Athos | Porthos | Aramis | Degen | Kardinal Mazarin | Fronde | König Karl I. | Mordaunt
+KI: Englischer Text in einer anonymen Übersetzung, erschienen bei Estes and Lauriat (1893). Originalsprache: Französisch. Fortsetzung von Die drei Musketiere.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Night Watch“ (1642) von Rembrandt.
+
+## The War of the Worlds
+S: Zylinder vom Mars landen in England, und die Wesen darin bauen dreibeinige Kampfmaschinen, die mit Hitzestrahl und schwarzem Rauch angreifen. Ein Schriftsteller versucht, seine Frau zu finden, während London fällt und die Menschheit beinahe unterliegt.
+K: Mars | Außerirdische | Dreibeiner | Hitzestrahl | schwarzer Rauch | Invasion | London | Zylinder | Marsianer | Bakterien
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „The Great Fire of London“ (17. Jahrhundert) eines unbekannten Malers.
+
+## The Turn of the Screw
+S: Eine junge Gouvernante soll auf dem Landsitz Bly zwei Waisen hüten, Miles und Flora. Sie sieht die Gestalten zweier verstorbener Bediensteter und ist überzeugt, dass deren Geister die Kinder an sich reißen wollen, doch ob die Geister wirklich existieren, bleibt offen.
+K: Gouvernante | Geister | Landsitz | Bly | Miles | Flora | Turm | See | Waisen | England
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „A Wintry Moon“ (1886) von John Atkinson Grimshaw.
+
+## The Odyssey
+S: Nach dem Trojanischen Krieg braucht Odysseus zehn Jahre bis nach Ithaka, aufgehalten von einem einäugigen Riesen, der Zauberin Kirke, dem Gesang der Sirenen und dem Zorn des Meeresgottes. Derweil hält seine Frau Penelope die gierigen Freier hin, die ihr Haus besetzen, und sein Sohn Telemachos sucht nach Nachricht vom Vater.
+K: Odysseus | Ulysses | Troja | Ithaka | einäugiger Riese | Zyklop | Sirenen | Kirke | Penelope | Bogen
+KI: Altgriechisches Epos, vermutlich zwischen 800 und 700 v. Chr. entstanden. Der englische Text ist eine Versübersetzung von William Cullen Bryant.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „Ulysses and the Sirens“ (1891) von John William Waterhouse.
+
+## Le Morte d’Arthur
+S: Die Geschichte von König Artus vom Schwert im Stein bis zu seinem Untergang: die Gründung der Tafelrunde, die Abenteuer von Rittern wie Lancelot, Tristram und Gareth, die Suche nach dem Heiligen Gral und die verbotene Liebe zwischen Lancelot und Königin Guinevere, die Camelot schließlich zu Fall bringt.
+K: König Artus | Schwert im Stein | Excalibur | Tafelrunde | Ritter | Lancelot | Guinevere | Merlin | Heiliger Gral | Camelot
+KI: Englischer Text nach William Caxtons Ausgabe (1485), Schreibweise modernisiert von A. W. Pollard (1903). Sprache: spätmittelalterliches Englisch.
+KS: Einband der Standard-Ebooks-Ausgabe (gemeinfrei gestellt, CC0) mit dem Gemälde „And When They Came to the Sword That the Hand Held, King Arthur Took It Up“ (1919) von N. C. Wyeth.
+
 ## UJI
 Soldaten kämpfen gegen die Riesen => Attack on Titan
 Menschheit kämpft gegen Riesen => Attack on Titan

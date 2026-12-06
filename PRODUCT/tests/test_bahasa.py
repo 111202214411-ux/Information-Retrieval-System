@@ -329,11 +329,13 @@ def test_literatur_dunia_domain_publik_lengkap():
     with TestClient(app) as c:
         semua = c.get("/api/books?limit=500").json()["results"]
         asing = [b for b in semua if b["bahasa"] != "id"]
-        assert len(asing) == len(DAFTAR) == 15
+        assert len(asing) == len(DAFTAR) == 32
         for b in asing:
             assert b["bahasa"] == "en" and b["bisa_dibaca"] and b["format"] == "epub" and b["sampul"], b["judul"]
             full = c.get(f"/api/books/{b['id']}").json()
-            assert "Standard Ebooks" in full["keterangan_sampul"] and "Sastra dunia" in full["subgenre"]
+            # sampul edisi Standard Ebooks, kecuali yang lukisannya belum domain publik (diganti sampul Tim Bookshelf)
+            assert ("Standard Ebooks" in full["keterangan_sampul"]) != ("Tim Bookshelf" in full["keterangan_sampul"])
+            assert "Sastra dunia" in full["subgenre"]
             assert c.get(b["sampul"]).headers["content-type"].startswith("image/")
         # semua pencipta (pengarang, penerjemah, ilustrator, pelukis sampul) wafat lebih dari 70 tahun lalu
         for slug, (_, pencipta) in DAFTAR.items():
@@ -341,6 +343,12 @@ def test_literatur_dunia_domain_publik_lengkap():
             with zipfile.ZipFile(ROOT / "data" / "domain-publik" / f"{slug}.epub") as z:
                 assert z.read("mimetype") == b"application/epub+zip" and z.testzip() is None
             assert (ROOT / "data" / "domain-publik" / "sampul" / f"{slug}.jpg").stat().st_size > 20_000
+        # sampul pengganti: lukisan lama dan nama pelukisnya tidak ada lagi di EPUB
+        from scripts.siapkan_literatur_dunia import SAMPUL_SENDIRI
+        for slug, pelukis in zip(sorted(SAMPUL_SENDIRI), ("Mead Schaeffer", "Francis Cugat")):
+            with zipfile.ZipFile(ROOT / "data" / "domain-publik" / f"{slug}.epub") as z:
+                semua_teks = b"".join(z.read(n) for n in z.namelist() if n.endswith((".opf", "colophon.xhtml")))
+                assert pelukis.encode() not in semua_teks.replace(b"Francis Cugat, who completed", b""), slug
         # isi lengkap semua EPUB domain publik diindeks: bahasa Indonesia (stemmer) dan bahasa Inggris (literatur dunia)
         r = c.get("/api/cari-cerita", params={"q": "raksasa"}).json()
         assert r["isi_diindeks"] == sum(1 for b in semua if b["bisa_dibaca"] and b["format"] == "epub" and b["hak_akses"] == "domain_publik")

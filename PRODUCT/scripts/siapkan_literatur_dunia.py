@@ -68,7 +68,48 @@ DAFTAR = {
          "John Everett Millais (lukisan sampul)": 1896}),
     "peter-and-wendy": ("j-m-barrie_peter-and-wendy",
         {"J. M. Barrie": 1937, "Pieter Bruegel tua (lukisan sampul)": 1569}),
+    # --- tambahan Desember 2026: judul fiksi dari katalog publicdomainlibrary.org ---
+    "anna-karenina": ("leo-tolstoy_anna-karenina_constance-garnett",
+        {"Leo Tolstoy": 1910, "Constance Garnett (penerjemah)": 1946, "John Singer Sargent (lukisan sampul)": 1925}),
+    "jane-eyre": ("charlotte-bronte_jane-eyre",
+        {"Charlotte Brontë": 1855, "Vilhelm Hammershøi (lukisan sampul)": 1916}),
+    "a-tale-of-two-cities": ("charles-dickens_a-tale-of-two-cities",
+        {"Charles Dickens": 1870, "Félix-Joseph Barrias (lukisan sampul)": 1907}),
+    "the-adventures-of-huckleberry-finn": ("mark-twain_the-adventures-of-huckleberry-finn",
+        {"Mark Twain": 1910, "N. C. Wyeth (lukisan sampul)": 1945}),
+    "the-count-of-monte-cristo": ("alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall",
+        {"Alexandre Dumas": 1870, "penerjemah anonim (terbit 1846)": 1846}),
+    "the-call-of-the-wild": ("jack-london_the-call-of-the-wild",
+        {"Jack London": 1916, "Alfred Wierusz-Kowalski (lukisan sampul)": 1915}),
+    "moby-dick": ("herman-melville_moby-dick",
+        {"Herman Melville": 1891, "Albert Pinkham Ryder (lukisan sampul)": 1917}),
+    "les-miserables": ("victor-hugo_les-miserables_isabel-f-hapgood",
+        {"Victor Hugo": 1885, "Isabel F. Hapgood (penerjemah)": 1928, "Ernest Meissonier (lukisan sampul)": 1891}),
+    "the-great-gatsby": ("f-scott-fitzgerald_the-great-gatsby",
+        {"F. Scott Fitzgerald": 1940}),
+    "wuthering-heights": ("emily-bronte_wuthering-heights",
+        {"Emily Brontë": 1848, "George Frederic Watts (lukisan sampul)": 1904}),
+    "the-wonderful-wizard-of-oz": ("l-frank-baum_the-wonderful-wizard-of-oz",
+        {"L. Frank Baum": 1919, "Joseph Anton Koch (lukisan sampul)": 1839}),
+    "war-and-peace": ("leo-tolstoy_war-and-peace_louise-maude_aylmer-maude",
+        {"Leo Tolstoy": 1910, "Louise Maude (penerjemah)": 1939, "Aylmer Maude (penerjemah)": 1938,
+         "Ernest Meissonier (lukisan sampul)": 1891}),
+    "twenty-years-after": ("alexandre-dumas_twenty-years-after_estes-and-lauriat",
+        {"Alexandre Dumas": 1870, "penerjemah anonim (terbit 1893)": 1893, "Rembrandt (lukisan sampul)": 1669}),
+    "the-war-of-the-worlds": ("h-g-wells_the-war-of-the-worlds",
+        {"H. G. Wells": 1946, "pelukis anonim abad ke-17 (lukisan sampul)": 1700}),
+    "the-turn-of-the-screw": ("henry-james_the-turn-of-the-screw",
+        {"Henry James": 1916, "John Atkinson Grimshaw (lukisan sampul)": 1893}),
+    "the-odyssey": ("homer_the-odyssey_william-cullen-bryant",
+        {"Homeros": -700, "William Cullen Bryant (penerjemah)": 1878, "John William Waterhouse (lukisan sampul)": 1917}),
+    "le-morte-darthur": ("thomas-malory_le-morte-darthur",
+        {"Thomas Malory": 1471, "A. W. Pollard (penyunting)": 1944, "N. C. Wyeth (lukisan sampul)": 1945}),
 }
+
+# Lukisan sampul edisi Standard Ebooks untuk buku-buku ini karya pelukis yang wafat kurang dari 70 tahun lalu
+# (Francis Cugat †1981, Mead Schaeffer †1980). Sampulnya diganti gambar buatan Tim Bookshelf
+# (scripts/make_pd_covers.py) di rak DAN di dalam EPUB, dan keterangan pelukisnya dihapus dari kolofon & metadata.
+SAMPUL_SENDIRI = {"the-great-gatsby", "the-count-of-monte-cristo"}
 
 BATAS_SVG = 300_000      # ilustrasi SVG lebih besar dari ini diganti PNG
 SISI_PNG = 1000
@@ -100,8 +141,32 @@ def tinta_png(sumber: Path) -> bytes:
     return buf.getvalue()
 
 
-def rapikan(epub: Path, repo_dir: Path) -> tuple[bytes, bytes]:
-    """Kembalikan (epub baru, svg sampul)."""
+def svg_dari_jpeg(jpg: bytes) -> bytes:
+    """Sampul pengganti dalam bentuk SVG (EPUB Standard Ebooks merujuk images/cover.svg)."""
+    import base64
+    data = base64.b64encode(jpg).decode()
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" '
+            f'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1400 2100">'
+            f'<image width="1400" height="2100" xlink:href="data:image/jpeg;base64,{data}"/></svg>').encode()
+
+
+def ganti_kredit_sampul(nama: str, teks: str) -> str:
+    """Hapus kredit lukisan sampul lama dari kolofon dan metadata EPUB."""
+    if nama.endswith("colophon.xhtml"):
+        teks = re.sub(r"<p>\s*The cover page is adapted from.*?by<br/>\s*<a [^>]*>[^<]*</a>\.<br/>\s*",
+                      "<p>The cover page of this copy was replaced by Bookshelf with its own illustration,<br/>\n"
+                      "\t\t\tbecause the painting on the Standard Ebooks cover is not yet in the public domain everywhere.<br/>\n\t\t\t",
+                      teks, count=1, flags=re.S)
+        teks = teks.replace("The cover and title pages feature the", "The title page features the")
+    if nama.endswith(".opf"):
+        teks = re.sub(r'\s*<dc:contributor id="artist">[^<]*</dc:contributor>', "", teks)
+        teks = re.sub(r'\s*<meta [^>]*refines="#artist"[^>]*>[^<]*</meta>', "", teks)
+        teks = re.sub(r'\s*<link [^>]*refines="#artist"[^>]*/>', "", teks)
+    return teks
+
+
+def rapikan(epub: Path, repo_dir: Path, sampul_baru: bytes | None = None) -> tuple[bytes, bytes]:
+    """Kembalikan (epub baru, svg sampul). `sampul_baru` (JPEG) menggantikan sampul edisi aslinya."""
     zin = zipfile.ZipFile(epub)
     ganti: dict[str, tuple[str, bytes]] = {}          # images/x.svg -> (images/x.png, data)
     for info in zin.infolist():
@@ -121,6 +186,11 @@ def rapikan(epub: Path, repo_dir: Path) -> tuple[bytes, bytes]:
                 zout.writestr(zipfile.ZipInfo("epub/" + baru, info.date_time), data, zipfile.ZIP_STORED)
                 continue
             data = zin.read(nama)
+            if sampul_baru is not None:
+                if nama == "epub/images/cover.svg":
+                    data = svg_dari_jpeg(sampul_baru)
+                elif nama.endswith("colophon.xhtml") or nama.endswith(".opf"):
+                    data = ganti_kredit_sampul(nama, data.decode("utf-8")).encode("utf-8")
             if ganti and (nama.endswith(".xhtml") or nama.endswith(".opf")):
                 teks = data.decode("utf-8")
                 for lama, (baru, _) in ganti.items():
@@ -132,7 +202,7 @@ def rapikan(epub: Path, repo_dir: Path) -> tuple[bytes, bytes]:
             tipe = zipfile.ZIP_STORED if nama == "mimetype" else zipfile.ZIP_DEFLATED
             # ZipInfo baru: writestr() mengubah offset ZipInfo yang diberikan, jadi jangan pakai milik zin
             zout.writestr(zipfile.ZipInfo(nama, info.date_time), data, tipe)
-    return buf.getvalue(), zin.read("epub/images/cover.svg")
+    return buf.getvalue(), (svg_dari_jpeg(sampul_baru) if sampul_baru is not None else zin.read("epub/images/cover.svg"))
 
 
 def render_sampul(svgs: dict[str, bytes]) -> dict[str, bytes]:
@@ -158,23 +228,30 @@ def render_sampul(svgs: dict[str, bytes]) -> dict[str, bytes]:
     return hasil
 
 
-def main(se: Path) -> None:
+def main(se: Path, hanya: set[str] | None = None) -> None:
     import datetime
     batas = datetime.date.today().year - 70
     SAMPUL.mkdir(parents=True, exist_ok=True)
     svgs = {}
     for slug, (repo, pencipta) in DAFTAR.items():
+        if hanya and slug not in hanya:
+            continue
         belum = {n: t for n, t in pencipta.items() if t >= batas}
         if belum:
             print(f"!! {slug} dilewati: belum domain publik ({belum})")
             continue
-        data, svg = rapikan(cari_epub(se, repo), se / repo)
+        sendiri = SAMPUL / f"{slug}.jpg" if slug in SAMPUL_SENDIRI else None
+        if sendiri and not sendiri.exists():
+            raise SystemExit(f"Sampul {sendiri.name} belum dibuat (jalankan scripts/make_pd_covers.py).")
+        data, svg = rapikan(cari_epub(se, repo), se / repo, sendiri.read_bytes() if sendiri else None)
         (TUJUAN / f"{slug}.epub").write_bytes(data)
-        svgs[slug] = svg
+        if not sendiri:                      # sampul buatan sendiri sudah berupa JPEG di rak
+            svgs[slug] = svg
         print(f"ok {slug}: {len(data) / 1e6:.1f} MB")
     for slug, jpg in render_sampul(svgs).items():
         (SAMPUL / f"{slug}.jpg").write_bytes(jpg)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "SE").resolve())
+    # python scripts/siapkan_literatur_dunia.py SE [slug ...]   (tanpa slug: semua buku di DAFTAR)
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "SE").resolve(), set(sys.argv[2:]) or None)
