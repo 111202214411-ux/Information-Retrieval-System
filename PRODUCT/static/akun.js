@@ -33,7 +33,7 @@
     btn.setAttribute("aria-label", u ? T("Akun {nama}", { nama: u.nama }) : T("Masuk atau daftar akun"));
     dot.hidden = !u;
     dot.dataset.status = Sinkron.status;
-    dot.title = { menyinkron: T("Menyinkronkan…"), tersinkron: T("Tersinkron"), gagal: T("Gagal menyinkronkan") }[Sinkron.status] || "";
+    dot.title = { menyinkron: T("Menyinkronkan…"), tersinkron: T("Tersinkron"), gagal: T("Belum berhasil menyinkronkan") }[Sinkron.status] || "";
   }
 
   function render() {
@@ -64,7 +64,7 @@
       return;
     }
     const st = { menyinkron: T("Menyinkronkan…"), tersinkron: T("Tersinkron {waktu}", { waktu: waktu(Sinkron.terakhir) }),
-                 gagal: T("Belum tersinkron. Periksa koneksi lalu coba lagi."), lokal: "" }[Sinkron.status] || "";
+                 gagal: T("Belum tersinkron. Periksa koneksi internet Anda, lalu coba lagi."), lokal: "" }[Sinkron.status] || "";
     box.innerHTML = `${X}
       <div class="akun__kepala">
         <span class="akun__avbesar" id="avPratinjau">${av(draf ? { ...u, ...draf } : u, "avatar")}</span>
@@ -94,7 +94,7 @@
             <p class="akun__catatan">${T("Perangkat lain yang memakai akun ini perlu masuk lagi.")}</p></form>` : ""}</li>
         <li><button class="akun__link akun__link--bahaya" type="button" data-panel="hapus" aria-expanded="${panel === "hapus"}">${T("Hapus akun")}</button>
           ${panel === "hapus" ? `<form class="akun__form akun__form--sub" id="hapusForm" novalidate>
-            <p class="akun__catatan">${T("Akun dan semua datanya di server (Rak Saya, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.")}</p>
+            <p class="akun__catatan">${T("Akun beserta seluruh datanya (Rak Saya, posisi baca, sorotan, dan penanda) akan dihapus selamanya dan tidak bisa dikembalikan. Pastikan Anda benar-benar yakin.")}</p>
             <label class="akun__field"><span>${T("Ketik kata sandi untuk konfirmasi")}</span><input name="sandi" type="password" autocomplete="current-password" required></label>
             <p class="akun__pesan" role="alert">${esc(pesan)}</p>
             <button class="btn akun__hapus" type="submit">${T("Hapus akun permanen")}</button></form>` : ""}</li>
@@ -163,8 +163,8 @@
   function cek(form) {
     for (const inp of form.querySelectorAll("input")) {
       const v = inp.value, label = inp.closest("label")?.querySelector("span")?.firstChild?.textContent.trim() || T("Isian");
-      if (inp.required && !v.trim()) return [inp, T("{label} belum diisi.", { label })];
-      if (inp.minLength > 1 && v.length < inp.minLength) return [inp, T("{label} minimal {n} karakter.", { label, n: inp.minLength })];
+      if (inp.required && !v.trim()) return [inp, T("{label} perlu diisi.", { label })];
+      if (inp.minLength > 1 && v.length < inp.minLength) return [inp, T("{label} perlu minimal {n} karakter.", { label, n: inp.minLength })];
       if (inp.pattern && v && !new RegExp(`^(?:${inp.pattern})$`).test(v)) return [inp, T("Nama pengguna hanya boleh berisi huruf, angka, titik, atau garis bawah.")];
     }
     return null;
@@ -274,7 +274,7 @@
       const d0 = new FormData(f);
       isian = { email: d0.get("email") };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d0.get("email")).trim())) {
-        pesan = T("Alamat email tidak valid."); render(); box.querySelector('#emailForm input[name="email"]')?.focus(); return;
+        pesan = T("Alamat email sepertinya belum benar. Coba periksa lagi."); render(); box.querySelector('#emailForm input[name="email"]')?.focus(); return;
       }
       if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email", { email: String(d.get("email")).trim(), sandi: d.get("sandi"), bahasa: I18n.kode })))) {
         gantiEmail = false; pesan = ""; isian = {};

@@ -49,7 +49,7 @@ function toggleBars() {
 
 function fail(msg) {
   $("stage").innerHTML = `<div class="error"><p>${esc(msg)}</p><p><a href="/?buku=${bookId}">${T("Kembali ke detail buku")}</a></p></div>`;
-  $("bookTitle").textContent = T("Tidak bisa dibuka");
+  $("bookTitle").textContent = T("Buku belum bisa dibuka");
 }
 
 /* ---------------------------------------------------------------- progres */
@@ -1123,7 +1123,7 @@ async function pilihIsi(v) {
       try {
         await TerjemahIsi.buat((p) => { hint.textContent = T("Mengunduh model terjemahan… {persen}%", { persen: Math.round(p * 100) }); });
       } catch (e) {
-        hint.textContent = T("Model terjemahan gagal diunduh. Periksa koneksi lalu coba lagi.");
+        hint.textContent = T("Model terjemahan belum berhasil diunduh. Periksa koneksi internet Anda, lalu coba lagi.");
         $("optIsi").querySelectorAll("button").forEach((b) => { b.disabled = false; });
         return;
       }
@@ -1274,7 +1274,7 @@ $("cariForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const q = $("cariQ").value.trim();
   if (!engine?.cari) return;
-  if (q.length < 2) { $("cariInfo").textContent = T("Ketik minimal 2 huruf."); return; }
+  if (q.length < 2) { $("cariInfo").textContent = T("Ketik setidaknya 2 huruf."); return; }
   const seq = ++cariSeq;
   $("cariList").innerHTML = "";
   $("cariInfo").textContent = T("Mencari…");
@@ -1286,7 +1286,7 @@ $("cariForm").addEventListener("submit", async (e) => {
   const lama = hasil.filter((h) => h.ejaanLama).length;
   $("cariInfo").textContent = hasil.length
     ? `${T("{jumlah} hasil untuk “{q}”", { jumlah: hasil.length >= 300 ? "300+" : hasil.length, n: hasil.length, q })}${lama ? ` · ${T("{n} dalam ejaan lama", { n: lama })}` : ""}`
-    : T("Tidak ada “{q}” di buku ini.", { q });
+    : T("Kata “{q}” tidak ditemukan di buku ini.", { q });
   $("cariList").innerHTML = hasil.map((h, i) => `<li class="note"><button type="button" class="note__go" data-hasil="${i}">
       <span class="note__meta">${esc([h.bab, h.halaman ? T("hal. {n}", { n: h.halaman }) : ""].filter(Boolean).join(" · "))}${h.ejaanLama ? ` <i class="cari__tag">${T("ejaan lama")}</i>` : ""}</span>
       <span class="cari__kutip">${esc(h.sebelum)}<mark>${esc(h.cocok)}</mark>${esc(h.sesudah)}</span>
@@ -1344,14 +1344,14 @@ function ucapBerikut() {
   speechSynthesis.speak(u);
 }
 function mulaiTts() {
-  if (!("speechSynthesis" in window)) { toast(T("Browser ini belum mendukung fitur dibacakan.")); return; }
+  if (!("speechSynthesis" in window)) { toast(T("Maaf, browser ini belum bisa membacakan buku.")); return; }
   pilihSuara();
   $("setPanel").close();
   tts.aktif = true; tts.jeda = false;
   $("ttsBar").hidden = false;
   $("ttsPause").setAttribute("aria-label", T("Jeda"));
   $("ttsPause").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
-  if (!tts.suara) toast(T("Suara bahasa Indonesia tidak ditemukan di perangkat ini; memakai suara bawaan."));
+  if (!tts.suara) toast(T("Suara bahasa Indonesia belum tersedia di perangkat ini, jadi kami memakai suara bawaan."));
   bacakanHalaman();
 }
 function hentikanTts() {
@@ -1528,9 +1528,9 @@ $("backBtn").href = `/?buku=${bookId}`;
   try {
     const res = await fetch(`/api/books/${bookId}/manifest`);
     if (res.status === 401) return location.replace(`/masuk?lanjut=${encodeURIComponent(location.pathname)}`);
-    if (!res.ok) return fail(res.status === 403 ? T("Buku ini hanya tersedia sebagai katalog.") : T("Buku tidak ditemukan."));
+    if (!res.ok) return fail(res.status === 403 ? T("Buku ini hanya tersedia sebagai katalog.") : T("Maaf, buku ini tidak ditemukan."));
     man = await res.json();
-  } catch (e) { return fail(T("Tidak bisa terhubung ke server.")); }
+  } catch (e) { return fail(T("Bookshelf belum bisa dihubungi. Periksa koneksi internet Anda, lalu coba lagi.")); }
 
   document.title = `${man.judul} — Bookshelf`;
   $("bookTitle").textContent = man.judul;
@@ -1554,7 +1554,7 @@ $("backBtn").href = `/?buku=${bookId}`;
 
   try {
     const make = { epub: epubEngine, pdf: pdfEngine, cbz: comicEngine }[man.format];
-    if (!make) return fail(T("Format buku ini belum didukung."));
+    if (!make) return fail(T("Maaf, format buku ini belum bisa dibuka di Bookshelf."));
     engine = halusHalaman(await make(jumpPos ?? (resume ? saved.pos : null)));
     paintMark();
     if (!engine.highlight) $("tabHlBtn").hidden = true;
@@ -1571,7 +1571,7 @@ $("backBtn").href = `/?buku=${bookId}`;
     }
   } catch (e) {
     console.error(e);
-    return fail(T("Berkas buku tidak bisa dibuka. Coba muat ulang halaman."));
+    return fail(T("Buku ini belum bisa dibuka. Coba muat ulang halaman."));
   }
 
   if (resume) {
@@ -1590,4 +1590,4 @@ $("backBtn").href = `/?buku=${bookId}`;
 })();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-window.addEventListener("offline", () => toast(T("Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.")));
+window.addEventListener("offline", () => toast(T("Sepertinya Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.")));

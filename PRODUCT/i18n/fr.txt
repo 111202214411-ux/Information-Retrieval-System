@@ -2,7 +2,6 @@
 32dabb Aller au contenu
 081490 Mon étagère
 f2dd30 Se connecter
-7725e9 Vous êtes hors ligne. Les livres déjà ouverts restent lisibles.
 006131 <b>Lisez gratuitement avec un compte</b> · enregistrez dans Mon étagère et reprenez sur d’autres appareils.
 2ab873 Créer un compte
 040925 Cherchez un titre ou un auteur ci-dessus. Titre oublié ? Racontez simplement ici ce dont vous vous souvenez.
@@ -216,7 +215,6 @@ f1441f À lire
 28862d Rose
 7900d9 p. {n}
 f63e17 Surlignages et notes de Bookshelf · exporté le {tgl}
-e5881a Une erreur s’est produite. Réessayez.
 092904 Tome {n}
 44fd61 Terminé ✓
 21fe28 Équipe Bookshelf
@@ -305,8 +303,6 @@ e448f6 du plus ancien au plus récent
 c0a23d Ambiance : {suasana}
 6c5538 Toutes les BD
 0561d4 Tous les romans
-69cafd Chargement impossible
-3f32f1 Vérifiez votre connexion et réessayez.
 3a4d28 Réessayer
 f84cf2 Ce n’est pas un titre ?
 c675b4 Chercher « {q} » dans les histoires
@@ -314,8 +310,6 @@ c675b4 Chercher « {q} » dans les histoires
 89da18 Ouvrez les détails d’un livre et choisissez <b>Collections</b> pour l’ajouter ici.
 b1a95b Aucun livre dans « {rak} » pour l’instant
 ae775b Ouvrez les détails d’un livre et choisissez son statut. Les livres que vous lisez passent automatiquement dans « En cours ».
-b55efd Rien trouvé pour cette histoire
-4c2de9 Aucun titre ni auteur ne correspond
 f839d6 Si vous avez décrit l’histoire, essayez de {tombol}. Ou essayez un autre morceau de mot, ou parcourez par genre.
 3eb1d7 chercher par histoire
 78eb9f Pas encore de BD ici
@@ -331,7 +325,6 @@ efc1cc tome {n}
 77826d Langue du livre
 6f7c26 Œuvre de l’Équipe Bookshelf · exemple
 1e3dfd Catalogue seulement
-25018e Domaine public · fichier pas encore importé
 e31128 Incomplet
 5564f3 Se connecter pour lire
 45789c Relire
@@ -357,7 +350,6 @@ dcaf52 Fin de l’étagère
 c1d921 Garder hors ligne
 fb7663 Enregistrement… {persen} %
 e2ad20 Livre enregistré pour la lecture hors ligne
-9f332b Échec de l’enregistrement. Vérifiez votre connexion et réessayez.
 cd5eee Retiré du stockage hors ligne
 610c5a {judul} de {pengarang}
 d5db43 Lien copié
@@ -379,7 +371,6 @@ cf25f7 Compte {nama}
 735da8 Se connecter ou créer un compte
 102ced Synchronisation…
 90090b Synchronisé
-ec67d9 Échec de la synchronisation
 8df010 Gardez Mon étagère, la position de lecture, les surlignages et les signets dans votre compte pour reprendre sur d’autres appareils.
 4ad8a1 3 à 32 caractères : lettres, chiffres, points ou tirets bas.
 4138fa (peut rester vide)
@@ -387,7 +378,6 @@ cd8681 Mot de passe
 54f20a 8 caractères minimum.
 3596bc L’étagère et les surlignages déjà présents dans ce navigateur seront fusionnés avec votre compte.
 59e2b6 Synchronisé {waktu}
-57fb2b Pas encore synchronisé. Vérifiez votre connexion et réessayez.
 ecab68 Connecté en tant que <b>@{username}</b>
 942db8 Modifier le profil
 d71ed5 Synchroniser maintenant
@@ -398,7 +388,6 @@ c0a6a1 Ancien mot de passe
 34d81e Enregistrer le mot de passe
 5b7706 Les autres appareils utilisant ce compte devront se reconnecter.
 700a3d Supprimer le compte
-eff9b8 Le compte et toutes ses données sur le serveur (Mon étagère, positions de lecture, surlignages, signets) seront supprimés définitivement et ne pourront pas être récupérés.
 0bb388 Saisissez votre mot de passe pour confirmer
 5f44aa Supprimer définitivement le compte
 957238 Après la déconnexion, les données de lecture de ce navigateur sont effacées. Elles restent en sécurité dans votre compte.
@@ -411,8 +400,6 @@ ab0c01 Couleur de fond
 7cde9f Enregistrer le profil
 143353 Annuler
 f0a485 Champ
-3d6097 {label} est obligatoire.
-d255d0 {label} doit contenir au moins {n} caractères.
 e9b67e Le nom d’utilisateur ne peut contenir que des lettres, chiffres, points ou tirets bas.
 aa67a4 Connectez-vous pour lire ce livre.
 fb04fc Connectez-vous pour ouvrir Mon étagère.
@@ -425,13 +412,7 @@ e0cffc Créez un compte gratuit pour lire, enregistrer dans Mon étagère et rep
 7383cd Mot de passe oublié
 00459e Enregistrer le nouveau mot de passe
 3876f6 Masquer
-400bbb Saisissez votre nom d’utilisateur.
-7d4137 Saisissez un nouveau mot de passe.
-14dc26 Saisissez votre mot de passe.
-52eb25 Le mot de passe doit contenir au moins {n} caractères.
-0d5372 Impossible de joindre le serveur.
 0a9b99 Retour aux détails du livre
-941370 Ouverture impossible
 ec0080 {n} pour cent
 d110ab Presque fini. Marquer ce livre comme terminé ?
 cacc2a Marquer comme terminé
@@ -481,17 +462,13 @@ cfc149 page {n}
 174c53 Pas encore de surlignages. Sélectionnez du texte dans le livre (appui long sur écran tactile), puis choisissez une couleur.
 d181d4 Ajouter une note
 59ccd6 Pas encore de signets. Touchez l’icône de signet dans la barre du haut (ou appuyez sur <kbd>B</kbd>) pour marquer la page en cours.
-7c980d Saisissez au moins 2 lettres.
 2fbabc Recherche…
 89de42 Recherche… {persen} % · {n} trouvés
 9497f2 {jumlah} résultat pour « {q} » ‖ {jumlah} résultats pour « {q} »
 360731 {n} en ancienne orthographe
-8fc0f4 Aucun « {q} » dans ce livre.
 832716 ancienne orthographe
 f909f0 Lecture à voix haute (voix par défaut)…
 3e2bfe Lecture à voix haute terminée jusqu’à la fin du livre.
-fb6dce Ce navigateur ne prend pas encore en charge la lecture à voix haute.
-47fad1 Aucune voix indonésienne trouvée sur cet appareil ; utilisation de la voix par défaut.
 4e7c0e Retirer le signet de cette page
 5e4e64 Retirer le signet (B)
 2b28c6 Signet retiré
@@ -500,16 +477,10 @@ fb6dce Ce navigateur ne prend pas encore en charge la lecture à voix haute.
 788fce Catalogue
 6f143f Lisez {judul} sur Bookshelf
 622484 Ce livre n’est disponible qu’au catalogue.
-01092e Livre introuvable.
-c84a80 Le format de ce livre n’est pas encore pris en charge.
-1465b8 Impossible d’ouvrir le fichier du livre. Essayez de recharger la page.
 5dc777 Reprise là où vous en étiez
 6ef20e Recommencer depuis le début
 41341b Cette BD se lit de droite à gauche
-ef2a11 Vous êtes hors ligne. Les pages déjà chargées restent lisibles.
 9abf39 Autorisé
-2c9e75 Le jeton est incorrect ou n’est plus valide.
-45222b Échec ({kode})
 6a6630 Remplacer le fichier
 e3d2ed Ajouter un fichier
 524b95 Aucun livre ne correspond.
@@ -519,13 +490,11 @@ e3d2ed Ajouter un fichier
 edf324 Choisissez Annuler si cette œuvre n’est pas encore libre de droits.
 823575 Envoi pour « {judul} »…
 47692a Enregistré
-dee92f Le titre et l’auteur sont obligatoires.
 92e248 Enregistrement…
 0fe01e Enregistré :
 175169 (fichier présent, mais accès catalogue seulement)
 9d0926 Créer un mot de passe temporaire pour @{username} ? L’ancien mot de passe ne fonctionnera plus et tous ses appareils seront déconnectés.
 2f32ec Mot de passe temporaire pour <b>@{username}</b> : {sandi} (affiché une seule fois).
-6ba530 Échec.
 085131 il y a {n} heure ‖ il y a {n} heures
 4a0ea9 il y a {n} jour ‖ il y a {n} jours
 c720f7 Utilisateurs
@@ -579,7 +548,6 @@ a39211 Dernière activité
 932d64 Mot de passe temporaire
 0803a5 Aucun compte ne correspond.
 472ebf Pas encore de comptes.
-b8b500 Chargement impossible.
 7570a3 mis à jour à {jam}
 d42857 Tome {n} de la série {seri}
 53b9d0 Même série : {seri}
@@ -590,23 +558,14 @@ c51318 Avec une touche de {genre}
 2668ce Ambiance aussi {suasana}
 bb2a29 Histoire similaire : {kata}
 b15d10 Histoire similaire
-71c9bf Cette page du catalogue n’existe pas.
-e39b8c Type inconnu.
-e2a500 Genre inconnu.
-7fc135 Ce livre ne peut pas être téléchargé.
-f52cd9 Livre introuvable
-80b3e4 Ce livre est au catalogue seulement ; son contenu n’est pas lisible
 692cc1 Les pages image sont réservées aux BD CBZ
 f6060f le sens doit être ltr ou rtl
-7ac2b6 Page inexistante
-6eb0fb Série introuvable
 4ce671 EPUB uniquement.
 fe177d n hors limites.
 ef79fe Envoyez les données en JSON.
 9ae961 Trop volumineux.
 0a118e Ce n’est pas du JSON.
 a28260 Format de données de position inconnu.
-ea8eda Jeton administrateur incorrect ou manquant
 97cf91 Le fichier dépasse {n} Mo
 4cc552 La couverture dépasse 10 Mo
 ff788d La couverture doit être une image JPG, PNG ou WebP
@@ -620,24 +579,10 @@ b477ec Ce livre provient de data/books.json ; retirez-le de ce fichier
 38be6a Sous-genre inconnu
 56d464 Ambiance inconnue
 5f5eb5 Couverture introuvable
-e07900 Auteur introuvable
-ef29e8 Connectez-vous d’abord à votre compte.
 09bcf5 Personnage inconnu.
 dd563a Couleur inconnue.
-b5f8f8 Langue inconnue.
-3cfd2e Saisissez un nom affiché.
-df1291 Le nom affiché ne peut pas dépasser 60 caractères.
 7be4d6 Nom d’utilisateur de 3 à 32 caractères : minuscules, chiffres, points ou tirets bas.
-cf8e8e Le mot de passe ne doit pas être identique au nom d’utilisateur.
-81976a Ce nom d’utilisateur est déjà pris.
-dd43ac Trop de tentatives. Réessayez dans quelques minutes.
-ae6f59 Nom d’utilisateur ou mot de passe incorrect.
-093794 L’ancien mot de passe est incorrect.
-f22dd4 Le nouveau mot de passe doit contenir au moins {n} caractères.
-4ebcaa Mot de passe incorrect.
 06f6b1 Type de données inconnu
-5e2900 Données trop volumineuses (ex. une note de surlignage trop longue).
-91c13a Ce compte contient déjà trop de données.
 ce3f5b Fantasy
 311930 Mondes magiques, sorcellerie, créatures mythiques
 e427cc Fantasy épique
@@ -822,7 +767,6 @@ c53d41 Traduction en cours…
 2e7fec Traduit de l'indonésien · voir l'original
 e018dd Écrivez ce dont vous vous souvenez, par exemple : {contoh}
 d0415a Téléchargement du modèle de traduction… {persen} %
-b9214f Impossible de télécharger le modèle de traduction. Vérifiez votre connexion et réessayez.
 05453a Les bandes dessinées sont des images : leur texte ne peut pas être traduit automatiquement.
 1e20e8 Le contenu des PDF ne peut pas être traduit automatiquement. Sélectionnez un passage et touchez « Traduire » pour en voir le sens.
 d29ba1 Ce navigateur ne peut pas encore traduire le contenu des livres. Pour l'instant, c'est possible uniquement dans les dernières versions de Chrome et d'Edge pour ordinateur. Vous pouvez toujours sélectionner du texte et toucher « Traduire ».
@@ -866,7 +810,6 @@ a4112f Genres précédents
 83a148 Genres suivants
 6e74df Trouvez un roman ou une BD que vous aimeriez lire.
 45c1a8 Bookshelf : trouvez un roman ou une BD que vous aimeriez lire
-e9659e Introuvable
 504780 Cette série n’est pas dans le catalogue
 8c884f Cet auteur n’est pas dans le catalogue
 747b28 Le lien contient peut-être une faute ou n’est plus valide.
@@ -881,15 +824,10 @@ c6f226 Un code à 6 chiffres a été envoyé à <b>{email}</b>. Saisissez-le ici
 948687 Vérifier l'e-mail
 10224f Renvoyer ou changer d'adresse
 26c65a Envoyer le code de vérification
-20b5fa Adresse e-mail non valide.
-768eb1 Ce serveur n'est pas encore configuré pour envoyer des e-mails.
-2b0ef2 L'e-mail n'a pas pu être envoyé. Vérifiez l'adresse ou réessayez plus tard.
-fa7393 Code incorrect ou expiré.
 2aaae7 Nom d'utilisateur ou e-mail
 84add5 E-mail
 80c55c Sert à réinitialiser votre mot de passe si vous l'oubliez. N'est montré à personne.
 d98baa Demander un nouveau lien
-bd6750 Vous ne pouvez plus ouvrir cet e-mail, ou votre compte n'a pas d'e-mail ? Demandez à l'administrateur de Bookshelf de vous créer un mot de passe temporaire.
 fdf7b3 Renvoyer le lien
 d2cdd3 Pour les lecteurs qui ont oublié leur mot de passe <b>et</b> ne peuvent pas recevoir l'e-mail de réinitialisation (pas d'e-mail sur le compte, ou ils n'y ont plus accès). Créez un mot de passe temporaire, remettez-le directement au titulaire du compte, puis demandez-lui de le changer dans la fenêtre du compte.
 d842ed Annuler le changement d'e-mail
@@ -901,15 +839,77 @@ c5ff16 Saisissez l'e-mail de votre compte. Nous vous enverrons un lien pour cré
 22265e Envoyer le lien de réinitialisation
 3f2949 Créer un nouveau mot de passe
 dd41e6 Vérification du lien…
-71b28e Ce serveur Bookshelf n'est pas encore configuré pour envoyer des e-mails : le lien de réinitialisation ne peut donc pas être envoyé.
 48e61e Créez un nouveau mot de passe pour @{username}.
 29bc6c Renvoyé ✓
-c54a15 Ce lien ne peut plus être utilisé.
-ed79ef Saisissez votre nom d'utilisateur ou votre e-mail.
-c2256a Saisissez votre e-mail.
 eddb53 Consultez vos e-mails
 548dbd Si {email} est inscrit sur Bookshelf, nous avons envoyé un lien pour créer un nouveau mot de passe. Vérifiez votre boîte de réception et vos spams ; le lien est valable 60 minutes.
-1f9492 Cet e-mail est déjà utilisé par un autre compte.
-08f5ba Trop de demandes. Réessayez dans quelques minutes.
-d51fdc L'e-mail n'a pas pu être envoyé. Réessayez plus tard.
-b1b5b9 Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.
+5e6c6b Vous semblez être hors ligne. Pas d'inquiétude : les livres déjà ouverts restent lisibles.
+e50e27 Vous ne pouvez plus ouvrir cet e-mail, ou votre compte n'a pas d'e-mail ? Contactez l'administrateur de Bookshelf ; nous vous aiderons à obtenir un mot de passe temporaire.
+0a9a88 Désolé, un problème est survenu. Veuillez réessayer.
+14523d Désolé, cette page n'existe pas
+1fa0b7 Impossible de charger cette page pour le moment
+9360a5 Vérifiez votre connexion Internet, puis réessayez.
+9dd842 Nous n'avons pas encore trouvé de livre correspondant à cette histoire
+bd39ef Aucun titre ni auteur correspondant pour l'instant
+07acf2 Domaine public · fichier pas encore disponible
+32393d Le livre n'a pas pu être enregistré. Vérifiez votre connexion Internet, puis réessayez.
+15406d Synchronisation pas encore réussie
+c9e85c Pas encore synchronisé. Vérifiez votre connexion Internet, puis réessayez.
+b2c58f Votre compte et toutes ses données (Mon étagère, positions de lecture, surlignages et signets) seront supprimés définitivement, sans possibilité de récupération. Assurez-vous d'en être vraiment sûr.
+2bc200 {label} est obligatoire.
+b5fd4e {label} doit contenir au moins {n} caractères.
+186772 Cette adresse e-mail ne semble pas tout à fait correcte. Vérifiez-la, s'il vous plaît.
+f86e16 Désolé, Bookshelf ne peut pas envoyer d'e-mails pour le moment ; le lien pour créer un nouveau mot de passe ne peut donc pas encore être envoyé.
+a0db57 Impossible de joindre Bookshelf. Vérifiez votre connexion Internet, puis réessayez.
+32660d Ce lien ne peut plus être utilisé
+5fbc1c Veuillez saisir votre nom d'utilisateur ou votre e-mail.
+f2e6c6 Veuillez saisir votre nom d'utilisateur.
+8c6416 Veuillez saisir votre e-mail.
+5671e3 Veuillez saisir votre nouveau mot de passe.
+0e7886 Veuillez saisir votre mot de passe.
+6c972f Votre mot de passe doit contenir au moins {n} caractères.
+c96e5a Ce livre n'a pas pu être ouvert
+aa949b Le modèle de traduction n'a pas pu être téléchargé. Vérifiez votre connexion Internet, puis réessayez.
+28b580 Saisissez au moins 2 lettres.
+656ab5 « {q} » est introuvable dans ce livre.
+d16049 Désolé, ce navigateur ne peut pas encore lire les livres à voix haute.
+2f3451 Aucune voix indonésienne n'est encore disponible sur cet appareil ; nous utilisons la voix par défaut.
+68c523 Désolé, ce livre est introuvable.
+e08549 Désolé, Bookshelf ne peut pas encore ouvrir le format de ce livre.
+c9578d Ce livre n'a pas pu être ouvert. Essayez de recharger la page.
+2d5ef6 Vous semblez être hors ligne. Les pages déjà chargées restent lisibles.
+6bf7c5 Le jeton ne correspond pas ou n'est plus valide. Vérifiez-le, s'il vous plaît.
+30bae3 Échec ({kode})
+580ca9 Le titre et l'auteur sont obligatoires.
+2db0f8 Cela n'a pas fonctionné. Veuillez réessayer.
+494bca Les données n'ont pas pu être chargées. Veuillez réessayer.
+f2f7ee Cette page du catalogue est introuvable.
+986e59 Ce type de livre n'est pas reconnu.
+3c8041 Ce genre n'est pas reconnu.
+5c7588 Désolé, ce livre ne peut pas être téléchargé.
+74b554 Cette langue n'est pas reconnue.
+a692bb Désolé, ce livre est introuvable
+27bee9 Ce livre n'est disponible que comme fiche de catalogue ; son contenu ne peut pas encore être lu
+40e719 Cette page est introuvable
+c88dca Cette série est introuvable
+a567d4 Le jeton d'administration est manquant ou ne correspond pas
+8da85e Cet auteur est introuvable
+b1af96 Veuillez d'abord vous connecter à votre compte.
+f9c5c2 Veuillez saisir votre nom d'affichage.
+fc39d8 Votre nom d'affichage peut contenir au maximum 60 caractères.
+bf60c6 Pour votre sécurité, le mot de passe ne peut pas être identique au nom d'utilisateur.
+50bf7a Ce nom d'utilisateur est déjà pris. Essayez-en un autre.
+53423c Cet e-mail est déjà associé à un autre compte. S'il s'agit du vôtre, connectez-vous ou utilisez « Mot de passe oublié ? ».
+5614fd Trop de tentatives. Pour protéger votre compte, patientez quelques minutes puis réessayez.
+7f2b42 Le nom d'utilisateur ou le mot de passe ne correspond pas. Vérifiez-les, s'il vous plaît.
+791b7e Votre ancien mot de passe ne correspond pas.
+cbf343 Désolé, Bookshelf ne peut pas envoyer d'e-mails pour le moment.
+2f1bca Vous avez fait plusieurs demandes. Patientez quelques minutes puis réessayez.
+6fbcf9 Désolé, l'e-mail n'a pas pu être envoyé. Réessayez dans un instant.
+5f2ae8 Ce lien a expiré ou a déjà été utilisé. Veuillez en demander un nouveau.
+ef42f8 Votre nouveau mot de passe doit contenir au moins {n} caractères.
+fe8d52 Le mot de passe ne correspond pas.
+ee04ad Désolé, l'e-mail n'a pas pu être envoyé. Vérifiez l'adresse, puis réessayez.
+4bfedc Le code ne correspond pas ou a expiré.
+966721 Ces données sont trop volumineuses pour être enregistrées, par exemple une note de surlignage très longue.
+8f240f Les données de ce compte ont atteint leur limite.
