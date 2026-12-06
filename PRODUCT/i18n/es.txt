@@ -2,7 +2,6 @@
 32dabb Saltar al contenido
 081490 Mi estante
 f2dd30 Iniciar sesión
-7725e9 Estás sin conexión. Los libros que ya abriste se pueden seguir leyendo.
 006131 <b>Lee gratis con una cuenta</b> · guarda en Mi estante y continúa en otros dispositivos.
 2ab873 Crear cuenta
 040925 Busca por título o autor arriba. ¿Olvidaste el título? Cuéntanos aquí lo que recuerdes.
@@ -47,7 +46,6 @@ c9c379 Explora el catálogo libre: busca un título o autor, o simplemente cuent
 135d3e Nombre visible
 950992 (opcional)
 14c145 Nombre de usuario de 3–32 caracteres: letras, números, puntos o guiones bajos.
-e82ea2 Código de recuperación
 c4cb89 (mínimo 8 caracteres)
 f78db1 Mostrar
 2fe313 ¿Olvidaste tu contraseña?
@@ -195,7 +193,6 @@ dd9f7d Los libros de <code>data/books.json</code> no se pueden borrar aquí, per
 89fa19 Título
 719ee5 Archivo
 ff648a Origen
-bd48aa Para lectores que olvidaron su contraseña <b>y</b> perdieron su código de recuperación. Crea una contraseña temporal, entrégala directamente al titular y pídele que la cambie en la ventana de cuenta.
 40b821 Crear contraseña temporal
 9dcb1f Lista de cuentas
 37bc97 Ordenadas por actividad más reciente. Solo se muestran cantidades, nunca el contenido.
@@ -218,7 +215,6 @@ f1441f Quiero leer
 28862d Rosa
 7900d9 pág. {n}
 f63e17 Resaltados y notas de Bookshelf · exportado el {tgl}
-e5881a Algo salió mal. Inténtalo de nuevo.
 092904 Tomo {n}
 44fd61 Terminado ✓
 21fe28 Equipo Bookshelf
@@ -307,8 +303,6 @@ e448f6 ordenados desde la publicación más antigua
 c0a23d Ambiente: {suasana}
 6c5538 Todos los cómics
 0561d4 Todas las novelas
-69cafd No se pudo cargar
-3f32f1 Revisa tu conexión e inténtalo de nuevo.
 3a4d28 Reintentar
 f84cf2 ¿No es un título?
 c675b4 Buscar “{q}” en las historias
@@ -316,8 +310,6 @@ c675b4 Buscar “{q}” en las historias
 89da18 Abre los detalles de un libro y elige <b>Colecciones</b> para añadirlo aquí.
 b1a95b Aún no hay libros en “{rak}”
 ae775b Abre los detalles de un libro y elige su estado. Los libros que lees pasan solos a “Leyendo”.
-b55efd No encontramos nada con esa historia
-4c2de9 Ningún título ni autor coincide
 f839d6 Si lo que escribiste describe la historia, prueba a {tombol}. O prueba otra parte de la palabra, o explora por género.
 3eb1d7 buscar por historia
 78eb9f Aún no hay cómics aquí
@@ -333,7 +325,6 @@ efc1cc tomo {n}
 77826d Idioma del libro
 6f7c26 Obra del Equipo Bookshelf · ejemplo
 1e3dfd Solo catálogo
-25018e Dominio público · archivo aún no subido
 e31128 Incompleto
 5564f3 Inicia sesión para leer
 45789c Leer de nuevo
@@ -359,7 +350,6 @@ dcaf52 Fin del estante
 c1d921 Guardar sin conexión
 fb7663 Guardando… {persen}%
 e2ad20 Libro guardado para leer sin conexión
-9f332b No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.
 cd5eee Eliminado del almacenamiento sin conexión
 610c5a {judul} de {pengarang}
 d5db43 Enlace copiado
@@ -381,7 +371,6 @@ cf25f7 Cuenta {nama}
 735da8 Inicia sesión o crea una cuenta
 102ced Sincronizando…
 90090b Sincronizado
-ec67d9 Error al sincronizar
 8df010 Guarda Mi estante, la posición de lectura, los resaltados y los marcadores en tu cuenta para continuar en otros dispositivos.
 4ad8a1 3–32 caracteres: letras, números, puntos o guiones bajos.
 4138fa (puede quedar vacío)
@@ -389,7 +378,6 @@ cd8681 Contraseña
 54f20a Mínimo 8 caracteres.
 3596bc El estante y los resaltados que ya hay en este navegador se unirán a tu cuenta.
 59e2b6 Sincronizado {waktu}
-57fb2b Aún sin sincronizar. Revisa tu conexión e inténtalo de nuevo.
 ecab68 Sesión iniciada como <b>@{username}</b>
 942db8 Editar perfil
 d71ed5 Sincronizar ahora
@@ -400,7 +388,6 @@ c0a6a1 Contraseña anterior
 34d81e Guardar contraseña
 5b7706 Los demás dispositivos con esta cuenta tendrán que volver a iniciar sesión.
 700a3d Eliminar cuenta
-eff9b8 La cuenta y todos sus datos en el servidor (Mi estante, posiciones de lectura, resaltados, marcadores) se eliminarán para siempre y no se podrán recuperar.
 0bb388 Escribe tu contraseña para confirmar
 5f44aa Eliminar la cuenta para siempre
 957238 Al cerrar sesión se borran los datos de lectura de este navegador. Siguen a salvo en tu cuenta.
@@ -413,10 +400,7 @@ ab0c01 Color de fondo
 7cde9f Guardar perfil
 143353 Cancelar
 f0a485 Campo
-3d6097 {label} es obligatorio.
-d255d0 {label} debe tener al menos {n} caracteres.
 e9b67e El nombre de usuario solo puede tener letras, números, puntos o guiones bajos.
-30aa15 Copiado ✓
 aa67a4 Inicia sesión para leer este libro.
 fb04fc Inicia sesión para abrir Mi estante.
 8820eb Inicia sesión para guardar libros en Mi estante.
@@ -428,14 +412,7 @@ e0cffc Crea una cuenta gratis para leer, guardar en Mi estante y seguir donde lo
 7383cd Contraseña olvidada
 00459e Guardar contraseña nueva
 3876f6 Ocultar
-400bbb Escribe tu nombre de usuario.
-0eae0a El código de recuperación tiene 16 letras/números, por ejemplo ABCD-EFGH-JKLM-NPQR.
-7d4137 Escribe una contraseña nueva.
-14dc26 Escribe tu contraseña.
-52eb25 La contraseña debe tener al menos {n} caracteres.
-0d5372 No se puede conectar con el servidor.
 0a9b99 Volver a los detalles del libro
-941370 No se puede abrir
 ec0080 {n} por ciento
 d110ab Casi terminas. ¿Marcar este libro como terminado?
 cacc2a Marcar como terminado
@@ -485,17 +462,13 @@ cfc149 página {n}
 174c53 Aún no hay resaltados. Selecciona texto en el libro (mantén pulsado en pantallas táctiles) y elige un color.
 d181d4 Añadir nota
 59ccd6 Aún no hay marcadores. Toca el icono de marcador en la barra superior (o pulsa <kbd>B</kbd>) para marcar la página que estás leyendo.
-7c980d Escribe al menos 2 letras.
 2fbabc Buscando…
 89de42 Buscando… {persen}% · {n} encontrados
 9497f2 {jumlah} resultado para “{q}” ‖ {jumlah} resultados para “{q}”
 360731 {n} en ortografía antigua
-8fc0f4 No hay “{q}” en este libro.
 832716 ortografía antigua
 f909f0 Leyendo en voz alta (voz predeterminada)…
 3e2bfe Lectura en voz alta terminada hasta el final del libro.
-fb6dce Este navegador aún no admite la lectura en voz alta.
-47fad1 No se encontró una voz en indonesio en este dispositivo; se usa la voz predeterminada.
 4e7c0e Quitar el marcador de esta página
 5e4e64 Quitar marcador (B)
 2b28c6 Marcador eliminado
@@ -504,16 +477,10 @@ fb6dce Este navegador aún no admite la lectura en voz alta.
 788fce Catálogo
 6f143f Lee {judul} en Bookshelf
 622484 Este libro solo está disponible como ficha de catálogo.
-01092e Libro no encontrado.
-c84a80 El formato de este libro aún no es compatible.
-1465b8 No se puede abrir el archivo del libro. Prueba a recargar la página.
 5dc777 Continuando desde donde lo dejaste
 6ef20e Empezar desde el principio
 41341b Este cómic se lee de derecha a izquierda
-ef2a11 Estás sin conexión. Las páginas ya cargadas se pueden seguir leyendo.
 9abf39 Con permiso
-2c9e75 El token es incorrecto o ya no es válido.
-45222b Error ({kode})
 6a6630 Reemplazar archivo
 e3d2ed Añadir archivo
 524b95 Ningún libro coincide.
@@ -523,13 +490,11 @@ e3d2ed Añadir archivo
 edf324 Elige Cancelar si esta obra aún no está libre de derechos de autor.
 823575 Subiendo para “{judul}”…
 47692a Guardado
-dee92f El título y el autor son obligatorios.
 92e248 Guardando…
 0fe01e Guardado:
 175169 (hay archivo, pero el acceso es solo de catálogo)
 9d0926 ¿Crear una contraseña temporal para @{username}? La contraseña anterior dejará de funcionar y se cerrará la sesión en todos sus dispositivos.
 2f32ec Contraseña temporal para <b>@{username}</b>: {sandi} (solo se muestra esta vez).
-6ba530 Error.
 085131 hace {n} hora ‖ hace {n} horas
 4a0ea9 hace {n} día ‖ hace {n} días
 c720f7 Usuarios
@@ -583,7 +548,6 @@ a39211 Última actividad
 932d64 Contraseña temporal
 0803a5 Ninguna cuenta coincide.
 472ebf Aún no hay cuentas.
-b8b500 No se pudo cargar.
 7570a3 actualizado a las {jam}
 d42857 Tomo {n} de la serie {seri}
 53b9d0 Misma serie: {seri}
@@ -594,23 +558,14 @@ c51318 Tiene algo de {genre}
 2668ce También con ambiente {suasana}
 bb2a29 Historia parecida: {kata}
 b15d10 Historia parecida
-71c9bf Esa página del catálogo no existe.
-e39b8c Tipo desconocido.
-e2a500 Género desconocido.
-7fc135 Este libro no se puede descargar.
-f52cd9 Libro no encontrado
-80b3e4 Este libro es solo de catálogo; su contenido no está disponible para leer
 692cc1 Las páginas de imagen son solo para cómics CBZ
 f6060f la dirección debe ser ltr o rtl
-7ac2b6 La página no existe
-6eb0fb Serie no encontrada
 4ce671 Solo EPUB.
 fe177d n fuera de rango.
 ef79fe Envía los datos como JSON.
 9ae961 Demasiado grande.
 0a118e No es JSON.
 a28260 Formato de datos de ubicación desconocido.
-ea8eda El token de administrador es incorrecto o falta
 97cf91 El archivo supera los {n} MB
 4cc552 La portada supera los 10 MB
 ff788d La portada debe ser una imagen JPG, PNG o WebP
@@ -624,24 +579,10 @@ b477ec Este libro viene de data/books.json; quítalo de ese archivo
 38be6a Subgénero desconocido
 56d464 Ambiente desconocido
 5f5eb5 Portada no encontrada
-e07900 Autor no encontrado
-ef29e8 Primero inicia sesión en tu cuenta.
 09bcf5 Personaje desconocido.
 dd563a Color desconocido.
-b5f8f8 Idioma desconocido.
-3cfd2e Escribe un nombre visible.
-df1291 El nombre visible puede tener como máximo 60 caracteres.
 7be4d6 Nombre de usuario de 3–32 caracteres: minúsculas, números, puntos o guiones bajos.
-cf8e8e La contraseña no puede ser igual al nombre de usuario.
-81976a Ese nombre de usuario ya está en uso.
-dd43ac Demasiados intentos. Vuelve a intentarlo en unos minutos.
-ae6f59 Usuario o contraseña incorrectos.
-093794 La contraseña anterior es incorrecta.
-f22dd4 La contraseña nueva debe tener al menos {n} caracteres.
-4ebcaa Contraseña incorrecta.
 06f6b1 Tipo de dato desconocido
-5e2900 Los datos son demasiado grandes (p. ej., una nota de resaltado demasiado larga).
-91c13a Esta cuenta ya tiene demasiados datos.
 ce3f5b Fantasía
 311930 Mundos mágicos, hechicería, criaturas míticas
 e427cc Fantasía épica
@@ -826,7 +767,6 @@ c53d41 Traduciendo…
 2e7fec Traducido del indonesio · ver el original
 e018dd Escribe lo que recuerdes, por ejemplo: {contoh}
 d0415a Descargando el modelo de traducción… {persen}%
-b9214f No se pudo descargar el modelo de traducción. Revisa la conexión e inténtalo de nuevo.
 05453a Los cómics son imágenes, así que su texto no se puede traducir automáticamente.
 1e20e8 El contenido de los PDF no se puede traducir automáticamente. Selecciona un texto y toca «Traducir» para ver qué significa.
 d29ba1 Este navegador todavía no puede traducir el contenido de los libros. Por ahora solo está disponible en las versiones de escritorio más recientes de Chrome y Edge. Aun así, puedes seleccionar texto y tocar «Traducir».
@@ -870,7 +810,6 @@ a4112f Géneros anteriores
 83a148 Géneros siguientes
 6e74df Encuentra una novela o un cómic que quieras leer.
 45c1a8 Bookshelf: encuentra una novela o un cómic que quieras leer
-e9659e No encontrado
 504780 Esta serie no está en el catálogo
 8c884f Este autor no está en el catálogo
 747b28 Puede que el enlace tenga un error o ya no funcione.
@@ -879,50 +818,98 @@ e9659e No encontrado
 b2094c Quitar de Seguir leyendo
 d7fb4a “{judul}” se quitó de Seguir leyendo
 c8f999 Quitado de Seguir leyendo
-48bd6e Tengo un código de recuperación
-db92b6 El código de 16 caracteres que guardaste al registrarte.
-a782b5 Enviarme un código por correo
-d95bb2 Para cuentas que tienen un correo de recuperación.
-2c7858 Enviarme un código por correo
-e92697 ¿Sin código de recuperación ni correo de recuperación? Pide al administrador de Bookshelf que te cree una contraseña temporal.
-c6c4a1 Descargar (.txt)
-b782ed Guárdalo en un lugar seguro, como una nota en tu teléfono o un gestor de contraseñas. Quien tenga este código y conozca tu nombre de usuario puede cambiar tu contraseña.
-ae4442 Ya guardé este código
-05ef1d Continuar a Bookshelf
 774083 Falta
-ff9855 Guarda este código en un lugar seguro. Si olvidas tu contraseña, abre <b>Iniciar sesión → ¿Olvidaste tu contraseña?</b> e introduce tu nombre de usuario y este código. El código anterior ya no sirve.
-c596b9 Ya tienes un código de recuperación. Crea uno nuevo si lo perdiste; el anterior dejará de funcionar de inmediato.
-21e355 Aún no tienes código de recuperación. Créalo ahora y guárdalo para poder entrar aunque olvides tu contraseña.
-e92e89 Crear un nuevo código de recuperación
-05146d Correo de recuperación
-1ddd6d Sin configurar
 c6f226 Enviamos un código de 6 dígitos a <b>{email}</b>. Introdúcelo aquí (válido 15 minutos). Revisa también la carpeta de spam.
 55d220 Código del correo
 948687 Verificar correo
 10224f Reenviar o cambiar dirección
-090138 Este correo solo se usa para enviarte un código si olvidas tu contraseña.
-d0c8bb Dirección de correo
 26c65a Enviar código de verificación
-0835f4 Quitar correo
-170526 Escribe tu contraseña para quitar el correo.
-d6f9b0 Código de recuperación de Bookshelf para @{username}
-c0b2c8 Creado: {waktu}
-9b2cd3 Si olvidas tu contraseña: abre {alamat}/masuk, elige ¿Olvidaste tu contraseña? e introduce tu nombre de usuario y este código.
-20b5fa Dirección de correo no válida.
-3cca78 Crea una contraseña nueva con el código de recuperación que guardaste al registrarte.
-b6b9e1 Código del correo (6 dígitos)
-5ca301 Enviaremos un código de 6 dígitos al correo de recuperación de tu cuenta. Introduce ese código y una contraseña nueva.
-749fe5 Si esta cuenta tiene correo de recuperación, el código ya se envió. Revisa la bandeja de entrada y el spam; el código vale 15 minutos.
-1a5af6 Reenviar código
-dcddc7 El código del correo tiene 6 dígitos.
-b1b11d Guarda tu código de recuperación
-07cc50 Nueva contraseña guardada
-ad3840 Tu cuenta está creada. Si algún día olvidas tu contraseña, este código es la única forma de crear una nueva (salvo que añadas un correo de recuperación más adelante). Solo se muestra una vez.
-a432b7 Tu código de recuperación anterior ya no sirve. Este es el nuevo; guárdalo por si acaso.
-db9613 Código de recuperación para @{username}:
-768eb1 Este servidor aún no está configurado para enviar correos.
-00e316 Demasiadas solicitudes de código. Inténtalo de nuevo en unos minutos.
-3b69b9 No se pudo enviar el correo. Inténtalo más tarde o usa tu código de recuperación.
-64364c Nombre de usuario o código incorrecto, o el código ha caducado.
-2b0ef2 No se pudo enviar el correo. Revisa la dirección o inténtalo más tarde.
-fa7393 Código incorrecto o caducado.
+2aaae7 Nombre de usuario o correo
+84add5 Correo electrónico
+80c55c Se usa para restablecer tu contraseña si la olvidas. No se muestra a nadie.
+d98baa Pedir un enlace nuevo
+fdf7b3 Reenviar enlace
+d2cdd3 Para lectores que olvidaron su contraseña <b>y</b> no pueden recibir el correo de restablecimiento (la cuenta no tiene correo o ya no pueden abrirlo). Crea una contraseña temporal, entrégala directamente al titular de la cuenta y pídele que la cambie en la ventana de la cuenta.
+d842ed Cancelar el cambio de correo
+ab49d8 Si olvidas tu contraseña, enviaremos a este correo un enlace para crear una nueva.
+3ea7ee Tu cuenta aún no tiene correo. Sin él, no podrás restablecer tu contraseña por tu cuenta si la olvidas.
+6e78b1 Correo nuevo
+088601 Guardar correo
+c5ff16 Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.
+22265e Enviar enlace de restablecimiento
+3f2949 Crear una contraseña nueva
+dd41e6 Comprobando el enlace…
+48e61e Crea una contraseña nueva para @{username}.
+29bc6c Enviado de nuevo ✓
+eddb53 Revisa tu correo
+548dbd Si {email} está registrado en Bookshelf, te enviamos un enlace para crear una contraseña nueva. Revisa la bandeja de entrada y el spam; el enlace vale 60 minutos.
+5e6c6b Parece que no tienes conexión. Tranquilo: los libros que ya abriste se pueden seguir leyendo.
+e50e27 ¿Ya no puedes abrir ese correo o tu cuenta no tiene correo? Escribe al administrador de Bookshelf; te ayudaremos a crear una contraseña temporal.
+0a9a88 Lo sentimos, algo salió mal. Inténtalo de nuevo.
+14523d Lo sentimos, esta página no existe
+1fa0b7 No se pudo cargar esta página
+9360a5 Revisa tu conexión a internet y vuelve a intentarlo.
+9dd842 Todavía no encontramos un libro con esa historia
+bd39ef Todavía no hay títulos ni autores que coincidan
+07acf2 Dominio público · archivo aún no disponible
+32393d No se pudo guardar el libro. Revisa tu conexión a internet y vuelve a intentarlo.
+15406d Aún no se pudo sincronizar
+c9e85c Aún sin sincronizar. Revisa tu conexión a internet y vuelve a intentarlo.
+b2c58f Tu cuenta y todos sus datos (Mi estante, posiciones de lectura, subrayados y marcadores) se borrarán para siempre y no se podrán recuperar. Asegúrate de que de verdad quieres hacerlo.
+2bc200 {label} es obligatorio.
+b5fd4e {label} necesita al menos {n} caracteres.
+186772 Ese correo no parece del todo correcto. Revísalo, por favor.
+f86e16 Lo sentimos, Bookshelf no puede enviar correos ahora mismo, así que todavía no se puede enviar el enlace para crear una contraseña nueva.
+a0db57 No pudimos conectar con Bookshelf. Revisa tu conexión a internet y vuelve a intentarlo.
+32660d Este enlace ya no se puede usar
+5fbc1c Escribe tu nombre de usuario o tu correo.
+f2e6c6 Escribe tu nombre de usuario.
+8c6416 Escribe tu correo.
+5671e3 Escribe tu contraseña nueva.
+0e7886 Escribe tu contraseña.
+6c972f Tu contraseña necesita al menos {n} caracteres.
+c96e5a No se pudo abrir este libro
+aa949b No se pudo descargar el modelo de traducción. Revisa tu conexión a internet y vuelve a intentarlo.
+28b580 Escribe al menos 2 letras.
+656ab5 No encontramos “{q}” en este libro.
+d16049 Lo sentimos, este navegador aún no puede leer libros en voz alta.
+2f3451 Este dispositivo aún no tiene voz en indonesio, así que usamos la voz predeterminada.
+68c523 Lo sentimos, no encontramos este libro.
+e08549 Lo sentimos, Bookshelf aún no puede abrir el formato de este libro.
+c9578d No se pudo abrir este libro. Prueba a recargar la página.
+2d5ef6 Parece que no tienes conexión. Las páginas que ya cargaron se pueden seguir leyendo.
+6bf7c5 El token no coincide o ya no es válido. Revísalo, por favor.
+30bae3 No funcionó ({kode})
+580ca9 El título y el autor son obligatorios.
+2db0f8 No funcionó. Inténtalo de nuevo.
+494bca No se pudieron cargar los datos. Inténtalo de nuevo.
+f2f7ee No encontramos esta página del catálogo.
+986e59 No reconocemos este tipo de libro.
+3c8041 No reconocemos este género.
+5c7588 Lo sentimos, este libro no se puede descargar.
+74b554 No reconocemos este idioma.
+a692bb Lo sentimos, no encontramos este libro
+27bee9 Este libro solo está disponible como ficha de catálogo, así que todavía no se puede leer
+40e719 No encontramos esta página
+c88dca No encontramos esta serie
+a567d4 Falta el token de administrador o no coincide
+8da85e No encontramos a este autor
+b1af96 Primero inicia sesión en tu cuenta, por favor.
+f9c5c2 Escribe tu nombre visible.
+fc39d8 Tu nombre visible puede tener como máximo 60 caracteres.
+bf60c6 Por tu seguridad, la contraseña no puede ser igual a tu nombre de usuario.
+50bf7a Ese nombre de usuario ya está en uso. Prueba con otro.
+53423c Este correo ya está registrado en otra cuenta. Si es tuya, inicia sesión o usa ¿Olvidaste tu contraseña?
+5614fd Demasiados intentos. Para proteger tu cuenta, espera unos minutos y vuelve a intentarlo.
+7f2b42 El nombre de usuario o la contraseña no coinciden. Revísalos, por favor.
+791b7e Tu contraseña anterior no coincide.
+cbf343 Lo sentimos, Bookshelf no puede enviar correos ahora mismo.
+2f1bca Ya hiciste bastantes solicitudes. Espera unos minutos y vuelve a intentarlo.
+6fbcf9 Lo sentimos, no se pudo enviar el correo. Inténtalo de nuevo en un momento.
+5f2ae8 Este enlace caducó o ya se usó. Pide uno nuevo, por favor.
+ef42f8 Tu contraseña nueva necesita al menos {n} caracteres.
+fe8d52 La contraseña no coincide.
+ee04ad Lo sentimos, no se pudo enviar el correo. Revisa la dirección y vuelve a intentarlo.
+4bfedc El código no coincide o ya caducó.
+966721 Estos datos son demasiado grandes para guardarlos, por ejemplo una nota de subrayado muy larga.
+8f240f Los datos de esta cuenta llegaron a su límite.

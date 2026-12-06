@@ -36,7 +36,7 @@ def list_books(request: Request, genre: Optional[str] = None, jenis: Jenis = Non
 def get_book(request: Request, book_id: int):
     book = _svc(request).by_id.get(book_id)
     if not book:
-        raise HTTPException(404, "Buku tidak ditemukan")
+        raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
     return book
 
 
@@ -59,7 +59,7 @@ def get_cover(request: Request, book_id: int):
 def similar(request: Request, book_id: int, limit: int = 6):
     """Buku yang berkaitan: seri yang sama, penulis yang sama, genre/suasana, dan cerita yang mirip."""
     if book_id not in _svc(request).by_id:
-        raise HTTPException(404, "Buku tidak ditemukan")
+        raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
     return {"results": _svc(request).similar_books(book_id, limit=max(1, min(limit, 20)))}
 
 
@@ -96,5 +96,5 @@ def genres(request: Request):
 def author(request: Request, slug: str):
     data = _svc(request).author(slug)
     if not data:
-        raise HTTPException(404, "Penulis tidak ditemukan")
+        raise HTTPException(404, "Penulis ini tidak ditemukan")
     return data

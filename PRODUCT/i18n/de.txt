@@ -2,7 +2,6 @@
 32dabb Zum Inhalt springen
 081490 Mein Regal
 f2dd30 Anmelden
-7725e9 Du bist offline. Bereits geöffnete Bücher kannst du weiterlesen.
 006131 <b>Mit Konto kostenlos lesen</b> · in Mein Regal speichern und auf anderen Geräten weiterlesen.
 2ab873 Konto erstellen
 040925 Suche oben nach Titel oder Autor. Titel vergessen? Beschreib hier einfach, woran du dich erinnerst.
@@ -47,7 +46,6 @@ c9c379 Stöbere frei im Katalog: suche nach Titel oder Autor oder beschreib einf
 135d3e Anzeigename
 950992 (optional)
 14c145 Benutzername mit 3–32 Zeichen: Buchstaben, Ziffern, Punkte oder Unterstriche.
-e82ea2 Wiederherstellungscode
 c4cb89 (mindestens 8 Zeichen)
 f78db1 Anzeigen
 2fe313 Passwort vergessen?
@@ -195,7 +193,6 @@ dd9f7d Bücher aus <code>data/books.json</code> können hier nicht gelöscht wer
 89fa19 Titel
 719ee5 Datei
 ff648a Quelle
-bd48aa Für Leser, die ihr Passwort vergessen <b>und</b> ihren Wiederherstellungscode verloren haben. Erstelle ein vorläufiges Passwort, gib es direkt an die Kontoinhaberin oder den Kontoinhaber und bitte darum, es im Kontofenster zu ändern.
 40b821 Vorläufiges Passwort erstellen
 9dcb1f Kontoliste
 37bc97 Nach letzter Aktivität sortiert. Es werden nur Anzahlen gezeigt, nie Inhalte.
@@ -218,7 +215,6 @@ f1441f Will ich lesen
 28862d Rosa
 7900d9 S. {n}
 f63e17 Markierungen und Notizen aus Bookshelf · exportiert am {tgl}
-e5881a Etwas ist schiefgelaufen. Bitte versuch es noch einmal.
 092904 Band {n}
 44fd61 Gelesen ✓
 21fe28 Bookshelf-Team
@@ -307,8 +303,6 @@ e448f6 vom ältesten Erscheinungsjahr an sortiert
 c0a23d Stimmung: {suasana}
 6c5538 Alle Comics
 0561d4 Alle Romane
-69cafd Laden fehlgeschlagen
-3f32f1 Prüfe deine Verbindung und versuch es noch einmal.
 3a4d28 Erneut versuchen
 f84cf2 Kein Titel?
 c675b4 „{q}“ in Handlungen suchen
@@ -316,8 +310,6 @@ c675b4 „{q}“ in Handlungen suchen
 89da18 Öffne die Details eines Buches und wähle <b>Sammlungen</b>, um es hier hinzuzufügen.
 b1a95b Noch keine Bücher in „{rak}“
 ae775b Öffne die Details eines Buches und wähle den Status. Bücher, die du liest, landen automatisch unter „Lese ich gerade“.
-b55efd Zu dieser Geschichte nichts gefunden
-4c2de9 Kein passender Titel oder Autor
 f839d6 Wenn du die Handlung beschrieben hast, versuch die {tombol}. Oder probier einen anderen Wortteil oder stöbere nach Genre.
 3eb1d7 Suche nach Handlung
 78eb9f Hier gibt es noch keine Comics
@@ -333,7 +325,6 @@ efc1cc Band {n}
 77826d Sprache des Buches
 6f7c26 Vom Bookshelf-Team · Beispiel
 1e3dfd Nur Katalog
-25018e Gemeinfrei · Datei noch nicht hochgeladen
 e31128 Unvollständig
 5564f3 Zum Lesen anmelden
 45789c Noch einmal lesen
@@ -359,7 +350,6 @@ dcaf52 Ende des Regals
 c1d921 Offline speichern
 fb7663 Wird gespeichert… {persen} %
 e2ad20 Buch zum Offline-Lesen gespeichert
-9f332b Speichern fehlgeschlagen. Prüfe deine Verbindung und versuch es noch einmal.
 cd5eee Aus dem Offline-Speicher entfernt
 610c5a {judul} von {pengarang}
 d5db43 Link kopiert
@@ -381,7 +371,6 @@ cf25f7 Konto {nama}
 735da8 Anmelden oder Konto erstellen
 102ced Wird synchronisiert…
 90090b Synchronisiert
-ec67d9 Synchronisierung fehlgeschlagen
 8df010 Speichere Mein Regal, Leseposition, Markierungen und Lesezeichen in deinem Konto, um auf anderen Geräten weiterzulesen.
 4ad8a1 3–32 Zeichen: Buchstaben, Ziffern, Punkte oder Unterstriche.
 4138fa (darf leer bleiben)
@@ -389,7 +378,6 @@ cd8681 Passwort
 54f20a Mindestens 8 Zeichen.
 3596bc Regal und Markierungen, die schon in diesem Browser sind, werden mit deinem Konto zusammengeführt.
 59e2b6 Synchronisiert {waktu}
-57fb2b Noch nicht synchronisiert. Prüfe deine Verbindung und versuch es noch einmal.
 ecab68 Angemeldet als <b>@{username}</b>
 942db8 Profil bearbeiten
 d71ed5 Jetzt synchronisieren
@@ -400,7 +388,6 @@ c0a6a1 Altes Passwort
 34d81e Passwort speichern
 5b7706 Andere Geräte mit diesem Konto müssen sich neu anmelden.
 700a3d Konto löschen
-eff9b8 Das Konto und alle Daten auf dem Server (Mein Regal, Lesepositionen, Markierungen, Lesezeichen) werden dauerhaft gelöscht und können nicht wiederhergestellt werden.
 0bb388 Zur Bestätigung Passwort eingeben
 5f44aa Konto endgültig löschen
 957238 Nach dem Abmelden werden die Lesedaten in diesem Browser gelöscht. In deinem Konto bleiben sie sicher.
@@ -413,10 +400,7 @@ ab0c01 Hintergrundfarbe
 7cde9f Profil speichern
 143353 Abbrechen
 f0a485 Feld
-3d6097 {label} fehlt noch.
-d255d0 {label} braucht mindestens {n} Zeichen.
 e9b67e Der Benutzername darf nur Buchstaben, Ziffern, Punkte oder Unterstriche enthalten.
-30aa15 Kopiert ✓
 aa67a4 Melde dich an, um dieses Buch zu lesen.
 fb04fc Melde dich an, um Mein Regal zu öffnen.
 8820eb Melde dich an, um Bücher in Mein Regal zu speichern.
@@ -428,14 +412,7 @@ e0cffc Erstelle ein kostenloses Konto, um zu lesen, in Mein Regal zu speichern u
 7383cd Passwort vergessen
 00459e Neues Passwort speichern
 3876f6 Verbergen
-400bbb Bitte gib deinen Benutzernamen ein.
-0eae0a Der Wiederherstellungscode hat 16 Buchstaben/Ziffern, zum Beispiel ABCD-EFGH-JKLM-NPQR.
-7d4137 Bitte gib ein neues Passwort ein.
-14dc26 Bitte gib dein Passwort ein.
-52eb25 Das Passwort braucht mindestens {n} Zeichen.
-0d5372 Keine Verbindung zum Server.
 0a9b99 Zurück zu den Buchdetails
-941370 Kann nicht geöffnet werden
 ec0080 {n} Prozent
 d110ab Fast geschafft. Dieses Buch als gelesen markieren?
 cacc2a Als gelesen markieren
@@ -485,17 +462,13 @@ cfc149 Seite {n}
 174c53 Noch keine Markierungen. Wähle im Buch Text aus (auf Touchscreens lange drücken) und dann eine Farbe.
 d181d4 Notiz hinzufügen
 59ccd6 Noch keine Lesezeichen. Tippe oben auf das Lesezeichen-Symbol (oder drücke <kbd>B</kbd>), um die aktuelle Seite zu markieren.
-7c980d Mindestens 2 Buchstaben eingeben.
 2fbabc Suche läuft…
 89de42 Suche läuft… {persen} % · {n} gefunden
 9497f2 {jumlah} Treffer für „{q}“
 360731 {n} in alter Schreibweise
-8fc0f4 Kein „{q}“ in diesem Buch.
 832716 alte Schreibweise
 f909f0 Wird vorgelesen (Standardstimme)…
 3e2bfe Bis zum Ende des Buches vorgelesen.
-fb6dce Dieser Browser unterstützt das Vorlesen noch nicht.
-47fad1 Auf diesem Gerät wurde keine indonesische Stimme gefunden; die Standardstimme wird verwendet.
 4e7c0e Lesezeichen auf dieser Seite entfernen
 5e4e64 Lesezeichen entfernen (B)
 2b28c6 Lesezeichen entfernt
@@ -504,16 +477,10 @@ fb6dce Dieser Browser unterstützt das Vorlesen noch nicht.
 788fce Katalog
 6f143f Lies {judul} auf Bookshelf
 622484 Dieses Buch ist nur als Katalogeintrag verfügbar.
-01092e Buch nicht gefunden.
-c84a80 Das Format dieses Buches wird noch nicht unterstützt.
-1465b8 Die Buchdatei lässt sich nicht öffnen. Lade die Seite neu.
 5dc777 Weiter an der letzten Stelle
 6ef20e Von vorn beginnen
 41341b Dieser Comic wird von rechts nach links gelesen
-ef2a11 Du bist offline. Bereits geladene Seiten kannst du weiterlesen.
 9abf39 Genehmigt
-2c9e75 Der Token ist falsch oder nicht mehr gültig.
-45222b Fehlgeschlagen ({kode})
 6a6630 Datei ersetzen
 e3d2ed Datei hinzufügen
 524b95 Keine passenden Bücher.
@@ -523,13 +490,11 @@ e3d2ed Datei hinzufügen
 edf324 Wähle Abbrechen, wenn das Werk noch urheberrechtlich geschützt ist.
 823575 Hochladen für „{judul}“…
 47692a Gespeichert
-dee92f Titel und Autor sind Pflichtfelder.
 92e248 Wird gespeichert…
 0fe01e Gespeichert:
 175169 (Datei vorhanden, aber Zugang nur Katalog)
 9d0926 Vorläufiges Passwort für @{username} erstellen? Das alte Passwort gilt dann nicht mehr und alle Geräte werden abgemeldet.
 2f32ec Vorläufiges Passwort für <b>@{username}</b>: {sandi} (wird nur dieses eine Mal angezeigt).
-6ba530 Fehlgeschlagen.
 085131 vor {n} Stunde ‖ vor {n} Stunden
 4a0ea9 vor {n} Tag ‖ vor {n} Tagen
 c720f7 Nutzer
@@ -583,7 +548,6 @@ a39211 Zuletzt aktiv
 932d64 Vorläufiges Passwort
 0803a5 Keine passenden Konten.
 472ebf Noch keine Konten.
-b8b500 Laden fehlgeschlagen.
 7570a3 aktualisiert {jam}
 d42857 Band {n} der Reihe {seri}
 53b9d0 Gleiche Reihe: {seri}
@@ -594,23 +558,14 @@ c51318 Mit etwas {genre}
 2668ce Ebenfalls Stimmung: {suasana}
 bb2a29 Ähnliche Handlung: {kata}
 b15d10 Ähnliche Handlung
-71c9bf Diese Katalogseite gibt es nicht.
-e39b8c Unbekannte Art.
-e2a500 Unbekanntes Genre.
-7fc135 Dieses Buch kann nicht heruntergeladen werden.
-f52cd9 Buch nicht gefunden
-80b3e4 Dieses Buch ist nur im Katalog; sein Inhalt ist nicht lesbar
 692cc1 Bildseiten gibt es nur für CBZ-Comics
 f6060f Richtung muss ltr oder rtl sein
-7ac2b6 Seite existiert nicht
-6eb0fb Reihe nicht gefunden
 4ce671 Nur für EPUB.
 fe177d n ist ungültig.
 ef79fe Sende die Daten als JSON.
 9ae961 Zu groß.
 0a118e Kein JSON.
 a28260 Unbekanntes Format der Positionsdaten.
-ea8eda Admin-Token falsch oder fehlt
 97cf91 Die Datei ist größer als {n} MB
 4cc552 Das Cover ist größer als 10 MB
 ff788d Das Cover muss ein JPG-, PNG- oder WebP-Bild sein
@@ -624,24 +579,10 @@ b477ec Dieses Buch stammt aus data/books.json; entferne es aus dieser Datei
 38be6a Unbekanntes Subgenre
 56d464 Unbekannte Stimmung
 5f5eb5 Cover nicht gefunden
-e07900 Autor nicht gefunden
-ef29e8 Melde dich zuerst bei deinem Konto an.
 09bcf5 Unbekannte Figur.
 dd563a Unbekannte Farbe.
-b5f8f8 Unbekannte Sprache.
-3cfd2e Bitte gib einen Anzeigenamen ein.
-df1291 Der Anzeigename darf höchstens 60 Zeichen lang sein.
 7be4d6 Benutzername mit 3–32 Zeichen: Kleinbuchstaben, Ziffern, Punkte oder Unterstriche.
-cf8e8e Das Passwort darf nicht mit dem Benutzernamen übereinstimmen.
-81976a Dieser Benutzername ist schon vergeben.
-dd43ac Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.
-ae6f59 Benutzername oder Passwort falsch.
-093794 Das alte Passwort ist falsch.
-f22dd4 Das neue Passwort braucht mindestens {n} Zeichen.
-4ebcaa Falsches Passwort.
 06f6b1 Unbekannte Datenart
-5e2900 Die Daten sind zu groß (z. B. eine zu lange Notiz zu einer Markierung).
-91c13a Dieses Konto hat bereits zu viele Daten.
 ce3f5b Fantasy
 311930 Magische Welten, Zauberei, Fabelwesen
 e427cc Epische Fantasy
@@ -826,7 +767,6 @@ c53d41 Wird übersetzt…
 2e7fec Aus dem Indonesischen übersetzt · Original ansehen
 e018dd Schreib, woran du dich erinnerst, zum Beispiel: {contoh}
 d0415a Übersetzungsmodell wird heruntergeladen… {persen} %
-b9214f Das Übersetzungsmodell konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuch es noch einmal.
 05453a Comics bestehen aus Bildern, deshalb kann ihr Text nicht automatisch übersetzt werden.
 1e20e8 PDF-Inhalte können nicht automatisch übersetzt werden. Markiere Text und tippe auf „Übersetzen“, um die Bedeutung zu sehen.
 d29ba1 Dieser Browser kann Buchinhalte noch nicht übersetzen. Derzeit geht das nur in den neuesten Desktop-Versionen von Chrome und Edge. Du kannst trotzdem Text markieren und auf „Übersetzen“ tippen.
@@ -870,7 +810,6 @@ a4112f Vorherige Genres
 83a148 Nächste Genres
 6e74df Finde einen Roman oder Comic, den du lesen möchtest.
 45c1a8 Bookshelf: finde einen Roman oder Comic, den du lesen möchtest
-e9659e Nicht gefunden
 504780 Diese Reihe ist nicht im Katalog
 8c884f Diese Autorin oder dieser Autor ist nicht im Katalog
 747b28 Der Link enthält vielleicht einen Tippfehler oder gilt nicht mehr.
@@ -879,50 +818,98 @@ e9659e Nicht gefunden
 b2094c Aus Weiterlesen entfernen
 d7fb4a „{judul}“ aus Weiterlesen entfernt
 c8f999 Aus Weiterlesen entfernt
-48bd6e Ich habe einen Wiederherstellungscode
-db92b6 Der 16-stellige Code, den du bei der Registrierung gespeichert hast.
-a782b5 Code per E-Mail senden
-d95bb2 Für Konten mit hinterlegter Wiederherstellungs-E-Mail.
-2c7858 Code per E-Mail senden
-e92697 Kein Wiederherstellungscode und keine E-Mail hinterlegt? Bitte den Bookshelf-Administrator um ein vorläufiges Passwort.
-c6c4a1 Herunterladen (.txt)
-b782ed Bewahre ihn sicher auf, etwa in einer Notiz auf dem Handy oder in einem Passwortmanager. Wer diesen Code hat und deinen Benutzernamen kennt, kann dein Passwort ändern.
-ae4442 Ich habe diesen Code gespeichert
-05ef1d Weiter zu Bookshelf
 774083 Fehlt noch
-ff9855 Bewahre diesen Code sicher auf. Wenn du dein Passwort vergisst, öffne <b>Anmelden → Passwort vergessen?</b> und gib deinen Benutzernamen und diesen Code ein. Der alte Code gilt nicht mehr.
-c596b9 Du hast bereits einen Wiederherstellungscode. Erstelle einen neuen, falls er verloren ist; der alte gilt dann sofort nicht mehr.
-21e355 Du hast noch keinen Wiederherstellungscode. Erstelle jetzt einen und speichere ihn, damit du dich auch mit vergessenem Passwort anmelden kannst.
-e92e89 Neuen Wiederherstellungscode erstellen
-05146d Wiederherstellungs-E-Mail
-1ddd6d Nicht eingerichtet
 c6f226 Ein 6-stelliger Code wurde an <b>{email}</b> gesendet. Gib ihn hier ein (15 Minuten gültig). Sieh auch im Spam-Ordner nach.
 55d220 Code aus der E-Mail
 948687 E-Mail bestätigen
 10224f Erneut senden oder Adresse ändern
-090138 Diese E-Mail dient nur dazu, dir einen Code zu senden, wenn du dein Passwort vergisst.
-d0c8bb E-Mail-Adresse
 26c65a Bestätigungscode senden
-0835f4 E-Mail entfernen
-170526 Gib dein Passwort ein, um die E-Mail zu entfernen.
-d6f9b0 Bookshelf-Wiederherstellungscode für @{username}
-c0b2c8 Erstellt: {waktu}
-9b2cd3 Passwort vergessen? Öffne {alamat}/masuk, wähle „Passwort vergessen?“ und gib deinen Benutzernamen und diesen Code ein.
-20b5fa Ungültige E-Mail-Adresse.
-3cca78 Lege mit dem Wiederherstellungscode, den du bei der Registrierung gespeichert hast, ein neues Passwort fest.
-b6b9e1 Code aus der E-Mail (6 Ziffern)
-5ca301 Wir senden einen 6-stelligen Code an die Wiederherstellungs-E-Mail deines Kontos. Gib den Code und ein neues Passwort ein.
-749fe5 Falls dieses Konto eine Wiederherstellungs-E-Mail hat, wurde der Code gesendet. Sieh im Posteingang und im Spam-Ordner nach; der Code gilt 15 Minuten.
-1a5af6 Code erneut senden
-dcddc7 Der Code aus der E-Mail hat 6 Ziffern.
-b1b11d Speichere deinen Wiederherstellungscode
-07cc50 Neues Passwort gespeichert
-ad3840 Dein Konto wurde erstellt. Wenn du dein Passwort einmal vergisst, ist dieser Code der einzige Weg zu einem neuen (außer du richtest später eine Wiederherstellungs-E-Mail ein). Er wird nur einmal angezeigt.
-a432b7 Dein alter Wiederherstellungscode gilt nicht mehr. Hier ist dein neuer; bewahre ihn für alle Fälle auf.
-db9613 Wiederherstellungscode für @{username}:
-768eb1 Dieser Server ist noch nicht für den E-Mail-Versand eingerichtet.
-00e316 Zu viele Code-Anfragen. Versuche es in ein paar Minuten erneut.
-3b69b9 Die E-Mail konnte nicht gesendet werden. Versuche es später erneut oder nutze deinen Wiederherstellungscode.
-64364c Falscher Benutzername oder Code, oder der Code ist abgelaufen.
-2b0ef2 Die E-Mail konnte nicht gesendet werden. Prüfe die Adresse oder versuche es später erneut.
-fa7393 Falscher oder abgelaufener Code.
+2aaae7 Benutzername oder E-Mail
+84add5 E-Mail
+80c55c Wird zum Zurücksetzen deines Passworts verwendet, falls du es vergisst. Wird niemandem angezeigt.
+d98baa Neuen Link anfordern
+fdf7b3 Link erneut senden
+d2cdd3 Für Leser, die ihr Passwort vergessen haben <b>und</b> die E-Mail zum Zurücksetzen nicht empfangen können (keine E-Mail im Konto oder kein Zugriff mehr darauf). Erstelle ein vorläufiges Passwort, gib es direkt dem Kontoinhaber und bitte ihn, es im Kontofenster zu ändern.
+d842ed E-Mail-Änderung abbrechen
+ab49d8 Wenn du dein Passwort vergisst, wird an diese E-Mail ein Link zum Festlegen eines neuen gesendet.
+3ea7ee Dein Konto hat noch keine E-Mail. Ohne E-Mail kannst du dein Passwort nicht selbst zurücksetzen, wenn du es vergisst.
+6e78b1 Neue E-Mail
+088601 E-Mail speichern
+c5ff16 Gib die E-Mail deines Kontos ein. Wir senden dir einen Link, um ein neues Passwort festzulegen.
+22265e Link zum Zurücksetzen senden
+3f2949 Neues Passwort festlegen
+dd41e6 Link wird geprüft…
+48e61e Lege ein neues Passwort für @{username} fest.
+29bc6c Erneut gesendet ✓
+eddb53 Sieh in deinen E-Mails nach
+548dbd Falls {email} bei Bookshelf registriert ist, haben wir einen Link zum Festlegen eines neuen Passworts gesendet. Sieh im Posteingang und im Spam-Ordner nach; der Link gilt 60 Minuten.
+5e6c6b Du scheinst offline zu sein. Keine Sorge, Bücher, die du schon geöffnet hast, kannst du weiterlesen.
+e50e27 Kannst du diese E-Mail nicht mehr öffnen oder hat dein Konto keine E-Mail? Wende dich an den Bookshelf-Administrator; wir helfen dir mit einem vorläufigen Passwort.
+0a9a88 Entschuldigung, da ist etwas schiefgelaufen. Bitte versuche es noch einmal.
+14523d Diese Seite gibt es leider nicht
+1fa0b7 Diese Seite konnte nicht geladen werden
+9360a5 Prüfe deine Internetverbindung und versuche es dann noch einmal.
+9dd842 Wir haben noch kein Buch zu dieser Geschichte gefunden
+bd39ef Noch kein passender Titel oder Autor
+07acf2 Gemeinfrei · Datei noch nicht verfügbar
+32393d Das Buch konnte nicht gespeichert werden. Prüfe deine Internetverbindung und versuche es erneut.
+15406d Synchronisierung noch nicht gelungen
+c9e85c Noch nicht synchronisiert. Prüfe deine Internetverbindung und versuche es erneut.
+b2c58f Dein Konto und alle Daten (Mein Regal, Lesepositionen, Markierungen und Lesezeichen) werden endgültig gelöscht und können nicht wiederhergestellt werden. Bitte sei dir ganz sicher.
+2bc200 {label} wird benötigt.
+b5fd4e {label} braucht mindestens {n} Zeichen.
+186772 Diese E-Mail-Adresse sieht noch nicht ganz richtig aus. Bitte prüfe sie noch einmal.
+f86e16 Bookshelf kann im Moment leider keine E-Mails senden, daher kann der Link für ein neues Passwort noch nicht verschickt werden.
+a0db57 Bookshelf ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.
+32660d Dieser Link kann nicht mehr verwendet werden
+5fbc1c Bitte gib deinen Benutzernamen oder deine E-Mail ein.
+f2e6c6 Bitte gib deinen Benutzernamen ein.
+8c6416 Bitte gib deine E-Mail ein.
+5671e3 Bitte gib dein neues Passwort ein.
+0e7886 Bitte gib dein Passwort ein.
+6c972f Dein Passwort braucht mindestens {n} Zeichen.
+c96e5a Dieses Buch konnte nicht geöffnet werden
+aa949b Das Übersetzungsmodell konnte nicht heruntergeladen werden. Prüfe deine Internetverbindung und versuche es erneut.
+28b580 Gib mindestens 2 Buchstaben ein.
+656ab5 „{q}“ wurde in diesem Buch nicht gefunden.
+d16049 Dieser Browser kann leider noch nicht vorlesen.
+2f3451 Auf diesem Gerät gibt es noch keine indonesische Stimme, daher nutzen wir die Standardstimme.
+68c523 Dieses Buch wurde leider nicht gefunden.
+e08549 Bookshelf kann das Format dieses Buches leider noch nicht öffnen.
+c9578d Dieses Buch konnte nicht geöffnet werden. Lade die Seite neu.
+2d5ef6 Du scheinst offline zu sein. Bereits geladene Seiten kannst du weiterlesen.
+6bf7c5 Der Token passt nicht oder ist nicht mehr gültig. Bitte prüfe ihn noch einmal.
+30bae3 Hat nicht geklappt ({kode})
+580ca9 Titel und Autor werden benötigt.
+2db0f8 Das hat nicht geklappt. Bitte versuche es noch einmal.
+494bca Die Daten konnten nicht geladen werden. Bitte versuche es noch einmal.
+f2f7ee Diese Katalogseite wurde nicht gefunden.
+986e59 Diese Buchart ist nicht bekannt.
+3c8041 Dieses Genre ist nicht bekannt.
+5c7588 Dieses Buch kann leider nicht heruntergeladen werden.
+74b554 Diese Sprache ist nicht bekannt.
+a692bb Dieses Buch wurde leider nicht gefunden
+27bee9 Dieses Buch ist nur als Katalogeintrag verfügbar, sein Inhalt kann noch nicht gelesen werden
+40e719 Diese Seite wurde nicht gefunden
+c88dca Diese Reihe wurde nicht gefunden
+a567d4 Der Admin-Token fehlt oder passt nicht
+8da85e Dieser Autor wurde nicht gefunden
+b1af96 Bitte melde dich zuerst bei deinem Konto an.
+f9c5c2 Bitte gib deinen Anzeigenamen ein.
+fc39d8 Dein Anzeigename darf höchstens 60 Zeichen lang sein.
+bf60c6 Zu deiner Sicherheit darf dein Passwort nicht deinem Benutzernamen entsprechen.
+50bf7a Dieser Benutzername ist schon vergeben. Probiere bitte einen anderen.
+53423c Diese E-Mail ist bereits bei einem anderen Konto registriert. Wenn es deins ist, melde dich an oder nutze „Passwort vergessen?“.
+5614fd Zu viele Versuche. Zum Schutz deines Kontos warte bitte ein paar Minuten und versuche es dann erneut.
+7f2b42 Benutzername oder Passwort stimmen nicht. Bitte prüfe sie noch einmal.
+791b7e Dein altes Passwort stimmt nicht.
+cbf343 Bookshelf kann im Moment leider keine E-Mails senden.
+2f1bca Du hast schon einige Anfragen gestellt. Bitte warte ein paar Minuten und versuche es dann erneut.
+6fbcf9 Die E-Mail konnte leider nicht gesendet werden. Bitte versuche es gleich noch einmal.
+5f2ae8 Dieser Link ist abgelaufen oder wurde bereits verwendet. Bitte fordere einen neuen an.
+ef42f8 Dein neues Passwort braucht mindestens {n} Zeichen.
+fe8d52 Das Passwort stimmt nicht.
+ee04ad Die E-Mail konnte leider nicht gesendet werden. Prüfe die Adresse und versuche es erneut.
+4bfedc Der Code stimmt nicht oder ist abgelaufen.
+966721 Diese Daten sind zu groß zum Speichern, zum Beispiel eine sehr lange Notiz zu einer Markierung.
+8f240f Die Daten in diesem Konto haben ihr Limit erreicht.

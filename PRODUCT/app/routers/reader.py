@@ -25,10 +25,10 @@ def _readable(request: Request, book_id: int):
     svc = _svc(request)
     book = svc.by_id.get(book_id)
     if not book:
-        raise HTTPException(404, "Buku tidak ditemukan")
+        raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
     path = svc.file_path(book_id)
     if not path:
-        raise HTTPException(403, "Buku ini hanya katalog; isinya tidak tersedia untuk dibaca")
+        raise HTTPException(403, "Buku ini hanya tersedia sebagai katalog, jadi isinya belum bisa dibaca")
     return book, path
 
 
@@ -99,7 +99,7 @@ def comic_page(request: Request, book_id: int, n: int, arah: str | None = None):
     try:
         data, media = cbz_page(path, n, arah or book["arah_baca"])
     except IndexError:
-        raise HTTPException(404, "Halaman tidak ada")
+        raise HTTPException(404, "Halaman ini tidak ditemukan")
     return Response(data, media_type=media, headers={"Cache-Control": "private, max-age=86400"})
 
 
@@ -107,7 +107,7 @@ def comic_page(request: Request, book_id: int, n: int, arah: str | None = None):
 def series(request: Request, slug: str):
     data = _svc(request).series(slug)
     if not data:
-        raise HTTPException(404, "Seri tidak ditemukan")
+        raise HTTPException(404, "Seri ini tidak ditemukan")
     return data
 
 

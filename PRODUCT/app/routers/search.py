@@ -26,7 +26,7 @@ def terjemahan(request: Request, kode: str):
     from ..config import BAHASA
     if kode not in BAHASA:
         from fastapi import HTTPException
-        raise HTTPException(404, "Bahasa tidak dikenal.")
+        raise HTTPException(404, "Bahasa ini tidak dikenali.")
     return request.app.state.search.terjemahan(kode)
 
 

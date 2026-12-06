@@ -2,7 +2,6 @@
 32dabb Skip to content
 081490 My Shelf
 f2dd30 Sign in
-7725e9 You're offline. Books you've opened before can still be read.
 006131 <b>Read for free with an account</b> · save to My Shelf and continue on other devices.
 2ab873 Create account
 040925 Search by title or author above. Forgot the title? Just describe what you remember here.
@@ -47,7 +46,6 @@ c9c379 Browse the open catalog: search for a title or author, or just describe w
 135d3e Display name
 950992 (optional)
 14c145 Username: 3–32 characters — letters, numbers, dots, or underscores.
-e82ea2 Recovery code
 c4cb89 (at least 8 characters)
 f78db1 Show
 2fe313 Forgot your password?
@@ -195,7 +193,6 @@ dd9f7d Books from <code>data/books.json</code> can't be deleted here, but their 
 89fa19 Title
 719ee5 File
 ff648a Source
-bd48aa For readers who forgot their password <b>and</b> lost their recovery code. Create a temporary password, give it directly to the account owner, then ask them to change it in the account window.
 40b821 Create temporary password
 9dcb1f Account list
 37bc97 Sorted by most recently active. Only data counts are shown, never the contents.
@@ -218,7 +215,6 @@ f1441f Want to read
 28862d Pink
 7900d9 p. {n}
 f63e17 Highlights and notes from Bookshelf · exported {tgl}
-e5881a Something went wrong. Please try again.
 092904 Vol. {n}
 44fd61 Finished ✓
 21fe28 Bookshelf Team
@@ -307,8 +303,6 @@ e448f6 sorted from earliest published
 c0a23d {suasana} mood
 6c5538 All comics
 0561d4 All novels
-69cafd Couldn't load
-3f32f1 Check your connection and try again.
 3a4d28 Try again
 f84cf2 Not a title?
 c675b4 Search “{q}” in stories
@@ -316,8 +310,6 @@ c675b4 Search “{q}” in stories
 89da18 Open a book's details and choose <b>Collections</b> to add it here.
 b1a95b No books in “{rak}” yet
 ae775b Open a book's details and pick its status. Books you read go to “Reading” automatically.
-b55efd Nothing found for that story
-4c2de9 No matching titles or authors
 f839d6 If what you typed describes the story, try {tombol}. Or try a different part of a word, or browse by genre.
 3eb1d7 searching by story
 78eb9f No comics here yet
@@ -333,7 +325,6 @@ efc1cc vol. {n}
 77826d Book language
 6f7c26 By the Bookshelf Team · sample
 1e3dfd Catalog only
-25018e Public domain · file not uploaded yet
 e31128 Incomplete
 5564f3 Sign in to read
 45789c Read again
@@ -359,7 +350,6 @@ dcaf52 End of shelf
 c1d921 Save offline
 fb7663 Saving… {persen}%
 e2ad20 Book saved for offline reading
-9f332b Couldn't save. Check your connection and try again.
 cd5eee Removed from offline storage
 610c5a {judul} by {pengarang}
 d5db43 Link copied
@@ -381,7 +371,6 @@ cf25f7 Account {nama}
 735da8 Sign in or create an account
 102ced Syncing…
 90090b Synced
-ec67d9 Sync failed
 8df010 Keep My Shelf, reading positions, highlights, and bookmarks in your account so you can continue on other devices.
 4ad8a1 3–32 characters: letters, numbers, dots, or underscores.
 4138fa (can be left empty)
@@ -389,7 +378,6 @@ cd8681 Password
 54f20a At least 8 characters.
 3596bc The shelf and highlights already in this browser will be merged into your account.
 59e2b6 Synced {waktu}
-57fb2b Not synced yet. Check your connection and try again.
 ecab68 Signed in as <b>@{username}</b>
 942db8 Edit profile
 d71ed5 Sync now
@@ -400,7 +388,6 @@ c0a6a1 Old password
 34d81e Save password
 5b7706 Other devices using this account will need to sign in again.
 700a3d Delete account
-eff9b8 The account and all of its data on the server (My Shelf, reading positions, highlights, bookmarks) will be permanently deleted and cannot be recovered.
 0bb388 Type your password to confirm
 5f44aa Delete account permanently
 957238 After you sign out, the reading data in this browser is removed. It stays safe in your account.
@@ -413,10 +400,7 @@ ab0c01 Background color
 7cde9f Save profile
 143353 Cancel
 f0a485 Field
-3d6097 {label} is required.
-d255d0 {label} must be at least {n} characters.
 e9b67e The username may only contain letters, numbers, dots, or underscores.
-30aa15 Copied ✓
 aa67a4 Sign in to read this book.
 fb04fc Sign in to open My Shelf.
 8820eb Sign in to save books to My Shelf.
@@ -428,14 +412,7 @@ e0cffc Create a free account to read, save to My Shelf, and pick up where you le
 7383cd Forgot password
 00459e Save new password
 3876f6 Hide
-400bbb Please enter your username.
-0eae0a The recovery code has 16 letters/numbers, for example ABCD-EFGH-JKLM-NPQR.
-7d4137 Please enter a new password.
-14dc26 Please enter your password.
-52eb25 The password must be at least {n} characters.
-0d5372 Can't connect to the server.
 0a9b99 Back to the book details
-941370 Can't be opened
 ec0080 {n} percent
 d110ab Almost done. Mark this book as finished?
 cacc2a Mark as finished
@@ -485,17 +462,13 @@ cfc149 page {n}
 174c53 No highlights yet. Select text in the book (long-press on touch screens), then pick a color.
 d181d4 Add note
 59ccd6 No bookmarks yet. Tap the bookmark icon in the top bar (or press <kbd>B</kbd>) to bookmark the page you're reading.
-7c980d Type at least 2 letters.
 2fbabc Searching…
 89de42 Searching… {persen}% · {n} found
 9497f2 {jumlah} result for “{q}” ‖ {jumlah} results for “{q}”
 360731 {n} in old spelling
-8fc0f4 No “{q}” in this book.
 832716 old spelling
 f909f0 Reading aloud (default voice)…
 3e2bfe Finished reading aloud to the end of the book.
-fb6dce This browser doesn't support reading aloud yet.
-47fad1 No Indonesian voice was found on this device; using the default voice.
 4e7c0e Remove the bookmark on this page
 5e4e64 Remove bookmark (B)
 2b28c6 Bookmark removed
@@ -504,16 +477,10 @@ fb6dce This browser doesn't support reading aloud yet.
 788fce Catalog
 6f143f Read {judul} on Bookshelf
 622484 This book is only available as a catalog entry.
-01092e Book not found.
-c84a80 This book's format isn't supported yet.
-1465b8 The book file can't be opened. Try reloading the page.
 5dc777 Continuing from where you left off
 6ef20e Start from the beginning
 41341b This comic is read right to left
-ef2a11 You're offline. Pages that have already loaded can still be read.
 9abf39 Licensed
-2c9e75 The token is wrong or no longer valid.
-45222b Failed ({kode})
 6a6630 Replace file
 e3d2ed Add file
 524b95 No matching books.
@@ -523,13 +490,11 @@ e3d2ed Add file
 edf324 Choose Cancel if this work is not yet free of copyright.
 823575 Uploading for “{judul}”…
 47692a Saved
-dee92f Title and author are required.
 92e248 Saving…
 0fe01e Saved:
 175169 (file present, but access is catalog-only)
 9d0926 Create a temporary password for @{username}? The old password stops working and all of their devices are signed out.
 2f32ec Temporary password for <b>@{username}</b>: {sandi} (shown only this once).
-6ba530 Failed.
 085131 {n} hour ago ‖ {n} hours ago
 4a0ea9 {n} day ago ‖ {n} days ago
 c720f7 Users
@@ -583,7 +548,6 @@ a39211 Last active
 932d64 Temporary password
 0803a5 No matching accounts.
 472ebf No accounts yet.
-b8b500 Couldn't load.
 7570a3 updated {jam}
 d42857 Vol. {n} of the {seri} series
 53b9d0 Same series: {seri}
@@ -594,23 +558,14 @@ c51318 Has some {genre}
 2668ce Also a {suasana} mood
 bb2a29 Similar story: {kata}
 b15d10 Similar story
-71c9bf That catalog page doesn't exist.
-e39b8c Unknown type.
-e2a500 Unknown genre.
-7fc135 This book can't be downloaded.
-f52cd9 Book not found
-80b3e4 This book is catalog-only; its contents aren't available to read
 692cc1 Image pages are only for CBZ comics
 f6060f direction must be ltr or rtl
-7ac2b6 Page doesn't exist
-6eb0fb Series not found
 4ce671 EPUB only.
 fe177d n is out of range.
 ef79fe Send the data as JSON.
 9ae961 Too large.
 0a118e Not JSON.
 a28260 Unknown location data format.
-ea8eda The admin token is wrong or missing
 97cf91 The file is larger than {n} MB
 4cc552 The cover is larger than 10 MB
 ff788d The cover must be a JPG, PNG, or WebP image
@@ -624,24 +579,10 @@ b477ec This book comes from data/books.json; remove it from that file
 38be6a Unknown subgenre
 56d464 Unknown mood
 5f5eb5 Cover not found
-e07900 Author not found
-ef29e8 Please sign in to your account first.
 09bcf5 Unknown character.
 dd563a Unknown color.
-b5f8f8 Unknown language.
-3cfd2e Please enter a display name.
-df1291 The display name can be at most 60 characters.
 7be4d6 Username: 3–32 characters — lowercase letters, numbers, dots, or underscores.
-cf8e8e The password must not be the same as the username.
-81976a That username is already taken.
-dd43ac Too many attempts. Try again in a few minutes.
-ae6f59 Wrong username or password.
-093794 The old password is wrong.
-f22dd4 The new password must be at least {n} characters.
-4ebcaa Wrong password.
 06f6b1 Unknown data type
-5e2900 The data is too large (e.g. a highlight note is too long).
-91c13a This account already has too much data.
 ce3f5b Fantasy
 311930 Magical worlds, sorcery, mythical creatures
 e427cc Epic fantasy
@@ -826,7 +767,6 @@ c53d41 Translating…
 2e7fec Translated from Indonesian · see the original
 e018dd Write what you remember, for example: {contoh}
 d0415a Downloading the translation model… {persen}%
-b9214f The translation model couldn't be downloaded. Check your connection and try again.
 05453a Comics are images, so the text in them can't be translated automatically.
 1e20e8 PDF content can't be translated automatically. Select some text and tap “Translate” to see what it means.
 d29ba1 This browser can't translate book content yet. For now, content translation is only available in the latest desktop Chrome and Edge. You can still select text and tap “Translate”.
@@ -870,7 +810,6 @@ a4112f Previous genres
 83a148 Next genres
 6e74df Find a novel or comic you’d like to read.
 45c1a8 Bookshelf: find a novel or comic you’d like to read
-e9659e Not found
 504780 This series is not in the catalog
 8c884f This author is not in the catalog
 747b28 The link may have a typo or no longer work.
@@ -879,50 +818,98 @@ e9659e Not found
 b2094c Remove from Continue reading
 d7fb4a “{judul}” removed from Continue reading
 c8f999 Removed from Continue reading
-48bd6e I have a recovery code
-db92b6 The 16-character code you saved when you signed up.
-a782b5 Email me a code
-d95bb2 For accounts that have a recovery email set up.
-2c7858 Email me a code
-e92697 No recovery code and no recovery email? Ask the Bookshelf administrator to create a temporary password for you.
-c6c4a1 Download (.txt)
-b782ed Keep it somewhere safe, such as a note on your phone or a password manager. Anyone who has this code and knows your username can change your password.
-ae4442 I've saved this code
-05ef1d Continue to Bookshelf
 774083 Not set
-ff9855 Keep this code somewhere safe. If you forget your password, open <b>Sign in → Forgot your password?</b>, then enter your username and this code. The old code no longer works.
-c596b9 You already have a recovery code. Create a new one if you lost it; the old code stops working immediately.
-21e355 You don't have a recovery code yet. Create one now and save it so you can still sign in if you forget your password.
-e92e89 Create a new recovery code
-05146d Recovery email
-1ddd6d Not set up
 c6f226 A 6-digit code was sent to <b>{email}</b>. Enter it here (valid for 15 minutes). Check your spam folder too.
 55d220 Code from email
 948687 Verify email
 10224f Resend or change address
-090138 This email is only used to send you a code if you forget your password.
-d0c8bb Email address
 26c65a Send verification code
-0835f4 Remove email
-170526 Type your password to remove the email.
-d6f9b0 Bookshelf recovery code for @{username}
-c0b2c8 Created: {waktu}
-9b2cd3 If you forget your password: open {alamat}/masuk, choose Forgot your password?, then enter your username and this code.
-20b5fa Invalid email address.
-3cca78 Set a new password with the recovery code you saved when you signed up.
-b6b9e1 Code from email (6 digits)
-5ca301 We'll send a 6-digit code to your account's recovery email. Enter that code and a new password.
-749fe5 If this account has a recovery email, the code has been sent. Check your inbox and spam folder; the code is valid for 15 minutes.
-1a5af6 Resend code
-dcddc7 The code from the email has 6 digits.
-b1b11d Save your recovery code
-07cc50 New password saved
-ad3840 Your account has been created. If you ever forget your password, this code is the only way to set a new one (unless you add a recovery email later). It is shown only once.
-a432b7 Your old recovery code no longer works. Here is your new one; keep it just in case.
-db9613 Recovery code for @{username}:
-768eb1 This server isn't set up to send email yet.
-00e316 Too many code requests. Try again in a few minutes.
-3b69b9 The email couldn't be sent. Try again later or use your recovery code.
-64364c Wrong username or code, or the code has expired.
-2b0ef2 The email couldn't be sent. Check the address or try again later.
-fa7393 Wrong or expired code.
+2aaae7 Username or email
+84add5 Email
+80c55c Used to reset your password if you forget it. Never shown to anyone.
+d98baa Request a new link
+fdf7b3 Resend link
+d2cdd3 For readers who forgot their password <b>and</b> can't receive the reset email (no email on the account, or they can no longer open it). Create a temporary password, give it directly to the account owner, then ask them to change it in the account window.
+d842ed Cancel email change
+ab49d8 If you forget your password, a link to set a new one is sent to this email.
+3ea7ee Your account has no email yet. Without one, you can't reset your password yourself if you forget it.
+6e78b1 New email
+088601 Save email
+c5ff16 Enter your account's email. We'll send you a link to set a new password.
+22265e Send reset link
+3f2949 Set a new password
+dd41e6 Checking the link…
+48e61e Set a new password for @{username}.
+29bc6c Sent again ✓
+eddb53 Check your email
+548dbd If {email} is registered on Bookshelf, we've sent a link to set a new password. Check your inbox and spam folder; the link is valid for 60 minutes.
+5e6c6b You seem to be offline. Don't worry, books you've opened before can still be read.
+e50e27 Can't open that email anymore, or your account has no email? Contact the Bookshelf administrator; we'll help you set up a temporary password.
+0a9a88 Sorry, something went wrong. Please try again.
+14523d Sorry, this page doesn't exist
+1fa0b7 This page couldn't be loaded
+9360a5 Check your internet connection, then try once more.
+9dd842 We couldn't find a book from that story yet
+bd39ef No matching title or author yet
+07acf2 Public domain · file not available yet
+32393d The book couldn't be saved. Check your internet connection, then try again.
+15406d Couldn't sync yet
+c9e85c Not synced yet. Check your internet connection, then try again.
+b2c58f Your account and all its data (My Shelf, reading positions, highlights, and bookmarks) will be deleted forever and can't be recovered. Please make sure you're certain.
+2bc200 {label} is required.
+b5fd4e {label} needs at least {n} characters.
+186772 That email address doesn't look quite right. Please check it again.
+f86e16 Sorry, Bookshelf can't send email right now, so the link to set a new password can't be sent yet.
+a0db57 We couldn't reach Bookshelf. Check your internet connection, then try again.
+32660d This link can no longer be used
+5fbc1c Please enter your username or email.
+f2e6c6 Please enter your username.
+8c6416 Please enter your email.
+5671e3 Please enter your new password.
+0e7886 Please enter your password.
+6c972f Your password needs at least {n} characters.
+c96e5a This book couldn't be opened
+aa949b The translation model couldn't be downloaded. Check your internet connection, then try again.
+28b580 Type at least 2 letters.
+656ab5 “{q}” wasn't found in this book.
+d16049 Sorry, this browser can't read books aloud yet.
+2f3451 No Indonesian voice is available on this device yet, so we're using the default voice.
+68c523 Sorry, this book couldn't be found.
+e08549 Sorry, Bookshelf can't open this book's format yet.
+c9578d This book couldn't be opened. Try reloading the page.
+2d5ef6 You seem to be offline. Pages that have already loaded can still be read.
+6bf7c5 The token doesn't match or is no longer valid. Please check it again.
+30bae3 Didn't work ({kode})
+580ca9 Title and author are required.
+2db0f8 That didn't work. Please try again.
+494bca The data couldn't be loaded. Please try again.
+f2f7ee This catalog page couldn't be found.
+986e59 This book type isn't recognized.
+3c8041 This genre isn't recognized.
+5c7588 Sorry, this book can't be downloaded.
+74b554 This language isn't recognized.
+a692bb Sorry, this book couldn't be found
+27bee9 This book is only available as a catalog entry, so its content can't be read yet
+40e719 This page couldn't be found
+c88dca This series couldn't be found
+a567d4 The admin token is missing or doesn't match
+8da85e This author couldn't be found
+b1af96 Please sign in to your account first.
+f9c5c2 Please enter your display name.
+fc39d8 Your display name can be at most 60 characters.
+bf60c6 For your security, your password can't be the same as your username.
+50bf7a This username is already taken. Please try another one.
+53423c This email is already registered to another account. If it's yours, please sign in or use Forgot your password?
+5614fd Too many attempts. To keep your account safe, please wait a few minutes and try again.
+7f2b42 The username or password doesn't match. Please check again.
+791b7e Your old password doesn't match.
+cbf343 Sorry, Bookshelf can't send email right now.
+2f1bca You've made quite a few requests. Please wait a few minutes and try again.
+6fbcf9 Sorry, the email couldn't be sent. Please try again in a moment.
+5f2ae8 This link has expired or has already been used. Please request a new one.
+ef42f8 Your new password needs at least {n} characters.
+fe8d52 The password doesn't match.
+ee04ad Sorry, the email couldn't be sent. Check the address, then try again.
+4bfedc The code doesn't match or has expired.
+966721 This data is too large to save, for example a very long highlight note.
+8f240f The data in this account has reached its limit.

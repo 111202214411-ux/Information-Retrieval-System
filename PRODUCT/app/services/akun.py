@@ -110,32 +110,25 @@ def lupakan_basic(user_id: int) -> None:
             del _BASIC_OK[k]
 
 
-# ------------------------------------------------------------------ kode pemulihan (lupa kata sandi)
-# Akun dipulihkan dengan kode acak 16 huruf/angka yang diberikan SAAT DAFTAR (pemiliknya menyimpannya), atau
-# dibuat ulang dari jendela akun. Kode ini tidak kedaluwarsa, tetapi sekali pakai: setelah dipakai untuk
-# membuat kata sandi baru, kode baru langsung diberikan. Server hanya menyimpan hash-nya.
-# Kalau server punya pengaturan email (app/services/surel.py) dan pembaca sudah memasang email, kode 6 angka
-# juga bisa dikirim ke email itu (berlaku SUREL_BERLAKU detik).
-KODE_BERLAKU = 24 * 3600          # hanya untuk kode lama (sebelum Desember 2026) yang masih punya batas waktu
+# ------------------------------------------------------------------ lupa kata sandi & email
+# Seperti situs pada umumnya: pembaca mengisi email saat daftar. "Lupa kata sandi?" mengirim TAUTAN RESET ke
+# email itu (token acak 256 bit, berlaku RESET_BERLAKU detik, sekali pakai; server hanya menyimpan hash-nya).
+# Mengganti email di jendela akun diverifikasi dengan kode 6 angka yang dikirim ke alamat baru.
+RESET_BERLAKU = 60 * 60
 SUREL_BERLAKU = 15 * 60
 _ABJAD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"        # tanpa 0/O dan 1/I/L supaya tidak salah baca
 
 
-def buat_kode_pemulihan() -> str:
-    raw = "".join(secrets.choice(_ABJAD) for _ in range(16))
-    return "-".join(raw[i:i + 4] for i in range(0, 16, 4))
+def normal_email(alamat: str) -> str:
+    return (alamat or "").strip().lower()
 
 
-def normal_kode(kode: str) -> str:
-    return re.sub(r"[^A-Za-z0-9]", "", kode or "").upper()
+def buat_token_reset() -> str:
+    return secrets.token_urlsafe(32)
 
 
-def hash_kode(kode: str) -> str:
-    return hash_sandi(normal_kode(kode))
-
-
-def cek_kode(kode: str, tersimpan: str | None) -> bool:
-    return bool(tersimpan) and cek_sandi(normal_kode(kode), tersimpan)
+def hash_token_reset(token: str) -> str:
+    return _th("reset:" + (token or "").strip())
 
 
 def sandi_sementara() -> str:

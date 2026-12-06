@@ -1,20 +1,26 @@
-"""Pengiriman email (kode pemulihan akun) lewat SMTP.
+"""Pengiriman email (tautan reset kata sandi, kode verifikasi email) lewat SMTP.
 
-Bookshelf tidak wajib punya email: tanpa pengaturan ini, pemulihan akun tetap jalan dengan kode pemulihan
-yang diberikan saat daftar. Kalau pengelola ingin pembaca bisa minta kode lewat email, isi salah satu:
+Isi salah satu:
 
 1. berkas ``storage/email.json``::
 
        {"host": "smtp.gmail.com", "port": 587, "user": "akun@gmail.com",
-        "sandi": "sandi aplikasi 16 huruf", "dari": "Bookshelf <akun@gmail.com>"}
+        "sandi": "sandi aplikasi 16 huruf", "dari": "Bookshelf <akun@gmail.com>",
+        "alamat": "https://nama.tailnet.ts.net"}
 
 2. atau variabel lingkungan ``BOOKSHELF_SMTP_HOST``, ``BOOKSHELF_SMTP_PORT``, ``BOOKSHELF_SMTP_USER``,
-   ``BOOKSHELF_SMTP_SANDI``, ``BOOKSHELF_SMTP_DARI``.
+   ``BOOKSHELF_SMTP_SANDI``, ``BOOKSHELF_SMTP_DARI``, ``BOOKSHELF_SMTP_ALAMAT``.
+
+``alamat`` adalah alamat Bookshelf yang dibuka pembaca; tautan reset di email memakai alamat ini. Sengaja tidak
+diambil dari header Host permintaan: header itu bisa dipalsukan, sehingga tautan di email korban bisa
+mengarah ke situs penyerang dan tokennya bocor ("password reset poisoning"). Tanpa ``alamat``, email dianggap
+belum diatur.
 
 Port 465 memakai SSL langsung; port lain memakai STARTTLS. Untuk Gmail, sandinya adalah "sandi aplikasi"
 (Akun Google → Keamanan → Verifikasi 2 Langkah → Sandi aplikasi), bukan sandi akun Google.
 
-Untuk pengujian: ``BOOKSHELF_SMTP_UJI=1`` menyimpan email ke ``KOTAK_UJI`` alih-alih mengirimnya.
+Untuk pengujian: ``BOOKSHELF_SMTP_UJI=1`` menyimpan email ke ``KOTAK_UJI`` (dan ``storage/kotak-uji.jsonl``)
+alih-alih mengirimnya.
 """
 from __future__ import annotations
 
@@ -39,14 +45,15 @@ def _uji() -> bool:
 
 def pengaturan() -> dict | None:
     if _uji():
-        return {"host": "uji", "port": 0, "user": "", "sandi": "", "dari": "Bookshelf <uji@bookshelf.test>"}
+        return {"host": "uji", "port": 0, "user": "", "sandi": "", "dari": "Bookshelf <uji@bookshelf.test>",
+                "alamat": os.environ.get("BOOKSHELF_SMTP_ALAMAT", "https://bookshelf.test").rstrip("/")}
     data: dict = {}
     if BERKAS.exists():
         try:
             data = json.loads(BERKAS.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data = {}
-    env = {k: os.environ.get(f"BOOKSHELF_SMTP_{k.upper()}") for k in ("host", "port", "user", "sandi", "dari")}
+    env = {k: os.environ.get(f"BOOKSHELF_SMTP_{k.upper()}") for k in ("host", "port", "user", "sandi", "dari", "alamat")}
     data.update({k: v for k, v in env.items() if v})
     if not data.get("host"):
         return None
@@ -54,6 +61,9 @@ def pengaturan() -> dict | None:
     data.setdefault("user", "")
     data.setdefault("sandi", "")
     data["dari"] = data.get("dari") or data["user"]
+    data["alamat"] = str(data.get("alamat") or "").strip().rstrip("/")
+    if not re.match(r"^https?://[^/\s]+$", data["alamat"]):
+        return None                     # tanpa alamat situs, tautan reset tidak bisa dibuat dengan aman
     return data if data["dari"] else None
 
 
@@ -73,19 +83,27 @@ def samarkan(alamat: str | None) -> str | None:
     return f"{nama[:1]}***@{domain}"
 
 
-def kirim(ke: str, subjek: str, teks: str) -> None:
-    """Kirim email teks biasa. Melempar RuntimeError kalau pengiriman gagal atau belum diatur."""
+def kirim(ke: str, subjek: str, teks: str, html: str | None = None) -> None:
+    """Kirim email (teks biasa, plus versi HTML kalau ada). Melempar RuntimeError kalau pengiriman gagal atau belum diatur."""
     cfg = pengaturan()
     if not cfg:
         raise RuntimeError("Pengiriman email belum diatur.")
     if _uji():
-        KOTAK_UJI.append({"ke": ke, "subjek": subjek, "teks": teks})
+        surat = {"ke": ke, "subjek": subjek, "teks": teks, "html": html}
+        KOTAK_UJI.append(surat)
+        try:
+            with open(STORAGE_DIR / "kotak-uji.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(surat, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
         return
     msg = EmailMessage()
     msg["From"] = cfg["dari"]
     msg["To"] = ke
     msg["Subject"] = subjek
     msg.set_content(teks)
+    if html:
+        msg.add_alternative(html, subtype="html")
     try:
         konteks = ssl.create_default_context()
         if cfg["port"] == 465:

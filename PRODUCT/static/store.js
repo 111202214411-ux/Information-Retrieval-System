@@ -204,7 +204,7 @@
       try {
         const r = await fetch("/api/akun/saya", { credentials: "same-origin", cache: "no-store" });
         const me = await r.json();
-        this.user = me.masuk ? { ...me } : null;   // profil lengkap: nama, avatar, bahasa, kode & email pemulihan
+        this.user = me.masuk ? { ...me } : null;   // profil lengkap: nama, avatar, bahasa, email
       } catch (e) { this.user = null; }            // offline / server mati: anggap tamu
       // bahasa tampilan ikut akun: pilihan dari perangkat lain dipakai di sini; akun yang belum punya pilihan
       // menyimpan bahasa yang dipilih pembaca di browser ini (bahasa bawaan yang tidak pernah dipilih tidak
@@ -319,10 +319,10 @@
       let j = {};
       try { j = await r.json(); } catch (e) { /* abaikan */ }
       const tp = window.I18n ? I18n.tPesan : (s) => s;
-      if (!r.ok) throw new Error(typeof j.detail === "string" ? tp(j.detail) : T("Terjadi kesalahan. Coba lagi."));
+      if (!r.ok) throw new Error(typeof j.detail === "string" ? tp(j.detail) : T("Maaf, ada yang tidak beres. Silakan coba lagi."));
       return j;
     },
-    async daftar(username, sandi, nama) { await this.akun("daftar", { username, sandi, nama }); await this.mulai(); },
+    async daftar(username, sandi, nama, email) { await this.akun("daftar", { username, email, sandi, nama }); await this.mulai(); },
     async masuk(username, sandi) { await this.akun("masuk", { username, sandi }); await this.mulai(); },
     async keluar() {
       await this.sekarang();                       // kirim perubahan terakhir dulu
