@@ -88,3 +88,14 @@ class Peramban:
 
     def __getattr__(self, nama):
         return getattr(self._b, nama)
+
+
+def lewati_kode_pemulihan(page):
+    """Setelah daftar/pulihkan: layar "Simpan kode pemulihan" muncul; centang "sudah menyimpan" lalu lanjut.
+    Menghasilkan kode yang ditunjukkan."""
+    page.wait_for_selector("#simpanKode:not([hidden])")
+    kode = page.inner_text("#kodeIsi")
+    assert page.is_disabled("#lanjutKode")
+    page.check("#sudahSimpan")
+    page.click("#lanjutKode")
+    return kode

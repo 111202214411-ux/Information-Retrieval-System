@@ -66,7 +66,12 @@ class User(SQLModel, table=True):
     nama: str                                        # nama tampilan
     sandi_hash: str                                  # scrypt$n$r$p$salt$hash
     pemulihan_hash: Optional[str] = None             # hash kode pemulihan (untuk lupa kata sandi)
-    pemulihan_sampai: Optional[float] = None         # kode pemulihan berlaku sampai (unix detik)
+    pemulihan_sampai: Optional[float] = None         # kode pemulihan berlaku sampai (unix detik); None = tidak kedaluwarsa
+    email: Optional[str] = None                      # email pemulihan yang sudah diverifikasi (opsional)
+    email_tunda: Optional[str] = None                # email baru yang menunggu verifikasi
+    surel_kode_hash: Optional[str] = None            # hash kode 6 angka yang dikirim lewat email
+    surel_kode_sampai: Optional[float] = None        # kode email berlaku sampai (unix detik)
+    surel_kode_untuk: Optional[str] = None           # "verifikasi" (pasang email) atau "pulih" (lupa kata sandi)
     avatar: Optional[str] = None                     # karakter profil (lihat KARAKTER di routers/akun.py)
     warna: Optional[str] = None                      # warna latar karakter profil
     bahasa: Optional[str] = None                     # bahasa tampilan (lihat BAHASA di config.py)

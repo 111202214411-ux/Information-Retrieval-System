@@ -852,17 +852,7 @@ cbe455 Todos los libros de aquí se pueden leer
 7c1d21 {n} libros de esta lista se pueden leer gratis.
 7c3f91 Mostrar todos
 23ac63 en el resumen del argumento
-625525 Abre Bookshelf en un dispositivo que <b>siga con la sesión iniciada</b> en tu cuenta (otro teléfono o portátil).
-acfc25 Haz clic en tu nombre arriba a la derecha y luego en <b>Obtener código de recuperación</b>.
-54fa45 Escribe abajo tu nombre de usuario, ese código y una contraseña nueva. El código vale 24 horas y solo se puede usar una vez.
-be3323 ¿No tienes ningún dispositivo con la sesión iniciada? Pide al administrador de Bookshelf una contraseña temporal.
-3b3799 Obtener código de recuperación
-ce0971 Abre <b>Iniciar sesión → ¿Olvidaste tu contraseña?</b> en el otro dispositivo y escribe tu nombre de usuario y este código. El código vale 24 horas y solo se puede usar una vez.
-3def8f ¿Olvidaste tu contraseña en otro dispositivo? Obtén aquí un código de recuperación y úsalo en la página de contraseña olvidada para crear una nueva. Cualquier código anterior deja de valer.
-ef00ec Mostrar código de recuperación
-810d90 Crea una contraseña nueva con un código de recuperación.
 d205cb No encontrado
-5085f3 Nombre de usuario o código de recuperación incorrectos, o el código ha caducado.
 7bc7fa Artes marciales
 44b667 Una estantería digital para lectores de ficción. Encuentra novelas y cómics por título, autor o un fragmento de la historia que recuerdes, y lee gratis obras de dominio público.
 de8b4c Explorar
@@ -889,3 +879,50 @@ e9659e No encontrado
 b2094c Quitar de Seguir leyendo
 d7fb4a “{judul}” se quitó de Seguir leyendo
 c8f999 Quitado de Seguir leyendo
+48bd6e Tengo un código de recuperación
+db92b6 El código de 16 caracteres que guardaste al registrarte.
+a782b5 Enviarme un código por correo
+d95bb2 Para cuentas que tienen un correo de recuperación.
+2c7858 Enviarme un código por correo
+e92697 ¿Sin código de recuperación ni correo de recuperación? Pide al administrador de Bookshelf que te cree una contraseña temporal.
+c6c4a1 Descargar (.txt)
+b782ed Guárdalo en un lugar seguro, como una nota en tu teléfono o un gestor de contraseñas. Quien tenga este código y conozca tu nombre de usuario puede cambiar tu contraseña.
+ae4442 Ya guardé este código
+05ef1d Continuar a Bookshelf
+774083 Falta
+ff9855 Guarda este código en un lugar seguro. Si olvidas tu contraseña, abre <b>Iniciar sesión → ¿Olvidaste tu contraseña?</b> e introduce tu nombre de usuario y este código. El código anterior ya no sirve.
+c596b9 Ya tienes un código de recuperación. Crea uno nuevo si lo perdiste; el anterior dejará de funcionar de inmediato.
+21e355 Aún no tienes código de recuperación. Créalo ahora y guárdalo para poder entrar aunque olvides tu contraseña.
+e92e89 Crear un nuevo código de recuperación
+05146d Correo de recuperación
+1ddd6d Sin configurar
+c6f226 Enviamos un código de 6 dígitos a <b>{email}</b>. Introdúcelo aquí (válido 15 minutos). Revisa también la carpeta de spam.
+55d220 Código del correo
+948687 Verificar correo
+10224f Reenviar o cambiar dirección
+090138 Este correo solo se usa para enviarte un código si olvidas tu contraseña.
+d0c8bb Dirección de correo
+26c65a Enviar código de verificación
+0835f4 Quitar correo
+170526 Escribe tu contraseña para quitar el correo.
+d6f9b0 Código de recuperación de Bookshelf para @{username}
+c0b2c8 Creado: {waktu}
+9b2cd3 Si olvidas tu contraseña: abre {alamat}/masuk, elige ¿Olvidaste tu contraseña? e introduce tu nombre de usuario y este código.
+20b5fa Dirección de correo no válida.
+3cca78 Crea una contraseña nueva con el código de recuperación que guardaste al registrarte.
+b6b9e1 Código del correo (6 dígitos)
+5ca301 Enviaremos un código de 6 dígitos al correo de recuperación de tu cuenta. Introduce ese código y una contraseña nueva.
+749fe5 Si esta cuenta tiene correo de recuperación, el código ya se envió. Revisa la bandeja de entrada y el spam; el código vale 15 minutos.
+1a5af6 Reenviar código
+dcddc7 El código del correo tiene 6 dígitos.
+b1b11d Guarda tu código de recuperación
+07cc50 Nueva contraseña guardada
+ad3840 Tu cuenta está creada. Si algún día olvidas tu contraseña, este código es la única forma de crear una nueva (salvo que añadas un correo de recuperación más adelante). Solo se muestra una vez.
+a432b7 Tu código de recuperación anterior ya no sirve. Este es el nuevo; guárdalo por si acaso.
+db9613 Código de recuperación para @{username}:
+768eb1 Este servidor aún no está configurado para enviar correos.
+00e316 Demasiadas solicitudes de código. Inténtalo de nuevo en unos minutos.
+3b69b9 No se pudo enviar el correo. Inténtalo más tarde o usa tu código de recuperación.
+64364c Nombre de usuario o código incorrecto, o el código ha caducado.
+2b0ef2 No se pudo enviar el correo. Revisa la dirección o inténtalo más tarde.
+fa7393 Código incorrecto o caducado.

@@ -204,7 +204,7 @@
       try {
         const r = await fetch("/api/akun/saya", { credentials: "same-origin", cache: "no-store" });
         const me = await r.json();
-        this.user = me.masuk ? { username: me.username, nama: me.nama, punya_kode: me.punya_kode, avatar: me.avatar, warna: me.warna, bahasa: me.bahasa } : null;
+        this.user = me.masuk ? { ...me } : null;   // profil lengkap: nama, avatar, bahasa, kode & email pemulihan
       } catch (e) { this.user = null; }            // offline / server mati: anggap tamu
       // bahasa tampilan ikut akun: pilihan dari perangkat lain dipakai di sini; akun yang belum punya pilihan
       // menyimpan bahasa yang dipilih pembaca di browser ini (bahasa bawaan yang tidak pernah dipilih tidak

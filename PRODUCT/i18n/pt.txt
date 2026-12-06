@@ -852,17 +852,7 @@ cbe455 Todos os livros aqui podem ser lidos
 7c1d21 {n} livros desta lista podem ser lidos de graça.
 7c3f91 Mostrar todos
 23ac63 no resumo do enredo
-625525 Abra o Bookshelf em um dispositivo que <b>ainda esteja conectado</b> à sua conta (outro celular ou notebook).
-acfc25 Clique no seu nome no canto superior direito e depois em <b>Obter código de recuperação</b>.
-54fa45 Digite abaixo seu nome de usuário, esse código e uma nova senha. O código vale por 24 horas e só pode ser usado uma vez.
-be3323 Nenhum dispositivo ainda conectado? Peça uma senha temporária ao administrador do Bookshelf.
-3b3799 Obter código de recuperação
-ce0971 Abra <b>Entrar → Esqueceu a senha?</b> no outro dispositivo e digite seu nome de usuário e este código. O código vale por 24 horas e só pode ser usado uma vez.
-3def8f Esqueceu a senha em outro dispositivo? Obtenha aqui um código de recuperação e use-o na página de senha esquecida para criar uma nova. Qualquer código anterior deixa de valer.
-ef00ec Mostrar código de recuperação
-810d90 Crie uma nova senha com um código de recuperação.
 d205cb Não encontrado
-5085f3 Nome de usuário ou código de recuperação incorreto, ou o código expirou.
 7bc7fa Artes marciais
 44b667 Uma estante digital para leitores de ficção. Encontre romances e quadrinhos pelo título, autor ou um trecho da história de que você se lembra, e leia obras em domínio público de graça.
 de8b4c Explorar
@@ -889,3 +879,50 @@ e9659e Não encontrado
 b2094c Remover de Continuar lendo
 d7fb4a “{judul}” removido de Continuar lendo
 c8f999 Removido de Continuar lendo
+48bd6e Tenho um código de recuperação
+db92b6 O código de 16 caracteres que você guardou ao se cadastrar.
+a782b5 Enviar um código para meu e-mail
+d95bb2 Para contas com e-mail de recuperação configurado.
+2c7858 Enviar código por e-mail
+e92697 Sem código de recuperação e sem e-mail de recuperação? Peça ao administrador do Bookshelf para criar uma senha temporária.
+c6c4a1 Baixar (.txt)
+b782ed Guarde em um lugar seguro, como uma nota no celular ou um gerenciador de senhas. Quem tiver este código e souber seu nome de usuário pode mudar sua senha.
+ae4442 Já guardei este código
+05ef1d Continuar para o Bookshelf
+774083 Pendente
+ff9855 Guarde este código em um lugar seguro. Se esquecer a senha, abra <b>Entrar → Esqueceu a senha?</b> e informe seu nome de usuário e este código. O código anterior não funciona mais.
+c596b9 Você já tem um código de recuperação. Crie um novo se o perdeu; o anterior deixa de funcionar na hora.
+21e355 Você ainda não tem um código de recuperação. Crie agora e guarde-o para conseguir entrar mesmo se esquecer a senha.
+e92e89 Criar novo código de recuperação
+05146d E-mail de recuperação
+1ddd6d Não configurado
+c6f226 Enviamos um código de 6 dígitos para <b>{email}</b>. Digite-o aqui (válido por 15 minutos). Veja também a pasta de spam.
+55d220 Código do e-mail
+948687 Verificar e-mail
+10224f Reenviar ou trocar endereço
+090138 Este e-mail só é usado para enviar um código se você esquecer a senha.
+d0c8bb Endereço de e-mail
+26c65a Enviar código de verificação
+0835f4 Remover e-mail
+170526 Digite sua senha para remover o e-mail.
+d6f9b0 Código de recuperação do Bookshelf para @{username}
+c0b2c8 Criado em: {waktu}
+9b2cd3 Se esquecer a senha: abra {alamat}/masuk, escolha Esqueceu a senha? e informe seu nome de usuário e este código.
+20b5fa Endereço de e-mail inválido.
+3cca78 Crie uma nova senha com o código de recuperação que você guardou ao se cadastrar.
+b6b9e1 Código do e-mail (6 dígitos)
+5ca301 Enviaremos um código de 6 dígitos para o e-mail de recuperação da sua conta. Digite esse código e uma nova senha.
+749fe5 Se esta conta tiver e-mail de recuperação, o código foi enviado. Veja a caixa de entrada e o spam; o código vale por 15 minutos.
+1a5af6 Reenviar código
+dcddc7 O código do e-mail tem 6 dígitos.
+b1b11d Guarde seu código de recuperação
+07cc50 Nova senha salva
+ad3840 Sua conta foi criada. Se algum dia esquecer a senha, este código é a única forma de criar uma nova (a menos que você adicione um e-mail de recuperação depois). Ele é mostrado só uma vez.
+a432b7 Seu código de recuperação anterior não funciona mais. Este é o novo; guarde-o por precaução.
+db9613 Código de recuperação para @{username}:
+768eb1 Este servidor ainda não está configurado para enviar e-mails.
+00e316 Muitos pedidos de código. Tente de novo em alguns minutos.
+3b69b9 Não foi possível enviar o e-mail. Tente mais tarde ou use seu código de recuperação.
+64364c Nome de usuário ou código incorreto, ou o código expirou.
+2b0ef2 Não foi possível enviar o e-mail. Confira o endereço ou tente mais tarde.
+fa7393 Código incorreto ou expirado.

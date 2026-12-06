@@ -593,9 +593,7 @@ body.gerbang { min-height: 100vh; background: var(--wall); }
 .gerbang__judul { margin: 0 0 6px; font: 700 32px/1.15 var(--serif); }
 .gerbang__lead { margin: 0 0 22px; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
 .gerbang__catatan { margin: 18px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
-.gerbang__langkah { margin: -8px 0 16px; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
-.gerbang__langkah[hidden], .gerbang__catatan[hidden] { display: none; }
-.gerbang__catatan--pulih { margin: 0 0 16px; }
+.gerbang__catatan[hidden] { display: none; }
 .gerbang .akun__kirim { min-height: 48px; font-size: 16px; }
 .gerbang__baris { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .gerbang__baris .akun__field span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -644,6 +642,27 @@ body.gerbang { min-height: 100vh; background: var(--wall); }
 .kode__cek { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 .kode__cek input { width: 18px; height: 18px; accent-color: var(--accent); }
 .akun .kode, .akun__box .kode { margin-top: 10px; }
+.kode[hidden] { display: none; }
+.kode__cek { cursor: pointer; }
+.simpan-kode .akun__kirim { margin-top: 4px; }
+.simpan-kode .akun__kirim:disabled { opacity: .5; cursor: not-allowed; }
+/* lupa kata sandi: pilih kode pemulihan atau kode lewat email */
+.pulih-cara { display: grid; gap: 8px; margin: -6px 0 16px; }
+.pulih-cara[hidden], .pulih-email[hidden] { display: none; }
+.pulih-cara__opsi { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.pulih-cara__opsi:hover { border-color: var(--ink-soft); }
+.pulih-cara__opsi:has(input:checked) { border-color: var(--accent); background: var(--paper); }
+.pulih-cara__opsi input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.pulih-cara__opsi span { display: grid; gap: 2px; }
+.pulih-cara__opsi b { font-size: 14px; }
+.pulih-cara__opsi small { color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
+.pulih-email { display: grid; gap: 6px; }
+.pulih-email .akun__catatan:empty { display: none; }
+.akun__perlu { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(233, 176, 60, .18);
+  color: var(--ink); font-size: 11px; font-weight: 700; vertical-align: 1px; }
+.akun__link:has(.akun__nilai) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.akun__nilai { min-width: 0; color: var(--ink-soft); font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .akun__peringatan { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(233, 176, 60, .14); border: 1px solid rgba(201, 146, 46, .45); font-size: 13px; line-height: 1.5; }
 
 /* ---------------------------------------------------------------- koleksi */
@@ -751,6 +770,8 @@ button.koleksi-kartu:hover { border-color: var(--accent); }
 .akun__bahasa { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: default; }
 .gerbang__kartu { position: relative; }
 .gerbang__bahasa { position: absolute; top: 16px; inset-inline-end: 16px; min-height: 36px; padding: 0 12px; }
+/* ruang untuk pemilih bahasa di pojok, supaya judul panjang ("Simpan kode pemulihan Anda") tidak tertimpa */
+.gerbang__kartu { padding-top: 64px !important; }
 @media (max-width: 640px) {
   .topbar .bahasa { width: 44px; padding: 0; }
   .topbar .bahasa .bahasa__teks { display: none; }

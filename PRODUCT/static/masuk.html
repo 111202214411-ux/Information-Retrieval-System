@@ -46,12 +46,12 @@
         <button type="button" role="tab" data-mode="masuk" aria-selected="true" data-i18n>Masuk</button>
         <button type="button" role="tab" data-mode="daftar" aria-selected="false" data-i18n>Daftar</button>
       </div>
-      <ol class="gerbang__langkah" data-pulih hidden>
-        <li data-i18n-html>Buka Bookshelf di perangkat yang <b>masih masuk</b> ke akun Anda (HP atau laptop lain).</li>
-        <li data-i18n-html>Klik nama Anda di pojok kanan atas, lalu <b>Dapatkan kode pemulihan</b>.</li>
-        <li data-i18n>Masukkan nama pengguna, kode itu, dan kata sandi baru di bawah ini. Kode berlaku 24 jam dan hanya bisa dipakai sekali.</li>
-      </ol>
-      <p class="gerbang__catatan gerbang__catatan--pulih" data-pulih hidden data-i18n>Tidak ada perangkat yang masih masuk? Minta pengelola Bookshelf membuatkan kata sandi sementara.</p>
+      <div class="pulih-cara" data-pulih hidden id="caraPulih" role="radiogroup" aria-label="Cara memulihkan akun">
+        <label class="pulih-cara__opsi"><input type="radio" name="cara" value="kode" checked>
+          <span><b data-i18n>Saya punya kode pemulihan</b><small data-i18n>Kode 16 huruf/angka yang Anda simpan saat daftar.</small></span></label>
+        <label class="pulih-cara__opsi"><input type="radio" name="cara" value="email">
+          <span><b data-i18n>Kirim kode ke email saya</b><small data-i18n>Untuk akun yang sudah memasang email pemulihan.</small></span></label>
+      </div>
       <form class="akun__form" id="form" novalidate>
         <div class="gerbang__baris">
           <label class="akun__field"><span data-i18n>Nama pengguna</span>
@@ -60,8 +60,12 @@
             <input name="nama" autocomplete="nickname" maxlength="60"></label>
         </div>
         <small class="akun__hint" id="hintUser" data-daftar hidden data-i18n>Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.</small>
-        <label class="akun__field" data-pulih hidden><span data-i18n>Kode pemulihan</span>
-          <input name="kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+        <div class="pulih-email" data-pulih-email hidden>
+          <button type="button" class="btn" id="kirimEmail" data-i18n>Kirim kode ke email</button>
+          <p class="akun__catatan" id="infoEmail" role="status"></p>
+        </div>
+        <label class="akun__field" data-pulih hidden><span id="labelKode" data-i18n>Kode pemulihan</span>
+          <input name="kode" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
         <label class="akun__field"><span><span id="labelSandi">Kata sandi</span> <i data-baru hidden data-i18n>(minimal 8 karakter)</i></span>
           <span class="sandi">
             <input name="sandi" type="password" autocomplete="current-password" maxlength="256" required>
@@ -70,10 +74,22 @@
         <p class="akun__pesan" id="pesan" role="alert"></p>
         <button class="btn btn--primary akun__kirim" type="submit" id="kirim">Masuk</button>
         <p class="gerbang__lupa" data-masuk><button type="button" class="linklike" id="lupa" data-i18n>Lupa kata sandi?</button></p>
+        <p class="gerbang__catatan" data-pulih hidden data-i18n>Tidak punya kode pemulihan dan belum memasang email? Minta pengelola Bookshelf membuatkan kata sandi sementara.</p>
         <p class="gerbang__lupa" data-pulih hidden><button type="button" class="linklike" id="batalPulih" data-i18n>← Kembali ke Masuk</button></p>
       </form>
 
       <!-- kode pemulihan: ditunjukkan sekali setelah daftar / pulihkan -->
+      <div class="kode simpan-kode" id="simpanKode" hidden>
+        <p class="kode__info" id="simpanLead"></p>
+        <output class="kode__isi" id="kodeIsi"></output>
+        <div class="kode__aksi">
+          <button type="button" class="btn" id="salinKode" data-i18n>Salin</button>
+          <button type="button" class="btn" id="unduhKode" data-i18n>Unduh (.txt)</button>
+        </div>
+        <p class="akun__catatan" data-i18n>Simpan di tempat yang aman, misalnya catatan di HP atau pengelola kata sandi. Siapa pun yang punya kode ini dan tahu nama pengguna Anda bisa mengganti kata sandi.</p>
+        <label class="kode__cek"><input type="checkbox" id="sudahSimpan"> <span data-i18n>Saya sudah menyimpan kode ini</span></label>
+        <button type="button" class="btn btn--primary akun__kirim" id="lanjutKode" disabled data-i18n>Lanjut ke Bookshelf</button>
+      </div>
       <p class="gerbang__catatan" data-i18n>Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.</p>
       <p class="gerbang__kembali"><a href="/" id="kembali" data-i18n>← Kembali menjelajah katalog</a></p>
     </section>

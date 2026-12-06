@@ -362,7 +362,21 @@ Bookshelf can also be opened from ebook reader apps that support **OPDS 1.2** (K
 
 ## More features (after stage 4)
 
-**Forgot your password.** No recovery code is shown at sign-up (people lose codes they never asked for). Instead, a code is created **only when the owner asks for it**, from a device that is still signed in: account window → **Get recovery code** → *Show recovery code*. The 16-character code is valid for **24 hours** and can be used **once**; creating a new one cancels the old one, and the server stores only its hash. On the other device, *Sign in → Forgot your password?* explains these steps; entering the username, the code, and a new password sets the password and signs out all old sessions. A code cannot be requested by someone who is not signed in, because anyone could then take over an account just by knowing its username. If no device is still signed in, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
+**Forgot your password.** Two ways, and neither needs another account or another device (so it works even when Bookshelf has only one account):
+
+1. **Recovery code (always available).** Right after signing up, Bookshelf shows a 16-character recovery code **once**, with *Copy* and *Download (.txt)*; the reader must tick *I've saved this code* before continuing. On *Sign in → Forgot your password?*, the username + this code + a new password set the new password and sign out every old session. The code does not expire but works **once**: after it is used, a new code is shown the same way. A lost code can be replaced from the account window → *Recovery code* → *Create a new recovery code* (the old one stops working immediately). The server stores only a hash of the code.
+2. **Code by email (optional).** If the server owner has set up email sending (see below), readers can add a **recovery email** in the account window (password required, then a 6-digit code is sent to that address to verify it). On *Forgot your password?* they choose *Email me a code*, and a 6-digit code valid for **15 minutes** is sent to that address. The page gives the same answer whether or not the account exists or has an email, so it cannot be used to find out who uses Bookshelf. At most 3 emails per username (10 per IP) every 10 minutes. Recovering by email also replaces the recovery code.
+
+If a reader has neither, the admin creates a **temporary password** at `/admin` → *Reader accounts*.
+
+**Setting up email sending (optional).** Create `storage/email.json` (it is not committed to git):
+
+```json
+{ "host": "smtp.gmail.com", "port": 587, "user": "youraddress@gmail.com",
+  "sandi": "the 16-letter app password", "dari": "Bookshelf <youraddress@gmail.com>" }
+```
+
+For Gmail, turn on 2-Step Verification, then create an **app password** at <https://myaccount.google.com/apppasswords> and use it as `sandi` (not your normal Gmail password). Port 587 uses STARTTLS; port 465 uses SSL. The same values can be given as environment variables `BOOKSHELF_SMTP_HOST`, `BOOKSHELF_SMTP_PORT`, `BOOKSHELF_SMTP_USER`, `BOOKSHELF_SMTP_SANDI`, `BOOKSHELF_SMTP_DARI`. Restart `run.py` afterwards; the *Email me a code* option and the *Recovery email* menu item appear only once sending is set up.
 
 **Reader**
 - **Search inside the book** (EPUB & PDF): left panel → *Search* tab, or press `/` / `Ctrl+F`. Not sensitive to case or diacritics, and also matches **old Indonesian spelling** (`uang` ↔ `oewang`, `jaman` ↔ `djaman`, `cerita` ↔ `tjerita`). Results show the chapter, page, and a snippet; tap one to open and underline the spot.
@@ -708,8 +722,11 @@ To use the STKI project's `ir.py`, write a small wrapper with the same shape, or
 | POST | `/api/sinkron` | `{sejak, data: [{jenis, kunci, isi, t}]}` → changes since `sejak` + `sekarang` |
 | GET | `/opds`, `/opds/baca`, `/opds/semua`, `/opds/jenis/{novel,komik}`, `/opds/genre[/{nama}]` | OPDS catalog |
 | GET | `/opds/cari?q=`, `/opds/opensearch.xml` | OPDS search |
-| POST | `/api/akun/kode-pemulihan` | Create a recovery code (requires signing in; valid 24 hours, single use) |
-| POST | `/api/akun/pulihkan` | Set a new password with the username + recovery code |
+| POST | `/api/akun/kode-pemulihan` | Create a new recovery code (requires signing in; single use, the old code stops working) |
+| GET | `/api/akun/lupa` | Whether this server can send recovery codes by email (`{"email_aktif": …}`) |
+| POST | `/api/akun/lupa/kirim` | `{username}` → send a 6-digit code to the account's recovery email (same answer for every username) |
+| POST | `/api/akun/pulihkan` | `{username, kode, baru}` → new password with the recovery code or the email code; returns a new recovery code |
+| POST | `/api/akun/email`, `/email/verifikasi`, `/email/hapus` | Add a recovery email (password + 6-digit verification code), or remove it |
 | POST | `/api/admin/akun/{username}/reset-sandi` | Temporary password (requires the admin token) |
 | GET/PUT | `/api/books/{id}/lokasi?n=` | Shared EPUB page division (requires signing in) |
 | GET | `/opds/unduh/{id}` | Download a book for OPDS apps (requires signing in, HTTP Basic) |
