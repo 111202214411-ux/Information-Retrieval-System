@@ -1,7 +1,7 @@
-/* Halaman masuk / daftar / lupa kata sandi. Setelah berhasil, kembali ke ?lanjut= (alamat di situs ini).
-   Saat daftar, pembaca mendapat kode pemulihan untuk disimpan (ditunjukkan sekali). Lupa kata sandi:
-   nama pengguna + kode itu, atau (kalau server bisa mengirim email dan akunnya memasang email) kode 6 angka
-   yang dikirim ke email. Setelah kata sandi baru dibuat, kode pemulihan baru ditunjukkan. */
+/* Halaman masuk / daftar / lupa kata sandi / atur ulang kata sandi. Setelah berhasil, kembali ke ?lanjut=
+   (alamat di situs ini). Seperti situs pada umumnya: email diisi saat daftar, "Lupa kata sandi?" mengirim
+   tautan ke email itu, dan tautannya (/masuk?reset=<token>) membuka mode "reset" untuk membuat kata sandi baru.
+   Masuk bisa dengan nama pengguna atau email. */
 (function () {
   const $ = (id) => document.getElementById(id);
   const form = $("form"), pesan = $("pesan"), kirim = $("kirim");
@@ -20,94 +20,127 @@
   // jadi karakter kendali dan garis miring terbalik ditolak.
   const aman = (l) => l.startsWith("/") && !l.startsWith("//") && !/[\u0000-\u001f\u007f\\]/.test(l);
   if (lanjut && !lanjut.startsWith("/baca/") && aman(lanjut)) $("kembali").href = lanjut;
+
+  // token tautan reset dibaca sekali lalu dihapus dari alamat (tidak tersimpan di riwayat atau terlihat di layar)
+  const token = params.get("reset") || "";
+  if (token) history.replaceState(null, "", "/masuk");
+
   let mode = "masuk";
-  let emailAktif = false;   // server bisa mengirim email (GET /api/akun/lupa)
+  let emailAktif = true;          // server bisa mengirim email? (GET /api/akun/lupa)
+  let akunReset = "";             // nama pengguna pemilik tautan reset
 
   const TEKS = {
     masuk: { judul: T("Masuk"), lead: LEAD.masuk[tujuanKe], tombol: T("Masuk"), sandi: T("Kata sandi") },
     daftar: { judul: T("Buat akun"), lead: LEAD.daftar[tujuanKe], tombol: T("Buat akun"), sandi: T("Kata sandi") },
-    pulihkan: { judul: T("Lupa kata sandi"), lead: T("Buat kata sandi baru dengan kode pemulihan yang Anda simpan saat daftar."), tombol: T("Simpan kata sandi baru"), sandi: T("Kata sandi baru") },
+    lupa: { judul: T("Lupa kata sandi"), lead: T("Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sandi baru."),
+            tombol: T("Kirim tautan reset"), sandi: T("Kata sandi") },
+    reset: { judul: T("Buat kata sandi baru"), lead: T("Memeriksa tautan…"), tombol: T("Simpan kata sandi baru"), sandi: T("Kata sandi baru") },
   };
 
   let setMode = function (m) {
     mode = m;
     const t = TEKS[m];
+    form.hidden = false;
+    $("terkirim").hidden = true;
+    $("mintaBaru").hidden = true;
     document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-    $("tabs").hidden = m === "pulihkan";
-    document.querySelectorAll("[data-daftar]").forEach((el) => { el.hidden = m !== "daftar"; });
-    document.querySelectorAll("[data-pulih]").forEach((el) => { el.hidden = m !== "pulihkan"; });
-    document.querySelectorAll("[data-masuk]").forEach((el) => { el.hidden = m !== "masuk"; });
-    document.querySelectorAll("[data-baru]").forEach((el) => { el.hidden = m === "masuk"; });
-    $("caraPulih").hidden = m !== "pulihkan" || !emailAktif;
+    $("tabs").hidden = m === "lupa" || m === "reset";
+    document.querySelectorAll("[data-di]").forEach((el) => { el.hidden = !el.dataset.di.split(" ").includes(m); });
+    $("labelUser").textContent = m === "daftar" ? T("Nama pengguna") : T("Nama pengguna atau email");
+    form.username.maxLength = m === "daftar" ? 32 : 254;
     $("judulMasuk").textContent = t.judul;
     $("lead").textContent = t.lead;
     $("labelSandi").textContent = t.sandi;
     kirim.textContent = t.tombol;
+    kirim.hidden = false;
     form.sandi.autocomplete = m === "masuk" ? "current-password" : "new-password";
     pesan.textContent = "";
-    aturCara();
+    if (m === "lupa" && !emailAktif) {
+      // tanpa pengaturan email, tautan tidak bisa dikirim: arahkan ke pengelola
+      $("lead").textContent = T("Server Bookshelf ini belum diatur untuk mengirim email, jadi tautan reset belum bisa dikirim.");
+      form.email.closest("label").hidden = true;
+      kirim.hidden = true;
+    }
+    if (m === "reset" && akunReset) $("lead").textContent = T("Buat kata sandi baru untuk @{username}.", { username: akunReset });
   };
-  // lupa kata sandi: kode pemulihan (selalu ada) atau kode lewat email (kalau server sudah diatur)
-  const cara = () => (emailAktif && document.querySelector('input[name="cara"]:checked')?.value) || "kode";
-  function aturCara() {
-    const lewatEmail = mode === "pulihkan" && cara() === "email";
-    document.querySelectorAll("[data-pulih-email]").forEach((el) => { el.hidden = !lewatEmail; });
-    $("labelKode").textContent = lewatEmail ? T("Kode dari email (6 angka)") : T("Kode pemulihan");
-    form.kode.placeholder = lewatEmail ? "123456" : "XXXX-XXXX-XXXX-XXXX";
-    form.kode.inputMode = lewatEmail ? "numeric" : "text";
-    if (mode === "pulihkan") $("lead").textContent = lewatEmail
-      ? T("Kami kirim kode 6 angka ke email pemulihan akun Anda. Masukkan kode itu dan kata sandi baru.")
-      : TEKS.pulihkan.lead;
-  }
-  document.querySelectorAll('input[name="cara"]').forEach((r) => r.addEventListener("change", () => { aturCara(); pesan.textContent = ""; }));
+
   fetch("/api/akun/lupa", { credentials: "same-origin" }).then((r) => r.ok ? r.json() : {}).then((j) => {
     emailAktif = !!j.email_aktif;
-    $("caraPulih").hidden = mode !== "pulihkan" || !emailAktif;
-    aturCara();
+    if (mode === "lupa" && !emailAktif) setMode("lupa");
   }).catch(() => {});
-  $("kirimEmail").addEventListener("click", async (e) => {
-    const b = e.currentTarget, username = form.username.value.trim();
-    if (!username) { pesan.textContent = T("Nama pengguna belum diisi."); form.username.focus(); return; }
-    b.disabled = true; pesan.textContent = ""; $("infoEmail").textContent = "";
-    try {
-      const r = await fetch("/api/akun/lupa/kirim", { method: "POST", credentials: "same-origin",
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username }) });
-      let j = {};
-      try { j = await r.json(); } catch (_) { /* abaikan */ }
-      if (!r.ok) throw new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Terjadi kesalahan. Coba lagi."));
-      $("infoEmail").textContent = T("Kalau akun ini sudah memasang email pemulihan, kodenya sudah dikirim. Periksa kotak masuk dan folder spam; kode berlaku 15 menit.");
-      b.textContent = T("Kirim ulang kode");
-      form.kode.focus();
-    } catch (err) {
-      pesan.textContent = err.message === "Failed to fetch" ? T("Tidak bisa terhubung ke server.") : err.message;
-    } finally { setTimeout(() => { b.disabled = false; }, 3000); }
-  });
 
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { setMode(b.dataset.mode); form.username.focus(); }));
-  $("lupa").addEventListener("click", () => { setMode("pulihkan"); (form.username.value ? form.kode : form.username).focus(); });
-  $("batalPulih").addEventListener("click", () => { setMode("masuk"); form.username.focus(); });
+  $("lupa").addEventListener("click", () => {
+    const isian = form.username.value.trim();
+    setMode("lupa");
+    if (isian.includes("@") && !form.email.value) form.email.value = isian;
+    if (!form.email.closest("label").hidden) form.email.focus();
+  });
+  document.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => { setMode(b.dataset.ke); form.username.focus(); }));
+  $("mintaBaru").addEventListener("click", () => { setMode("lupa"); form.email.focus(); });
+  $("kirimUlang").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    try { await mintaTautan(); b.textContent = T("Terkirim lagi ✓"); } catch (err) { $("terkirimInfo").textContent = err.message; }
+    setTimeout(() => { b.disabled = false; b.textContent = T("Kirim ulang tautan"); }, 4000);
+  });
+
   // laman Daftar dibuat setinggi laman Masuk: ukur tinggi kartu dalam mode Masuk, lalu kunci untuk mode Daftar
   const kartu = document.querySelector(".gerbang__kartu");
   let tinggiMasuk = 0;
   function ukurMasuk() {
-    if (form.hidden) return;
-    const asal = mode, nilai = { u: form.username.value, n: form.nama.value, p: pesan.textContent };
+    if (mode === "reset" || !$("terkirim").hidden) return;
+    const asal = mode, nilai = { u: form.username.value, n: form.nama.value, e: form.email.value, p: pesan.textContent };
     kartu.style.minHeight = "";
     setMode("masuk");
     tinggiMasuk = kartu.offsetHeight;
     setMode(asal);
-    form.username.value = nilai.u; form.nama.value = nilai.n; pesan.textContent = nilai.p;
+    form.username.value = nilai.u; form.nama.value = nilai.n; form.email.value = nilai.e; pesan.textContent = nilai.p;
   }
   const _setMode = setMode;
   setMode = function (m) {
     _setMode(m);
     kartu.style.minHeight = m === "daftar" && tinggiMasuk ? `${tinggiMasuk}px` : "";
   };
-  _setMode(params.get("daftar") !== null ? "daftar" : params.get("lupa") !== null ? "pulihkan" : "masuk");
-  ukurMasuk();
+  _setMode(token ? "reset" : params.get("daftar") !== null ? "daftar" : params.get("lupa") !== null ? "lupa" : "masuk");
+  if (mode !== "reset") ukurMasuk();
   let tunda;
   addEventListener("resize", () => { clearTimeout(tunda); tunda = setTimeout(ukurMasuk, 150); });
   if (document.fonts) document.fonts.ready.then(ukurMasuk);
+
+  async function api(jalur, body) {
+    let r;
+    try {
+      r = await fetch(jalur, { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    } catch (_) { throw new Error(T("Tidak bisa terhubung ke server.")); }
+    let j = {};
+    try { j = await r.json(); } catch (_) { /* abaikan */ }
+    if (!r.ok) {
+      const e = new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Terjadi kesalahan. Coba lagi."));
+      e.status = r.status;
+      throw e;
+    }
+    return j;
+  }
+
+  // tautan reset: periksa dulu masih berlaku atau tidak
+  function tautanMati(teks) {
+    $("lead").textContent = T("Tautan ini tidak bisa dipakai lagi.");
+    pesan.textContent = teks;
+    form.sandi.closest("label").hidden = true;
+    kirim.hidden = true;
+    $("mintaBaru").hidden = false;
+  }
+  if (mode === "reset") {
+    form.sandi.closest("label").hidden = true;
+    kirim.hidden = true;
+    api("/api/akun/reset/cek", { token }).then((j) => {
+      akunReset = j.username;
+      setMode("reset");
+      form.sandi.focus();
+    }).catch((err) => tautanMati(err.message));
+  }
 
   $("lihat").addEventListener("click", (e) => {
     const on = form.sandi.type === "password";
@@ -116,13 +149,16 @@
     e.currentTarget.textContent = on ? T("Sembunyikan") : T("Lihat");
   });
 
+  const EMAIL_RE = /^[^@\s<>"']{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
   function cek() {
-    const u = form.username.value.trim(), s = form.sandi.value;
-    if (!u) return ["username", T("Nama pengguna belum diisi.")];
+    const u = form.username.value.trim(), s = form.sandi.value, em = form.email.value.trim();
+    if (mode === "masuk" && !u) return ["username", T("Nama pengguna atau email belum diisi.")];
+    if (mode === "daftar" && !u) return ["username", T("Nama pengguna belum diisi.")];
     if (mode === "daftar" && !/^[a-zA-Z0-9_.]{3,32}$/.test(u)) return ["username", T("Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.")];
-    if (mode === "pulihkan" && cara() === "kode" && form.kode.value.replace(/[^A-Za-z0-9]/g, "").length < 16) return ["kode", T("Kode pemulihan terdiri dari 16 huruf/angka, misalnya ABCD-EFGH-JKLM-NPQR.")];
-    if (mode === "pulihkan" && cara() === "email" && form.kode.value.replace(/\D/g, "").length !== 6) return ["kode", T("Kode dari email terdiri dari 6 angka.")];
-    if (!s) return ["sandi", mode === "pulihkan" ? T("Kata sandi baru belum diisi.") : T("Kata sandi belum diisi.")];
+    if ((mode === "daftar" || mode === "lupa") && !em) return ["email", T("Email belum diisi.")];
+    if ((mode === "daftar" || mode === "lupa") && !EMAIL_RE.test(em)) return ["email", T("Alamat email tidak valid.")];
+    if (mode === "lupa") return null;
+    if (!s) return ["sandi", mode === "reset" ? T("Kata sandi baru belum diisi.") : T("Kata sandi belum diisi.")];
     if (mode !== "masuk" && s.length < 8) return ["sandi", T("Kata sandi minimal {n} karakter.", { n: 8 })];
     return null;
   }
@@ -133,6 +169,12 @@
   }
   function selesai() { location.replace(tujuan()); }
 
+  async function mintaTautan() {
+    const email = form.email.value.trim();
+    await api("/api/akun/lupa/kirim", { email, bahasa: I18n.kode });
+    return email;
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const bad = cek();
@@ -140,56 +182,33 @@
     kirim.disabled = true;
     pesan.textContent = "";
     try {
-      const username = form.username.value.trim();
-      const body = mode === "pulihkan"
-        ? { username, kode: form.kode.value, baru: form.sandi.value }
-        : { username, sandi: form.sandi.value, ...(mode === "daftar" ? { nama: form.nama.value.trim() } : {}) };
-      const r = await fetch(`/api/akun/${mode}`, {
-        method: "POST", credentials: "same-origin",
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-      });
-      let j = {};
-      try { j = await r.json(); } catch (_) { /* abaikan */ }
-      if (!r.ok) throw new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Terjadi kesalahan. Coba lagi."));
-      if (j.kode_pemulihan) tunjukkanKode(j.kode_pemulihan, j.username || username, mode);
-      else selesai();
+      if (mode === "lupa") {
+        const email = await mintaTautan();
+        form.hidden = true;
+        $("terkirim").hidden = false;
+        $("judulMasuk").textContent = T("Periksa email Anda");
+        $("lead").textContent = "";
+        $("terkirimInfo").textContent = T("Kalau {email} terdaftar di Bookshelf, kami sudah mengirim tautan untuk membuat kata sandi baru. Periksa kotak masuk dan folder spam; tautannya berlaku 60 menit.", { email });
+        $("kirimUlang").focus();
+      } else if (mode === "reset") {
+        await api("/api/akun/reset", { token, baru: form.sandi.value });
+        selesai();
+      } else {
+        const body = { username: form.username.value.trim(), sandi: form.sandi.value };
+        if (mode === "daftar") Object.assign(body, { email: form.email.value.trim(), nama: form.nama.value.trim() });
+        await api(`/api/akun/${mode}`, body);
+        selesai();
+      }
     } catch (err) {
-      pesan.textContent = err.message === "Failed to fetch" ? T("Tidak bisa terhubung ke server.") : err.message;
-      (mode === "pulihkan" ? form.kode : form.sandi).focus();
+      if (mode === "reset" && err.status === 410) tautanMati(err.message);
+      else {
+        pesan.textContent = err.message;
+        (mode === "lupa" ? form.email : /email/i.test(err.message) && mode === "daftar" ? form.email : form.sandi).focus();
+      }
+    } finally {
       kirim.disabled = false;
     }
   });
-  /* kode pemulihan: ditunjukkan sekali setelah daftar atau setelah membuat kata sandi baru */
-  function tunjukkanKode(kode, username, asal) {
-    form.hidden = true;
-    $("tabs").hidden = true;
-    $("caraPulih").hidden = true;
-    document.querySelectorAll("[data-pulih], [data-pulih-email], [data-masuk], [data-daftar]").forEach((el) => { el.hidden = true; });
-    kartu.style.minHeight = "";
-    $("judulMasuk").textContent = asal === "daftar" ? T("Simpan kode pemulihan Anda") : T("Kata sandi baru tersimpan");
-    $("lead").textContent = asal === "daftar"
-      ? T("Akun Anda sudah dibuat. Kalau suatu saat lupa kata sandi, kode ini satu-satunya cara membuat kata sandi baru (kecuali Anda memasang email pemulihan nanti). Kode ini hanya ditampilkan sekali.")
-      : T("Kode pemulihan lama sudah tidak berlaku. Ini kode pemulihan baru Anda; simpan untuk berjaga-jaga.");
-    $("simpanLead").textContent = T("Kode pemulihan untuk @{username}:", { username });
-    $("kodeIsi").textContent = kode;
-    $("simpanKode").hidden = false;
-    $("salinKode").onclick = async (e) => {
-      try { await navigator.clipboard.writeText(kode); e.currentTarget.textContent = T("Tersalin ✓"); } catch (_) { /* abaikan */ }
-    };
-    $("unduhKode").onclick = () => {
-      const teks = `${T("Kode pemulihan Bookshelf untuk @{username}", { username })}\n\n${kode}\n\n`
-        + `${T("Dibuat: {waktu}", { waktu: new Date().toLocaleString(I18n.lokal) })}\n`
-        + `${T("Kalau lupa kata sandi: buka {alamat}/masuk, pilih Lupa kata sandi?, lalu masukkan nama pengguna dan kode ini.", { alamat: location.origin })}\n`;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([teks], { type: "text/plain;charset=utf-8" }));
-      a.download = `bookshelf-kode-pemulihan-${username}.txt`;
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
-    $("sudahSimpan").onchange = (e) => { $("lanjutKode").disabled = !e.target.checked; };
-    $("lanjutKode").onclick = selesai;
-    $("salinKode").focus();
-  }
 
-  form.username.focus();
+  if (mode !== "reset") (mode === "lupa" ? form.email : form.username).focus();
 })();

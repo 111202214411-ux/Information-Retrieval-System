@@ -1,7 +1,7 @@
 """Klien uji yang sudah masuk ke akun (aplikasi wajib masuk sejak tahap 4)."""
 from fastapi.testclient import TestClient
 
-UJI = {"username": "pembaca_uji", "sandi": "rahasia12345", "nama": "Pembaca Uji"}
+UJI = {"username": "pembaca_uji", "email": "pembaca_uji@contoh.id", "sandi": "rahasia12345", "nama": "Pembaca Uji"}
 
 
 class KlienMasuk(TestClient):
@@ -53,7 +53,11 @@ def server_https(env=None):
         yield base if siap else None
     finally:
         proc.terminate()
-        proc.wait(timeout=10)
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:       # koneksi browser yang masih terbuka menahan penutupan
+            proc.kill()
+            proc.wait(timeout=10)
 
 
 class Peramban:
@@ -90,12 +94,10 @@ class Peramban:
         return getattr(self._b, nama)
 
 
-def lewati_kode_pemulihan(page):
-    """Setelah daftar/pulihkan: layar "Simpan kode pemulihan" muncul; centang "sudah menyimpan" lalu lanjut.
-    Menghasilkan kode yang ditunjukkan."""
-    page.wait_for_selector("#simpanKode:not([hidden])")
-    kode = page.inner_text("#kodeIsi")
-    assert page.is_disabled("#lanjutKode")
-    page.check("#sudahSimpan")
-    page.click("#lanjutKode")
-    return kode
+
+def isi_daftar(page, nama, sandi="rahasia12345"):
+    """Isi formulir Daftar di /masuk?daftar (nama pengguna, email, kata sandi) lalu kirim."""
+    page.fill("input[name=username]", nama)
+    page.fill("input[name=email]", f"{nama}@contoh.id")
+    page.fill("input[name=sandi]", sandi)
+    page.click("#kirim")

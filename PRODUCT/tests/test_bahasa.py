@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 
 from app.config import BAHASA
 from app.main import app
-from bantu import Peramban, lewati_kode_pemulihan, server_https
+from bantu import Peramban, isi_daftar, server_https
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("bangun_bahasa", ROOT / "scripts" / "bangun_bahasa.py")
@@ -52,7 +52,7 @@ def test_teks_antarmuka_lewat_T():
 def test_bahasa_tersimpan_di_akun():
     with TestClient(app) as c:
         u = "uji_" + uuid.uuid4().hex[:8]
-        assert c.post("/api/akun/daftar", json={"username": u, "sandi": "rahasia12345"}).status_code == 201
+        assert c.post("/api/akun/daftar", json={"username": u, "email": f"{u}@contoh.id", "sandi": "rahasia12345"}).status_code == 201
         assert c.get("/api/akun/saya").json()["bahasa"] is None
         r = c.post("/api/akun/profil", json={"bahasa": "ja"})
         assert r.status_code == 200 and r.json()["bahasa"] == "ja"
@@ -143,10 +143,7 @@ def test_pilih_bahasa_lalu_tersimpan_di_akun(server, browser):
     page, galat = _halaman(browser, "en")
     page.goto(server + "/masuk?daftar")
     assert page.inner_text("#judulMasuk") == "Create account"
-    page.fill("input[name=username]", "lang_" + uuid.uuid4().hex[:6])
-    page.fill("input[name=sandi]", "rahasia12345")
-    page.click("#kirim")
-    lewati_kode_pemulihan(page)
+    isi_daftar(page, "lang_" + uuid.uuid4().hex[:6])
     page.wait_for_url(server + "/")
     page.wait_for_selector(".book")
     teks = page.inner_text("body")
@@ -173,10 +170,7 @@ def test_pilih_bahasa_lalu_tersimpan_di_akun(server, browser):
 def test_pembaca_dan_admin_ikut_bahasa(server, browser):
     page, galat = _halaman(browser, "de")
     page.goto(server + "/masuk?daftar")
-    page.fill("input[name=username]", "lang_" + uuid.uuid4().hex[:6])
-    page.fill("input[name=sandi]", "rahasia12345")
-    page.click("#kirim")
-    lewati_kode_pemulihan(page)
+    isi_daftar(page, "lang_" + uuid.uuid4().hex[:6])
     page.wait_for_url(server + "/")
     page.goto(server + "/baca/17")
     page.wait_for_function("document.querySelector('#pct').textContent.includes('%') && document.querySelector('#bookTitle').textContent !== 'Wird geladen…'")
@@ -270,10 +264,7 @@ window.Translator = {
 
 def _masuk(page, server):
     page.goto(server + "/masuk?daftar")
-    page.fill("input[name=username]", "isi_" + uuid.uuid4().hex[:6])
-    page.fill("input[name=sandi]", "rahasia12345")
-    page.click("#kirim")
-    lewati_kode_pemulihan(page)
+    isi_daftar(page, "isi_" + uuid.uuid4().hex[:6])
     page.wait_for_url(server + "/")
 
 

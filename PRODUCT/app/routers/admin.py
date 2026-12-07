@@ -264,7 +264,7 @@ def delete_book(request: Request, book_id: int):
 
 @router.post("/api/admin/akun/{username}/reset-sandi", dependencies=[Depends(require_admin)])
 def reset_sandi(username: str):
-    """Untuk pembaca yang lupa kata sandi DAN kehilangan kode pemulihannya: buat kata sandi sementara.
+    """Untuk pembaca yang lupa kata sandi DAN tidak bisa menerima email reset: buat kata sandi sementara.
     Semua sesi akun itu diputus; pembaca sebaiknya segera mengganti sandinya di jendela akun."""
     with Session(engine) as s:
         u = s.exec(select(User).where(User.username == A.normal_username(username))).first()

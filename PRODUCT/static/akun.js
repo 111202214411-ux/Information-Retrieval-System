@@ -9,7 +9,6 @@
   let pesan = "";
   let isian = {};
   let draf = null;             // pilihan profil yang belum disimpan { nama, avatar, warna }
-  let kodeBaru = "";           // kode pemulihan yang baru dibuat (ditampilkan sekali)
   let gantiEmail = false;      // saat email menunggu verifikasi: tampilkan lagi formulir alamat email
 
   const X = `<button class="akun__tutup" type="button" data-tutup aria-label="${T("Tutup")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
@@ -49,10 +48,11 @@
           <button type="button" role="tab" data-mode="daftar" aria-selected="${daftar}">${T("Daftar")}</button>
         </div>
         <form class="akun__form" id="akunForm" novalidate>
-          <label class="akun__field"><span>${T("Nama pengguna")}</span>
-            <input name="username" value="${esc(isian.username || "")}" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32"
-                   pattern="[a-zA-Z0-9_.]{3,32}" ${daftar ? 'aria-describedby="akunUserHint"' : ""}></label>
+          <label class="akun__field"><span>${daftar ? T("Nama pengguna") : T("Nama pengguna atau email")}</span>
+            <input name="username" value="${esc(isian.username || "")}" autocomplete="username" autocapitalize="none" spellcheck="false" required
+                   ${daftar ? 'minlength="3" maxlength="32" pattern="[a-zA-Z0-9_.]{3,32}" aria-describedby="akunUserHint"' : 'maxlength="254"'}></label>
           ${daftar ? `<small class="akun__hint" id="akunUserHint">${T("3–32 karakter: huruf, angka, titik, atau garis bawah.")}</small>` : ""}
+          ${daftar ? `<label class="akun__field"><span>${T("Email")}</span><input name="email" type="email" value="${esc(isian.email || "")}" autocomplete="email" required maxlength="254"></label>` : ""}
           ${daftar ? `<label class="akun__field"><span>${T("Nama tampilan")} <i>${T("(boleh dikosongkan)")}</i></span><input name="nama" value="${esc(isian.nama || "")}" autocomplete="nickname" maxlength="60"></label>` : ""}
           <label class="akun__field"><span>${T("Kata sandi")}</span>
             <input name="sandi" type="password" autocomplete="${daftar ? "new-password" : "current-password"}" required minlength="${daftar ? 8 : 1}" maxlength="256"></label>
@@ -80,21 +80,9 @@
         <button class="btn btn--ghost btn--kecil" type="button" data-aksi="sinkron">${T("Sinkronkan sekarang")}</button>
       </div>
       <ul class="akun__menu">
-        <li><button class="akun__link" type="button" data-panel="kode" aria-expanded="${panel === "kode"}">${T("Kode pemulihan")}${u.punya_kode ? "" : ` <span class="akun__perlu">${T("Belum ada")}</span>`}</button>
-          ${panel === "kode" ? (kodeBaru ? `<div class="akun__form akun__form--sub kode">
-              <p class="kode__info">${T("Simpan kode ini di tempat aman. Kalau lupa kata sandi, buka <b>Masuk → Lupa kata sandi?</b>, lalu masukkan nama pengguna dan kode ini. Kode lama sudah tidak berlaku.")}</p>
-              <output class="kode__isi">${esc(kodeBaru)}</output>
-              <div class="kode__aksi"><button type="button" class="btn" data-aksi="kode-salin">${T("Salin")}</button>
-                <button type="button" class="btn" data-aksi="kode-unduh">${T("Unduh (.txt)")}</button></div></div>`
-            : `<form class="akun__form akun__form--sub" id="kodeForm" novalidate>
-              <p class="akun__catatan" style="margin:0">${u.punya_kode
-                ? T("Anda sudah punya kode pemulihan. Buat kode baru kalau kode itu hilang; kode lama langsung tidak berlaku.")
-                : T("Anda belum punya kode pemulihan. Buat sekarang dan simpan, supaya tetap bisa masuk kalau lupa kata sandi.")}</p>
-              <p class="akun__pesan" role="alert">${esc(pesan)}</p>
-              <button class="btn btn--primary" type="submit">${T("Buat kode pemulihan baru")}</button></form>`) : ""}</li>
-        ${u.email_aktif ? `<li><button class="akun__link" type="button" data-panel="email" aria-expanded="${panel === "email"}">
-            <span>${T("Email pemulihan")}</span><small class="akun__nilai">${u.email ? esc(u.email) : T("Belum dipasang")}</small></button>
-          ${panel === "email" ? formEmail(u) : ""}</li>` : ""}
+        <li><button class="akun__link" type="button" data-panel="email" aria-expanded="${panel === "email"}">
+            <span>${T("Email")}</span>${u.email ? `<small class="akun__nilai">${esc(u.email)}</small>` : `<span class="akun__perlu">${T("Belum ada")}</span>`}</button>
+          ${panel === "email" ? formEmail(u) : ""}</li>
         <li><span class="akun__link akun__bahasa"><span>${T("Bahasa tampilan")}</span><span class="btn btn--ghost btn--kecil" data-bahasa="nama"></span></span></li>
         <li><a class="akun__link" href="/api/akun/ekspor" download>${T("Unduh salinan data saya (JSON)")}</a></li>
         <li><button class="akun__link" type="button" data-panel="sandi" aria-expanded="${panel === "sandi"}">${T("Ganti kata sandi")}</button>
@@ -143,7 +131,8 @@
     </form>`;
   }
 
-  /* email pemulihan: pasang/ganti (perlu kata sandi) -> kode 6 angka ke email itu -> verifikasi */
+  /* email akun (untuk tautan lupa kata sandi): pasang/ganti perlu kata sandi. Kalau server bisa mengirim email,
+     alamat baru diverifikasi dulu dengan kode 6 angka; kalau belum, langsung disimpan. */
   function formEmail(u) {
     if (u.email_tunda && !gantiEmail) {
       return `<form class="akun__form akun__form--sub" id="verifForm" novalidate>
@@ -152,32 +141,23 @@
           <input name="kode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="123456"></label>
         <p class="akun__pesan" role="alert">${esc(pesan)}</p>
         <button class="btn btn--primary" type="submit">${T("Verifikasi email")}</button>
-        <button class="linklike" type="button" data-aksi="email-ganti">${T("Kirim ulang atau ganti alamat")}</button></form>`;
+        <button class="linklike" type="button" data-aksi="email-ganti">${T("Kirim ulang atau ganti alamat")}</button>
+        <button class="linklike" type="button" data-aksi="email-batal">${T("Batalkan penggantian email")}</button></form>`;
     }
     return `<form class="akun__form akun__form--sub" id="emailForm" novalidate>
-      <p class="akun__catatan" style="margin:0">${T("Email ini hanya dipakai untuk mengirim kode kalau Anda lupa kata sandi.")}</p>
-      <label class="akun__field"><span>${T("Alamat email")}</span>
-        <input name="email" type="email" value="${esc(isian.email ?? u.email_tunda ?? u.email ?? "")}" autocomplete="email" required maxlength="254"></label>
+      <p class="akun__catatan" style="margin:0">${u.email
+        ? T("Kalau lupa kata sandi, tautan untuk membuat kata sandi baru dikirim ke email ini.")
+        : T("Akun Anda belum punya email. Tanpa email, Anda tidak bisa mengatur ulang kata sandi sendiri kalau lupa.")}</p>
+      <label class="akun__field"><span>${u.email ? T("Email baru") : T("Email")}</span>
+        <input name="email" type="email" value="${esc(isian.email ?? u.email_tunda ?? "")}" autocomplete="email" required maxlength="254"></label>
       <label class="akun__field"><span>${T("Kata sandi")}</span><input name="sandi" type="password" autocomplete="current-password" required></label>
       <p class="akun__pesan" role="alert">${esc(pesan)}</p>
-      <button class="btn btn--primary" type="submit">${T("Kirim kode verifikasi")}</button>
-      ${u.email ? `<button class="btn btn--ghost" type="button" data-aksi="email-hapus">${T("Hapus email")}</button>` : ""}</form>`;
+      <button class="btn btn--primary" type="submit">${u.email_aktif ? T("Kirim kode verifikasi") : T("Simpan email")}</button></form>`;
   }
 
-  function unduhKode(kode) {
-    const u = Sinkron.user;
-    const teks = `${T("Kode pemulihan Bookshelf untuk @{username}", { username: u.username })}\n\n${kode}\n\n`
-      + `${T("Dibuat: {waktu}", { waktu: new Date().toLocaleString(I18n.lokal) })}\n`
-      + `${T("Kalau lupa kata sandi: buka {alamat}/masuk, pilih Lupa kata sandi?, lalu masukkan nama pengguna dan kode ini.", { alamat: location.origin })}\n`;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([teks], { type: "text/plain;charset=utf-8" }));
-    a.download = `bookshelf-kode-pemulihan-${u.username}.txt`;
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
   function perbarui(p) { if (p && p.masuk) Sinkron.user = { ...Sinkron.user, ...p }; }
 
-  function open() { pesan = ""; panel = ""; kodeBaru = ""; gantiEmail = false; isian = {}; draf = null; render(); dlg.showModal(); setTimeout(() => box.querySelector("input")?.focus(), 30); }
+  function open() { pesan = ""; panel = ""; gantiEmail = false; isian = {}; draf = null; render(); dlg.showModal(); setTimeout(() => box.querySelector("input")?.focus(), 30); }
 
   /* pesan validasi berbahasa Indonesia (bukan gelembung bawaan browser) */
   function cek(form) {
@@ -230,7 +210,7 @@
     const m = e.target.closest("[data-mode]");
     if (m) { mode = m.dataset.mode; pesan = ""; render(); box.querySelector("input")?.focus(); return; }
     const p = e.target.closest("[data-panel]");
-    if (p) { panel = panel === p.dataset.panel && !p.classList.contains("linklike") ? "" : p.dataset.panel; pesan = ""; kodeBaru = ""; gantiEmail = false; isian = {}; draf = null; render(); box.querySelector(".akun__form--sub input")?.focus(); return; }
+    if (p) { panel = panel === p.dataset.panel && !p.classList.contains("linklike") ? "" : p.dataset.panel; pesan = ""; gantiEmail = false; isian = {}; draf = null; render(); box.querySelector(".akun__form--sub input")?.focus(); return; }
     const a = e.target.closest("[data-aksi]");
     const tab = e.target.closest(".profil__tab [data-grup]");
     if (tab) {                       // ganti kelompok tanpa menggambar ulang formulir (pilihan tetap)
@@ -243,13 +223,10 @@
     }
     if (a?.dataset.aksi === "profil-batal") { panel = ""; draf = null; pesan = ""; render(); return; }
     if (a?.dataset.aksi === "sinkron") { await Sinkron.sekarang(); render(); }
-    if (a?.dataset.aksi === "kode-salin") { try { await navigator.clipboard.writeText(kodeBaru); a.textContent = T("Tersalin ✓"); } catch (err) { /* abaikan */ } }
-    if (a?.dataset.aksi === "kode-unduh") unduhKode(kodeBaru);
     if (a?.dataset.aksi === "email-ganti") { gantiEmail = true; pesan = ""; render(); box.querySelector("#emailForm input")?.focus(); }
-    if (a?.dataset.aksi === "email-hapus") {
-      const f = a.closest("form");
-      if (!f.sandi.value) { pesan = T("Ketik kata sandi untuk menghapus email."); render(); box.querySelector('#emailForm input[name="sandi"]')?.focus(); return; }
-      if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email/hapus", { sandi: d.get("sandi") })))) { isian = {}; panel = ""; render(); }
+    if (a?.dataset.aksi === "email-batal") {
+      try { perbarui(await Sinkron.akun("email/batal", {})); } catch (err) { pesan = err.message; }
+      gantiEmail = false; render();
     }
     if (a?.dataset.aksi === "keluar") { a.disabled = true; await Sinkron.keluar(); dlg.close(); }
   });
@@ -280,7 +257,7 @@
     if (f.id === "akunForm") {
       if (!valid(f)) return;
       const ok = await kirim(f, (d) => mode === "daftar"
-        ? Sinkron.daftar(d.get("username"), d.get("sandi"), d.get("nama") || "")
+        ? Sinkron.daftar(d.get("username"), d.get("sandi"), d.get("nama") || "", d.get("email") || "")
         : Sinkron.masuk(d.get("username"), d.get("sandi")));
       if (ok) { panel = ""; isian = {}; render(); }
     } else if (f.id === "profilForm") {
@@ -292,13 +269,6 @@
     } else if (f.id === "sandiForm") {
       if (!valid(f)) return;
       if (await kirim(f, (d) => Sinkron.gantiSandi(d.get("lama"), d.get("baru")))) { panel = ""; pesan = ""; render(); }
-    } else if (f.id === "kodeForm") {
-      await kirim(f, async () => {
-        const r = await Sinkron.akun("kode-pemulihan", {});
-        kodeBaru = r.kode_pemulihan;
-        perbarui({ masuk: true, punya_kode: true });
-      });
-      if (kodeBaru) render();
     } else if (f.id === "emailForm") {
       if (!valid(f)) return;
       const d0 = new FormData(f);
@@ -306,8 +276,10 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d0.get("email")).trim())) {
         pesan = T("Alamat email tidak valid."); render(); box.querySelector('#emailForm input[name="email"]')?.focus(); return;
       }
-      if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email", { email: String(d.get("email")).trim(), sandi: d.get("sandi") })))) {
-        gantiEmail = false; pesan = ""; isian = {}; render(); box.querySelector('#verifForm input')?.focus();
+      if (await kirim(f, async (d) => perbarui(await Sinkron.akun("email", { email: String(d.get("email")).trim(), sandi: d.get("sandi"), bahasa: I18n.kode })))) {
+        gantiEmail = false; pesan = ""; isian = {};
+        if (!Sinkron.user.email_tunda) panel = "";          // tersimpan langsung (server belum bisa mengirim email)
+        render(); (box.querySelector('#verifForm input') || box.querySelector('[data-panel="email"]'))?.focus();
       }
     } else if (f.id === "verifForm") {
       if (!valid(f)) return;

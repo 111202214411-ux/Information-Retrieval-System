@@ -47,7 +47,6 @@ c9c379 Browse the open catalog: search for a title or author, or just describe w
 135d3e Display name
 950992 (optional)
 14c145 Username: 3–32 characters — letters, numbers, dots, or underscores.
-e82ea2 Recovery code
 c4cb89 (at least 8 characters)
 f78db1 Show
 2fe313 Forgot your password?
@@ -195,7 +194,6 @@ dd9f7d Books from <code>data/books.json</code> can't be deleted here, but their 
 89fa19 Title
 719ee5 File
 ff648a Source
-bd48aa For readers who forgot their password <b>and</b> lost their recovery code. Create a temporary password, give it directly to the account owner, then ask them to change it in the account window.
 40b821 Create temporary password
 9dcb1f Account list
 37bc97 Sorted by most recently active. Only data counts are shown, never the contents.
@@ -416,7 +414,6 @@ f0a485 Field
 3d6097 {label} is required.
 d255d0 {label} must be at least {n} characters.
 e9b67e The username may only contain letters, numbers, dots, or underscores.
-30aa15 Copied ✓
 aa67a4 Sign in to read this book.
 fb04fc Sign in to open My Shelf.
 8820eb Sign in to save books to My Shelf.
@@ -429,7 +426,6 @@ e0cffc Create a free account to read, save to My Shelf, and pick up where you le
 00459e Save new password
 3876f6 Hide
 400bbb Please enter your username.
-0eae0a The recovery code has 16 letters/numbers, for example ABCD-EFGH-JKLM-NPQR.
 7d4137 Please enter a new password.
 14dc26 Please enter your password.
 52eb25 The password must be at least {n} characters.
@@ -879,50 +875,41 @@ e9659e Not found
 b2094c Remove from Continue reading
 d7fb4a “{judul}” removed from Continue reading
 c8f999 Removed from Continue reading
-48bd6e I have a recovery code
-db92b6 The 16-character code you saved when you signed up.
-a782b5 Email me a code
-d95bb2 For accounts that have a recovery email set up.
-2c7858 Email me a code
-e92697 No recovery code and no recovery email? Ask the Bookshelf administrator to create a temporary password for you.
-c6c4a1 Download (.txt)
-b782ed Keep it somewhere safe, such as a note on your phone or a password manager. Anyone who has this code and knows your username can change your password.
-ae4442 I've saved this code
-05ef1d Continue to Bookshelf
 774083 Not set
-ff9855 Keep this code somewhere safe. If you forget your password, open <b>Sign in → Forgot your password?</b>, then enter your username and this code. The old code no longer works.
-c596b9 You already have a recovery code. Create a new one if you lost it; the old code stops working immediately.
-21e355 You don't have a recovery code yet. Create one now and save it so you can still sign in if you forget your password.
-e92e89 Create a new recovery code
-05146d Recovery email
-1ddd6d Not set up
 c6f226 A 6-digit code was sent to <b>{email}</b>. Enter it here (valid for 15 minutes). Check your spam folder too.
 55d220 Code from email
 948687 Verify email
 10224f Resend or change address
-090138 This email is only used to send you a code if you forget your password.
-d0c8bb Email address
 26c65a Send verification code
-0835f4 Remove email
-170526 Type your password to remove the email.
-d6f9b0 Bookshelf recovery code for @{username}
-c0b2c8 Created: {waktu}
-9b2cd3 If you forget your password: open {alamat}/masuk, choose Forgot your password?, then enter your username and this code.
 20b5fa Invalid email address.
-3cca78 Set a new password with the recovery code you saved when you signed up.
-b6b9e1 Code from email (6 digits)
-5ca301 We'll send a 6-digit code to your account's recovery email. Enter that code and a new password.
-749fe5 If this account has a recovery email, the code has been sent. Check your inbox and spam folder; the code is valid for 15 minutes.
-1a5af6 Resend code
-dcddc7 The code from the email has 6 digits.
-b1b11d Save your recovery code
-07cc50 New password saved
-ad3840 Your account has been created. If you ever forget your password, this code is the only way to set a new one (unless you add a recovery email later). It is shown only once.
-a432b7 Your old recovery code no longer works. Here is your new one; keep it just in case.
-db9613 Recovery code for @{username}:
 768eb1 This server isn't set up to send email yet.
-00e316 Too many code requests. Try again in a few minutes.
-3b69b9 The email couldn't be sent. Try again later or use your recovery code.
-64364c Wrong username or code, or the code has expired.
 2b0ef2 The email couldn't be sent. Check the address or try again later.
 fa7393 Wrong or expired code.
+2aaae7 Username or email
+84add5 Email
+80c55c Used to reset your password if you forget it. Never shown to anyone.
+d98baa Request a new link
+bd6750 Can't open that email anymore, or your account has no email? Ask the Bookshelf administrator to create a temporary password for you.
+fdf7b3 Resend link
+d2cdd3 For readers who forgot their password <b>and</b> can't receive the reset email (no email on the account, or they can no longer open it). Create a temporary password, give it directly to the account owner, then ask them to change it in the account window.
+d842ed Cancel email change
+ab49d8 If you forget your password, a link to set a new one is sent to this email.
+3ea7ee Your account has no email yet. Without one, you can't reset your password yourself if you forget it.
+6e78b1 New email
+088601 Save email
+c5ff16 Enter your account's email. We'll send you a link to set a new password.
+22265e Send reset link
+3f2949 Set a new password
+dd41e6 Checking the link…
+71b28e This Bookshelf server isn't set up to send email yet, so a reset link can't be sent.
+48e61e Set a new password for @{username}.
+29bc6c Sent again ✓
+c54a15 This link can no longer be used.
+ed79ef Enter your username or email.
+c2256a Enter your email.
+eddb53 Check your email
+548dbd If {email} is registered on Bookshelf, we've sent a link to set a new password. Check your inbox and spam folder; the link is valid for 60 minutes.
+1f9492 That email is already used by another account.
+08f5ba Too many requests. Try again in a few minutes.
+d51fdc The email couldn't be sent. Try again later.
+b1b5b9 This link has expired or has already been used. Request a new one.

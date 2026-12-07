@@ -26,7 +26,7 @@ def nama():
 
 def daftar(c, username=None, sandi="rahasia123"):
     username = username or nama()
-    r = c.post("/api/akun/daftar", json={"username": username, "sandi": sandi, "nama": "Pembaca Uji"})
+    r = c.post("/api/akun/daftar", json={"username": username, "email": f"{username}@contoh.id", "sandi": sandi, "nama": "Pembaca Uji"})
     assert r.status_code == 201, r.text
     return username
 
@@ -56,17 +56,23 @@ def test_daftar_masuk_keluar():
 
 def test_cookie_httponly_dan_samesite():
     with TestClient(app) as c:
-        r = c.post("/api/akun/daftar", json={"username": nama(), "sandi": "rahasia123"})
+        u = nama()
+        r = c.post("/api/akun/daftar", json={"username": u, "email": f"{u}@contoh.id", "sandi": "rahasia123"})
         cookie = r.headers["set-cookie"].lower()
         assert "httponly" in cookie and "samesite=lax" in cookie
 
 
 def test_validasi_daftar():
     with TestClient(app) as c:
-        assert c.post("/api/akun/daftar", json={"username": "ab", "sandi": "rahasia123"}).status_code == 422
-        assert c.post("/api/akun/daftar", json={"username": nama(), "sandi": "pendek"}).status_code == 422
+        assert c.post("/api/akun/daftar", json={"username": "ab", "email": "ab@contoh.id", "sandi": "rahasia123"}).status_code == 422
+        assert c.post("/api/akun/daftar", json={"username": nama(), "email": "x@contoh.id", "sandi": "pendek"}).status_code == 422
+        assert c.post("/api/akun/daftar", json={"username": nama(), "email": "bukan-email", "sandi": "rahasia123"}).status_code == 422
+        assert c.post("/api/akun/daftar", json={"username": nama(), "sandi": "rahasia123"}).status_code == 422    # email wajib
         u = daftar(c)
-        assert c.post("/api/akun/daftar", json={"username": u, "sandi": "rahasia123"}).status_code == 409
+        assert c.post("/api/akun/daftar", json={"username": u, "email": "lain@contoh.id", "sandi": "rahasia123"}).status_code == 409
+        # email yang sama tidak boleh dipakai dua akun (huruf besar/kecil dianggap sama)
+        r = c.post("/api/akun/daftar", json={"username": nama(), "email": f"{u.upper()}@Contoh.id", "sandi": "rahasia123"})
+        assert r.status_code == 409 and "Email" in r.json()["detail"]
 
 
 def test_sandi_salah_dan_pembatasan():

@@ -25,7 +25,7 @@ from ..config import BAHASA
 from ..db import engine
 from ..models import DataPembaca, User
 from ..services import akun as A
-from ..services import pantau, surel
+from ..services import pantau, surat_akun, surel
 
 router = APIRouter(tags=["akun"])
 
@@ -98,25 +98,21 @@ WARNA = ("hijau", "biru", "ungu", "merah", "jingga", "kuning", "merahmuda", "abu
          "toska", "birutua", "coklat", "zaitun")
 
 
-def _punya_kode(u: User) -> bool:
-    return bool(u.pemulihan_hash) and (u.pemulihan_sampai is None or u.pemulihan_sampai > time.time())
-
-
 def _profil(u: User) -> dict:
     return {"masuk": True, "username": u.username, "nama": u.nama,
             "avatar": u.avatar, "warna": u.warna, "bahasa": u.bahasa,
-            # pemulihan akun: apakah kode pemulihan masih berlaku, email terverifikasi, dan email yang menunggu kode
-            "punya_kode": _punya_kode(u), "email": u.email, "email_tunda": u.email_tunda, "email_aktif": surel.aktif()}
+            # email akun (untuk lupa kata sandi), email baru yang menunggu kode verifikasi, dan apakah server bisa mengirim email
+            "email": u.email, "email_tunda": u.email_tunda, "email_aktif": surel.aktif()}
 
 
-def _kode_permanen(u: User) -> str:
-    """Buat kode pemulihan baru untuk u (kode lama hangus). Tidak kedaluwarsa, sekali pakai."""
-    kode = A.buat_kode_pemulihan()
-    u.pemulihan_hash, u.pemulihan_sampai = A.hash_kode(kode), None
-    return kode
+def _email_dipakai(s: Session, alamat: str, kecuali: int | None = None) -> bool:
+    for u in s.exec(select(User).where(User.email == alamat)):
+        if u.id != kecuali:
+            return True
+    return False
 
 
-# pengiriman email dibatasi tersendiri, per JENDELA: paling banyak BATAS_SUREL per nama pengguna dan
+# pengiriman email dibatasi tersendiri, per JENDELA: paling banyak BATAS_SUREL per akun/alamat dan
 # BATAS_SUREL_IP per IP (lebih longgar: lewat tunnel, semua pembaca bisa tampak dari IP yang sama)
 _SUREL: dict[str, deque] = defaultdict(deque)
 BATAS_SUREL = 3
@@ -136,35 +132,33 @@ def _boleh_kirim_surel(*kunci: str) -> bool:
     return True
 
 
-def _kirim_kode_surel(u: User, ke: str, untuk: str) -> None:
+def _kirim_reset(u: User, bahasa: str | None = None) -> None:
+    """Kirim tautan reset kata sandi ke email akun (token lama, kalau ada, langsung tidak berlaku)."""
+    token = A.buat_token_reset()
+    tautan = f"{surel.pengaturan()['alamat']}/masuk?reset={token}"
+    subjek, teks, html = surat_akun.reset(u.nama, u.username, tautan, A.RESET_BERLAKU // 60, bahasa or u.bahasa)
+    surel.kirim(u.email, subjek, teks, html)
+    u.surel_kode_hash, u.surel_kode_sampai, u.surel_kode_untuk = A.hash_token_reset(token), time.time() + A.RESET_BERLAKU, "reset"
+
+
+def _kirim_verifikasi(u: User, ke: str, bahasa: str | None = None) -> None:
     kode = A.buat_kode_surel()
-    menit = A.SUREL_BERLAKU // 60
-    if untuk == "pulih":
-        subjek = f"Kode pemulihan Bookshelf: {kode}"
-        alasan_id = "Seseorang (semoga Anda) meminta kode untuk membuat kata sandi baru akun"
-        alasan_en = "Someone (hopefully you) asked for a code to set a new password for the account"
-    else:
-        subjek = f"Kode verifikasi email Bookshelf: {kode}"
-        alasan_id = "Masukkan kode ini untuk memasang email ini sebagai email pemulihan akun"
-        alasan_en = "Enter this code to use this address as the recovery email for the account"
-    teks = (f"{alasan_id} @{u.username}.\n\n    {kode}\n\nKode berlaku {menit} menit dan hanya bisa dipakai sekali. "
-            f"Kalau Anda tidak memintanya, abaikan email ini.\n\n---\n\n"
-            f"{alasan_en} @{u.username}.\n\n    {kode}\n\nThe code is valid for {menit} minutes and can be used once. "
-            f"If you did not ask for it, ignore this email.\n\nBookshelf")
-    surel.kirim(ke, subjek, teks)
-    u.surel_kode_hash, u.surel_kode_sampai, u.surel_kode_untuk = A.hash_sandi(kode), time.time() + A.SUREL_BERLAKU, untuk
+    subjek, teks, html = surat_akun.verifikasi(u.nama, u.username, kode, A.SUREL_BERLAKU // 60, bahasa or u.bahasa)
+    surel.kirim(ke, subjek, teks, html)
+    u.surel_kode_hash, u.surel_kode_sampai, u.surel_kode_untuk = A.hash_sandi(kode), time.time() + A.SUREL_BERLAKU, "verifikasi"
 
 
 # ------------------------------------------------------------------ akun
 
 class Daftar(BaseModel):
     username: str = Field(max_length=64)
+    email: str = Field(max_length=254)
     sandi: str = Field(max_length=256)
     nama: str = Field("", max_length=60)
 
 
 class Masuk(BaseModel):
-    username: str = Field(max_length=64)
+    username: str = Field(max_length=254)          # nama pengguna atau email
     sandi: str = Field(max_length=256)
 
 
@@ -177,10 +171,13 @@ class Konfirmasi(BaseModel):
     sandi: str = Field(max_length=256)
 
 
-class Pulihkan(BaseModel):
-    username: str = Field(max_length=64)
-    kode: str = Field(max_length=64)
+class Reset(BaseModel):
+    token: str = Field(max_length=128)
     baru: str = Field(max_length=256)
+
+
+class CekReset(BaseModel):
+    token: str = Field(max_length=128)
 
 
 class Profil(BaseModel):
@@ -238,29 +235,33 @@ def daftar(body: Daftar, request: Request, response: Response):
         raise HTTPException(422, f"Kata sandi minimal {A.SANDI_MIN} karakter.")
     if body.sandi.strip().lower() == username:
         raise HTTPException(422, "Kata sandi jangan sama dengan nama pengguna.")
+    email = A.normal_email(body.email)
+    if not surel.email_sah(email):
+        raise HTTPException(422, "Alamat email tidak valid.")
     with Session(engine) as s:
         if s.exec(select(User).where(User.username == username)).first():
             raise HTTPException(409, "Nama pengguna itu sudah dipakai.")
-        # kode pemulihan diberikan sekarang, sekali, untuk disimpan pemiliknya (jalan keluar kalau lupa kata sandi)
-        u = User(username=username, nama=(body.nama.strip() or username)[:60], sandi_hash=A.hash_sandi(body.sandi))
-        kode = _kode_permanen(u)
+        if _email_dipakai(s, email):
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
+        u = User(username=username, email=email, nama=(body.nama.strip() or username)[:60], sandi_hash=A.hash_sandi(body.sandi))
         s.add(u)
         s.commit()
         s.refresh(u)
         _pasang_cookie(response, request, A.buat_sesi(s, u))
         pantau.catat("daftar")
-        return {**_profil(u), "kode_pemulihan": kode}
+        return _profil(u)
 
 
 @router.post("/api/akun/masuk")
 def masuk(body: Masuk, request: Request, response: Response):
     _json_saja(request)
-    username = A.normal_username(body.username)
+    username = A.normal_email(body.username) if "@" in body.username else A.normal_username(body.username)
     ip = request.client.host if request.client else "?"
     if _terlalu_sering(f"u:{username}", f"ip:{ip}"):
         raise HTTPException(429, "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
     with Session(engine) as s:
-        u = s.exec(select(User).where(User.username == username)).first()
+        kolom = User.email if "@" in username else User.username        # masuk dengan nama pengguna atau email
+        u = s.exec(select(User).where(kolom == username)).first()
         if not u or not A.cek_sandi(body.sandi, u.sandi_hash):
             _catat_gagal(f"u:{username}", f"ip:{ip}")
             pantau.catat("masuk_gagal")
@@ -298,123 +299,123 @@ def ganti_sandi(body: GantiSandi, request: Request, response: Response):
 
 @router.get("/api/akun/lupa")
 def lupa_info():
-    """Pilihan pemulihan yang tersedia di server ini (email hanya kalau pengiriman email sudah diatur)."""
+    """Apakah server ini bisa mengirim tautan reset lewat email."""
     return {"email_aktif": surel.aktif()}
 
 
 class LupaKirim(BaseModel):
-    username: str = Field(max_length=64)
+    email: str = Field(max_length=254)             # email akun (nama pengguna juga diterima)
+    bahasa: str | None = Field(None, max_length=8) # bahasa tampilan saat meminta (bahasa emailnya)
 
 
 @router.post("/api/akun/lupa/kirim")
 def lupa_kirim(body: LupaKirim, request: Request):
-    """Kirim kode 6 angka ke email pemulihan akun. Jawabannya selalu sama, ada email atau tidak,
-    supaya halaman ini tidak bisa dipakai untuk menebak akun mana yang memasang email."""
+    """Kirim tautan reset ke email akun. Jawabannya selalu sama, akunnya ada atau tidak,
+    supaya halaman ini tidak bisa dipakai untuk menebak siapa yang punya akun."""
     _json_saja(request)
     if not surel.aktif():
         raise HTTPException(503, "Server ini belum diatur untuk mengirim email.")
-    username = A.normal_username(body.username)
+    isian = body.email.strip()
+    kunci = A.normal_email(isian) if "@" in isian else A.normal_username(isian)
     ip = request.client.host if request.client else "?"
-    if not _boleh_kirim_surel(f"u:{username}", f"ip:{ip}"):
-        raise HTTPException(429, "Terlalu banyak permintaan kode. Coba lagi beberapa menit lagi.")
+    if not _boleh_kirim_surel(f"u:{kunci}", f"ip:{ip}"):
+        raise HTTPException(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.")
     with Session(engine) as s:
-        u = s.exec(select(User).where(User.username == username)).first()
+        kolom = User.email if "@" in kunci else User.username
+        u = s.exec(select(User).where(kolom == kunci)).first()
         if u and u.email:
             try:
-                _kirim_kode_surel(u, u.email, "pulih")
+                _kirim_reset(u, body.bahasa)
                 s.add(u)
                 s.commit()
             except RuntimeError:
-                raise HTTPException(502, "Email gagal dikirim. Coba lagi nanti atau pakai kode pemulihan.")
+                raise HTTPException(502, "Email gagal dikirim. Coba lagi nanti.")
         pantau.catat("lupa_email")
     return {"ok": True}
 
 
-@router.post("/api/akun/pulihkan")
-def pulihkan(body: Pulihkan, request: Request, response: Response):
-    """Lupa kata sandi: nama pengguna + (kode pemulihan ATAU kode 6 angka dari email) -> kata sandi baru.
-    Kodenya langsung hangus (sekali pakai), semua sesi lama diputus, dan kode pemulihan baru diberikan."""
+def _user_reset(s: Session, token: str) -> User | None:
+    if not token or len(token) < 20:
+        return None
+    u = s.exec(select(User).where(User.surel_kode_hash == A.hash_token_reset(token))).first()
+    if u and u.surel_kode_untuk == "reset" and (u.surel_kode_sampai or 0) > time.time():
+        return u
+    return None
+
+
+@router.post("/api/akun/reset/cek")
+def cek_reset(body: CekReset, request: Request):
+    """Dipanggil saat tautan reset dibuka: masih berlaku? (untuk menampilkan nama akunnya)."""
     _json_saja(request)
-    username = A.normal_username(body.username)
+    with Session(engine) as s:
+        u = _user_reset(s, body.token)
+        if not u:
+            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.")
+        return {"username": u.username}
+
+
+@router.post("/api/akun/reset")
+def reset_sandi(body: Reset, request: Request, response: Response):
+    """Tautan reset dari email -> kata sandi baru. Tautan langsung hangus, semua sesi lama diputus."""
+    _json_saja(request)
     ip = request.client.host if request.client else "?"
-    if _terlalu_sering(f"u:{username}", f"ip:{ip}"):
+    if _terlalu_sering(f"ip:{ip}"):
         raise HTTPException(429, "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
     if len(body.baru) < A.SANDI_MIN:
         raise HTTPException(422, f"Kata sandi baru minimal {A.SANDI_MIN} karakter.")
     with Session(engine) as s:
-        u = s.exec(select(User).where(User.username == username)).first()
-        now = time.time()
-        lewat_kode = u is not None and _punya_kode(u) and A.cek_kode(body.kode, u.pemulihan_hash)
-        lewat_surel = (u is not None and not lewat_kode and u.surel_kode_untuk == "pulih"
-                       and (u.surel_kode_sampai or 0) > now and A.cek_kode_surel(body.kode, u.surel_kode_hash))
-        if not (lewat_kode or lewat_surel):
-            _catat_gagal(f"u:{username}", f"ip:{ip}")
-            raise HTTPException(401, "Nama pengguna atau kode salah, atau kodenya sudah kedaluwarsa.")
+        u = _user_reset(s, body.token)
+        if not u:
+            _catat_gagal(f"ip:{ip}")
+            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.")
         u.sandi_hash = A.hash_sandi(body.baru)
         u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
-        # kode pemulihan selalu diganti: yang dipakai hangus, dan kode lama juga tidak aman lagi kalau
-        # pemulihan dilakukan lewat email (bisa saja kode itu yang bocor)
-        kode = _kode_permanen(u)
         s.add(u)
         s.commit()
         A.hapus_semua_sesi(s, u.id)
         A.lupakan_basic(u.id)
         _pasang_cookie(response, request, A.buat_sesi(s, u))
         pantau.catat("pulihkan")
-        return {**_profil(u), "kode_pemulihan": kode}
-
-
-@router.post("/api/akun/kode-pemulihan")
-def kode_baru(request: Request):
-    """Buat kode pemulihan baru (kode lama hangus). Tidak kedaluwarsa, sekali pakai.
-
-    Cukup dengan sesi yang masih masuk, tanpa kata sandi: kode ini juga dipakai saat pemiliknya
-    sudah lupa kata sandinya, tapi masih masuk di perangkat lain (sesi berlaku 60 hari)."""
-    _json_saja(request)
-    with Session(engine) as s:
-        u = wajib_masuk(request, s)
-        kode = _kode_permanen(u)
-        s.add(u)
-        s.commit()
-        pantau.catat("kode_pemulihan")
-        return {"kode_pemulihan": kode, "berlaku_sampai": None}
+        return _profil(u)
 
 
 class PasangEmail(BaseModel):
     email: str = Field(max_length=254)
     sandi: str = Field(max_length=256)
+    bahasa: str | None = Field(None, max_length=8)
 
 
 class VerifikasiEmail(BaseModel):
     kode: str = Field(max_length=16)
 
 
-class HapusEmail(BaseModel):
-    sandi: str = Field(max_length=256)
-
-
 @router.post("/api/akun/email")
 def pasang_email(body: PasangEmail, request: Request):
-    """Pasang/ganti email pemulihan: perlu kata sandi, lalu kode 6 angka dikirim ke email itu untuk verifikasi.
-    Email baru baru dipakai setelah diverifikasi (email lama tetap berlaku sampai saat itu)."""
+    """Pasang/ganti email akun (perlu kata sandi). Kalau server bisa mengirim email, alamat baru diverifikasi
+    dulu dengan kode 6 angka (email lama tetap berlaku sampai saat itu); kalau belum, langsung disimpan."""
     _json_saja(request)
-    if not surel.aktif():
-        raise HTTPException(503, "Server ini belum diatur untuk mengirim email.")
-    alamat = body.email.strip()
+    alamat = A.normal_email(body.email)
     if not surel.email_sah(alamat):
         raise HTTPException(422, "Alamat email tidak valid.")
     with Session(engine) as s:
         u = wajib_masuk(request, s)
         if not A.cek_sandi(body.sandi, u.sandi_hash):
             raise HTTPException(401, "Kata sandi salah.")
-        ip = request.client.host if request.client else "?"
-        if not _boleh_kirim_surel(f"u:{u.username}", f"ip:{ip}"):
-            raise HTTPException(429, "Terlalu banyak permintaan kode. Coba lagi beberapa menit lagi.")
-        try:
-            _kirim_kode_surel(u, alamat, "verifikasi")
-        except RuntimeError:
-            raise HTTPException(502, "Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.")
-        u.email_tunda = alamat
+        if _email_dipakai(s, alamat, kecuali=u.id):
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
+        if alamat == u.email:
+            u.email_tunda = None
+        elif not surel.aktif():
+            u.email, u.email_tunda = alamat, None
+        else:
+            ip = request.client.host if request.client else "?"
+            if not _boleh_kirim_surel(f"u:{u.username}", f"ip:{ip}"):
+                raise HTTPException(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.")
+            try:
+                _kirim_verifikasi(u, alamat, body.bahasa)
+            except RuntimeError:
+                raise HTTPException(502, "Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.")
+            u.email_tunda = alamat
         s.add(u)
         s.commit()
         return _profil(u)
@@ -433,6 +434,8 @@ def verifikasi_email(body: VerifikasiEmail, request: Request):
         if not ok:
             _catat_gagal(k)
             raise HTTPException(401, "Kode salah atau sudah kedaluwarsa.")
+        if _email_dipakai(s, u.email_tunda, kecuali=u.id):
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
         u.email, u.email_tunda = u.email_tunda, None
         u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
         s.add(u)
@@ -441,15 +444,15 @@ def verifikasi_email(body: VerifikasiEmail, request: Request):
         return _profil(u)
 
 
-@router.post("/api/akun/email/hapus")
-def hapus_email(body: HapusEmail, request: Request):
+@router.post("/api/akun/email/batal")
+def batal_email(request: Request):
+    """Batalkan penggantian email yang belum diverifikasi."""
     _json_saja(request)
     with Session(engine) as s:
         u = wajib_masuk(request, s)
-        if not A.cek_sandi(body.sandi, u.sandi_hash):
-            raise HTTPException(401, "Kata sandi salah.")
-        u.email = u.email_tunda = None
-        u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
+        u.email_tunda = None
+        if u.surel_kode_untuk == "verifikasi":
+            u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
         s.add(u)
         s.commit()
         return _profil(u)

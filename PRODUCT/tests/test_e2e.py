@@ -11,13 +11,15 @@ import subprocess
 import sys
 import time
 import urllib.request
+import json
+import re
 import uuid
 from pathlib import Path
 
 import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
-from bantu import Peramban, lewati_kode_pemulihan, server_https  # noqa: E402
+from bantu import Peramban, isi_daftar, server_https  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -47,16 +49,11 @@ def browser():
         b.close()
 
 
-def daftar(page, base, kode=None):
-    """Daftar, lewati layar kode pemulihan (kodenya dimasukkan ke `kode` kalau diberikan), lalu ke beranda."""
+def daftar(page, base):
+    """Daftar (nama pengguna, email, kata sandi) lalu langsung masuk ke beranda."""
     nama = "e2e_" + uuid.uuid4().hex[:6]
     page.goto(base + "/masuk?daftar")
-    page.fill("input[name=username]", nama)
-    page.fill("input[name=sandi]", "rahasia12345")
-    page.click("#kirim")
-    k = lewati_kode_pemulihan(page)
-    if kode is not None:
-        kode.append(k)
+    isi_daftar(page, nama)
     page.wait_for_url(base + "/")
     return nama
 
@@ -202,48 +199,58 @@ def test_jenis_dan_ketersediaan_di_bawah_judul_daftar(server, browser):
     page.close()
 
 
-def test_kode_pemulihan_saat_daftar_lalu_dipakai_saat_lupa_sandi(server, browser):
-    """Kode pemulihan ditunjukkan sekali setelah daftar (bisa disalin/diunduh, harus dicentang dulu),
-    lalu cukup kode itu + nama pengguna untuk membuat kata sandi baru: tidak butuh akun atau perangkat lain."""
-    hp = browser.new_context(locale="id-ID", accept_downloads=True)
-    p = hp.new_page()
-    nama = "e2e_" + uuid.uuid4().hex[:6]
-    p.goto(server + "/masuk?daftar")
-    p.fill("input[name=username]", nama)
-    p.fill("input[name=sandi]", "rahasia12345")
-    p.click("#kirim")
-    p.wait_for_selector("#simpanKode:not([hidden])")
-    assert p.inner_text("#judulMasuk") == "Simpan kode pemulihan Anda" and p.is_hidden("#form")
-    with p.expect_download() as unduh:
-        p.click("#unduhKode")
-    kode = p.inner_text("#kodeIsi")
-    isi = open(unduh.value.path(), encoding="utf-8").read()
-    assert kode in isi and f"@{nama}" in isi and "/masuk" in isi
-    assert p.url.endswith("/masuk?daftar")                    # belum pindah sebelum dicentang
-    lewati_kode_pemulihan(p)
-    p.wait_for_url(server + "/")
-    hp.close()
+def test_lupa_sandi_tanpa_pengaturan_email_mengarahkan_ke_pengelola(server, browser):
+    """Server uji belum bisa mengirim email: halaman lupa kata sandi menjelaskannya, tanpa formulir yang sia-sia.
+    Tautan reset yang tidak berlaku menawarkan meminta tautan baru."""
+    page = browser.new_page(locale="id-ID")
+    page.goto(server + "/masuk?lupa")
+    page.wait_for_function("document.querySelector('#kirim').hidden")
+    assert "belum diatur untuk mengirim email" in page.inner_text("#lead")
+    assert "kata sandi sementara" in page.inner_text(".gerbang__kartu")
+    page.goto(server + "/masuk?reset=" + "x" * 43)
+    page.wait_for_selector("#mintaBaru:not([hidden])")
+    assert "kedaluwarsa" in page.inner_text("#pesan") and page.url.endswith("/masuk")     # token dihapus dari alamat
+    page.close()
 
-    laptop = browser.new_context(locale="id-ID")
-    q = laptop.new_page()
-    q.goto(server + "/masuk?lupa")
-    q.wait_for_load_state("networkidle")
-    assert q.is_hidden("#caraPulih") and q.is_hidden("#kirimEmail")   # server uji belum bisa mengirim email
-    assert "kata sandi sementara" in q.inner_text(".gerbang__kartu")
-    q.fill("input[name=username]", nama)
-    q.fill("input[name=kode]", "ABCD")
-    q.fill("input[name=sandi]", "sandibaru123")
-    q.click("#kirim")
-    assert "16 huruf/angka" in q.inner_text("#pesan")
-    q.fill("input[name=kode]", kode)
-    q.click("#kirim")
-    q.wait_for_selector("#simpanKode:not([hidden])")
-    assert "sudah tidak berlaku" in q.inner_text("#lead")
-    assert q.inner_text("#kodeIsi") != kode
-    lewati_kode_pemulihan(q)
-    q.wait_for_url(server + "/")
-    assert q.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.masuk)")
-    laptop.close()
+
+def test_lupa_sandi_lewat_tautan_di_email(browser, tmp_path):
+    """Seperti situs pada umumnya: email saat daftar -> "Lupa kata sandi?" -> tautan di email -> kata sandi baru."""
+    st = tmp_path / "st"
+    env = {"BOOKSHELF_DB": str(tmp_path / "t.db"), "BOOKSHELF_STORAGE": str(st), "BOOKSHELF_SMTP_UJI": "1"}
+    with server_https(env) as base:
+        if not base:
+            pytest.skip("server uji tidak menyala")
+        p = browser.new_page(locale="id-ID")
+        nama = daftar(p, base)
+        p.close()
+        q = browser.new_page(locale="id-ID")
+        q.goto(base + "/masuk")
+        q.click("#lupa")
+        q.fill("input[name=email]", f"{nama.upper()}@contoh.id")
+        q.click("#kirim")
+        q.wait_for_selector("#terkirim:not([hidden])")
+        assert q.inner_text("#judulMasuk") == "Periksa email Anda" and "@contoh.id" in q.inner_text("#terkirimInfo")
+        surat = [json.loads(b) for b in (st / "kotak-uji.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert surat[-1]["ke"] == f"{nama}@contoh.id"
+        tautan = re.search(r"https://bookshelf\.test(/masuk\?reset=[\w-]+)", surat[-1]["teks"]).group(1)
+        q.goto(base + tautan)
+        q.wait_for_function("document.querySelector('#lead').textContent.includes('@')")
+        assert f"@{nama}" in q.inner_text("#lead") and q.url.endswith("/masuk")
+        q.fill("input[name=sandi]", "sandibaru123")
+        q.click("#kirim")
+        q.wait_for_url(base + "/")
+        assert q.evaluate("fetch('/api/akun/saya').then(r => r.json()).then(j => j.masuk)")
+        # tautan sekali pakai
+        q.context.clear_cookies()
+        q.goto(base + tautan)
+        q.wait_for_selector("#mintaBaru:not([hidden])")
+        # masuk dengan email + kata sandi baru
+        q.goto(base + "/masuk")
+        q.fill("input[name=username]", f"{nama}@contoh.id")
+        q.fill("input[name=sandi]", "sandibaru123")
+        q.click("#kirim")
+        q.wait_for_url(base + "/")
+        q.close()
 
 
 def test_kaki_halaman_berisi_tautan_dan_berpindah_tanpa_muat_ulang(server, browser):
