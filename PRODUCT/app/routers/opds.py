@@ -121,7 +121,7 @@ def _acq(request: Request, fid: str, title: str, rows: list[dict], path: str, ha
     start = (halaman - 1) * PER_HALAMAN
     page = rows[start:start + PER_HALAMAN]
     if halaman > 1 and not page:
-        raise HTTPException(404, "Halaman katalog ini tidak ditemukan.")
+        raise HTTPException(404, "Halaman katalog tidak ada.")
     sep = "&" if "?" in path else "?"
     links = (f'  <opensearch:totalResults>{total}</opensearch:totalResults>\n'
              f'  <opensearch:itemsPerPage>{PER_HALAMAN}</opensearch:itemsPerPage>\n')
@@ -162,7 +162,7 @@ def semua(request: Request, halaman: int = Query(1, ge=1)):
 @router.get("/opds/jenis/{jenis}", summary="Novel atau komik")
 def per_jenis(request: Request, jenis: str, halaman: int = Query(1, ge=1)):
     if jenis not in JENIS:
-        raise HTTPException(404, "Jenis buku ini tidak dikenali.")
+        raise HTTPException(404, "Jenis tidak dikenal.")
     return _acq(request, f"jenis:{jenis}", JUDUL_JENIS[jenis], _svc(request).list_books(jenis=jenis),
                 f"/opds/jenis/{jenis}", halaman)
 
@@ -179,7 +179,7 @@ def daftar_genre(request: Request):
 def per_genre(request: Request, nama: str, halaman: int = Query(1, ge=1)):
     nama = GENRE_LAMA.get(nama, nama)
     if nama not in GENRE_NAMES:
-        raise HTTPException(404, "Genre ini tidak dikenali.")
+        raise HTTPException(404, "Genre tidak dikenal.")
     return _acq(request, f"genre:{nama}", nama, _svc(request).list_books(genre=nama),
                 f"/opds/genre/{quote(nama)}", halaman)
 
@@ -218,7 +218,7 @@ def unduh(request: Request, book_id: int):
     b = svc.by_id.get(book_id)
     path = svc.file_path(book_id)
     if not b or not path:
-        raise HTTPException(404, "Maaf, buku ini tidak bisa diunduh.")
+        raise HTTPException(404, "Buku ini tidak bisa diunduh.")
     pantau.catat("unduh_opds", str(book_id))
     nama = f"{b['slug']}.{b['format']}"
     return FileResponse(path, media_type=MEDIA_TYPES[b["format"]], filename=nama,

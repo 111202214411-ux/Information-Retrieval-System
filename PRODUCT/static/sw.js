@@ -6,7 +6,7 @@
    - data API                      : jaringan dulu, cadangan dari cache
    - sampul, halaman komik, berkas : cache dulu (alamatnya berversi ?v=, jadi aman disimpan lama)
    - /api/admin, /api/akun, /opds  : tidak pernah disimpan (data pribadi / katalog untuk aplikasi lain) */
-const VERSI = "v26";
+const VERSI = "v27";
 const SHELL = `bookshelf-shell-${VERSI}`;
 const DATA = `bookshelf-data-${VERSI}`;
 const MEDIA = `bookshelf-media-${VERSI}`;

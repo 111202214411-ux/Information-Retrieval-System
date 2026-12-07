@@ -1,7 +1,7 @@
 32dabb	Langsung ke konten
 081490	Rak Saya
 f2dd30	Masuk
-5e6c6b	Sepertinya Anda sedang offline. Tenang, buku yang pernah Anda buka tetap bisa dibaca.
+7725e9	Anda sedang offline. Buku yang pernah Anda buka tetap bisa dibaca.
 006131	<b>Baca gratis dengan akun</b> · simpan ke Rak Saya dan lanjutkan di perangkat lain.
 2ab873	Buat akun
 6e74df	Temukan novel atau komik yang ingin Anda baca.
@@ -80,7 +80,7 @@ c4cb89	(minimal 8 karakter)
 f78db1	Lihat
 d98baa	Minta tautan baru
 2fe313	Lupa kata sandi?
-e50e27	Tidak bisa membuka email itu lagi, atau akun Anda belum punya email? Hubungi pengelola Bookshelf; kami akan membantu membuatkan kata sandi sementara.
+bd6750	Tidak bisa membuka email itu lagi, atau akun Anda belum punya email? Minta pengelola Bookshelf membuatkan kata sandi sementara.
 a81280	← Kembali ke Masuk
 fdf7b3	Kirim ulang tautan
 dd7e5b	Rak Saya, posisi baca, sorotan, dan penanda tersimpan di akun Anda dan ikut ke perangkat lain.
@@ -250,7 +250,7 @@ bb3aab	Saring judul…
 28862d	Merah muda
 7900d9	hal. {n}
 f63e17	Sorotan dan catatan dari Bookshelf · diekspor {tgl}
-0a9a88	Maaf, ada yang tidak beres. Silakan coba lagi.
+e5881a	Terjadi kesalahan. Coba lagi.
 092904	Jilid {n}
 44fd61	Selesai ✓
 77826d	Bahasa buku
@@ -343,13 +343,13 @@ e448f6	diurutkan dari terbit paling lama
 c0a23d	Suasana {suasana}
 6c5538	Semua komik
 0561d4	Semua novel
-14523d	Maaf, halaman ini tidak ada
+e9659e	Tidak ditemukan
 504780	Seri ini tidak ada di katalog
 8c884f	Penulis ini tidak ada di katalog
 747b28	Tautannya mungkin salah ketik atau sudah tidak berlaku.
 0231b5	Lihat semua buku
-1fa0b7	Halaman belum bisa dimuat
-9360a5	Periksa koneksi internet Anda, lalu coba sekali lagi.
+69cafd	Gagal memuat
+3f32f1	Periksa koneksi lalu coba lagi.
 3a4d28	Coba lagi
 f84cf2	Bukan judul?
 c675b4	Cari “{q}” dari ceritanya
@@ -362,9 +362,9 @@ cbe455	Semua buku di sini bisa dibaca
 89da18	Buka detail buku, lalu pilih <b>Koleksi</b> untuk menambahkannya ke sini.
 b1a95b	Belum ada buku di “{rak}”
 ae775b	Buka detail buku, lalu pilih statusnya. Buku yang Anda baca otomatis masuk “Sedang dibaca”.
-9dd842	Kami belum menemukan buku dari cerita itu
+b55efd	Belum ditemukan dari cerita itu
 325d81	Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang Anda ingat. Misalnya “{a}” atau “{b}”.
-bd39ef	Belum ada judul atau penulis yang cocok
+4c2de9	Tidak ada judul atau penulis yang cocok
 f839d6	Kalau yang Anda ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.
 3eb1d7	cari dari cerita
 78eb9f	Belum ada komik di sini
@@ -381,7 +381,7 @@ efc1cc	jilid {n}
 74e670	Kiri ke kanan
 6f7c26	Karya Tim Bookshelf · contoh
 1e3dfd	Hanya katalog
-07acf2	Domain publik · berkasnya belum tersedia
+25018e	Domain publik · file belum diunggah
 e31128	Tidak lengkap
 5564f3	Masuk untuk membaca
 45789c	Baca lagi
@@ -409,7 +409,7 @@ dcaf52	Akhir rak
 c1d921	Simpan offline
 fb7663	Menyimpan… {persen}%
 e2ad20	Buku tersimpan untuk dibaca offline
-32393d	Buku belum berhasil disimpan. Periksa koneksi internet Anda, lalu coba lagi.
+9f332b	Gagal menyimpan. Periksa koneksi lalu coba lagi.
 cd5eee	Dihapus dari penyimpanan offline
 610c5a	{judul} oleh {pengarang}
 d5db43	Tautan disalin
@@ -431,7 +431,7 @@ cf25f7	Akun {nama}
 735da8	Masuk atau daftar akun
 102ced	Menyinkronkan…
 90090b	Tersinkron
-15406d	Belum berhasil menyinkronkan
+ec67d9	Gagal menyinkronkan
 8df010	Simpan Rak Saya, posisi baca, sorotan, dan penanda halaman di akun Anda, supaya bisa dilanjutkan di perangkat lain.
 4ad8a1	3–32 karakter: huruf, angka, titik, atau garis bawah.
 4138fa	(boleh dikosongkan)
@@ -439,7 +439,7 @@ cd8681	Kata sandi
 54f20a	Minimal 8 karakter.
 3596bc	Isi Rak Saya dan sorotan yang sudah ada di browser ini akan digabung ke akun Anda.
 59e2b6	Tersinkron {waktu}
-c9e85c	Belum tersinkron. Periksa koneksi internet Anda, lalu coba lagi.
+57fb2b	Belum tersinkron. Periksa koneksi lalu coba lagi.
 ecab68	Masuk sebagai <b>@{username}</b>
 942db8	Ubah profil
 d71ed5	Sinkronkan sekarang
@@ -451,7 +451,7 @@ c0a6a1	Kata sandi lama
 34d81e	Simpan kata sandi
 5b7706	Perangkat lain yang memakai akun ini perlu masuk lagi.
 700a3d	Hapus akun
-b2c58f	Akun beserta seluruh datanya (Rak Saya, posisi baca, sorotan, dan penanda) akan dihapus selamanya dan tidak bisa dikembalikan. Pastikan Anda benar-benar yakin.
+eff9b8	Akun dan semua datanya di server (Rak Saya, posisi baca, sorotan, penanda) dihapus permanen dan tidak bisa dikembalikan.
 0bb388	Ketik kata sandi untuk konfirmasi
 5f44aa	Hapus akun permanen
 957238	Setelah keluar, data baca di browser ini dihapus. Datanya tetap aman di akun Anda.
@@ -474,10 +474,10 @@ ab49d8	Kalau lupa kata sandi, tautan untuk membuat kata sandi baru dikirim ke em
 26c65a	Kirim kode verifikasi
 088601	Simpan email
 f0a485	Isian
-2bc200	{label} perlu diisi.
-b5fd4e	{label} perlu minimal {n} karakter.
+3d6097	{label} belum diisi.
+d255d0	{label} minimal {n} karakter.
 e9b67e	Nama pengguna hanya boleh berisi huruf, angka, titik, atau garis bawah.
-186772	Alamat email sepertinya belum benar. Coba periksa lagi.
+20b5fa	Alamat email tidak valid.
 aa67a4	Masuk untuk membaca buku ini.
 fb04fc	Masuk untuk membuka Rak Saya.
 8820eb	Masuk untuk menyimpan buku ke Rak Saya.
@@ -491,21 +491,21 @@ c5ff16	Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sa
 3f2949	Buat kata sandi baru
 dd41e6	Memeriksa tautan…
 00459e	Simpan kata sandi baru
-f86e16	Maaf, Bookshelf belum bisa mengirim email saat ini, jadi tautan untuk membuat kata sandi baru belum bisa dikirim.
+71b28e	Server Bookshelf ini belum diatur untuk mengirim email, jadi tautan reset belum bisa dikirim.
 48e61e	Buat kata sandi baru untuk @{username}.
 29bc6c	Terkirim lagi ✓
-a0db57	Bookshelf belum bisa dihubungi. Periksa koneksi internet Anda, lalu coba lagi.
-32660d	Tautan ini sudah tidak bisa dipakai
-5fbc1c	Silakan isi nama pengguna atau email Anda.
-f2e6c6	Silakan isi nama pengguna Anda.
-8c6416	Silakan isi email Anda.
-5671e3	Silakan isi kata sandi baru Anda.
-0e7886	Silakan isi kata sandi Anda.
-6c972f	Kata sandi perlu minimal {n} karakter.
+0d5372	Tidak bisa terhubung ke server.
+c54a15	Tautan ini tidak bisa dipakai lagi.
+ed79ef	Nama pengguna atau email belum diisi.
+400bbb	Nama pengguna belum diisi.
+c2256a	Email belum diisi.
+7d4137	Kata sandi baru belum diisi.
+14dc26	Kata sandi belum diisi.
+52eb25	Kata sandi minimal {n} karakter.
 eddb53	Periksa email Anda
 548dbd	Kalau {email} terdaftar di Bookshelf, kami sudah mengirim tautan untuk membuat kata sandi baru. Periksa kotak masuk dan folder spam; tautannya berlaku 60 menit.
 0a9b99	Kembali ke detail buku
-c96e5a	Buku belum bisa dibuka
+941370	Tidak bisa dibuka
 ec0080	{n} persen
 d110ab	Hampir selesai. Tandai buku ini selesai?
 cacc2a	Tandai selesai
@@ -551,7 +551,7 @@ f04c5b	Aslinya dibaca dengan digulir ke bawah.
 754692	Susunan panel ikut berubah sesuai arah yang dipilih.
 2013de	Komik ini hanya punya satu susunan panel, jadi pilihan arah hanya mengubah urutan halaman.
 d0415a	Mengunduh model terjemahan… {persen}%
-aa949b	Model terjemahan belum berhasil diunduh. Periksa koneksi internet Anda, lalu coba lagi.
+b9214f	Model terjemahan gagal diunduh. Periksa koneksi lalu coba lagi.
 05453a	Komik berupa gambar, jadi teks di dalamnya tidak bisa diterjemahkan otomatis.
 1e20e8	Isi PDF tidak bisa diterjemahkan otomatis. Pilih teks lalu ketuk “Terjemahkan” untuk melihat artinya.
 d29ba1	Browser ini belum bisa menerjemahkan isi buku. Saat ini terjemahan isi hanya ada di Chrome dan Edge versi desktop terbaru. Anda tetap bisa memilih teks lalu ketuk “Terjemahkan”.
@@ -565,17 +565,17 @@ cfc149	halaman {n}
 174c53	Belum ada sorotan. Pilih teks di buku (tekan lama di layar sentuh), lalu pilih warna.
 d181d4	Tambah catatan
 59ccd6	Belum ada penanda. Ketuk ikon penanda di bilah atas (atau tekan <kbd>B</kbd>) untuk menandai halaman yang sedang dibaca.
-28b580	Ketik setidaknya 2 huruf.
+7c980d	Ketik minimal 2 huruf.
 2fbabc	Mencari…
 89de42	Mencari… {persen}% · {n} ditemukan
 9497f2	{jumlah} hasil untuk “{q}”
 360731	{n} dalam ejaan lama
-656ab5	Kata “{q}” tidak ditemukan di buku ini.
+8fc0f4	Tidak ada “{q}” di buku ini.
 832716	ejaan lama
 f909f0	Membacakan (suara bawaan)…
 3e2bfe	Selesai dibacakan sampai akhir buku.
-d16049	Maaf, browser ini belum bisa membacakan buku.
-2f3451	Suara bahasa Indonesia belum tersedia di perangkat ini, jadi kami memakai suara bawaan.
+fb6dce	Browser ini belum mendukung fitur dibacakan.
+47fad1	Suara bahasa Indonesia tidak ditemukan di perangkat ini; memakai suara bawaan.
 4e7c0e	Hapus penanda halaman ini
 5e4e64	Hapus penanda (B)
 2b28c6	Penanda dihapus
@@ -584,20 +584,20 @@ d16049	Maaf, browser ini belum bisa membacakan buku.
 788fce	Katalog
 6f143f	Baca {judul} di Bookshelf
 622484	Buku ini hanya tersedia sebagai katalog.
-68c523	Maaf, buku ini tidak ditemukan.
-e08549	Maaf, format buku ini belum bisa dibuka di Bookshelf.
+01092e	Buku tidak ditemukan.
+c84a80	Format buku ini belum didukung.
 e618c2	Memakai suara bawaan perangkat untuk {bahasa}. Halaman ganti sendiri saat selesai dibacakan.
 5bbe7a	Isi buku diterjemahkan otomatis oleh browser di perangkat Anda (bahasa aslinya: {asal}). Bisa ada yang kurang tepat.
 bf3375	Lihat asli
 5bb368	Isi buku belum bisa diterjemahkan di browser ini, jadi ditampilkan dalam bahasa aslinya.
-c9578d	Buku ini belum bisa dibuka. Coba muat ulang halaman.
+1465b8	Berkas buku tidak bisa dibuka. Coba muat ulang halaman.
 5dc777	Lanjut dari posisi terakhir
 6ef20e	Mulai dari awal
 41341b	Komik ini dibaca dari kanan ke kiri
-2d5ef6	Sepertinya Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.
+ef2a11	Anda sedang offline. Halaman yang sudah dimuat tetap bisa dibaca.
 9abf39	Izin
-6bf7c5	Token tidak cocok atau sudah tidak berlaku. Silakan periksa lagi.
-30bae3	Belum berhasil ({kode})
+2c9e75	Token salah atau sudah tidak berlaku.
+45222b	Gagal ({kode})
 6a6630	Ganti berkas
 e3d2ed	Pasang berkas
 524b95	Tidak ada buku yang cocok.
@@ -607,13 +607,13 @@ e3d2ed	Pasang berkas
 edf324	Pilih Batal kalau karya ini belum bebas hak cipta.
 823575	Mengunggah untuk “{judul}”…
 47692a	Tersimpan
-580ca9	Judul dan penulis perlu diisi.
+dee92f	Judul dan penulis wajib diisi.
 92e248	Menyimpan…
 0fe01e	Tersimpan:
 175169	(berkas ada, tapi hak aksesnya katalog)
 9d0926	Buat kata sandi sementara untuk @{username}? Kata sandi lamanya tidak berlaku lagi dan semua perangkatnya keluar.
 2f32ec	Kata sandi sementara untuk <b>@{username}</b>: {sandi} (ditampilkan sekali ini saja).
-2db0f8	Belum berhasil. Silakan coba lagi.
+6ba530	Gagal.
 085131	{n} jam lalu
 4a0ea9	{n} hari lalu
 c720f7	Pengguna
@@ -667,7 +667,7 @@ a39211	Terakhir aktif
 932d64	Sandi sementara
 0803a5	Tidak ada akun yang cocok.
 472ebf	Belum ada akun.
-494bca	Data belum bisa dimuat. Silakan coba lagi.
+b8b500	Gagal memuat.
 7570a3	diperbarui {jam}
 024c27	Sertifikat CA belum dibuat; jalankan python run.py
 45c1a8	Bookshelf: temukan novel atau komik yang ingin Anda baca
@@ -680,17 +680,17 @@ c51318	Ada unsur {genre}
 2668ce	Suasananya juga {suasana}
 bb2a29	Ceritanya mirip: {kata}
 b15d10	Ceritanya mirip
-f2f7ee	Halaman katalog ini tidak ditemukan.
-986e59	Jenis buku ini tidak dikenali.
-3c8041	Genre ini tidak dikenali.
-5c7588	Maaf, buku ini tidak bisa diunduh.
-74b554	Bahasa ini tidak dikenali.
-a692bb	Maaf, buku ini tidak ditemukan
-27bee9	Buku ini hanya tersedia sebagai katalog, jadi isinya belum bisa dibaca
+71c9bf	Halaman katalog tidak ada.
+e39b8c	Jenis tidak dikenal.
+e2a500	Genre tidak dikenal.
+7fc135	Buku ini tidak bisa diunduh.
+b5f8f8	Bahasa tidak dikenal.
+f52cd9	Buku tidak ditemukan
+80b3e4	Buku ini hanya katalog; isinya tidak tersedia untuk dibaca
 692cc1	Halaman gambar hanya untuk komik CBZ
 f6060f	arah harus ltr atau rtl
-40e719	Halaman ini tidak ditemukan
-c88dca	Seri ini tidak ditemukan
+7ac2b6	Halaman tidak ada
+6eb0fb	Seri tidak ditemukan
 4ce671	Hanya untuk EPUB.
 fe177d	n tidak wajar.
 ef79fe	Kirim data sebagai JSON.
@@ -698,7 +698,7 @@ ef79fe	Kirim data sebagai JSON.
 0a118e	Bukan JSON.
 a28260	Bentuk data lokasi tidak dikenal.
 d205cb	Not Found
-a567d4	Token admin belum diisi atau tidak cocok
+ea8eda	Token admin salah atau belum diisi
 97cf91	Berkas lebih dari {n} MB
 4cc552	Sampul lebih dari 10 MB
 ff788d	Sampul harus berupa gambar JPG, PNG, atau WebP
@@ -712,30 +712,30 @@ b477ec	Buku ini berasal dari data/books.json; hapus dari berkas itu
 38be6a	Subgenre tidak dikenal
 56d464	Suasana tidak dikenal
 5f5eb5	Sampul tidak ada
-8da85e	Penulis ini tidak ditemukan
-b1af96	Silakan masuk ke akun Anda terlebih dahulu.
+e07900	Penulis tidak ditemukan
+ef29e8	Masuk dulu ke akun Anda.
 09bcf5	Karakter tidak dikenal.
 dd563a	Warna tidak dikenal.
-f9c5c2	Silakan isi nama tampilan Anda.
-fc39d8	Nama tampilan paling banyak 60 karakter.
+3cfd2e	Nama tampilan belum diisi.
+df1291	Nama tampilan maksimal 60 karakter.
 7be4d6	Nama pengguna 3–32 karakter: huruf kecil, angka, titik, atau garis bawah.
-bf60c6	Demi keamanan, kata sandi tidak boleh sama dengan nama pengguna.
-50bf7a	Nama pengguna ini sudah dipakai. Coba nama lain.
-53423c	Email ini sudah terdaftar di akun lain. Kalau itu akun Anda, silakan masuk atau pakai Lupa kata sandi.
-5614fd	Terlalu banyak percobaan. Demi keamanan akun Anda, tunggu beberapa menit lalu coba lagi.
-7f2b42	Nama pengguna atau kata sandi belum cocok. Silakan periksa lagi.
-791b7e	Kata sandi lama belum cocok.
-cbf343	Maaf, Bookshelf belum bisa mengirim email saat ini.
-2f1bca	Permintaan Anda sudah cukup banyak. Tunggu beberapa menit lalu coba lagi.
-6fbcf9	Maaf, email belum berhasil dikirim. Silakan coba lagi sebentar lagi.
-5f2ae8	Tautan ini sudah kedaluwarsa atau sudah pernah dipakai. Silakan minta tautan baru.
-ef42f8	Kata sandi baru perlu minimal {n} karakter.
-fe8d52	Kata sandi belum cocok.
-ee04ad	Maaf, email belum berhasil dikirim. Periksa alamatnya, lalu coba lagi.
-4bfedc	Kode belum cocok atau sudah kedaluwarsa.
+cf8e8e	Kata sandi jangan sama dengan nama pengguna.
+81976a	Nama pengguna itu sudah dipakai.
+1f9492	Email itu sudah dipakai akun lain.
+dd43ac	Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
+ae6f59	Nama pengguna atau kata sandi salah.
+093794	Kata sandi lama salah.
+768eb1	Server ini belum diatur untuk mengirim email.
+08f5ba	Terlalu banyak permintaan. Coba lagi beberapa menit lagi.
+d51fdc	Email gagal dikirim. Coba lagi nanti.
+b1b5b9	Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.
+f22dd4	Kata sandi baru minimal {n} karakter.
+4ebcaa	Kata sandi salah.
+2b0ef2	Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.
+fa7393	Kode salah atau sudah kedaluwarsa.
 06f6b1	Jenis data tidak dikenal
-966721	Datanya terlalu besar untuk disimpan, misalnya catatan sorotan yang sangat panjang.
-8f240f	Data di akun ini sudah mencapai batas maksimum.
+5e2900	Data terlalu besar (mis. catatan sorotan terlalu panjang).
+91c13a	Data akun ini sudah terlalu banyak.
 ce3f5b	Fantasi
 311930	Dunia ajaib, sihir, makhluk mitos
 e427cc	Fantasi epik

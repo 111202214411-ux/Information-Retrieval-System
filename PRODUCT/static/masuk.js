@@ -57,7 +57,7 @@
     pesan.textContent = "";
     if (m === "lupa" && !emailAktif) {
       // tanpa pengaturan email, tautan tidak bisa dikirim: arahkan ke pengelola
-      $("lead").textContent = T("Maaf, Bookshelf belum bisa mengirim email saat ini, jadi tautan untuk membuat kata sandi baru belum bisa dikirim.");
+      $("lead").textContent = T("Server Bookshelf ini belum diatur untuk mengirim email, jadi tautan reset belum bisa dikirim.");
       form.email.closest("label").hidden = true;
       kirim.hidden = true;
     }
@@ -113,11 +113,11 @@
     try {
       r = await fetch(jalur, { method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    } catch (_) { throw new Error(T("Bookshelf belum bisa dihubungi. Periksa koneksi internet Anda, lalu coba lagi.")); }
+    } catch (_) { throw new Error(T("Tidak bisa terhubung ke server.")); }
     let j = {};
     try { j = await r.json(); } catch (_) { /* abaikan */ }
     if (!r.ok) {
-      const e = new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Maaf, ada yang tidak beres. Silakan coba lagi."));
+      const e = new Error(typeof j.detail === "string" ? I18n.tPesan(j.detail) : T("Terjadi kesalahan. Coba lagi."));
       e.status = r.status;
       throw e;
     }
@@ -126,7 +126,7 @@
 
   // tautan reset: periksa dulu masih berlaku atau tidak
   function tautanMati(teks) {
-    $("lead").textContent = T("Tautan ini sudah tidak bisa dipakai");
+    $("lead").textContent = T("Tautan ini tidak bisa dipakai lagi.");
     pesan.textContent = teks;
     form.sandi.closest("label").hidden = true;
     kirim.hidden = true;
@@ -152,14 +152,14 @@
   const EMAIL_RE = /^[^@\s<>"']{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
   function cek() {
     const u = form.username.value.trim(), s = form.sandi.value, em = form.email.value.trim();
-    if (mode === "masuk" && !u) return ["username", T("Silakan isi nama pengguna atau email Anda.")];
-    if (mode === "daftar" && !u) return ["username", T("Silakan isi nama pengguna Anda.")];
+    if (mode === "masuk" && !u) return ["username", T("Nama pengguna atau email belum diisi.")];
+    if (mode === "daftar" && !u) return ["username", T("Nama pengguna belum diisi.")];
     if (mode === "daftar" && !/^[a-zA-Z0-9_.]{3,32}$/.test(u)) return ["username", T("Nama pengguna 3–32 karakter: huruf, angka, titik, atau garis bawah.")];
-    if ((mode === "daftar" || mode === "lupa") && !em) return ["email", T("Silakan isi email Anda.")];
-    if ((mode === "daftar" || mode === "lupa") && !EMAIL_RE.test(em)) return ["email", T("Alamat email sepertinya belum benar. Coba periksa lagi.")];
+    if ((mode === "daftar" || mode === "lupa") && !em) return ["email", T("Email belum diisi.")];
+    if ((mode === "daftar" || mode === "lupa") && !EMAIL_RE.test(em)) return ["email", T("Alamat email tidak valid.")];
     if (mode === "lupa") return null;
-    if (!s) return ["sandi", mode === "reset" ? T("Silakan isi kata sandi baru Anda.") : T("Silakan isi kata sandi Anda.")];
-    if (mode !== "masuk" && s.length < 8) return ["sandi", T("Kata sandi perlu minimal {n} karakter.", { n: 8 })];
+    if (!s) return ["sandi", mode === "reset" ? T("Kata sandi baru belum diisi.") : T("Kata sandi belum diisi.")];
+    if (mode !== "masuk" && s.length < 8) return ["sandi", T("Kata sandi minimal {n} karakter.", { n: 8 })];
     return null;
   }
 

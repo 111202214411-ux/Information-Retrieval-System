@@ -205,7 +205,7 @@ def test_lupa_sandi_tanpa_pengaturan_email_mengarahkan_ke_pengelola(server, brow
     page = browser.new_page(locale="id-ID")
     page.goto(server + "/masuk?lupa")
     page.wait_for_function("document.querySelector('#kirim').hidden")
-    assert "belum bisa mengirim email" in page.inner_text("#lead")
+    assert "belum diatur untuk mengirim email" in page.inner_text("#lead")
     assert "kata sandi sementara" in page.inner_text(".gerbang__kartu")
     page.goto(server + "/masuk?reset=" + "x" * 43)
     page.wait_for_selector("#mintaBaru:not([hidden])")
@@ -339,12 +339,12 @@ def test_tema_pembaca_tidak_terbawa_tema_sebelumnya(server, browser):
 
 def test_alamat_tidak_dikenal_tidak_membuat_rak_gagal(server, browser):
     page = browser.new_page(locale="en-US")
-    for jalur, judul in (("/?seri=tidak-ada", "Sorry, this page doesn't exist"), ("/?penulis=tidak-ada", "Sorry, this page doesn't exist"),
+    for jalur, judul in (("/?seri=tidak-ada", "Not found"), ("/?penulis=tidak-ada", "Not found"),
                          ("/?genre=Ngawur", "All books"), ("/?urut=ngawur", "All books"), ("/?suasana=Ngawur", "All books")):
         page.goto(server + jalur)
         page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
         assert page.inner_text("#shelfTitle") == judul, jalur
-        assert "Check your internet connection" not in page.inner_text("#empty"), jalur
+        assert "Check your connection" not in page.inner_text("#empty"), jalur
     page.goto(server + "/?seri=tidak-ada")
     page.wait_for_function("document.querySelector('#shelf').getAttribute('aria-busy') === 'false'")
     page.click("#empty [data-semua]")

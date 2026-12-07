@@ -75,7 +75,7 @@ async def periksa(request: Request, call_next):
         return await call_next(request)
     u = pengguna(request)
     if u == "terlalu-sering":
-        return JSONResponse({"detail": "Terlalu banyak percobaan. Demi keamanan akun Anda, tunggu beberapa menit lalu coba lagi."}, status_code=429)
+        return JSONResponse({"detail": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi."}, status_code=429)
     if u:
         request.state.user = u
         return await call_next(request)
@@ -84,6 +84,6 @@ async def periksa(request: Request, call_next):
                         headers={"WWW-Authenticate": 'Basic realm="Bookshelf", charset="UTF-8"'},
                         media_type="text/plain; charset=utf-8")
     if path.startswith("/api/"):
-        return JSONResponse({"detail": "Silakan masuk ke akun Anda terlebih dahulu."}, status_code=401)
+        return JSONResponse({"detail": "Masuk dulu ke akun Anda."}, status_code=401)
     lanjut = path + (f"?{request.url.query}" if request.url.query else "")
     return RedirectResponse(f"/masuk?lanjut={quote(lanjut, safe='/')}", status_code=303)

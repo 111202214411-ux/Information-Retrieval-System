@@ -80,7 +80,7 @@ def hanya_dari_server(request: Request) -> None:
 def require_admin(request: Request, x_admin_token: Optional[str] = Header(None)) -> None:
     hanya_dari_server(request)
     if not x_admin_token or not secrets.compare_digest(x_admin_token, admin_token()):
-        raise HTTPException(401, "Token admin belum diisi atau tidak cocok")
+        raise HTTPException(401, "Token admin salah atau belum diisi")
 
 
 def _save_upload(up: UploadFile) -> Path:
@@ -212,7 +212,7 @@ def upload_file(request: Request, book_id: int, berkas: UploadFile = File(...),
     with Session(engine) as s:
         book = s.get(Book, book_id)
         if not book:
-            raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
+            raise HTTPException(404, "Buku tidak ditemukan")
         _attach_upload(book, berkas, hak_akses)
         s.add(book)
         s.commit()
@@ -226,7 +226,7 @@ def upload_cover(request: Request, book_id: int, sampul: UploadFile = File(...))
     with Session(engine) as s:
         book = s.get(Book, book_id)
         if not book:
-            raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
+            raise HTTPException(404, "Buku tidak ditemukan")
         _cover_upload(book, sampul)
         s.add(book)
         s.commit()
@@ -241,7 +241,7 @@ def delete_book(request: Request, book_id: int):
     with Session(engine) as s:
         book = s.get(Book, book_id)
         if not book:
-            raise HTTPException(404, "Maaf, buku ini tidak ditemukan")
+            raise HTTPException(404, "Buku tidak ditemukan")
         if book.sumber != "admin":
             raise HTTPException(409, "Buku ini berasal dari data/books.json; hapus dari berkas itu")
         for path in ([EBOOK_DIR / book.file_path] if book.file_path else []) + \

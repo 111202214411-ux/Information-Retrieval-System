@@ -73,7 +73,7 @@ def pengguna(request: Request, s: Session) -> User | None:
 def wajib_masuk(request: Request, s: Session) -> User:
     u = pengguna(request, s)
     if not u:
-        raise HTTPException(401, "Silakan masuk ke akun Anda terlebih dahulu.")
+        raise HTTPException(401, "Masuk dulu ke akun Anda.")
     return u
 
 
@@ -196,15 +196,15 @@ def ubah_profil(body: Profil, request: Request):
     if body.warna not in (None, *WARNA):
         raise HTTPException(422, "Warna tidak dikenal.")
     if body.bahasa not in (None, *BAHASA):
-        raise HTTPException(422, "Bahasa ini tidak dikenali.")
+        raise HTTPException(422, "Bahasa tidak dikenal.")
     with Session(engine) as s:
         u = wajib_masuk(request, s)
         if body.nama is not None:
             nama = " ".join(body.nama.split())
             if not nama:
-                raise HTTPException(422, "Silakan isi nama tampilan Anda.")
+                raise HTTPException(422, "Nama tampilan belum diisi.")
             if len(nama) > 60:
-                raise HTTPException(422, "Nama tampilan paling banyak 60 karakter.")
+                raise HTTPException(422, "Nama tampilan maksimal 60 karakter.")
             u.nama = nama
         if body.avatar is not None:
             u.avatar = body.avatar or None
@@ -232,17 +232,17 @@ def daftar(body: Daftar, request: Request, response: Response):
     if not A.USERNAME_RE.match(username):
         raise HTTPException(422, "Nama pengguna 3–32 karakter: huruf kecil, angka, titik, atau garis bawah.")
     if len(body.sandi) < A.SANDI_MIN:
-        raise HTTPException(422, f"Kata sandi perlu minimal {A.SANDI_MIN} karakter.")
+        raise HTTPException(422, f"Kata sandi minimal {A.SANDI_MIN} karakter.")
     if body.sandi.strip().lower() == username:
-        raise HTTPException(422, "Demi keamanan, kata sandi tidak boleh sama dengan nama pengguna.")
+        raise HTTPException(422, "Kata sandi jangan sama dengan nama pengguna.")
     email = A.normal_email(body.email)
     if not surel.email_sah(email):
-        raise HTTPException(422, "Alamat email sepertinya belum benar. Coba periksa lagi.")
+        raise HTTPException(422, "Alamat email tidak valid.")
     with Session(engine) as s:
         if s.exec(select(User).where(User.username == username)).first():
-            raise HTTPException(409, "Nama pengguna ini sudah dipakai. Coba nama lain.")
+            raise HTTPException(409, "Nama pengguna itu sudah dipakai.")
         if _email_dipakai(s, email):
-            raise HTTPException(409, "Email ini sudah terdaftar di akun lain. Kalau itu akun Anda, silakan masuk atau pakai Lupa kata sandi.")
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
         u = User(username=username, email=email, nama=(body.nama.strip() or username)[:60], sandi_hash=A.hash_sandi(body.sandi))
         s.add(u)
         s.commit()
@@ -258,14 +258,14 @@ def masuk(body: Masuk, request: Request, response: Response):
     username = A.normal_email(body.username) if "@" in body.username else A.normal_username(body.username)
     ip = request.client.host if request.client else "?"
     if _terlalu_sering(f"u:{username}", f"ip:{ip}"):
-        raise HTTPException(429, "Terlalu banyak percobaan. Demi keamanan akun Anda, tunggu beberapa menit lalu coba lagi.")
+        raise HTTPException(429, "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
     with Session(engine) as s:
         kolom = User.email if "@" in username else User.username        # masuk dengan nama pengguna atau email
         u = s.exec(select(User).where(kolom == username)).first()
         if not u or not A.cek_sandi(body.sandi, u.sandi_hash):
             _catat_gagal(f"u:{username}", f"ip:{ip}")
             pantau.catat("masuk_gagal")
-            raise HTTPException(401, "Nama pengguna atau kata sandi belum cocok. Silakan periksa lagi.")
+            raise HTTPException(401, "Nama pengguna atau kata sandi salah.")
         _pasang_cookie(response, request, A.buat_sesi(s, u))
         pantau.catat("masuk")
         return _profil(u)
@@ -285,9 +285,9 @@ def ganti_sandi(body: GantiSandi, request: Request, response: Response):
     with Session(engine) as s:
         u = wajib_masuk(request, s)
         if not A.cek_sandi(body.lama, u.sandi_hash):
-            raise HTTPException(401, "Kata sandi lama belum cocok.")
+            raise HTTPException(401, "Kata sandi lama salah.")
         if len(body.baru) < A.SANDI_MIN:
-            raise HTTPException(422, f"Kata sandi perlu minimal {A.SANDI_MIN} karakter.")
+            raise HTTPException(422, f"Kata sandi minimal {A.SANDI_MIN} karakter.")
         u.sandi_hash = A.hash_sandi(body.baru)
         s.add(u)
         s.commit()
@@ -314,12 +314,12 @@ def lupa_kirim(body: LupaKirim, request: Request):
     supaya halaman ini tidak bisa dipakai untuk menebak siapa yang punya akun."""
     _json_saja(request)
     if not surel.aktif():
-        raise HTTPException(503, "Maaf, Bookshelf belum bisa mengirim email saat ini.")
+        raise HTTPException(503, "Server ini belum diatur untuk mengirim email.")
     isian = body.email.strip()
     kunci = A.normal_email(isian) if "@" in isian else A.normal_username(isian)
     ip = request.client.host if request.client else "?"
     if not _boleh_kirim_surel(f"u:{kunci}", f"ip:{ip}"):
-        raise HTTPException(429, "Permintaan Anda sudah cukup banyak. Tunggu beberapa menit lalu coba lagi.")
+        raise HTTPException(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.")
     with Session(engine) as s:
         kolom = User.email if "@" in kunci else User.username
         u = s.exec(select(User).where(kolom == kunci)).first()
@@ -329,7 +329,7 @@ def lupa_kirim(body: LupaKirim, request: Request):
                 s.add(u)
                 s.commit()
             except RuntimeError:
-                raise HTTPException(502, "Maaf, email belum berhasil dikirim. Silakan coba lagi sebentar lagi.")
+                raise HTTPException(502, "Email gagal dikirim. Coba lagi nanti.")
         pantau.catat("lupa_email")
     return {"ok": True}
 
@@ -350,7 +350,7 @@ def cek_reset(body: CekReset, request: Request):
     with Session(engine) as s:
         u = _user_reset(s, body.token)
         if not u:
-            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah pernah dipakai. Silakan minta tautan baru.")
+            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.")
         return {"username": u.username}
 
 
@@ -360,14 +360,14 @@ def reset_sandi(body: Reset, request: Request, response: Response):
     _json_saja(request)
     ip = request.client.host if request.client else "?"
     if _terlalu_sering(f"ip:{ip}"):
-        raise HTTPException(429, "Terlalu banyak percobaan. Demi keamanan akun Anda, tunggu beberapa menit lalu coba lagi.")
+        raise HTTPException(429, "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
     if len(body.baru) < A.SANDI_MIN:
-        raise HTTPException(422, f"Kata sandi baru perlu minimal {A.SANDI_MIN} karakter.")
+        raise HTTPException(422, f"Kata sandi baru minimal {A.SANDI_MIN} karakter.")
     with Session(engine) as s:
         u = _user_reset(s, body.token)
         if not u:
             _catat_gagal(f"ip:{ip}")
-            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah pernah dipakai. Silakan minta tautan baru.")
+            raise HTTPException(410, "Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru.")
         u.sandi_hash = A.hash_sandi(body.baru)
         u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
         s.add(u)
@@ -396,13 +396,13 @@ def pasang_email(body: PasangEmail, request: Request):
     _json_saja(request)
     alamat = A.normal_email(body.email)
     if not surel.email_sah(alamat):
-        raise HTTPException(422, "Alamat email sepertinya belum benar. Coba periksa lagi.")
+        raise HTTPException(422, "Alamat email tidak valid.")
     with Session(engine) as s:
         u = wajib_masuk(request, s)
         if not A.cek_sandi(body.sandi, u.sandi_hash):
-            raise HTTPException(401, "Kata sandi belum cocok.")
+            raise HTTPException(401, "Kata sandi salah.")
         if _email_dipakai(s, alamat, kecuali=u.id):
-            raise HTTPException(409, "Email ini sudah terdaftar di akun lain. Kalau itu akun Anda, silakan masuk atau pakai Lupa kata sandi.")
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
         if alamat == u.email:
             u.email_tunda = None
         elif not surel.aktif():
@@ -410,11 +410,11 @@ def pasang_email(body: PasangEmail, request: Request):
         else:
             ip = request.client.host if request.client else "?"
             if not _boleh_kirim_surel(f"u:{u.username}", f"ip:{ip}"):
-                raise HTTPException(429, "Permintaan Anda sudah cukup banyak. Tunggu beberapa menit lalu coba lagi.")
+                raise HTTPException(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.")
             try:
                 _kirim_verifikasi(u, alamat, body.bahasa)
             except RuntimeError:
-                raise HTTPException(502, "Maaf, email belum berhasil dikirim. Periksa alamatnya, lalu coba lagi.")
+                raise HTTPException(502, "Email gagal dikirim. Periksa alamatnya atau coba lagi nanti.")
             u.email_tunda = alamat
         s.add(u)
         s.commit()
@@ -428,14 +428,14 @@ def verifikasi_email(body: VerifikasiEmail, request: Request):
         u = wajib_masuk(request, s)
         k = f"u:{u.username}:email"
         if _terlalu_sering(k):
-            raise HTTPException(429, "Terlalu banyak percobaan. Demi keamanan akun Anda, tunggu beberapa menit lalu coba lagi.")
+            raise HTTPException(429, "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
         ok = (u.email_tunda and u.surel_kode_untuk == "verifikasi" and (u.surel_kode_sampai or 0) > time.time()
               and A.cek_kode_surel(body.kode, u.surel_kode_hash))
         if not ok:
             _catat_gagal(k)
-            raise HTTPException(401, "Kode belum cocok atau sudah kedaluwarsa.")
+            raise HTTPException(401, "Kode salah atau sudah kedaluwarsa.")
         if _email_dipakai(s, u.email_tunda, kecuali=u.id):
-            raise HTTPException(409, "Email ini sudah terdaftar di akun lain. Kalau itu akun Anda, silakan masuk atau pakai Lupa kata sandi.")
+            raise HTTPException(409, "Email itu sudah dipakai akun lain.")
         u.email, u.email_tunda = u.email_tunda, None
         u.surel_kode_hash = u.surel_kode_sampai = u.surel_kode_untuk = None
         s.add(u)
@@ -479,7 +479,7 @@ def hapus_akun(body: Konfirmasi, request: Request, response: Response):
     with Session(engine) as s:
         u = wajib_masuk(request, s)
         if not A.cek_sandi(body.sandi, u.sandi_hash):
-            raise HTTPException(401, "Kata sandi belum cocok.")
+            raise HTTPException(401, "Kata sandi salah.")
         s.exec(delete(DataPembaca).where(DataPembaca.user_id == u.id))
         A.hapus_semua_sesi(s, u.id)
         A.lupakan_basic(u.id)
@@ -520,7 +520,7 @@ def sinkron(body: Sinkron, request: Request):
                 raise HTTPException(422, f"Jenis data tidak dikenal: {it.jenis}")
             isi = None if it.isi is None else json.dumps(it.isi, ensure_ascii=False, separators=(",", ":"))
             if isi is not None and len(isi.encode()) > MAKS_ISI:
-                raise HTTPException(413, "Datanya terlalu besar untuk disimpan, misalnya catatan sorotan yang sangat panjang.")
+                raise HTTPException(413, "Data terlalu besar (mis. catatan sorotan terlalu panjang).")
             t = min(it.t, batas_t)
             row = s.get(DataPembaca, (u.id, it.jenis, it.kunci))
             if row is None:
@@ -529,7 +529,7 @@ def sinkron(body: Sinkron, request: Request):
                 jumlah = len(s.exec(select(DataPembaca.kunci).where(
                     DataPembaca.user_id == u.id, DataPembaca.jenis == it.jenis)).all())
                 if jumlah >= MAKS_PER_JENIS:
-                    raise HTTPException(413, "Data di akun ini sudah mencapai batas maksimum.")
+                    raise HTTPException(413, "Data akun ini sudah terlalu banyak.")
                 s.add(DataPembaca(user_id=u.id, jenis=it.jenis, kunci=it.kunci, isi=isi, t=t, diterima=sekarang))
             elif t > row.t:
                 row.isi, row.t, row.diterima = isi, t, sekarang

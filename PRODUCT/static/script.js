@@ -722,12 +722,12 @@ async function load() {
     pudarMasuk(el.empty);
     if (err.status === 404) {
       // seri atau penulis dari tautan yang tidak ada (lagi) di katalog
-      el.shelfTitle.textContent = T("Maaf, halaman ini tidak ada");
+      el.shelfTitle.textContent = T("Tidak ditemukan");
       el.shelfNote.textContent = "";
-      el.empty.innerHTML = `<h3>${state.seri ? T("Seri ini tidak ada di katalog") : state.penulis ? T("Penulis ini tidak ada di katalog") : T("Maaf, halaman ini tidak ada")}</h3><p>${T("Tautannya mungkin salah ketik atau sudah tidak berlaku.")}</p><button class="btn" type="button" data-semua>${T("Lihat semua buku")}</button>`;
+      el.empty.innerHTML = `<h3>${state.seri ? T("Seri ini tidak ada di katalog") : state.penulis ? T("Penulis ini tidak ada di katalog") : T("Tidak ditemukan")}</h3><p>${T("Tautannya mungkin salah ketik atau sudah tidak berlaku.")}</p><button class="btn" type="button" data-semua>${T("Lihat semua buku")}</button>`;
       el.empty.querySelector("[data-semua]").onclick = () => goTo({ seri: "", penulis: "", q: "", cerita: "", genre: "", sub: "", suasana: "" });
     } else {
-      el.empty.innerHTML = `<h3>${T("Halaman belum bisa dimuat")}</h3><p>${T("Periksa koneksi internet Anda, lalu coba sekali lagi.")}</p><button class="btn" type="button" id="retry">${T("Coba lagi")}</button>`;
+      el.empty.innerHTML = `<h3>${T("Gagal memuat")}</h3><p>${T("Periksa koneksi lalu coba lagi.")}</p><button class="btn" type="button" id="retry">${T("Coba lagi")}</button>`;
       $("retry").onclick = load;
     }
     el.shelf.setAttribute("aria-busy", "false");
@@ -760,9 +760,9 @@ async function load() {
       : state.rak
       ? `<h3>${T("Belum ada buku di “{rak}”", { rak: Rak.STATUS[state.rak] })}</h3><p>${T("Buka detail buku, lalu pilih statusnya. Buku yang Anda baca otomatis masuk “Sedang dibaca”.")}</p>`
       : state.cerita
-      ? `<h3>${T("Kami belum menemukan buku dari cerita itu")}</h3><p>${T("Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang Anda ingat. Misalnya “{a}” atau “{b}”.", { a: terj?.contoh?.[3] || "bajak laut tubuh karet", b: terj?.contoh?.[4] || "sekolah di Belitong" })}</p>`
+      ? `<h3>${T("Belum ditemukan dari cerita itu")}</h3><p>${T("Coba kata lain: nama tokoh, tempat, benda, atau kejadian yang Anda ingat. Misalnya “{a}” atau “{b}”.", { a: terj?.contoh?.[3] || "bajak laut tubuh karet", b: terj?.contoh?.[4] || "sekolah di Belitong" })}</p>`
       : state.q
-      ? `<h3>${T("Belum ada judul atau penulis yang cocok")}</h3><p>${T("Kalau yang Anda ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.", { tombol: `<button class="linklike" type="button" data-cerita="${esc(state.q)}">${T("cari dari cerita")}</button>` })}</p>${genreButtons()}`
+      ? `<h3>${T("Tidak ada judul atau penulis yang cocok")}</h3><p>${T("Kalau yang Anda ketik adalah gambaran ceritanya, coba {tombol}. Atau coba potongan kata lain, atau jelajahi per genre.", { tombol: `<button class="linklike" type="button" data-cerita="${esc(state.q)}">${T("cari dari cerita")}</button>` })}</p>${genreButtons()}`
       : `<h3>${state.jenis === "komik" ? T("Belum ada komik di sini") : state.jenis === "novel" ? T("Belum ada novel di sini") : T("Belum ada buku di sini")}</h3><p>${T("Coba genre atau jenis lain.")}</p>${genreButtons()}`;
   } else {
     el.empty.hidden = true;
@@ -894,7 +894,7 @@ function renderDetail(b) {
   const tim = b.tim_bookshelf ? `<span class="badge badge--tim">${T("Karya Tim Bookshelf · contoh")}</span>` : "";
   const badge = tim + (b.bisa_dibaca ? `<span class="badge badge--on">${T("Baca gratis")}</span>`
     : b.hak_akses === "katalog" ? `<span class="badge">${T("Hanya katalog")}</span>`
-      : `<span class="badge">${T("Domain publik · berkasnya belum tersedia")}</span>`);
+      : `<span class="badge">${T("Domain publik · file belum diunggah")}</span>`);
   const partial = b.tidak_lengkap ? `<span class="badge badge--warn">${T("Tidak lengkap")}</span>` : "";
   const prog = Rak.progress(b.id);
   const st = Rak.status(b.id);
@@ -1008,7 +1008,7 @@ async function simpanOffline(b) {
     }
     toast(T("Buku tersimpan untuk dibaca offline"));
   } catch (e) {
-    toast(T("Buku belum berhasil disimpan. Periksa koneksi internet Anda, lalu coba lagi."));
+    toast(T("Gagal menyimpan. Periksa koneksi lalu coba lagi."));
   }
   markOffline(b);
 }
