@@ -45,7 +45,7 @@ def test_teks_antarmuka_lewat_T():
     """Teks yang tampil di beranda dan pembaca dibungkus T() / data-i18n, termasuk nama genre & subgenre."""
     kunci = set(bb.kumpulkan())
     for x in ("Simpan ke Rak Saya", "Cari dari cerita", "Daftar isi", "Bahasa tampilan", "Fantasi", "Irisan kehidupan",
-              "Kata sandi salah.", "Genre yang sama: {genre}", "{n} buku"):
+              "Kata sandi belum cocok.", "Genre yang sama: {genre}", "{n} buku"):
         assert x in kunci, x
 
 

@@ -19,11 +19,11 @@ function toast(msg) {
 
 async function api(path, opts = {}) {
   const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), "X-Admin-Token": token } });
-  if (res.status === 401) { logout(); throw new Error(T("Token salah atau sudah tidak berlaku.")); }
+  if (res.status === 401) { logout(); throw new Error(T("Token tidak cocok atau sudah tidak berlaku. Silakan periksa lagi.")); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const d = data.detail;
-    throw new Error(Array.isArray(d) ? d.map((x) => `${x.loc?.slice(-1)[0]}: ${x.msg}`).join("; ") : d ? I18n.tPesan(d) : T("Gagal ({kode})", { kode: res.status }));
+    throw new Error(Array.isArray(d) ? d.map((x) => `${x.loc?.slice(-1)[0]}: ${x.msg}`).join("; ") : d ? I18n.tPesan(d) : T("Belum berhasil ({kode})", { kode: res.status }));
   }
   return data;
 }
@@ -129,7 +129,7 @@ $("coverPick").addEventListener("change", (e) => uploadPicked(e.target, "sampul"
 $("addForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target;
-  if (!form.judul.value.trim() || !form.pengarang.value.trim()) { $("addStatus").textContent = T("Judul dan penulis wajib diisi."); return; }
+  if (!form.judul.value.trim() || !form.pengarang.value.trim()) { $("addStatus").textContent = T("Judul dan penulis perlu diisi."); return; }
   const fd = new FormData();
   for (const el of form.elements) {
     if (!el.name || el.type === "checkbox" || el.type === "file") continue;
@@ -172,6 +172,6 @@ document.getElementById("resetForm")?.addEventListener("submit", async (e) => {
     const r = await api(`/api/admin/akun/${encodeURIComponent(u)}/reset-sandi`, { method: "POST" });
     out.innerHTML = T("Kata sandi sementara untuk <b>@{username}</b>: {sandi} (ditampilkan sekali ini saja).", { username: esc(r.username), sandi: `<code>${esc(r.sandi_sementara)}</code>` });
   } catch (err) {
-    out.textContent = err.message || T("Gagal.");
+    out.textContent = err.message || T("Belum berhasil. Silakan coba lagi.");
   }
 });

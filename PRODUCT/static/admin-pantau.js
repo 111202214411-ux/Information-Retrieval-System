@@ -175,7 +175,7 @@
     try {
       data = await api(`/api/admin/pantau?hari=${$("pHari").value}`);
     } catch (e) {
-      $("pDibuat").textContent = e.message || T("Gagal memuat.");
+      $("pDibuat").textContent = e.message || T("Data belum bisa dimuat. Silakan coba lagi.");
       return;
     }
     $("pDibuat").textContent = `${T("{n} hari terakhir", { n: data.hari })} · ${T("diperbarui {jam}", { jam: new Date(data.dibuat).toLocaleTimeString(I18n.lokal, { hour: "2-digit", minute: "2-digit" }) })}`;
